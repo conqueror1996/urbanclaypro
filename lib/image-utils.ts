@@ -72,3 +72,4 @@ export const img = {
     /** Open Graph / social media preview */
     og: (url: string | null | undefined) => optimizeImage(url, 1200, 90),
 }
+

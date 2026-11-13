@@ -1,5 +1,5 @@
-import { optimizeImage } from '@/lib/image-utils';
 'use client';
+import { optimizeImage } from '@/lib/image-utils';
 
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';

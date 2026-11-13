@@ -1,5 +1,5 @@
-import { optimizeImage } from '@/lib/image-utils';
 "use client";
+import { optimizeImage } from '@/lib/image-utils';
 
 import React from 'react';
 import Link from 'next/link';
