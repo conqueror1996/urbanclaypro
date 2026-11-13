@@ -814,7 +814,7 @@ export default async function HyderabadPage({
                                     slug: '/terracotta-panels',
                                     desc: 'High-performance terracotta rainscreen panels for Hitech City commercial buildings. A1 fire rated, thermal-insulating ventilated systems.',
                                     tag: 'Best for Commercial',
-                                    img: '/images/premium-terracotta-facade.png',
+                                    img: '/images/premium-terracotta-facade.webp',
                                 },
                                 {
                                     title: 'Handmade Brick Tiles',

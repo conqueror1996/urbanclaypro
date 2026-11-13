@@ -138,7 +138,7 @@ Sent from UrbanClay ${mode === 'export' ? 'Global' : ''}`;
                 {/* Background Texture/Image */}
                 <div className="absolute inset-0 opacity-10 mix-blend-multiply">
                     <Image
-                        src="/images/architect-hero-confidence.png"
+                        src="/images/architect-hero-confidence.webp"
                         alt="Texture"
                         fill
                         className="object-cover grayscale"

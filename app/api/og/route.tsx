@@ -65,7 +65,7 @@ export async function GET(request: Request) {
         if (cityData) {
             item = {
                 title: `Terracotta in ${cityData.name}`,
-                imageUrl: 'https://claytile.in/images/architect-hero-confidence.png', // Fallback or city specific
+                imageUrl: 'https://claytile.in/images/architect-hero-confidence.webp', // Fallback or city specific
                 priceRange: null
             };
             label = `Serving ${cityData.region} India`;

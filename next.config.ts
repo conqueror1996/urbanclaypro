@@ -9,7 +9,6 @@ const nextConfig: NextConfig = {
   /* Performance Optimizations */
   output: 'standalone',
   reactCompiler: true,
-  // Fix: Set turbopack root to this project to avoid lockfile conflict
   turbopack: {
     root: '/Users/urbanclay/.gemini/antigravity/scratch/urbanclaypro',
   },
@@ -20,31 +19,9 @@ const nextConfig: NextConfig = {
   // Production optimizations
   productionBrowserSourceMaps: false,
 
-  // Image optimization
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'cdn.sanity.io',
-      },
-      {
-        protocol: 'https',
-        hostname: 'images.unsplash.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'cdn-icons-png.flaticon.com',
-      },
-    ],
-    formats: ['image/avif', 'image/webp'],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256],
-    qualities: [75, 80, 85],  // Removes the console warning about quality 95
-    minimumCacheTTL: 60 * 60 * 24 * 30, // Cache images 30 days
-  },
-
-  // Experimental features for performance
+  // Scroll restoration for smooth back/forward navigation
   experimental: {
+    scrollRestoration: true,
     optimizePackageImports: [
       'lucide-react',
       'framer-motion',
@@ -52,36 +29,36 @@ const nextConfig: NextConfig = {
       'date-fns',
       'clsx',
       'tailwind-merge',
+      'sonner',
+      'zod',
     ],
+    // CSS optimizations
+    optimizeCss: true,
+  },
+
+  // Image optimization
+  images: {
+    remotePatterns: [
+      { protocol: 'https', hostname: 'cdn.sanity.io' },
+      { protocol: 'https', hostname: 'images.unsplash.com' },
+      { protocol: 'https', hostname: 'cdn-icons-png.flaticon.com' },
+    ],
+    formats: ['image/avif', 'image/webp'],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256],
+    minimumCacheTTL: 60 * 60 * 24 * 30, // 30 days
+    dangerouslyAllowSVG: false,
   },
 
   // Headers for caching and security
   headers: async () => {
     const securityHeaders = [
-      {
-        key: 'X-DNS-Prefetch-Control',
-        value: 'on'
-      },
-      {
-        key: 'Strict-Transport-Security',
-        value: 'max-age=63072000; includeSubDomains; preload'
-      },
-      {
-        key: 'X-XSS-Protection',
-        value: '1; mode=block'
-      },
-      {
-        key: 'X-Frame-Options',
-        value: 'SAMEORIGIN'
-      },
-      {
-        key: 'X-Content-Type-Options',
-        value: 'nosniff'
-      },
-      {
-        key: 'Referrer-Policy',
-        value: 'origin-when-cross-origin'
-      }
+      { key: 'X-DNS-Prefetch-Control', value: 'on' },
+      { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
+      { key: 'X-XSS-Protection', value: '1; mode=block' },
+      { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+      { key: 'X-Content-Type-Options', value: 'nosniff' },
+      { key: 'Referrer-Policy', value: 'origin-when-cross-origin' },
     ];
 
     return [
@@ -90,50 +67,23 @@ const nextConfig: NextConfig = {
         headers: securityHeaders,
       },
       {
-        source: '/:all*(svg|jpg|png|webp|avif|gif|ico)',
+        // Static assets — immutable 1 year cache
+        source: '/:all*(svg|jpg|png|webp|avif|gif|ico|woff2|woff)',
         locale: false,
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable',
-          }
-        ],
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
       {
         source: '/_next/image(.*)',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable',
-          }
-        ],
-      },
-      {
-        source: '/fonts/:path*',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable',
-          }
-        ],
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
       {
         source: '/_next/static/:path*',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable',
-          }
-        ],
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
       {
+        // API routes — short cache with stale-while-revalidate
         source: '/api/:path*',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, s-maxage=60, stale-while-revalidate=120',
-          }
-        ],
+        headers: [{ key: 'Cache-Control', value: 'public, s-maxage=60, stale-while-revalidate=120' }],
       },
     ];
   },

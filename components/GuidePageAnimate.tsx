@@ -31,7 +31,7 @@ export default function GuidePageAnimate({ heroImage }: GuidePageAnimateProps) {
             title: 'Handmade',
             subtitle: 'Best for Luxury, Heritage & Statement Spaces',
             description: 'Crafted by artisans, each piece carries natural variation and texture — creating depth, warmth, and a timeless character impossible to replicate with machines.',
-            image: '/images/terracotta-texture.png',
+            image: '/images/terracotta-texture.webp',
             features: ['You want a premium, unique finish', 'Designing villas, resorts, or feature walls', 'Restoration or heritage projects'],
             link: '/products?category=Exposed%20Brick'
         },

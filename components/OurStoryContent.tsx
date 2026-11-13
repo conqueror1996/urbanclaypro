@@ -93,7 +93,7 @@ export default function OurStoryContent({ data }: OurStoryContentProps) {
                                     style={{ scale: 1.1, y: imageParallax }}
                                 >
                                     <Image
-                                        src={data?.mainContent.imageUrl || "/images/sustainability-sprout.png"}
+                                        src={data?.mainContent.imageUrl || "/images/sustainability-sprout.webp"}
                                         alt="UrbanClay Sustainability"
                                         fill
                                         className="object-cover"

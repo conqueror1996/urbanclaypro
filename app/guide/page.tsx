@@ -1,11 +1,17 @@
 import React from 'react';
+import dynamic from 'next/dynamic';
 import { Metadata } from 'next';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import GuidePageAnimate from '@/components/GuidePageAnimate';
 import HybridGuidePage from '@/components/hybrid/HybridGuidePage';
 import { getGuideData } from '@/lib/products';
 import JsonLd from '@/components/JsonLd';
+
+// Heavy animation component — load only on client after page paint
+const GuidePageAnimate = dynamic(() => import('@/components/GuidePageAnimate'), {
+    ssr: false,
+    loading: () => <div className="w-full h-[70vh] bg-[#1a1512]" />,
+});
 
 interface GuidePageProps {
     searchParams: Promise<{ range?: string }>;

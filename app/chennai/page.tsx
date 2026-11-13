@@ -692,7 +692,7 @@ export default async function ChennaiPage({
                                     slug: '/terracotta-jali',
                                     desc: 'Clay jali blocks for natural ventilation and privacy. Essential for Chennai balconies — provide shade against west sun while allowing sea breeze flow.',
                                     tag: 'Best for Balconies',
-                                    img: '/images/premium-terracotta-facade.png',
+                                    img: '/images/premium-terracotta-facade.webp',
                                 },
                                 {
                                     title: 'Handmade Brick Tiles',

@@ -287,7 +287,7 @@ export default async function CityPage({ params, searchParams }: PageProps) {
                         <div className="grid md:grid-cols-3 gap-10">
                             {[
                                 { title: 'Exposed Bricks', cat: 'Exposed Brick', img: '/images/products/wirecut-texture.jpg' },
-                                { title: 'Ventilation Jaalis', cat: 'Jaali', img: '/images/premium-terracotta-facade.png' },
+                                { title: 'Ventilation Jaalis', cat: 'Jaali', img: '/images/premium-terracotta-facade.webp' },
                                 { title: 'Facade Systems', cat: 'Facade Panel', img: '/images/products/pressed-texture.jpg' }
                             ].map((p, idx) => (
                                 <Link key={idx} href={`/products?category=${p.cat}`} className="group">

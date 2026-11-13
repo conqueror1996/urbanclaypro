@@ -47,7 +47,7 @@ export default async function FlexibleBrickTilesPillar({
     if (params.range === 'hybrid') redirect('/products?range=hybrid');
     const [products, heroImage, specifierToolkitImage, projects, allJournals] = await Promise.all([
         getProducts(),
-        getPillarHeroImage('flexible-brick-tiles', 'flexible-brick-tile').then(img => img || "/images/premium-terracotta-facade.png"),
+        getPillarHeroImage('flexible-brick-tiles', 'flexible-brick-tile').then(img => img || "/images/premium-terracotta-facade.webp"),
         getPillarToolkitImage('flexible-brick-tiles', 'flexible-brick-tile'),
         getProjectsByCategory('flexible-brick-tiles'),
         getJournalPosts()

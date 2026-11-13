@@ -42,14 +42,14 @@ const SYSTEMS: Record<string, RecommendedSystem> = {
         description: "Rear-ventilated clay brick facade engineered for thermal performance and moisture control.",
         specs: ["System Depth: 90–110 mm", "Fire Rating: A1 Non-Combustible", "Water Absorption: <3%"],
         link: "/products/airbrick-ventilated-system",
-        image: "/images/premium-terracotta-facade.png"
+        image: "/images/premium-terracotta-facade.webp"
     },
     airbrick2: {
         name: "AirBrick II Ventilated System",
         description: "Advanced ventilated facade system designed for high wind load resistance and high-rise applications.",
         specs: ["System Depth: 120–150 mm", "Wind Load: 2.5 kPa", "Fire Rating: A1 Non-Combustible"],
         link: "/products/airbrick-2-ventilated-system",
-        image: "/images/commercial-facade-cladding.png"
+        image: "/images/commercial-facade-cladding.webp"
     },
     hp10: {
         name: "HP-10 Structural Brick",
@@ -70,14 +70,14 @@ const SYSTEMS: Record<string, RecommendedSystem> = {
         description: "Architectural decorative screens for natural ventilation, shading, and aesthetic facades.",
         specs: ["Open Area: Custom 30-60%", "Finish: Natural/Glazed", "Installation: Mortar/Dry"],
         link: "/products/terracotta-jali",
-        image: "/images/breeze-block-interior.png"
+        image: "/images/breeze-block-interior.webp"
     },
     panels: {
         name: "Terracotta Rainscreen Panels",
         description: "Large format, highly durable terracotta facade panels for commercial thermal performance.",
         specs: ["Format: Up to 1500x600mm", "Weight: ~32 kg/sqm", "Frost Resistance: 100 Cycles"],
         link: "/products/terracotta-panels",
-        image: "/images/technical-detail.png"
+        image: "/images/technical-detail.webp"
     }
 };
 
@@ -87,21 +87,21 @@ const HYBRID_SYSTEMS: Record<string, RecommendedSystem> = {
         description: "Bio-engineered, carbon-neutral concrete tiles with organic textures and extreme environmental resistance.",
         specs: ["Material: Bio-Concrete", "Carbon Footprint: -5kg/sqm", "Durability: 50+ Years"],
         link: "/products/earthcast-concrete",
-        image: "/images/products/hybrid/earthcast.png"
+        image: "/images/products/hybrid/earthcast.webp"
     },
     rope: {
         name: "Rope Knit Woven System",
         description: "Textile-inspired fiber-reinforced architectural skins for dynamic, soft-touch facades.",
         specs: ["Composition: Fiber-Polymer", "Flexibility: High (R=100mm)", "Weight: 3.5 kg/sqm"],
         link: "/products/rope-knit",
-        image: "/images/products/hybrid/rope-knit.png"
+        image: "/images/products/hybrid/rope-knit.webp"
     },
     sheet: {
         name: "Flexible Surface Sheet",
         description: "Ultra-thin rollable architectural sheets for wrapping complex 3D geometries and retrofits.",
         specs: ["Thickness: 1.5-2.5 mm", "Format: Roll (1.2m x 10m)", "Application: Seamless Adhesive"],
         link: "/products/flexible-sheet",
-        image: "/images/products/hybrid/flexible-sheet.png"
+        image: "/images/products/hybrid/flexible-sheet.webp"
     }
 };
 
@@ -646,7 +646,7 @@ export default function FacadeSpecificationDesk() {
                                             className="bg-white rounded-2xl p-8 border border-[var(--line)] shadow-sm h-full min-h-[500px] flex flex-col items-center justify-center text-center relative overflow-hidden group"
                                         >
                                             <div className="absolute inset-0 bg-[var(--sand)] opacity-50 transition-opacity duration-1000 group-hover:opacity-70" />
-                                            <div className="absolute inset-0 bg-[url('/images/clay-texture.png')] bg-cover opacity-[0.03] mix-blend-multiply" />
+                                            <div className="absolute inset-0 bg-[url('/images/clay-texture.webp')] bg-cover opacity-[0.03] mix-blend-multiply" />
                                             <motion.div
                                                 animate={{ y: [0, -10, 0] }}
                                                 transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }}

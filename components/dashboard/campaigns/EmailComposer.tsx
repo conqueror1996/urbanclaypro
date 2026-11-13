@@ -113,8 +113,8 @@ export default function EmailComposer({ initialRecipients = [] }: { initialRecip
                             <p>At <strong>UrbanClay</strong>, we specialize in low-efflorescence, precision-engineered terracotta facade systems that bridge the gap between vernacular soul and modern performance.</p>
 
                             <div className="my-8 grid grid-cols-2 gap-4">
-                                <img src="/images/campaign/hero1.png" alt="Terracotta Facade" className="w-full h-32 object-cover rounded-lg" />
-                                <img src="/images/campaign/hero2.png" alt="Modern Interior" className="w-full h-32 object-cover rounded-lg" />
+                                <img src="/images/campaign/hero1.webp" alt="Terracotta Facade" className="w-full h-32 object-cover rounded-lg" />
+                                <img src="/images/campaign/hero2.webp" alt="Modern Interior" className="w-full h-32 object-cover rounded-lg" />
                             </div>
 
                             <p>We deliver pan-India to over 100 cities. We would love to send a <strong>complimentary sample box</strong> to your studio for your material library.</p>
@@ -199,10 +199,10 @@ function getEmailTemplate() {
             <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom: 24px;">
                 <tr>
                     <td width="48%" style="padding-right: 8px; vertical-align: top;">
-                        <img src="/images/campaign/hero1.png" alt="Terracotta Facade" style="width: 100%; height: 128px; object-fit: cover; border-radius: 8px; display: block;" />
+                        <img src="/images/campaign/hero1.webp" alt="Terracotta Facade" style="width: 100%; height: 128px; object-fit: cover; border-radius: 8px; display: block;" />
                     </td>
                     <td width="48%" style="padding-left: 8px; vertical-align: top;">
-                        <img src="/images/campaign/hero2.png" alt="Modern Interior" style="width: 100%; height: 128px; object-fit: cover; border-radius: 8px; display: block;" />
+                        <img src="/images/campaign/hero2.webp" alt="Modern Interior" style="width: 100%; height: 128px; object-fit: cover; border-radius: 8px; display: block;" />
                     </td>
                 </tr>
             </table>

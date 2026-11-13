@@ -13,7 +13,7 @@ interface OurStoryTeaserProps {
 
 export default function OurStoryTeaser({ data }: OurStoryTeaserProps) {
     // Use Sanity image if available, otherwise fallback to user uploaded texture image
-    const imageUrl = data?.ourStoryImageUrl || '/images/our-philosophy-texture.jpg';
+    const imageUrl = data?.ourStoryImageUrl || '/images/our-philosophy-texture.webp';
 
     return (
         <section className="section-padding bg-[var(--sand)] border-y border-[var(--line)] relative overflow-hidden">

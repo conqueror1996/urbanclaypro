@@ -26,7 +26,7 @@ export default function ArchitectPageAnimate({ heroImage }: ArchitectPageAnimate
     const heroY = useTransform(smoothScrollY, [0, 500], [0, 150]);
     const heroOpacity = useTransform(smoothScrollY, [0, 400], [1, 0.4]);
 
-    const defaultHeroImage = "/images/architect-hero-confidence.png";
+    const defaultHeroImage = "/images/architect-hero-confidence.webp";
 
     const [modalOpen, setModalOpen] = React.useState(false);
     const [sampleModalOpen, setSampleModalOpen] = React.useState(false);
@@ -223,7 +223,7 @@ export default function ArchitectPageAnimate({ heroImage }: ArchitectPageAnimate
                             {/* Main Detail Image with Parallax-like feel */}
                             <div className="aspect-square md:aspect-[3/4] rounded-[2rem] overflow-hidden shadow-2xl relative group">
                                 <UrbanClayImage
-                                    src="/images/bespoke-precision.png"
+                                    src="/images/bespoke-precision.webp"
                                     alt="Precision Engineering - Caliper on Clay"
                                     fill
                                     className="object-cover transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-110"

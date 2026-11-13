@@ -54,7 +54,7 @@ export default function PillarPageTemplate({
     heroTitleOverride
 }: PillarPageTemplateProps) {
     const firstProductImage = products?.[0]?.imageUrl || products?.[0]?.variants?.[0]?.imageUrl;
-    const [specifierImage, setSpecifierImage] = useState<string>(specifierToolkitImage || firstProductImage || "/images/technical-detail.png");
+    const [specifierImage, setSpecifierImage] = useState<string>(specifierToolkitImage || firstProductImage || "/images/technical-detail.webp");
     const { setBoxOpen } = useSampleBox();
 
     useEffect(() => {

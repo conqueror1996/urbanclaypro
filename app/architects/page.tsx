@@ -64,7 +64,7 @@ export async function generateMetadata({ searchParams }: ArchitectsPageProps): P
             siteName: 'UrbanClay',
             locale: 'en_IN',
             type: 'website',
-            images: [{ url: 'https://claytile.in/images/architect-hero-confidence.png', width: 1200, height: 630, alt: 'UrbanClay for Architects' }]
+            images: [{ url: 'https://claytile.in/images/architect-hero-confidence.webp', width: 1200, height: 630, alt: 'UrbanClay for Architects' }]
         },
         alternates: { canonical: 'https://claytile.in/architects' },
     };

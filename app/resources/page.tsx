@@ -23,7 +23,7 @@ export const metadata: Metadata = {
         type: 'website',
         images: [
             {
-                url: 'https://claytile.in/images/architect-hero-confidence.png',
+                url: 'https://claytile.in/images/architect-hero-confidence.webp',
                 width: 1200,
                 height: 630,
                 alt: 'UrbanClay Architectural Resources',
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
         card: 'summary_large_image',
         title: 'Resources & Technical Tools | UrbanClay',
         description: 'Access material calculators, installation guides, and technical specifications.',
-        images: ['https://claytile.in/images/architect-hero-confidence.png'],
+        images: ['https://claytile.in/images/architect-hero-confidence.webp'],
     },
     alternates: {
         canonical: 'https://claytile.in/resources'

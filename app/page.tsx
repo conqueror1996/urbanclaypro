@@ -206,7 +206,7 @@ export default async function Home({ searchParams }: Props) {
                                 '@type': 'Product',
                                 name: 'Flexible Brick Tiles',
                                 description: 'Ultra-lightweight, bendable flexible brick wall tiles for interior and exterior facades',
-                                image: 'https://claytile.in/images/premium-terracotta-facade.png',
+                                image: 'https://claytile.in/images/premium-terracotta-facade.webp',
                                 brand: {
                                     '@type': 'Brand',
                                     name: 'UrbanClay'
@@ -226,7 +226,7 @@ export default async function Home({ searchParams }: Props) {
                                 '@type': 'Product',
                                 name: 'Terracotta Panels',
                                 description: 'Large format, highly durable terracotta facade panels for rainscreen cladding',
-                                image: 'https://claytile.in/images/breeze-block-interior.png',
+                                image: 'https://claytile.in/images/breeze-block-interior.webp',
                                 brand: {
                                     '@type': 'Brand',
                                     name: 'UrbanClay'
@@ -246,7 +246,7 @@ export default async function Home({ searchParams }: Props) {
                                 '@type': 'Product',
                                 name: 'Handmade Brick Tiles',
                                 description: "Architectural grade handmade brick tiles for heritage restoration and bespoke luxury projects. Precision-fired natural Indian clay for industrial durability with artisanal aesthetics.",
-                                image: 'https://claytile.in/images/breeze-block-interior.png',
+                                image: 'https://claytile.in/images/breeze-block-interior.webp',
                                 brand: {
                                     '@type': 'Brand',
                                     name: 'UrbanClay'
@@ -266,7 +266,7 @@ export default async function Home({ searchParams }: Props) {
                                 '@type': 'Product',
                                 name: 'Exposed Bricks',
                                 description: 'Wirecut, pressed, and classic exposed clay bricks',
-                                image: 'https://claytile.in/images/commercial-facade-cladding.png',
+                                image: 'https://claytile.in/images/commercial-facade-cladding.webp',
                                 brand: {
                                     '@type': 'Brand',
                                     name: 'UrbanClay'

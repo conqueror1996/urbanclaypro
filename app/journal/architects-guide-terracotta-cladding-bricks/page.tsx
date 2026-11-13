@@ -35,7 +35,7 @@ const guideJsonLd = {
     '@type': 'TechArticle',
     headline: "The Architect's Guide to Terracotta Cladding & Wirecut Bricks",
     image: [
-        "https://claytile.in/images/architect-guide-hero.png",
+        "https://claytile.in/images/architect-guide-hero.webp",
         "https://claytile.in/og-guide.jpg"
     ],
     author: {
@@ -86,7 +86,7 @@ export default function PillarPage() {
             <div className="w-full max-w-[1400px] mx-auto px-4 md:px-8 mb-24">
                 <div className="relative aspect-[21/9] w-full overflow-hidden rounded-3xl shadow-2xl bg-[#EBE5E0]">
                     <Image
-                        src="/images/architect-guide-hero.png"
+                        src="/images/architect-guide-hero.webp"
                         alt="Architectural Terracotta Facade"
                         fill
                         className="object-cover"
@@ -162,7 +162,7 @@ export default function PillarPage() {
                             <div className="group relative rounded-2xl overflow-hidden bg-white shadow-lg hover:shadow-xl transition-all">
                                 <div className="h-48 bg-gray-200 relative overflow-hidden">
                                     <Image
-                                        src="/images/dry-cladding-detail.png"
+                                        src="/images/dry-cladding-detail.webp"
                                         alt="Ventilated Terracotta Facade Detail"
                                         fill
                                         className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -180,7 +180,7 @@ export default function PillarPage() {
                             <div className="group relative rounded-2xl overflow-hidden bg-white shadow-lg hover:shadow-xl transition-all">
                                 <div className="h-48 bg-gray-200 relative overflow-hidden">
                                     <Image
-                                        src="/images/wet-cladding-detail.png"
+                                        src="/images/wet-cladding-detail.webp"
                                         alt="Adhesive Brick Cladding Detail"
                                         fill
                                         className="object-cover transition-transform duration-700 group-hover:scale-105"

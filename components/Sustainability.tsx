@@ -88,7 +88,7 @@ export default function Sustainability() {
                     <div className="relative">
                         <div className={`aspect-square rounded-full overflow-hidden border-[16px] shadow-2xl transition-all duration-1000 ${isHybrid ? 'border-white/5' : 'border-white/50'}`}>
                             <img
-                                src={isHybrid ? "/images/hybrid-abstract.png" : "/images/sustainability-abstract.png"}
+                                src={isHybrid ? "/images/hybrid-abstract.png" : "/images/sustainability-abstract.webp"}
                                 alt={isHybrid ? "Future circular materials" : "Sustainable clay cycles"}
                                 className="w-full h-full object-cover scale-110"
                             />

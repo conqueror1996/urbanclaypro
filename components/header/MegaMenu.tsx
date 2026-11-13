@@ -64,21 +64,21 @@ const HYBRID_CATEGORIES = [
         subtitle: 'Industrial Tectonic',
         href: '/products/concrete-brick-tile?range=hybrid',
         color: 'from-[#6b7280] to-[#374151]',
-        image: '/images/products/hybrid/earthcast.png'
+        image: '/images/products/hybrid/earthcast.webp'
     },
     {
         title: 'Flexible Sheet',
         subtitle: 'Rollable Surface',
         href: '/products/flexible-sheet?range=hybrid',
         color: 'from-[#374151] to-[#111827]',
-        image: '/images/products/hybrid/flexible-sheet.png'
+        image: '/images/products/hybrid/flexible-sheet.webp'
     },
     {
         title: 'RopeWeave Cladding',
         subtitle: 'Woven Architecture',
         href: '/products/rope-weave?range=hybrid',
         color: 'from-[#9ca3af] to-[#4b5563]',
-        image: '/images/products/hybrid/rope-knit.png'
+        image: '/images/products/hybrid/rope-knit.webp'
     }
 ];
 

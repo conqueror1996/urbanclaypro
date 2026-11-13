@@ -59,7 +59,7 @@ export async function generateMetadata({ searchParams }: ProjectsPageProps): Pro
             siteName: 'UrbanClay',
             type: 'website',
             locale: 'en_IN',
-            images: ['https://claytile.in/images/premium-terracotta-facade.png'],
+            images: ['https://claytile.in/images/premium-terracotta-facade.webp'],
         },
         alternates: { canonical: 'https://claytile.in/projects' },
     };

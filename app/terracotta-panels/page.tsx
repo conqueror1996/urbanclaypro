@@ -46,7 +46,7 @@ export default async function TerracottaPanelsPillar({
     if (params.range === 'hybrid') redirect('/products?range=hybrid');
     const [products, heroImage, specifierToolkitImage, projects, allJournals] = await Promise.all([
         getProducts(),
-        getPillarHeroImage('terracotta-panels', 'terracotta-panel').then(img => img || "/images/failure-free-facade.jpg"),
+        getPillarHeroImage('terracotta-panels', 'terracotta-panel').then(img => img || "/images/failure-free-facade.webp"),
         getPillarToolkitImage('terracotta-panels', 'terracotta-panel'),
         getProjectsByCategory('terracotta-panels'),
         getJournalPosts(),

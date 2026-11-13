@@ -801,7 +801,7 @@ export default async function BengaluruPage({
                                     slug: '/terracotta-panels',
                                     desc: 'High-performance rainscreen panels for Electronic City and Whitefield tech campuses. A1 fire rated. LEED-compliant. Advanced dry-cladding system.',
                                     tag: 'Best for Tech Parks',
-                                    img: '/images/premium-terracotta-facade.png',
+                                    img: '/images/premium-terracotta-facade.webp',
                                 },
                                 {
                                     title: 'Terracotta Floor Tiles',
