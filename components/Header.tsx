@@ -128,6 +128,9 @@ export default function Header({ hideAnnouncement = false, range: propRange }: {
                         width={isMounted && range === 'hybrid' ? 501 : 200}
                         height={isMounted && range === 'hybrid' ? 353 : 100}
                         className={`h-10 sm:h-12 md:h-14 lg:h-16 w-auto group-hover:opacity-80 transition-opacity duration-300`}
+                        style={isMounted && range === 'hybrid' ? {
+                            filter: 'brightness(0) saturate(0) opacity(0.83)'
+                        } : undefined}
                         priority
                     />
                 </Link>

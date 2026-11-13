@@ -131,20 +131,21 @@ export default function MobileMenu({
                                 alt="UrbanClay"
                                 width={120}
                                 height={32}
-                                className={`h-8 w-auto ${range === 'hybrid' ? 'mix-blend-multiply contrast-[1.1] brightness-[1.1]' : ''}`}
+                                className="h-8 w-auto"
+                                style={range === 'hybrid' ? { filter: 'brightness(0) saturate(0) opacity(0.83)' } : undefined}
                             />
                         </Link>
                         
-                        {/* Mobile Range Toggle - Premium Sliding Switcher */}
-                        <div className="flex bg-[var(--line)] p-0.5 rounded-full border border-gray-100 relative overflow-hidden h-9">
-                            {/* Sliding Active Background */}
+                        {/* Mobile Range Toggle — clean architectural pill */}
+                        <div className="flex bg-[#F0F0EE] p-[3px] rounded-full border border-[#E0DDD8] relative overflow-hidden h-10 shadow-inner">
+                            {/* Sliding Active Pill */}
                             <motion.div
-                                className="absolute top-0.5 bottom-0.5 rounded-full z-0 h-[calc(100%-4px)]"
+                                className="absolute top-[3px] bottom-[3px] rounded-full z-0"
                                 initial={false}
                                 animate={{
-                                    left: range === 'clay' ? '2px' : 'calc(50% + 1px)',
-                                    width: 'calc(50% - 3px)',
-                                    backgroundColor: range === 'clay' ? 'var(--terracotta)' : 'var(--ink)'
+                                    left: range === 'clay' ? '3px' : 'calc(50% + 1.5px)',
+                                    width: 'calc(50% - 4.5px)',
+                                    backgroundColor: range === 'clay' ? '#b45a3c' : '#2b2b2b'
                                 }}
                                 transition={{
                                     type: "spring",
@@ -155,15 +156,15 @@ export default function MobileMenu({
                             
                             <button 
                                 onClick={() => setRange('clay')}
-                                className={`flex-1 px-4 py-1.5 text-[9px] font-black uppercase tracking-widest rounded-full transition-colors duration-500 relative z-10 ${range === 'clay' ? 'text-white' : 'text-gray-400'}`}
+                                className={`flex-1 px-3 py-1 text-[9px] font-black uppercase tracking-[0.12em] rounded-full transition-colors duration-300 relative z-10 whitespace-nowrap ${range === 'clay' ? 'text-white' : 'text-[#6B6B6B]'}`}
                             >
-                                Classic Look
+                                Classic
                             </button>
                             <button 
                                 onClick={() => setRange('hybrid')}
-                                className={`flex-1 px-4 py-1.5 text-[9px] font-black uppercase tracking-widest rounded-full transition-colors duration-500 relative z-10 ${range === 'hybrid' ? 'text-white' : 'text-[var(--foreground)]/40'}`}
+                                className={`flex-1 px-3 py-1 text-[9px] font-black uppercase tracking-[0.12em] rounded-full transition-colors duration-300 relative z-10 whitespace-nowrap ${range === 'hybrid' ? 'text-white' : 'text-[#6B6B6B]'}`}
                             >
-                                Modern Look
+                                Modern
                             </button>
                         </div>
                     </div>
