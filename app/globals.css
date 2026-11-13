@@ -155,6 +155,7 @@
   --font-serif: var(--font-bricolage);
 }
 
+/* ── Light section headings: deep slate (obsidian) ── */
 [data-range="hybrid"] h1,
 [data-range="hybrid"] h2,
 [data-range="hybrid"] h3,
@@ -168,6 +169,38 @@
 [data-range="hybrid"] p {
   color: #374151;
   font-weight: 400;
+}
+
+/* ── Dark hero/banner sections: force off-white text ──
+   These !important rules beat the light-section rule above.
+   Covers concrete dark (#1C1F24), classic clay (#1a1512, #2A1E16). ── */
+[data-range="hybrid"] [style*="#1C1F24"] h1,
+[data-range="hybrid"] [style*="#1C1F24"] h2,
+[data-range="hybrid"] [style*="#1C1F24"] h3,
+[data-range="hybrid"] [style*="#1C1F24"] h4,
+[data-range="hybrid"] [style*="#1C1F24"] h5,
+[data-range="hybrid"] [style*="#1C1F24"] h6 {
+  color: #F5F0EB !important;
+}
+
+[data-range="hybrid"] [style*="#1C1F24"] p {
+  color: #C8C3BC !important;
+}
+
+/* Contact page gradient hero */
+[data-range="hybrid"] [style*="linear-gradient(to bottom, #1C1F24"] h1,
+[data-range="hybrid"] [style*="linear-gradient(to bottom, #1C1F24"] h2,
+[data-range="hybrid"] [style*="linear-gradient(to bottom, #1C1F24"] h3,
+[data-range="hybrid"] [style*="linear-gradient(to bottom, #1C1F24"] p {
+  color: #F5F0EB !important;
+}
+
+/* Gradient CTA sections (135deg concrete) */
+[data-range="hybrid"] [style*="linear-gradient(135deg, #1C1F24"] h1,
+[data-range="hybrid"] [style*="linear-gradient(135deg, #1C1F24"] h2,
+[data-range="hybrid"] [style*="linear-gradient(135deg, #1C1F24"] h3,
+[data-range="hybrid"] [style*="linear-gradient(135deg, #1C1F24"] p {
+  color: #F5F0EB !important;
 }
 
 [data-range="hybrid"] .btn-primary {
@@ -205,7 +238,32 @@
 [data-range="hybrid"] .text-blue-500,
 [data-range="hybrid"] .text-blue-600 { color: #4A6B82 !important; }
 
-/* Background colors */
+/* ═══════════════════════════════════════════════════════════════════
+   DARK HERO TEXT PROTECTION — Tailwind arbitrary color classes
+   The [data-range="hybrid"] h1 { color: #121417 } rule would override
+   Tailwind text-[#F5F0EB] / text-[#C8C3BC] classes on dark hero sections.
+   These !important rules restore the correct off-white on dark backgrounds.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Off-white headings/text that MUST stay light (dark hero sections) */
+[data-range="hybrid"] .text-\[#F5F0EB\] { color: #F5F0EB !important; }
+[data-range="hybrid"] .text-\[#C8C3BC\] { color: #C8C3BC !important; }
+[data-range="hybrid"] .text-\[#94A3B8\] { color: #94A3B8 !important; }
+
+/* Contact / guide hero label pill */
+[data-range="hybrid"] .text-\[#6B8FA3\] { color: #6B8FA3 !important; }
+
+/* CTA sections with dark gradient backgrounds */
+[data-range="hybrid"] [style*="linear-gradient"] h1,
+[data-range="hybrid"] [style*="linear-gradient"] h2,
+[data-range="hybrid"] [style*="linear-gradient"] h3 {
+  color: #F5F0EB !important;
+}
+[data-range="hybrid"] [style*="linear-gradient"] p {
+  color: #C8C3BC !important;
+}
+
+
 [data-range="hybrid"] .bg-blue-500,
 [data-range="hybrid"] .bg-blue-600 { background-color: #4A6B82 !important; }
 
