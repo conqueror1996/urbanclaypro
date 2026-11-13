@@ -450,7 +450,7 @@ export default async function GoaPage({
                     <section
                         className="py-20 px-4"
                         style={{
-                            background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F172A 100%)',
+                            background: 'linear-gradient(135deg, #1C1F24 0%, #2D3748 60%, #1C1F24 100%)',
                         }}
                     >
                         <div className="max-w-6xl mx-auto">

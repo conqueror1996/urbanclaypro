@@ -113,11 +113,11 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
 
             <main>
                 {/* HERO SECTION */}
-                <section className="relative pt-32 pb-40 md:pt-48 md:pb-48 px-6 overflow-hidden" style={{ backgroundColor: isHybrid ? '#0F172A' : '#1a1512' }}>
+                <section className="relative pt-32 pb-40 md:pt-48 md:pb-48 px-6 overflow-hidden" style={{ backgroundColor: isHybrid ? '#1C1F24' : '#1a1512' }}>
                     {/* Background Texture & Gradient */}
                     <div className="absolute inset-0 opacity-30 mix-blend-overlay bg-[url('/images/clay-texture.png')] bg-cover bg-center"></div>
-                    <div className="absolute inset-0 opacity-80" style={{ background: isHybrid ? 'linear-gradient(to bottom, #0F172A, transparent, #0F172A)' : 'linear-gradient(to bottom, #1a1512, transparent, #1a1512)' }}></div>
-                    <div className="absolute right-0 top-0 w-[800px] h-[800px] rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2" style={{ backgroundColor: isHybrid ? 'rgba(59,130,246,0.15)' : 'rgba(var(--terracotta-rgb),0.20)' }}></div>
+                    <div className="absolute inset-0 opacity-80" style={{ background: isHybrid ? 'linear-gradient(to bottom, #1C1F24, transparent, #1C1F24)' : 'linear-gradient(to bottom, #1a1512, transparent, #1a1512)' }}></div>
+                    <div className="absolute right-0 top-0 w-[800px] h-[800px] rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2" style={{ backgroundColor: isHybrid ? 'rgba(74,107,130,0.20)' : 'rgba(var(--terracotta-rgb),0.20)' }}></div>
 
                     <div className="max-w-7xl mx-auto relative z-10 text-center">
                         <span className="inline-block py-1.5 px-4 rounded-full border border-white/10 bg-white/5 backdrop-blur-md text-[10px] md:text-xs font-bold tracking-[0.2em] uppercase mb-8" style={{ color: isHybrid ? '#6B8FA3' : 'var(--terracotta)' }}>

@@ -192,7 +192,7 @@ export default async function AboutPage({ searchParams }: { searchParams: Promis
 
             <main>
                 {/* HERO */}
-                <section className="pt-32 pb-20 px-6 text-center" style={{ backgroundColor: isHybrid ? '#0F172A' : '#1a1512' }}>
+                <section className="pt-32 pb-20 px-6 text-center" style={{ backgroundColor: isHybrid ? '#1C1F24' : '#1a1512' }}>
                     <div className="max-w-4xl mx-auto">
                         <span className="inline-block py-1.5 px-4 rounded-full border border-white/10 bg-white/5 text-[10px] font-bold tracking-[0.2em] uppercase mb-6" style={{ color: accentColor }}>
                             About UrbanClay
@@ -322,7 +322,7 @@ export default async function AboutPage({ searchParams }: { searchParams: Promis
                 </section>
 
                 {/* CTA */}
-                <section className="py-20 px-6 text-center" style={{ backgroundColor: isHybrid ? '#0F172A' : '#1a1512' }}>
+                <section className="py-20 px-6 text-center" style={{ backgroundColor: isHybrid ? '#1C1F24' : '#1a1512' }}>
                     <div className="max-w-2xl mx-auto">
                         <h2 className="font-serif text-4xl text-[#F5F0EB] mb-6">Get Free Samples</h2>
                         <p className="text-[#C8C3BC] mb-10">
