@@ -724,11 +724,10 @@ img {
 }
 
 /* Global: ANY element with text-white inside dark contexts → warm off-white.
-   This covers text-white/60, text-white/50 opacity variants that become
-   invisible on dark navy (#0F172A) or dark brown (#1a1512) backgrounds.    */
-[style*="#0F172A"] h1,
-[style*="#0F172A"] h2,
-[style*="#0F172A"] p,
+   Covers dark concrete (#1C1F24), classic clay (#1a1512, #2A1E16) backgrounds. */
+[style*="#1C1F24"] h1,
+[style*="#1C1F24"] h2,
+[style*="#1C1F24"] p,
 [style*="#1a1512"] h1,
 [style*="#1a1512"] h2,
 [style*="#1a1512"] p,
@@ -738,10 +737,10 @@ img {
   --tw-text-opacity: 1;
 }
 
-/* Faded white text (text-white/60, /50) on dark navy → visible warm grey */
-[style*="#0F172A"] .text-white\/60,
-[style*="#0F172A"] .text-white\/50,
-[style*="#0F172A"] .text-white\/70,
+/* Faded white text (text-white/60, /50) on dark concrete → visible warm grey */
+[style*="#1C1F24"] .text-white\/60,
+[style*="#1C1F24"] .text-white\/50,
+[style*="#1C1F24"] .text-white\/70,
 [style*="#1a1512"] .text-white\/60,
 [style*="#1a1512"] .text-white\/50,
 [style*="#1a1512"] .text-white\/70,
@@ -753,9 +752,9 @@ img {
 /* Main heading/subheading on dark overlays — force bright off-white.
    These selectors must beat [data-range="hybrid"] h1 (same specificity).
    Use !important to guarantee visibility on dark hero backgrounds.         */
-[style*="#0F172A"] h1,
-[style*="#0F172A"] h2,
-[style*="#0F172A"] h3,
+[style*="#1C1F24"] h1,
+[style*="#1C1F24"] h2,
+[style*="#1C1F24"] h3,
 [style*="#1a1512"] h1,
 [style*="#1a1512"] h2,
 [style*="#1a1512"] h3,
@@ -765,13 +764,13 @@ img {
   color: #F5F0EB !important;
 }
 
-/* Contact page & any dark hero with custom background — keep off-white */
-[data-range="hybrid"] [style*="#0F172A"] h1,
-[data-range="hybrid"] [style*="#0F172A"] h2,
-[data-range="hybrid"] [style*="#0F172A"] p,
-[data-range="hybrid"] [style*="#1E293B"] h1,
-[data-range="hybrid"] [style*="#1E293B"] h2,
-[data-range="hybrid"] [style*="#1E293B"] p {
+/* Modern Look dark hero — keep off-white text on concrete dark */
+[data-range="hybrid"] [style*="#1C1F24"] h1,
+[data-range="hybrid"] [style*="#1C1F24"] h2,
+[data-range="hybrid"] [style*="#1C1F24"] p,
+[data-range="hybrid"] [style*="#2D3748"] h1,
+[data-range="hybrid"] [style*="#2D3748"] h2,
+[data-range="hybrid"] [style*="#2D3748"] p {
   color: #F5F0EB !important;
 }
 

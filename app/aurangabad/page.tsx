@@ -246,7 +246,7 @@ export default async function AurangabadPage(
 
                 <main className="min-h-screen bg-white">
                     {/* Hero */}
-                    <section className="py-20 px-4" style={{ backgroundColor: '#0F172A' }}>
+                    <section className="py-20 px-4" style={{ backgroundColor: '#1C1F24' }}>
                         <div className="max-w-6xl mx-auto">
                             <nav className="text-sm text-blue-300 mb-6 flex gap-2 items-center flex-wrap">
                                 <Link href="/?range=hybrid" className="hover:text-white transition-colors">UrbanClay Modern Look</Link>
@@ -381,7 +381,7 @@ export default async function AurangabadPage(
                     </section>
 
                     {/* CTA */}
-                    <section className="py-16 px-4" style={{ background: 'linear-gradient(135deg, #0F172A, #1E3A5F)' }}>
+                    <section className="py-16 px-4" style={{ background: 'linear-gradient(135deg, #1C1F24, #2D3748)' }}>
                         <div className="max-w-3xl mx-auto text-center">
                             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-[#F5F0EB]">Start Your Aurangabad Project</h2>
                             <p className="text-[#C8C3BC] text-lg mb-8">Call or WhatsApp. Response within 2 hours. Free samples delivered to Aurangabad in 2 days.</p>

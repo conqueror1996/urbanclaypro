@@ -26,7 +26,7 @@ const HybridExperience = () => {
                             A New Architectural DNA
                         </span>
                         
-                        <h2 className="text-5xl md:text-8xl font-serif text-[#0F172A] mb-8 leading-[0.85] tracking-tighter">
+                        <h2 className="text-5xl md:text-8xl font-serif text-[#121417] mb-8 leading-[0.85] tracking-tighter">
                             The Skin of <br/>
                             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-400 italic font-light">Tomorrow.</span>
                         </h2>
@@ -37,15 +37,15 @@ const HybridExperience = () => {
 
                         <div className="flex flex-wrap gap-12 pt-8 border-t border-slate-100">
                             <div>
-                                <span className="block text-4xl font-light text-[#0F172A] mb-2">0.8<span className="text-sm ml-1 opacity-40">mm</span></span>
+                                <span className="block text-4xl font-light text-[#121417] mb-2">0.8<span className="text-sm ml-1 opacity-40">mm</span></span>
                                 <span className="text-[10px] uppercase tracking-[0.3em] text-blue-600 font-bold">Ultra-Thin</span>
                             </div>
                             <div>
-                                <span className="block text-4xl font-light text-[#0F172A] mb-2">12<span className="text-sm ml-1 opacity-40">%</span></span>
+                                <span className="block text-4xl font-light text-[#121417] mb-2">12<span className="text-sm ml-1 opacity-40">%</span></span>
                                 <span className="text-[10px] uppercase tracking-[0.3em] text-blue-600 font-bold">Flexibility</span>
                             </div>
                             <div>
-                                <span className="block text-4xl font-light text-[#0F172A] mb-2">A1</span>
+                                <span className="block text-4xl font-light text-[#121417] mb-2">A1</span>
                                 <span className="text-[10px] uppercase tracking-[0.3em] text-slate-400 font-bold">Fire Spec</span>
                             </div>
                         </div>
@@ -90,7 +90,7 @@ const HybridExperience = () => {
                     {/* Floating Caption */}
                     <div className="absolute -bottom-6 -left-6 bg-white p-6 rounded-xl border border-slate-100 shadow-2xl hidden md:block max-w-[240px]">
                         <p className="text-[11px] leading-relaxed text-slate-500 font-light">
-                            <strong className="text-[#0F172A] block mb-1 uppercase tracking-widest text-[10px]">Material Fusion</strong>
+                            <strong className="text-[#121417] block mb-1 uppercase tracking-widest text-[10px]">Material Fusion</strong>
                             Traditional clay minerals fused with reinforced fibers at 1300°C under vacuum carbon compression.
                         </p>
                     </div>

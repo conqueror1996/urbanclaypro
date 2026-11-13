@@ -102,7 +102,7 @@ export default function Hero({ data, injectedKeyword, range: propRange }: HeroPr
                                         {content.badge}
                                     </span>
                                 </div>
-                                <h1 className={`font-serif text-5xl md:text-7xl lg:text-8xl leading-[1.2] font-extrabold tracking-tight mb-8 transition-colors duration-1000 ${activeRange === 'hybrid' ? 'text-[#0F172A]' : 'text-[#111]'}`}>
+                                <h1 className={`font-serif text-5xl md:text-7xl lg:text-8xl leading-[1.2] font-extrabold tracking-tight mb-8 transition-colors duration-1000 ${activeRange === 'hybrid' ? 'text-[#121417]' : 'text-[#111]'}`}>
                                     {content.title}
                                 </h1>
                             </div>

@@ -98,7 +98,7 @@ export default function HybridSystemsPage() {
             <Header range="hybrid" />
 
             {/* HERO — dark navy, off-white text */}
-            <section className="relative pt-32 pb-24 md:pt-44 md:pb-32 px-6 overflow-hidden" style={{ backgroundColor: '#0F172A' }}>
+            <section className="relative pt-32 pb-24 md:pt-44 md:pb-32 px-6 overflow-hidden" style={{ backgroundColor: '#1C1F24' }}>
                 <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 80% 50%, #4A6B82 0%, transparent 60%), radial-gradient(circle at 20% 80%, #8B5CF6 0%, transparent 50%)' }} />
                 <div className="max-w-5xl mx-auto relative z-10 text-center">
                     <span className="inline-block py-1.5 px-4 rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-400 text-[10px] font-bold tracking-[0.2em] uppercase mb-6">
@@ -266,7 +266,7 @@ export default function HybridSystemsPage() {
                     <div className="overflow-x-auto rounded-2xl border border-gray-100 bg-white shadow-sm">
                         <table className="w-full text-sm">
                             <thead>
-                                <tr style={{ backgroundColor: '#0F172A' }}>
+                                <tr style={{ backgroundColor: '#1C1F24' }}>
                                     <th className="text-left px-6 py-4 text-[#C8C3BC] font-bold text-[10px] uppercase tracking-wider">Property</th>
                                     <th className="text-left px-6 py-4 text-[#F5F0EB] font-bold text-[10px] uppercase tracking-wider">Cultured Stone</th>
                                     <th className="text-left px-6 py-4 text-[#F5F0EB] font-bold text-[10px] uppercase tracking-wider">EarthCast</th>

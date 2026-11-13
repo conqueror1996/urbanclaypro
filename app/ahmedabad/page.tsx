@@ -352,7 +352,7 @@ export default async function AhmedabadPage(
                     {/* ── HERO — full-bleed editorial ── */}
                     <section
                         className="relative min-h-[90vh] flex items-center overflow-hidden"
-                        style={{ backgroundColor: '#0A0F1E' }}
+                        style={{ backgroundColor: '#1C1F24' }}
                     >
                         {/* Grid texture */}
                         <div className="absolute inset-0" style={{
@@ -544,7 +544,7 @@ export default async function AhmedabadPage(
                     </section>
 
                     {/* CTA */}
-                    <section className="py-16 px-4" style={{ background: 'linear-gradient(135deg, #0F172A, #1E3A5F)' }}>
+                    <section className="py-16 px-4" style={{ background: 'linear-gradient(135deg, #1C1F24, #2D3748)' }}>
                         <div className="max-w-3xl mx-auto text-center dark-cta">
                             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-[#F5F0EB]">Start Your Ahmedabad Project</h2>
                             <p className="text-[#C8C3BC] text-lg mb-8">Call or WhatsApp. Response within 2 hours. Samples anywhere in Ahmedabad in 1–2 days.</p>

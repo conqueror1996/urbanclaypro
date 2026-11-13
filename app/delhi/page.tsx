@@ -288,7 +288,7 @@ export default async function DelhiPage(
                     {/* ── HERO — full-bleed editorial ── */}
                     <section
                         className="relative min-h-[90vh] flex items-center overflow-hidden"
-                        style={{ backgroundColor: '#0A0F1E' }}
+                        style={{ backgroundColor: '#1C1F24' }}
                     >
                         {/* Grid texture */}
                         <div className="absolute inset-0" style={{
@@ -473,7 +473,7 @@ export default async function DelhiPage(
                     </section>
 
                     {/* CTA */}
-                    <section className="py-24 px-6 text-center" style={{ backgroundColor: '#0F172A' }}>
+                    <section className="py-24 px-6 text-center" style={{ backgroundColor: '#1C1F24' }}>
                         <div className="max-w-2xl mx-auto">
                             <h2 className="font-serif text-4xl md:text-5xl text-[#F5F0EB] mb-6">
                                 Get Free Samples<br />

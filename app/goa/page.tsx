@@ -643,7 +643,7 @@ export default async function GoaPage({
                     {/* CTA */}
                     <section
                         className="py-16 px-4"
-                        style={{ background: 'linear-gradient(135deg, #0F172A, #1E3A5F)' }}
+                        style={{ background: 'linear-gradient(135deg, #1C1F24, #2D3748)' }}
                     >
                         <div className="max-w-3xl mx-auto text-center">
                             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-[#F5F0EB]">

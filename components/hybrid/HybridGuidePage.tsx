@@ -105,7 +105,7 @@ export default function HybridGuidePage() {
             <Header range="hybrid" />
 
             {/* HERO */}
-            <section className="relative pt-32 pb-24 md:pt-44 md:pb-32 px-6 overflow-hidden" style={{ backgroundColor: '#0F172A' }}>
+            <section className="relative pt-32 pb-24 md:pt-44 md:pb-32 px-6 overflow-hidden" style={{ backgroundColor: '#1C1F24' }}>
                 <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 20% 50%, #4A6B82 0%, transparent 60%), radial-gradient(circle at 80% 20%, #4A6B82 0%, transparent 50%)' }} />
                 <div className="max-w-5xl mx-auto relative z-10 text-center">
                     <span className="inline-block py-1.5 px-4 rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-400 text-[10px] font-bold tracking-[0.2em] uppercase mb-6">
