@@ -1,3 +1,4 @@
+import { optimizeImage } from '@/lib/image-utils';
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -45,7 +46,7 @@ export default function ProductShowcase({ projects, title, description }: Produc
                         <div className="aspect-[4/3] relative overflow-hidden bg-[#e7dbd1]">
                             {project.imageUrl ? (
                                 <Image
-                                    src={project.imageUrl}
+                                    src={optimizeImage(project.imageUrl, 800)}
                                     alt={project.title}
                                     fill
                                     className="object-cover transition-transform duration-700 group-hover:scale-105"

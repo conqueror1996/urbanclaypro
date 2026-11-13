@@ -1,3 +1,4 @@
+import { optimizeImage } from '@/lib/image-utils';
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -397,7 +398,7 @@ export default function PillarPageTemplate({
                                     <div className="aspect-[16/9] md:aspect-[16/10] overflow-hidden rounded-2xl md:rounded-[32px] mb-4 md:mb-6 transition-all duration-700 bg-[var(--sand)] relative">
                                         {project.imageUrl ? (
                                             <Image
-                                                src={project.imageUrl}
+                                                src={optimizeImage(project.imageUrl, 800)}
                                                 alt={project.title}
                                                 fill
                                                 sizes="(max-width: 768px) 100vw, 33vw"

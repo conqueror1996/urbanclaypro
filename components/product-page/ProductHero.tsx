@@ -1,3 +1,4 @@
+import { optimizeImage } from '@/lib/image-utils';
 'use client';
 
 import React, { useState } from 'react';
@@ -169,7 +170,7 @@ export default function ProductHero({ product, quoteUrl, otherVariants, selected
                                             <div className="w-10 h-10 shrink-0 rounded-lg overflow-hidden relative shadow-sm">
                                                 {v.imageUrl ? (
                                                     <Image
-                                                        src={v.imageUrl}
+                                                        src={optimizeImage(v.imageUrl, 400)}
                                                         alt={generateSemanticAlt(
                                                             product.title, 
                                                             v.name, 

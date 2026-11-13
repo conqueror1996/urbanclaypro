@@ -1,3 +1,4 @@
+import { optimizeImage } from '@/lib/image-utils';
 'use client';
 
 import React from 'react';
@@ -44,7 +45,7 @@ const ParallaxProjectCard = ({ project, index, isMixed, isLarge, range }: { proj
                     {project.imageUrl ? (
                         <motion.div style={{ y, scale: 1.1 }} className="absolute inset-0 w-full h-full">
                             <Image
-                                src={project.imageUrl}
+                                src={optimizeImage(project.imageUrl, 800)}
                                 alt={project.title}
                                 fill
                                 className="object-cover transition-transform duration-700"

@@ -1,3 +1,4 @@
+import { optimizeImage } from '@/lib/image-utils';
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -308,7 +309,7 @@ export default function ProductImageGallery({ images = [], variants = [], collec
                                     }`}>
                                     {variant.imageUrl ? (
                                         <PremiumImage
-                                            src={variant.imageUrl}
+                                            src={optimizeImage(variant.imageUrl, 600)}
                                             alt={variant.name}
                                             fill
                                             className="object-cover transition-transform duration-500 group-hover:scale-110 pointer-events-none"

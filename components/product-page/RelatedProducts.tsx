@@ -1,3 +1,4 @@
+import { optimizeImage } from '@/lib/image-utils';
 'use client';
 
 import React from 'react';
@@ -21,7 +22,7 @@ export default function RelatedProducts({ products }: RelatedProductsProps) {
                         <div className="aspect-square relative rounded-xl overflow-hidden bg-gray-100 mb-4 border border-gray-100 group-hover:border-[var(--terracotta)] transition-colors">
                             {product.imageUrl && (
                                 <Image
-                                    src={product.imageUrl}
+                                    src={optimizeImage(product.imageUrl, 600)}
                                     alt={product.title}
                                     fill
                                     className="object-cover transition-transform duration-700 group-hover:scale-110"

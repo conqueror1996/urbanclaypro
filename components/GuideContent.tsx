@@ -1,3 +1,4 @@
+import { optimizeImage } from '@/lib/image-utils';
 "use client";
 
 import React from 'react';
@@ -133,7 +134,7 @@ export default function GuideContent({ data }: GuideContentProps) {
                             <div className="h-64 bg-[#d4c5b9] relative overflow-hidden">
                                 {item.imageUrl ? (
                                     <Image
-                                        src={item.imageUrl}
+                                        src={optimizeImage(item.imageUrl, 800)}
                                         alt={`${item.title} Texture`}
                                         fill
                                         className="object-cover group-hover:scale-105 transition-transform duration-700"

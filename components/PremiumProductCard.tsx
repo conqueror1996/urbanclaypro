@@ -1,3 +1,4 @@
+import { optimizeImage } from '@/lib/image-utils';
 'use client';
 
 import React from 'react';
@@ -48,7 +49,7 @@ export default function PremiumProductCard({ product, variant, index }: PremiumP
             id: uniqueId,
             name: `${product.title} - ${variant.name}`,
             color: sampleColor,
-            texture: variant.imageUrl ? `url('${variant.imageUrl}')` : sampleColor
+            texture: variant.imageUrl ? `url('${optimizeImage(variant.imageUrl, 600)}')` : sampleColor
         });
 
         // Open the modal immediately for visual feedback
@@ -82,7 +83,7 @@ export default function PremiumProductCard({ product, variant, index }: PremiumP
                 <div className="relative aspect-[3/4] rounded-2xl overflow-hidden bg-[var(--sand)] mb-4 border border-[var(--line)] group-hover:border-[var(--terracotta)]/30 transition-all duration-700 shadow-sm group-hover:shadow-xl">
                     {variant.imageUrl ? (
                         <Image
-                            src={variant.imageUrl}
+                            src={optimizeImage(variant.imageUrl, 600)}
                             alt={generateSemanticAlt(
                                 product.title, 
                                 variant.name, 

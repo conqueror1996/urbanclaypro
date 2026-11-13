@@ -1,3 +1,4 @@
+import { optimizeImage } from '@/lib/image-utils';
 'use client';
 
 import React from 'react';
@@ -57,7 +58,7 @@ export default function CollectionVariants({ variants, title }: CollectionVarian
                                 <div className="aspect-[3/4] relative bg-[#f4f1ee] overflow-hidden rounded-2xl mb-4 shadow-sm group-hover:shadow-xl transition-all duration-500">
                                     {variant.imageUrl ? (
                                         <Image
-                                            src={variant.imageUrl}
+                                            src={optimizeImage(variant.imageUrl, 600)}
                                             alt={variant.name}
                                             fill
                                             className="object-cover transition-transform duration-1000 group-hover:scale-110"
