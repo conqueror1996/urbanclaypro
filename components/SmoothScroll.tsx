@@ -4,60 +4,70 @@ import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import Lenis from 'lenis';
 
+// Expose lenis instance globally so RangeTransition can scroll/stop/start
+declare global {
+    interface Window { __lenis?: Lenis; }
+}
+
 export default function SmoothScroll() {
     const pathname = usePathname();
 
     useEffect(() => {
-        // Only enable on desktop (min-width: 1024px) for luxury experience
-        const mediaQuery = window.matchMedia('(min-width: 1024px)');
+        // Skip on studio/dashboard pages
+        if (pathname?.startsWith('/studio') || pathname?.startsWith('/dashboard')) {
+            document.documentElement.classList.remove('lenis', 'lenis-smooth', 'lenis-stopped', 'lenis-scrolling');
+            if (window.__lenis) {
+                window.__lenis.destroy();
+                window.__lenis = undefined;
+            }
+            return;
+        }
 
+        // Only enable on desktop (min-width: 1024px)
+        const mediaQuery = window.matchMedia('(min-width: 1024px)');
         let lenis: Lenis | null = null;
+        let rafId: number | null = null;
+
+        const stopRaf = () => {
+            if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+        };
+
+        const destroyLenis = () => {
+            stopRaf();
+            if (lenis) { lenis.destroy(); lenis = null; window.__lenis = undefined; }
+        };
 
         const initLenis = () => {
-            // Skip on studio/dashboard pages
-            if (pathname?.startsWith('/studio') || pathname?.startsWith('/dashboard')) {
-                return;
-            }
-
             if (mediaQuery.matches && !lenis) {
-                // Initialize Lenis for smooth, luxury scrolling (desktop only)
                 lenis = new Lenis({
-                    duration: 0.7, // Sleek and responsive
-                    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), 
+                    duration: 0.8,
+                    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
                     orientation: 'vertical',
                     gestureOrientation: 'vertical',
                     smoothWheel: true,
-                    wheelMultiplier: 1.2, // Snappy response
+                    wheelMultiplier: 1.1,
                     touchMultiplier: 1.8,
                     infinite: false,
                 });
 
-                // RAF loop
-                function raf(time: number) {
-                    lenis?.raf(time);
-                    requestAnimationFrame(raf);
-                }
+                window.__lenis = lenis;
 
-                requestAnimationFrame(raf);
+                const raf = (time: number) => {
+                    lenis?.raf(time);
+                    rafId = requestAnimationFrame(raf);
+                };
+                rafId = requestAnimationFrame(raf);
             } else if (!mediaQuery.matches && lenis) {
-                // Destroy Lenis on mobile/tablet for native scrolling
-                lenis.destroy();
-                lenis = null;
+                destroyLenis();
             }
         };
 
-        // Initialize on mount
         initLenis();
-
-        // Listen for resize to enable/disable based on screen size
         mediaQuery.addEventListener('change', initLenis);
 
-        // Cleanup
         return () => {
             mediaQuery.removeEventListener('change', initLenis);
-            if (lenis) {
-                lenis.destroy();
-            }
+            destroyLenis();
         };
     }, [pathname]);
 

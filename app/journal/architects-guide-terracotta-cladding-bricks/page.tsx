@@ -284,7 +284,7 @@ export default function PillarPage() {
             <section className="bg-[#2A1E16] text-white py-24 relative overflow-hidden">
                 <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
                     <h2 className="font-serif text-4xl md:text-5xl mb-6">Start your material selection.</h2>
-                    <p className="text-white/60 text-xl mb-10 font-light max-w-2xl mx-auto">
+                    <p className="text-[#C8C3BC] text-xl mb-10 font-light max-w-2xl mx-auto">
                         Get our physical sample board delivered to your studio within 48 hours. Experience the texture before you specify.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-6 justify-center">

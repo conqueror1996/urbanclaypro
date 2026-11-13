@@ -9,16 +9,45 @@ export interface SpecItem {
 export function generateLuxurySpecs(product: Product, selectedVariant?: NonNullable<Product['variants']>[number] | null): SpecItem[] {
     const specs = product.specs || {};
     const variantSpecs = selectedVariant?.variantSpecs || {};
+    const isHybrid = product.range === 'hybrid';
 
     const list: SpecItem[] = [];
+
+    // Composition / Material
+    if (isHybrid) {
+        list.push({
+            label: 'Composition',
+            value: 'Fiber-Reinforced / Engineered Stone',
+            detail: 'High-density composite with polymer bonding'
+        });
+        
+        // Add specialized Hybrid metrics
+        list.push({
+            label: 'Flexibility',
+            value: 'R > 200mm',
+            detail: 'Suitable for extreme curvature and column wrapping'
+        });
+
+        list.push({
+            label: 'Tensile Strength',
+            value: '> 8.5 MPa',
+            detail: 'High-stress structural reinforcement'
+        });
+    } else {
+        list.push({
+            label: 'Material',
+            value: '100% Natural Clay',
+            detail: 'Artisanal earth-fired terracotta'
+        });
+    }
 
     // Dimensions
     const dimensions = variantSpecs.dimensions || specs.size;
     if (dimensions) {
         list.push({
-            label: 'Dimensions',
+            label: isHybrid ? 'Module Size' : 'Dimensions',
             value: dimensions,
-            detail: 'Metric nominal format (L x H x W)'
+            detail: isHybrid ? 'Precision-cut nominal size' : 'Metric nominal format (L x H x W)'
         });
     }
 
@@ -28,7 +57,7 @@ export function generateLuxurySpecs(product: Product, selectedVariant?: NonNulla
         list.push({
             label: 'Thickness',
             value: thickness,
-            detail: 'Calibrated precision gauge'
+            detail: isHybrid ? 'Ultra-thin calibrated gauge' : 'Calibrated precision gauge'
         });
     }
 
@@ -36,18 +65,18 @@ export function generateLuxurySpecs(product: Product, selectedVariant?: NonNulla
     const weight = variantSpecs.weight || specs.weight;
     if (weight) {
         list.push({
-            label: 'Unit Weight',
+            label: isHybrid ? 'Net Payload' : 'Unit Weight',
             value: weight,
-            detail: 'Dry mass per tile/brick'
+            detail: isHybrid ? '65% lighter than traditional masonry' : 'Dry mass per tile/brick'
         });
     }
 
     // Water Absorption
-    if (specs.waterAbsorption) {
+    if (specs.waterAbsorption || isHybrid) {
         list.push({
-            label: 'Absorption',
-            value: specs.waterAbsorption,
-            detail: 'ISO 10545-3 / ASTM C373'
+            label: isHybrid ? 'Permeability' : 'Absorption',
+            value: specs.waterAbsorption || '< 0.5%',
+            detail: isHybrid ? 'Hydrophobic engineered performance' : 'ISO 10545-3 / ASTM C373'
         });
     }
 
@@ -56,34 +85,25 @@ export function generateLuxurySpecs(product: Product, selectedVariant?: NonNulla
         list.push({
             label: 'Strength',
             value: specs.compressiveStrength,
-            detail: 'Compressive load resistance'
+            detail: isHybrid ? 'Structural load-bearing capacity' : 'Compressive load resistance'
         });
     }
 
-    // Firing Temp
-    if (specs.firingTemperature) {
+    // Process (Firing vs Curing)
+    if (specs.firingTemperature || isHybrid) {
         list.push({
-            label: 'Firing Temp',
-            value: specs.firingTemperature,
-            detail: 'Kiln sintering point'
-        });
-    }
-
-    // Inner Curve (Specific to some variants)
-    if (variantSpecs.innerCurve) {
-        list.push({
-            label: 'Curvature',
-            value: variantSpecs.innerCurve,
-            detail: 'Internal radius'
+            label: isHybrid ? 'Stabilization' : 'Firing Temp',
+            value: specs.firingTemperature || 'Controlled Curing',
+            detail: isHybrid ? 'Multi-stage polymer stabilization' : 'Kiln sintering point'
         });
     }
 
     // Application
     if (specs.application) {
         list.push({
-            label: 'Usage',
+            label: 'System Usage',
             value: specs.application,
-            detail: 'Recommended installation zones'
+            detail: 'Verified installation environments'
         });
     }
 

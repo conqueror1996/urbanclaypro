@@ -60,6 +60,16 @@
   --line: #e9e2da;
   --background: var(--sand);
   --foreground: var(--ink);
+  --off-white: #F5F0EB;
+
+  /* Transition Tokens */
+  /* NOTE: No color transition here — range switch uses sweep panel to hide CSS var changes.
+     Color transitions cause visible flash when sweep panel exits. */
+  --theme-transition: background-color 0s, border-color 0s, color 0s;
+
+  /* Typography Defaults (Clay) */
+  --font-sans: var(--font-manrope);
+  --font-serif: var(--font-space-grotesk);
 
   /* Strict Type Scale (14, 16, 20, 28, 40, 64) */
   --h1: 4rem;
@@ -113,16 +123,119 @@
   /* 24px */
 }
 
+/* ========================================== */
+/* HYBRID RANGE: PREMIUM ENGINEERED THEME    */
+/* ========================================== */
+
+/* Kill ALL transitions during range swap (sweep panel hides the change) */
+.no-theme-transition *,
+.no-theme-transition {
+  transition: none !important;
+  animation-duration: 0.001ms !important;
+}
+
+:root[data-range="hybrid"] {
+  /* ── Architectural Monochromatic Palette ── */
+  --terracotta: #4A6B82; /* Muted Steel Blue — replaces electric #3B82F6 */
+  --ink: #121417;        /* Deep Slate / Obsidian */
+  --sand: #F8F9FA;       /* Off-White / Alabaster */
+  --line: #374151;       /* Warm Charcoal — borders, dividers */
+  --background: var(--sand);
+  --foreground: #374151; /* Body text — Warm Charcoal */
+
+  /* Extended Tokens */
+  --bg-primary: #F8F9FA;
+  --text-main: #121417;
+  --accent-sub: #374151;
+  --accent-brand: #4A6B82;
+  --accent-brand-dark: #3A5468;
+
+  /* Typography Override */
+  --font-sans: var(--font-dm-sans);
+  --font-serif: var(--font-bricolage);
+}
+
+[data-range="hybrid"] h1,
+[data-range="hybrid"] h2,
+[data-range="hybrid"] h3,
+[data-range="hybrid"] h4,
+[data-range="hybrid"] h5,
+[data-range="hybrid"] h6 {
+  color: #121417;
+  font-weight: 700;
+}
+
+[data-range="hybrid"] p {
+  color: #374151;
+  font-weight: 400;
+}
+
+[data-range="hybrid"] .btn-primary {
+  background-color: #4A6B82 !important;
+  color: #FFFFFF !important;
+}
+
+[data-range="hybrid"] .btn-primary:hover {
+  background-color: #3A5468 !important;
+}
+
+[data-range="hybrid"] .btn-secondary {
+  border-color: #374151 !important;
+  color: #121417 !important;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-manrope);
-  --font-serif: var(--font-space-grotesk);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
   --color-sand: var(--sand);
   --color-terracotta: var(--terracotta);
   --color-ink: var(--ink);
   --color-line: var(--line);
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   ARCHITECTURAL MONOCHROMATIC — Tailwind Blue Class Overrides (hybrid)
+   Replaces all electric blue Tailwind utilities with Muted Steel Blue
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Text colors */
+[data-range="hybrid"] .text-blue-400,
+[data-range="hybrid"] .text-blue-500,
+[data-range="hybrid"] .text-blue-600 { color: #4A6B82 !important; }
+
+/* Background colors */
+[data-range="hybrid"] .bg-blue-500,
+[data-range="hybrid"] .bg-blue-600 { background-color: #4A6B82 !important; }
+
+/* Hover states */
+[data-range="hybrid"] .hover\:bg-blue-400:hover,
+[data-range="hybrid"] .hover\:bg-blue-500:hover,
+[data-range="hybrid"] .hover\:bg-blue-600:hover { background-color: #3A5468 !important; }
+
+[data-range="hybrid"] .hover\:text-blue-500:hover,
+[data-range="hybrid"] .hover\:text-blue-600:hover { color: #4A6B82 !important; }
+
+[data-range="hybrid"] .group:hover .group-hover\:text-blue-500,
+[data-range="hybrid"] .group:hover .group-hover\:text-blue-600 { color: #4A6B82 !important; }
+
+/* Borders */
+[data-range="hybrid"] .border-blue-100,
+[data-range="hybrid"] .border-blue-200,
+[data-range="hybrid"] .border-blue-300 { border-color: rgba(74,107,130,0.25) !important; }
+
+/* Opacity/alpha variants (Tailwind JIT arbitrary) */
+[data-range="hybrid"] .border-blue-500\/30 { border-color: rgba(74,107,130,0.3) !important; }
+[data-range="hybrid"] .bg-blue-500\/10 { background-color: rgba(74,107,130,0.1) !important; }
+[data-range="hybrid"] .bg-blue-500\/20 { background-color: rgba(74,107,130,0.2) !important; }
+
+/* Section backgrounds */
+[data-range="hybrid"] .bg-\[#F8FAFC\] { background-color: #F8F9FA !important; }
+[data-range="hybrid"] .bg-\[#EFF6FF\] { background-color: rgba(74,107,130,0.08) !important; }
+
+/* Selection color */
+[data-range="hybrid"] .selection\:bg-blue-500 *::selection { background-color: #4A6B82 !important; }
 
 html.lenis {
   height: auto;
@@ -133,6 +246,8 @@ html.lenis body:not(:has(#sanity)) {
   height: auto;
   overflow: hidden !important;
 }
+
+/* While Lenis is loading (before html.lenis class added) — prevent double scrollbar flash on desktop */
 
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
@@ -167,21 +282,35 @@ html {
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  transition: var(--theme-transition);
   position: relative;
   width: 100%;
   overflow-x: hidden;
-  /* Double safety for mobile */
   line-height: 1.6;
-  /* Premium spaciousness */
-  /* Performance optimization */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   /* Prevent rubber-banding */
   overscroll-behavior-y: none;
+}
+
+h1, h2, h3, h4, h5, h6, p, section, nav, footer, header {
+  transition: var(--theme-transition);
+}
+
+/* Theme Switching Smoothness */
+.switching-theme {
+  pointer-events: none;
+}
+
+.switching-theme section, 
+.switching-theme .signature-collection-grid {
+  opacity: 0.96;
+  filter: blur(0.5px);
+  transition: opacity 0.3s ease, filter 0.3s ease;
 }
 
 body::before {
@@ -309,42 +438,21 @@ p {
   @apply leading-relaxed;
 }
 
-/* Global Custom Scrollbar - Desktop Only */
-@media (min-width: 768px) {
-  html::-webkit-scrollbar {
-    width: 12px;
-  }
+/* ============================================================
+   SCROLLBAR: Hide everywhere — Lenis handles smooth scroll
+   ============================================================ */
 
-  html::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  html::-webkit-scrollbar-thumb {
-    background-color: rgba(42, 30, 22, 0.2);
-    border-radius: 20px;
-    border: 3px solid transparent;
-    background-clip: content-box;
-  }
-
-  html::-webkit-scrollbar-thumb:hover {
-    background-color: rgba(42, 30, 22, 0.4);
-  }
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
 }
 
-/* Hide Scrollbar on Mobile */
-@media (max-width: 767px) {
-  html::-webkit-scrollbar {
-    display: none;
-    width: 0;
-    background: transparent;
-  }
-
-  body {
-    -ms-overflow-style: none;
-    /* IE and Edge */
-    scrollbar-width: none;
-    /* Firefox */
-  }
+html, body {
+  scrollbar-width: none !important; /* Firefox */
+  -ms-overflow-style: none !important; /* IE/Edge */
 }
 
 /* Hide Scrollbar Utility */
@@ -599,4 +707,76 @@ img {
 
 .animate-fade-in {
   animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* ─── Off-White Text on Dark Sections ──────────────────────────────────────
+   Any section/div with a dark terracotta-brown OR navy gradient background
+   should render body text in warm off-white instead of harsh pure white.
+   
+   .dark-hero  → hero sections (dark gradient backgrounds)
+   .dark-cta   → CTA / footer sections (dark solid backgrounds)
+   
+   Explicit color overrides (text-orange-*, text-blue-*, text-[#...]) stay.
+   ─────────────────────────────────────────────────────────────────────────── */
+.dark-hero,
+.dark-cta {
+  color: var(--off-white);
+}
+
+/* Global: ANY element with text-white inside dark contexts → warm off-white.
+   This covers text-white/60, text-white/50 opacity variants that become
+   invisible on dark navy (#0F172A) or dark brown (#1a1512) backgrounds.    */
+[style*="#0F172A"] h1,
+[style*="#0F172A"] h2,
+[style*="#0F172A"] p,
+[style*="#1a1512"] h1,
+[style*="#1a1512"] h2,
+[style*="#1a1512"] p,
+[style*="#2A1E16"] h1,
+[style*="#2A1E16"] h2,
+[style*="#2A1E16"] p {
+  --tw-text-opacity: 1;
+}
+
+/* Faded white text (text-white/60, /50) on dark navy → visible warm grey */
+[style*="#0F172A"] .text-white\/60,
+[style*="#0F172A"] .text-white\/50,
+[style*="#0F172A"] .text-white\/70,
+[style*="#1a1512"] .text-white\/60,
+[style*="#1a1512"] .text-white\/50,
+[style*="#1a1512"] .text-white\/70,
+[style*="#2A1E16"] .text-white\/60,
+[style*="#2A1E16"] .text-white\/50 {
+  color: #C8C3BC !important;
+}
+
+/* Main heading/subheading on dark overlays — force bright off-white.
+   These selectors must beat [data-range="hybrid"] h1 (same specificity).
+   Use !important to guarantee visibility on dark hero backgrounds.         */
+[style*="#0F172A"] h1,
+[style*="#0F172A"] h2,
+[style*="#0F172A"] h3,
+[style*="#1a1512"] h1,
+[style*="#1a1512"] h2,
+[style*="#1a1512"] h3,
+[style*="#2A1E16"] h1,
+[style*="#2A1E16"] h2,
+[style*="#2A1E16"] h3 {
+  color: #F5F0EB !important;
+}
+
+/* Contact page & any dark hero with custom background — keep off-white */
+[data-range="hybrid"] [style*="#0F172A"] h1,
+[data-range="hybrid"] [style*="#0F172A"] h2,
+[data-range="hybrid"] [style*="#0F172A"] p,
+[data-range="hybrid"] [style*="#1E293B"] h1,
+[data-range="hybrid"] [style*="#1E293B"] h2,
+[data-range="hybrid"] [style*="#1E293B"] p {
+  color: #F5F0EB !important;
+}
+
+/* Button text inside dark sections that explicitly uses white should stay white */
+.dark-hero .btn-white-text,
+.dark-cta .btn-white-text {
+  color: #ffffff;
 }

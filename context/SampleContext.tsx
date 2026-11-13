@@ -43,7 +43,7 @@ export function SampleProvider({ children }: { children: ReactNode }) {
     }, [box]);
 
     const addToBox = (sample: Sample) => {
-        if (box.length < 5 && !box.find(s => s.id === sample.id)) {
+        if (box.length < 3 && !box.find(s => s.id === sample.id)) {
             setBox([...box, sample]);
         }
         // setBoxOpen(true); // Control this from the UI for better animation handling

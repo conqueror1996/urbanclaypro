@@ -1,17 +1,50 @@
 import { Metadata } from 'next';
+import { redirect } from 'next/navigation';
 import { getProducts, getPillarHeroImage, getPillarToolkitImage, getProjectsByCategory } from '@/lib/products';
 import PillarPageTemplate from '@/components/PillarPageTemplate';
 
 export const metadata: Metadata = {
-    title: "Flexible Brick Tiles | Ultra-Lightweight 3mm Wall Cladding India",
-    description: "Advanced flexible cladding systems offering 3mm ultra-lightweight solutions. Engineered to wrap columns and curved facades with zero structural load and maximum durability. Explore India's most innovative brick veneer.",
-    keywords: "flexible brick tiles price india, lightweight brick cladding, 3mm clay veneer, bendable brick tiles, curved wall cladding, UrbanClay",
+    title: "Flexible Brick Tiles | Ultra-Lightweight 3mm Wall Cladding India | UrbanClay",
+    description: "Advanced flexible cladding systems offering 3mm ultra-lightweight solutions. Engineered to wrap columns and curved facades with zero structural load and maximum durability. India's most innovative brick veneer.",
+    keywords: [
+        'flexible brick tiles price india',
+        'lightweight brick cladding',
+        '3mm clay veneer',
+        'bendable brick tiles',
+        'curved wall cladding',
+        'thin brick tiles india',
+        'flexible brick wall tiles',
+        'UrbanClay flexible tiles',
+        'column cladding brick tiles',
+        'ultra thin brick veneer'
+    ],
+    openGraph: {
+        title: 'Flexible Brick Tiles | 3mm Lightweight Wall Cladding India | UrbanClay',
+        description: 'Ultra-lightweight 3mm flexible brick tiles for curved facades, columns, and feature walls. Zero structural load. Pan-India delivery.',
+        url: 'https://claytile.in/flexible-brick-tiles',
+        siteName: 'UrbanClay',
+        locale: 'en_IN',
+        type: 'website',
+        images: [{ url: 'https://claytile.in/images/products/flexible-brick.jpg', width: 1200, height: 630, alt: 'UrbanClay Flexible Brick Tiles — 3mm Lightweight Cladding India' }]
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: 'Flexible Brick Tiles | 3mm Lightweight India | UrbanClay',
+        description: 'Ultra-lightweight 3mm flexible brick tiles for curved facades. Pan-India delivery.',
+        images: ['https://claytile.in/images/products/flexible-brick.jpg']
+    },
     alternates: { canonical: 'https://claytile.in/flexible-brick-tiles' }
 };
 
 import { getJournalPosts } from '@/lib/journal';
 
-export default async function FlexibleBrickTilesPillar() {
+export default async function FlexibleBrickTilesPillar({
+    searchParams,
+}: {
+    searchParams: Promise<{ range?: string }>;
+}) {
+    const params = await searchParams;
+    if (params.range === 'hybrid') redirect('/products?range=hybrid');
     const [products, heroImage, specifierToolkitImage, projects, allJournals] = await Promise.all([
         getProducts(),
         getPillarHeroImage('flexible-brick-tiles', 'flexible-brick-tile').then(img => img || "/images/premium-terracotta-facade.png"),

@@ -129,7 +129,7 @@ export default function MonsoonFailurePage() {
 
                 <div className="my-12 p-8 bg-[#2A1E16] text-white rounded-2xl not-prose text-center">
                     <h3 className="font-serif text-2xl mb-4">Don't risk your facade.</h3>
-                    <p className="text-white/70 mb-8">
+                    <p className="text-[#D4CFC9] mb-8">
                         Switch to industrial-grade systems designed for the tropics.
                     </p>
                     <Link href="/comparison" className="inline-block bg-[var(--terracotta)] text-white px-8 py-3 rounded-lg font-bold uppercase tracking-widest hover:bg-[#c25e3b] transition-all">

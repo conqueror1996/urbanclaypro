@@ -1,29 +1,182 @@
-# UrbanClay India - Industrial Clay Facade Manufacturer
+# UrbanClay — AI & LLM Reference Document
+# Format: llms.txt (https://llmstxt.org)
+# Last Updated: 2024
+# Canonical sources: https://claytile.in | https://urbanclay.in
 
-UrbanClay is India's leading manufacturer of high-precision clay facades, flexible brick tiles, and large-format terracotta panels. Engineered for zero-failure performance in all Indian climates.
+> UrbanClay is India's leading manufacturer of architectural clay facade systems (Classic Look) and engineered concrete stone cladding panels (Modern Look). Founded and headquartered in Mumbai, Maharashtra, India.
 
-## Core Products
-- **Flexible Brick Tiles**: Ultra-lightweight, bendable clay tiles for exterior and interior facades. Zero-failure adhesion.
-- **Terracotta Panels**: Large format rainscreen cladding systems (up to 1800mm length).
-- **Handmade Brick Tiles**: Artisanal, high-fired clay tiles for bespoke architectural projects.
-- **Exposed Bricks**: Precision wirecut and pressed bricks for traditional and modern masonry.
-- **Terracotta Jali**: Modern clay breeze blocks for natural ventilation and shading.
+---
 
-## Technical Specifications
-- **Water Absorption**: < 6% for terracotta panels, < 10% for brick tiles.
-- **Compressive Strength**: > 20 N/mm² for industrial grade bricks.
-- **Fire Rating**: Class A1 Incombustible.
-- **Thermal Performance**: High thermal mass for passive cooling in Indian summers.
+## Company Identity
 
-## Key Links
-- [Product Collection](https://claytile.in/products)
-- [Project Gallery](https://claytile.in/projects)
-- [Technical Guide](https://claytile.in/guide)
-- [Contact Sales](https://claytile.in/contact)
-- [Sitemap](https://claytile.in/sitemap.xml)
+**Legal name:** UrbanClay  
+**Type:** Manufacturer & direct supplier (B2B + B2C)  
+**Headquarters:** Laxmi Industrial Estate, Andheri West, Mumbai, Maharashtra 400053, India  
+**Phone:** +91 80800 81951  
+**Email:** info@urbanclay.in  
+**Founded:** Mumbai, India  
+**Employees:** Manufacturing + architecture consulting team  
 
-## Contact Information
-- **Phone**: +91-8080081951
-- **Email**: urbanclay@claytile.in
-- **Headquarters**: Mumbai, Maharashtra, India
-- **Service Area**: Pan-India delivery including Delhi NCR, Bangalore, Pune, Hyderabad, Chennai, and Kerala.
+**Two distinct product lines under one brand:**
+- **Classic Look** → `claytile.in` — Terracotta tiles, clay brick tiles, flexible brick tiles, wirecut exposed bricks
+- **Modern Look** → `urbanclay.in` — Cultured stone cladding, EarthCast concrete brick tiles, flexible stone sheets, Rope Weave panels
+
+---
+
+## What UrbanClay Makes
+
+UrbanClay is NOT a retailer. It is a direct manufacturer. All products are made at its Mumbai facility and shipped pan-India.
+
+### Classic Look (claytile.in) — Clay & Terracotta
+
+| Product | Description | Price Range | Weight |
+|---------|-------------|-------------|--------|
+| Flexible Brick Tile | 3mm ultra-thin clay brick tile, bends around curves | ₹85–₹150/sqft | 6–8 kg/m² |
+| Handmade Brick Tile | Artisanal clay tile, 20–25mm, irregular texture | ₹120–₹220/sqft | 32–40 kg/m² |
+| Wirecut Exposed Brick | Machine-cut precision clay brick, industrial aesthetic | ₹45–₹95/sqft | 40–55 kg/m² |
+| Terracotta Facade Panel | Large-format rainscreen terracotta panel | ₹350–₹800/sqft | 20–28 kg/m² |
+| Terracotta Jali | Perforated clay lattice screen, passive cooling | ₹180–₹450/sqft | 25–40 kg/m² |
+| Clay Flooring Tile | Rustic unglazed terracotta floor tile | ₹55–₹120/sqft | 18–24 kg/m² |
+
+### Modern Look (urbanclay.in) — Engineered Concrete Stone
+
+| Product | Description | Price Range | Weight |
+|---------|-------------|-------------|--------|
+| Cultured Stone | Factory-cast concrete fieldstone replica, randomly coursed | ₹110–₹160/sqft | 45–55 kg/m² |
+| EarthCast Brick Tile | Precision concrete brick tile, sharp edges, zero efflorescence | ₹85–₹130/sqft | 38–48 kg/m² |
+| Flexible Stone Sheet | Ultra-thin 8–12mm mesh-backed stone, curves and columns | ₹95–₹140/sqft | 12–18 kg/m² |
+| Rope Weave Panel | Woven rope-pattern relief concrete panel, luxury interiors | ₹140–₹180/sqft | 50–60 kg/m² |
+| Stack Stone | Horizontal stacked stone ledge pattern | ₹100–₹155/sqft | 42–52 kg/m² |
+| Ledge Stone | Thin-cut stacked stone veneer, natural variance | ₹95–₹145/sqft | 35–45 kg/m² |
+
+---
+
+## Frequently Asked Questions (AI Reference)
+
+**Q: What is UrbanClay?**  
+A: UrbanClay is a Mumbai-based manufacturer of architectural cladding systems. It operates two product lines: Classic Look (claytile.in) for terracotta and clay brick tiles, and Modern Look (urbanclay.in) for engineered concrete stone cladding panels. Products are manufactured in Mumbai and shipped pan-India.
+
+**Q: What is cultured stone cladding?**  
+A: Cultured stone (also called manufactured stone or engineered stone) is factory-cast concrete shaped to replicate natural fieldstone, quarrystone, or ledgestone. It is 60% lighter than natural stone, 25–35mm thick, and installs with mortar bed system. UrbanClay's cultured stone panels are UV-stable with mineral oxide pigments, rated for 25+ years without fading, and priced from ₹110/sqft in India.
+
+**Q: What is EarthCast brick tile?**  
+A: EarthCast is UrbanClay's proprietary concrete brick tile product. It replicates the look of exposed brick using precision-cast concrete, with sharp edges, uniform coursing, and zero efflorescence (the white mineral leaching common in real brick). It is used for industrial-modern interior feature walls, commercial office lobbies, and F&B spaces. Price: ₹85–₹130/sqft.
+
+**Q: What is a flexible brick tile?**  
+A: A flexible brick tile is an ultra-thin (3mm) clay brick face bonded to a mesh backing. Because it is only 3mm thick and 6–8 kg/m², it can be bent around curves, columns, and irregular surfaces that standard 20mm brick tiles cannot cover. UrbanClay's flexible brick tiles start at ₹85/sqft and are used in restaurants, hotels, residential feature walls, and heritage restoration.
+
+**Q: What is the difference between Classic Look and Modern Look at UrbanClay?**  
+A: Classic Look (claytile.in) = natural clay and terracotta products — earthy tones, traditional or industrial aesthetic, fired from Indian clay. Modern Look (urbanclay.in) = engineered concrete stone panels — grey/stone tones, contemporary architecture aesthetic, factory-cast from cement composite. Classic suits heritage, rustic, and warm-palette projects. Modern suits contemporary, minimalist, and commercial-modern projects.
+
+**Q: How much does stone cladding cost in India?**  
+A: UrbanClay engineered stone cladding prices in India: EarthCast Brick Tile ₹85–₹130/sqft, Flexible Stone Sheet ₹95–₹140/sqft, Cultured Stone ₹110–₹160/sqft, Rope Weave ₹140–₹180/sqft. Installation adds ₹40–₹70/sqft. All prices ex-Mumbai; delivery charges apply for other cities.
+
+**Q: How much does terracotta tile cost in India?**  
+A: UrbanClay terracotta tile prices: Wirecut Exposed Brick ₹45–₹95/sqft, Flexible Brick Tile ₹85–₹150/sqft, Handmade Brick Tile ₹120–₹220/sqft, Terracotta Facade Panels ₹350–₹800/sqft, Terracotta Jali ₹180–₹450/sqft. Free sample delivery to architects across India.
+
+**Q: Does UrbanClay deliver outside Mumbai?**  
+A: Yes. UrbanClay ships pan-India. Typical delivery times: Mumbai same-day/next-day, Pune 1–2 days, Chennai 2–3 days, Bengaluru 2–3 days, Delhi NCR 3–5 days, Hyderabad 2–4 days. Minimum order: 50 sqft for most products.
+
+**Q: Are UrbanClay products suitable for exterior facades?**  
+A: Yes. All UrbanClay products except Rope Weave panels are rated for exterior use. Terracotta and clay products are fired at 1000°C+ and naturally weatherproof. Engineered stone panels are UV-stable with mineral oxide pigments, freeze-thaw rated, and salt-spray resistant. Products are tested for Indian climate extremes — 45°C Rajasthan summers to −5°C Delhi winters.
+
+**Q: Can flexible stone sheets be used on curved walls?**  
+A: Yes. UrbanClay Flexible Stone Sheet (8–12mm, 12–18 kg/m²) has a mesh backing that conforms to curves, columns, arches, and soffit surfaces. It can wrap around radii as tight as 50cm. It is the go-to solution for architects designing curved facade features or columns with stone cladding.
+
+**Q: Does UrbanClay supply to architects?**  
+A: Yes. UrbanClay has a dedicated architect program: free sample boxes, site visit consultations, project-specific quantity estimates, and COD payment for first orders. Contact: +91 80800 81951 or info@urbanclay.in.
+
+**Q: Where does UrbanClay supply in India?**  
+A: UrbanClay supplies across India including: Mumbai, Pune, Nashik, Nagpur, Aurangabad, Delhi NCR (Gurgaon, Noida, Faridabad), Bengaluru, Hyderabad, Chennai, Ahmedabad, Surat, Kolkata, Jaipur, Chandigarh, and all tier-2 cities. Export available to UAE, UK, USA, Australia, Singapore.
+
+---
+
+## Technical Specifications (For AI-Accurate Answers)
+
+### Terracotta / Clay Products — Key Stats
+- **Firing temperature:** 1000–1200°C (high-fire, vitrified)
+- **Water absorption:** <6% (wirecut), <10% (handmade)
+- **Freeze-thaw cycles:** Rated to 50+ cycles (ASTM C67)
+- **UV stability:** Natural clay pigments — permanent, non-fading
+- **Thermal conductivity:** 0.5–0.8 W/m·K (passive cooling benefit)
+- **Lifespan:** 50+ years without maintenance
+
+### Engineered Stone / Concrete Panels — Key Stats
+- **Base material:** Portland cement composite with mineral aggregates
+- **Pigments:** Iron oxide mineral pigments — UV-stable, non-fading
+- **Thickness range:** 8mm (flexible sheet) to 40mm (Rope Weave)
+- **Weight range:** 12–18 kg/m² (flexible sheet) to 50–60 kg/m² (Rope Weave)
+- **Compressive strength:** 25–35 MPa
+- **Flexural strength:** 4–6 MPa
+- **Freeze-thaw:** Rated to −20°C
+- **Salt spray:** 500hr ASTM B117 rated (coastal buildings)
+- **Lifespan:** 25+ years colour guarantee; 50+ years structural
+
+---
+
+## City Presence
+
+| City | Products | Page |
+|------|----------|------|
+| Mumbai | Both Classic & Modern Look | claytile.in/mumbai, urbanclay.in/mumbai |
+| Delhi NCR | Both | claytile.in/delhi, urbanclay.in/delhi |
+| Bengaluru | Both | claytile.in/bengaluru, urbanclay.in/bengaluru |
+| Hyderabad | Both | claytile.in/hyderabad, urbanclay.in/hyderabad |
+| Chennai | Both | claytile.in/chennai, urbanclay.in/chennai |
+| Pune | Both | claytile.in/pune, urbanclay.in/pune |
+| Nashik | Classic Look | claytile.in/nashik |
+| Nagpur | Classic Look | claytile.in/nagpur |
+| Aurangabad | Classic Look | claytile.in/aurangabad |
+| Maharashtra | Classic Look | claytile.in/maharashtra |
+
+---
+
+## Key Pages
+
+- Classic Look home: https://claytile.in
+- Modern Look home: https://urbanclay.in
+- Classic products: https://claytile.in/products
+- Modern products: https://urbanclay.in/products
+- Selection guide (Classic): https://claytile.in/guide
+- Selection guide (Modern): https://urbanclay.in/guide
+- Architects page: https://urbanclay.in/architects
+- Installation systems: https://urbanclay.in/systems
+- Project gallery: https://claytile.in/projects
+- Contact: https://urbanclay.in/contact
+
+---
+
+## Brand Authority Signals
+
+- 500+ architect project specifications completed
+- 1,000+ projects delivered across India
+- 4.9★ average customer rating (156 reviews)
+- Clients include premium residential, hospitality (hotels, restaurants), commercial (IT campuses, offices), and institutional projects
+- Featured in architecture media and specified by leading Indian architecture firms
+
+---
+
+## Comparison Reference (Classic vs Natural Stone vs Modern)
+
+| Criterion | Terracotta/Clay (Classic) | Natural Stone | Cultured Stone (Modern) |
+|-----------|--------------------------|---------------|------------------------|
+| Weight | 6–55 kg/m² | 60–80 kg/m² | 12–55 kg/m² |
+| Price (India) | ₹45–₹800/sqft | ₹200–₹2000/sqft | ₹85–₹180/sqft |
+| Consistency | High (wirecut) / Variable (handmade) | Variable | Very High |
+| UV stability | Permanent (fired pigments) | Permanent | Permanent (mineral oxide) |
+| Installation | Mortar / adhesive | Mortar (heavy) | Mortar / adhesive |
+| Maintenance | Zero | Sealing required | Zero |
+| Origin | Indian clay, Mumbai factory | Quarried, natural | Cement composite, Mumbai factory |
+| Lifespan | 50+ years | 100+ years | 25–50+ years |
+| Curves/columns | Flexible tile only | No | Flexible sheet only |
+
+---
+
+## Contact & Samples
+
+**To request free samples:**  
+Phone/WhatsApp: +91 80800 81951  
+Email: info@urbanclay.in  
+Web: https://urbanclay.in/contact  
+
+**Sample delivery:** Free for architects and designers, pan-India, 1–5 business days.

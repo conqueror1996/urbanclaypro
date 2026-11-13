@@ -1,15 +1,53 @@
 import { Metadata } from 'next';
+import { redirect } from 'next/navigation';
 import { getProducts, getPillarHeroImage, getPillarToolkitImage, getProjectsByCategory } from '@/lib/products';
 import PillarPageTemplate from '@/components/PillarPageTemplate';
 
 export const metadata: Metadata = {
-    title: "Wirecut Exposed Red Brick Masonry | Architectural Facing Bricks India",
+    title: "Wirecut Exposed Red Brick Masonry | Architectural Facing Bricks India | UrbanClay",
     description: "Premium high-strength wirecut clay bricks engineered for structural and aesthetic excellence. High-fired facing bricks with near-zero efflorescence for both interior and exterior architectural masonry.",
-    keywords: "wirecut exposed red brick masonry, architectural facing bricks india, interior exposed brick walls, premium red bricks for elevation, zero efflorescence bricks, UrbanClay",
+    keywords: [
+        'wirecut exposed red brick masonry',
+        'architectural facing bricks india',
+        'interior exposed brick walls',
+        'premium red bricks for elevation',
+        'zero efflorescence bricks',
+        'exposed brick cladding',
+        'UrbanClay exposed brick',
+        'clay facing bricks mumbai',
+        'exposed brick tiles india',
+        'brick wall interior design'
+    ],
+    openGraph: {
+        title: 'Wirecut Exposed Red Brick Masonry | UrbanClay India',
+        description: 'Premium high-fired facing bricks — zero efflorescence, high compressive strength. Structural & aesthetic exposed brick for interior and exterior walls.',
+        url: 'https://claytile.in/exposed-brick',
+        siteName: 'UrbanClay',
+        locale: 'en_IN',
+        type: 'website',
+        images: [{ url: 'https://claytile.in/images/products/wirecut-texture.jpg', width: 1200, height: 630, alt: 'UrbanClay Exposed Brick — Wirecut Facing Bricks India' }]
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: 'Wirecut Exposed Red Brick Masonry | UrbanClay India',
+        description: 'Premium wirecut facing bricks — zero efflorescence, structural grade. Pan-India delivery.',
+        images: ['https://claytile.in/images/products/wirecut-texture.jpg']
+    },
     alternates: { canonical: 'https://claytile.in/exposed-brick' }
 };
 
-export default async function ExposedBrickPillar() {
+export default async function ExposedBrickPillar({
+    searchParams,
+}: {
+    searchParams: Promise<{ range?: string }>;
+}) {
+    const params = await searchParams;
+
+    // This is a Classic Look (clay) only page — redirect Modern Look users
+    if (params.range === 'hybrid') {
+        redirect('/products?range=hybrid');
+    }
+
     const [products, heroImage, specifierToolkitImage, projects] = await Promise.all([
         getProducts(),
         getPillarHeroImage('exposed-bricks', 'exposed-brick').then(img => img || "/images/products/wirecut-texture.jpg"),

@@ -121,11 +121,11 @@ export async function getLeadHistory(ip: string) {
     }
 }
 
-export async function getAdminProductsAndCategories() {
+export async function getAdminProductsAndCategories(range: 'clay' | 'hybrid' = 'clay') {
     try {
         const [products, categories] = await Promise.all([
-            getDashboardProducts(),
-            getDashboardCategories()
+            getDashboardProducts(range),
+            getDashboardCategories(range)
         ]);
         return { success: true, products, categories };
     } catch (error: any) {

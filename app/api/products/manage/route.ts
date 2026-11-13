@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
-import { writeClient as client } from '@/sanity/lib/write-client';
+import { getSanityWriteClient } from '@/sanity/lib/write-client';
 import crypto from 'crypto';
 import { isValidAdminToken } from '@/lib/auth-constants';
 
@@ -14,6 +14,8 @@ export async function GET(req: NextRequest) {
 
     const { searchParams } = new URL(req.url);
     const intent = searchParams.get('intent');
+    const range = (searchParams.get('range') as 'clay' | 'hybrid') || 'clay';
+    const client = getSanityWriteClient(range);
 
     if (intent === 'cities') {
         const cities = await client.fetch(`*[_type == "cityPage"] | order(name asc) { 
@@ -60,8 +62,9 @@ export async function POST(req: NextRequest) {
 
     try {
         const body = await req.json();
-        const { action, data } = body;
-        console.log(`[API/MANAGE] Action: ${action}`, data);
+        const { action, data, range = 'clay' } = body;
+        const client = getSanityWriteClient(range as 'clay' | 'hybrid');
+        console.log(`[API/MANAGE] Action: ${action} | Range: ${range}`, data);
 
         // ==========================================
         // PRODUCTS
@@ -143,17 +146,18 @@ export async function POST(req: NextRequest) {
             const doc = {
                 _type: 'product',
                 title,
-                tag: category, // Keep legacy tag for now
-                category: { _type: 'reference', _ref: catId }, // Actual Reference
+                tag: category, 
+                range: range, // Explicitly tag range (clay or hybrid)
+                category: { _type: 'reference', _ref: catId }, 
                 slug: { current: slug, _type: 'slug' },
-                description: autoDescription, // Pre-fill with artistic description
+                description: autoDescription, 
                 priceRange: 'On Request',
                 variants: [],
                 images: [],
                 seo: {
                     metaTitle,
                     metaDescription,
-                    keywords: [title, category, 'Terracotta', 'Clay', 'Architecture']
+                    keywords: [title, category, range === 'hybrid' ? 'Hybrid' : 'Terracotta', 'Architecture']
                 }
             };
 

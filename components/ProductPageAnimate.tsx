@@ -254,12 +254,12 @@ export default function ProductPageAnimate({ product, relatedProducts, quoteUrl,
 
                             {/* Trust & Technical Edge Badges - Better spacing on mobile */}
                             <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-4 w-full mb-10 pb-10 border-b border-[var(--line)]">
-                                {[
+                                {([
                                     { label: 'A1 Fire Rated', icon: '🔥' },
-                                    { label: 'Zero Efflorescence', icon: '✨' },
+                                    { label: product.range === 'hybrid' ? 'Ultra Lightweight' : 'Zero Efflorescence', icon: product.range === 'hybrid' ? '🪶' : '✨' },
                                     { label: 'Weather Proof', icon: '⛈️' },
-                                    { label: 'Natural Clay', icon: '🏺' }
-                                ].map((badge, i) => (
+                                    { label: product.range === 'hybrid' ? 'Eco Engineered' : 'Natural Clay', icon: product.range === 'hybrid' ? '🧪' : '🏺' }
+                                ]).map((badge, i) => (
                                     <div key={i} className="flex flex-col items-center lg:items-start text-center lg:text-left gap-2">
                                         <span className="text-2xl mb-1">{badge.icon}</span>
                                         <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--foreground)]/70 leading-none">{badge.label}</span>
@@ -326,7 +326,7 @@ export default function ProductPageAnimate({ product, relatedProducts, quoteUrl,
                                                 sizes="(max-width: 768px) 100vw, 50vw"
                                                 className="object-cover"
                                                 priority
-                                                quality={95}
+                                                quality={80}
                                             />
                                         )}
                                         {/* Main Image Badge Overlay */}
@@ -687,11 +687,11 @@ export default function ProductPageAnimate({ product, relatedProducts, quoteUrl,
                                     <table className="w-full text-left text-sm">
                                         <tbody className="divide-y divide-[var(--line)]">
                                             {[
-                                                ["Material", "Natural Terracotta Clay"],
-                                                ["Firing Temp", "> 1000°C"],
-                                                ["Water Absorption", "< 12%"],
-                                                ["Efflorescence", "Nil / Slight"],
-                                                ["Compressive Strength", "> 20 N/mm²"],
+                                                ["Material", product.range === 'hybrid' ? "Engineered Composite" : "Natural Terracotta Clay"],
+                                                [product.range === 'hybrid' ? "Curing Temp" : "Firing Temp", product.range === 'hybrid' ? "Ambient / Forced" : "> 1000°C"],
+                                                ["Water Absorption", product.range === 'hybrid' ? "< 1%" : "< 12%"],
+                                                ["Efflorescence", "Nil"],
+                                                ["Weight Advantage", product.range === 'hybrid' ? "60% Lighter" : "High Thermal Mass"],
                                                 ["Origin", "Made in India"],
                                                 ["Application", "Interior & Exterior"]
                                             ].map(([k, v], i) => (

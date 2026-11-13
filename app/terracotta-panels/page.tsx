@@ -1,16 +1,49 @@
 import { Metadata } from 'next';
+import { redirect } from 'next/navigation';
 import { getProducts, getPillarHeroImage, getPillarToolkitImage, getProjectsByCategory } from '@/lib/products';
 import { getJournalPosts } from '@/lib/journal';
 import PillarPageTemplate from '@/components/PillarPageTemplate';
 
 export const metadata: Metadata = {
-    title: "Large Format Terracotta Rainscreen Cladding India | UrbanClay",
+    title: "Large Format Terracotta Rainscreen Facade Panels India | UrbanClay",
     description: "High-performance large format terracotta panels and ventilated facade systems. Engineered for zero-failure thermal insulation and A1 fire-rated weather resistance in Indian climates.",
-    keywords: "large format terracotta rainscreen cladding india, terracotta facade panels price module, ventilated terracotta facade systems, A1 fire rated ceramic facades, UrbanClay",
+    keywords: [
+        'large format terracotta rainscreen cladding india',
+        'terracotta facade panels price',
+        'ventilated terracotta facade systems',
+        'A1 fire rated ceramic facades',
+        'UrbanClay terracotta panels',
+        'terracotta cladding manufacturer india',
+        'rainscreen facade panels',
+        'extruded terracotta louvers',
+        'terracotta baguettes',
+        'sustainable facade cladding india'
+    ],
+    openGraph: {
+        title: 'Terracotta Rainscreen Facade Panels | UrbanClay India',
+        description: 'Large format terracotta facade panels — A1 fire-rated, thermal insulating, sustainable. For high-rise and commercial buildings across India.',
+        url: 'https://claytile.in/terracotta-panels',
+        siteName: 'UrbanClay',
+        locale: 'en_IN',
+        type: 'website',
+        images: [{ url: 'https://claytile.in/images/products/terracotta-panel.jpg', width: 1200, height: 630, alt: 'UrbanClay Terracotta Rainscreen Panels — Ventilated Facade India' }]
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: 'Terracotta Facade Panels India | UrbanClay',
+        description: 'A1 fire-rated large format terracotta rainscreen panels. Pan-India delivery.',
+        images: ['https://claytile.in/images/products/terracotta-panel.jpg']
+    },
     alternates: { canonical: 'https://claytile.in/terracotta-panels' }
 };
 
-export default async function TerracottaPanelsPillar() {
+export default async function TerracottaPanelsPillar({
+    searchParams,
+}: {
+    searchParams: Promise<{ range?: string }>;
+}) {
+    const params = await searchParams;
+    if (params.range === 'hybrid') redirect('/products?range=hybrid');
     const [products, heroImage, specifierToolkitImage, projects, allJournals] = await Promise.all([
         getProducts(),
         getPillarHeroImage('terracotta-panels', 'terracotta-panel').then(img => img || "/images/failure-free-facade.jpg"),

@@ -1,4 +1,5 @@
 import React from 'react';
+import { redirect } from 'next/navigation';
 import { Metadata } from 'next';
 import Image from 'next/image';
 import Header from '@/components/Header';
@@ -26,7 +27,13 @@ export const metadata: Metadata = {
     }
 };
 
-export default function ExportPage() {
+export default async function ExportPage({
+    searchParams,
+}: {
+    searchParams: Promise<{ range?: string }>;
+}) {
+    const params = await searchParams;
+    if (params.range === 'hybrid') redirect('/products?range=hybrid');
     return (
         <div className="bg-white min-h-screen text-[#2A1E16]">
             <Header />

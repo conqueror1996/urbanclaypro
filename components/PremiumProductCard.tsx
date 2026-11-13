@@ -9,6 +9,7 @@ import { Product } from '@/lib/products';
 import { useSampleBox } from '@/context/SampleContext';
 import { useState } from 'react';
 import { generateSemanticAlt } from '@/lib/seo-utils';
+import { useMaterialRange } from '@/context/MaterialRangeContext';
 
 interface PremiumProductCardProps {
     product: Product;
@@ -18,6 +19,7 @@ interface PremiumProductCardProps {
 
 export default function PremiumProductCard({ product, variant, index }: PremiumProductCardProps) {
     const { addToBox, box, isInBox, setBoxOpen } = useSampleBox();
+    const { range } = useMaterialRange();
     const [toastMessage, setToastMessage] = useState<string | null>(null);
     const isSampleDisabled = product.category?.slug === 'facades' || product.tag === 'Terracotta Panels';
 
@@ -40,11 +42,13 @@ export default function PremiumProductCard({ product, variant, index }: PremiumP
             return;
         }
 
+        const sampleColor = range === 'clay' ? '#b45a3c' : '#4A6B82';
+
         addToBox({
             id: uniqueId,
             name: `${product.title} - ${variant.name}`,
-            color: '#b45a3c',
-            texture: variant.imageUrl ? `url('${variant.imageUrl}')` : '#b45a3c'
+            color: sampleColor,
+            texture: variant.imageUrl ? `url('${variant.imageUrl}')` : sampleColor
         });
 
         // Open the modal immediately for visual feedback

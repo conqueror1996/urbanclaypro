@@ -32,11 +32,12 @@ export default function ProductDashboardPage() {
     const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
     const [selectedCategory, setSelectedCategory] = useState<Category | null>(null);
     const [isLoading, setIsLoading] = useState(true);
+    const [currentRange, setCurrentRange] = useState<'clay' | 'hybrid'>('clay');
 
-    const refresh = async () => {
+    const refresh = async (range: 'clay' | 'hybrid' = currentRange) => {
         setIsLoading(true);
         try {
-            const res = await getAdminProductsAndCategories();
+            const res = await getAdminProductsAndCategories(range);
             if (res.success && res.products && res.categories) {
                 setProducts(res.products);
                 setCategories(res.categories);
@@ -61,8 +62,8 @@ export default function ProductDashboardPage() {
 
     // Fetch products on mount
     useEffect(() => {
-        refresh();
-    }, []);
+        refresh(currentRange);
+    }, [currentRange]);
 
     const handleCreateProduct = async (title: string, category: string) => {
         if (!title) return;
@@ -71,7 +72,8 @@ export default function ProductDashboardPage() {
                 method: 'POST',
                 body: JSON.stringify({
                     action: 'create_product',
-                    data: { title, category }
+                    data: { title, category },
+                    range: currentRange
                 })
             });
             const json = await res.json();
@@ -108,17 +110,55 @@ export default function ProductDashboardPage() {
         <div className="h-[calc(100vh-80px)] flex gap-8">
             {/* LEFT SIDEBAR: Product Tree */}
             <div className="w-1/3 bg-white rounded-3xl border border-gray-200 overflow-hidden flex flex-col shadow-sm">
-                <div className="p-6 border-b border-gray-100 bg-gray-50/50 flex justify-between items-center">
-                    <div>
-                        <h2 className="font-bold text-[#1a1512] font-serif text-xl">Catalog Hierarchy</h2>
-                        <p className="text-[10px] text-gray-600 mt-1 uppercase tracking-wider">Category → Series → Variant</p>
+                <div className="p-6 border-b border-gray-100 bg-gray-50/50 flex flex-col gap-4">
+                    <div className="flex justify-between items-center">
+                        <div>
+                            <h2 className="font-bold text-[#1a1512] font-serif text-xl">Catalog Hierarchy</h2>
+                            <p className="text-[10px] text-gray-600 mt-1 uppercase tracking-wider">Category → Series → Variant</p>
+                        </div>
+                        <button
+                            onClick={() => { setSelectedProduct(null); setViewMode('create'); }}
+                            className="w-8 h-8 bg-[var(--terracotta)] text-white rounded-full flex items-center justify-center hover:bg-[#a85638] transition-colors shadow-lg shadow-orange-900/20"
+                        >
+                            <Plus className="w-5 h-5" />
+                        </button>
                     </div>
-                    <button
-                        onClick={() => { setSelectedProduct(null); setViewMode('create'); }}
-                        className="w-8 h-8 bg-[var(--terracotta)] text-white rounded-full flex items-center justify-center hover:bg-[#a85638] transition-colors shadow-lg shadow-orange-900/20"
-                    >
-                        <Plus className="w-5 h-5" />
-                    </button>
+
+                    {/* RANGE SWITCHER */}
+                    <div className="flex p-1 bg-gray-100 rounded-xl relative">
+                        <motion.div
+                            className="absolute bg-white rounded-lg shadow-sm z-0"
+                            initial={false}
+                            animate={{
+                                x: currentRange === 'clay' ? 0 : '100%',
+                                width: '50%'
+                            }}
+                            transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                            style={{ top: 4, bottom: 4, left: 4, right: 4 }}
+                        />
+                        <button
+                            onClick={() => setCurrentRange('clay')}
+                            className={`flex-1 py-2 text-[10px] font-bold uppercase tracking-widest z-10 transition-colors ${currentRange === 'clay' ? 'text-[var(--terracotta)]' : 'text-gray-500 hover:text-gray-700'}`}
+                        >
+                            Classic Look
+                        </button>
+                        <button
+                            onClick={() => setCurrentRange('hybrid')}
+                            className={`flex-1 py-2 text-[10px] font-bold uppercase tracking-widest z-10 transition-colors ${currentRange === 'hybrid' ? 'text-indigo-600' : 'text-gray-500 hover:text-gray-700'}`}
+                        >
+                            Modern Look
+                        </button>
+                    </div>
+
+                    {currentRange === 'hybrid' && (
+                        <Link
+                            href="/dashboard/modern-products"
+                            className="p-2.5 bg-indigo-50 hover:bg-indigo-100 rounded-xl border border-indigo-100 text-[10px] text-indigo-700 font-bold uppercase tracking-wider flex items-center justify-between transition-colors"
+                        >
+                            <span>Open Dedicated Modern Table</span>
+                            <span>→</span>
+                        </Link>
+                    )}
                 </div>
 
                 <div className="flex-1 overflow-y-auto p-4 space-y-6">
@@ -276,15 +316,15 @@ export default function ProductDashboardPage() {
                     )}
 
                     {viewMode === 'edit' && selectedProduct && (
-                        <ProductEditor product={selectedProduct} existingProducts={products} key={selectedProduct._id} onRefresh={refresh} />
+                        <ProductEditor product={selectedProduct} existingProducts={products} key={selectedProduct._id} onRefresh={refresh} currentRange={currentRange} />
                     )}
 
                     {viewMode === 'edit_category' && selectedCategory && (
-                        <CategoryEditor category={selectedCategory} key={selectedCategory._id} onRefresh={refresh} />
+                        <CategoryEditor category={selectedCategory} key={selectedCategory._id} onRefresh={refresh} currentRange={currentRange} />
                     )}
 
                     {viewMode === 'create' && (
-                        <CreateProductWizard onCancel={() => setViewMode('list')} onCreate={handleCreateProduct} />
+                        <CreateProductWizard onCancel={() => setViewMode('list')} onCreate={handleCreateProduct} currentRange={currentRange} />
                     )}
                 </AnimatePresence>
             </div>
@@ -293,10 +333,14 @@ export default function ProductDashboardPage() {
 }
 
 
-function CreateProductWizard({ onCancel, onCreate }: { onCancel: () => void, onCreate: (t: string, c: string) => void }) {
+function CreateProductWizard({ onCancel, onCreate, currentRange }: { onCancel: () => void, onCreate: (t: string, c: string) => void, currentRange: 'clay' | 'hybrid' }) {
     const [title, setTitle] = useState('');
     const [category, setCategory] = useState('');
-    const [categories, setCategories] = useState<string[]>(['Brick Wall Tiles', 'Exposed Bricks', 'Jaali', 'Roof Tile', 'Floor Tiles']); // Default seed
+    const [categories, setCategories] = useState<string[]>(
+        currentRange === 'hybrid'
+            ? ['Concrete Wall Panels', 'Engineered Stone', 'Modern Cladding', 'Architectural Slats', 'Cast Concrete Tiles']
+            : ['Brick Wall Tiles', 'Exposed Bricks', 'Jaali', 'Roof Tile', 'Floor Tiles']
+    ); // Default seed
     const [isCreatingCategory, setIsCreatingCategory] = useState(false);
     const [newCategory, setNewCategory] = useState('');
 
@@ -304,7 +348,7 @@ function CreateProductWizard({ onCancel, onCreate }: { onCancel: () => void, onC
     useEffect(() => {
         async function loadCategories() {
             try {
-                const res = await authenticatedFetch('/api/products/manage?intent=categories');
+                const res = await authenticatedFetch(`/api/products/manage?intent=categories&range=${currentRange}`);
                 const data = await res.json();
                 if (Array.isArray(data) && data.length > 0) {
                     setCategories(data);
@@ -406,7 +450,7 @@ function CreateProductWizard({ onCancel, onCreate }: { onCancel: () => void, onC
 
 // ... existing code ...
 
-export function ProductEditor({ product, existingProducts, onRefresh }: { product: Product, existingProducts: Product[], onRefresh: () => Promise<void> }) {
+function ProductEditor({ product, existingProducts, onRefresh, currentRange }: { product: Product, existingProducts: Product[], onRefresh: (range?: any) => Promise<void>, currentRange: 'clay' | 'hybrid' }) {
     const [activeTab, setActiveTab] = useState<'details' | 'products' | 'specs' | 'assets' | 'seo'>('details');
     const [form, setForm] = useState(product);
     const [isSaving, setIsSaving] = useState(false);
@@ -432,6 +476,7 @@ export function ProductEditor({ product, existingProducts, onRefresh }: { produc
                 method: 'POST',
                 body: JSON.stringify({
                     action: 'update_product',
+                    range: currentRange,
                     data: {
                         _id: form._id,
                         title: form.title,
@@ -440,7 +485,7 @@ export function ProductEditor({ product, existingProducts, onRefresh }: { produc
                         priceRange: form.priceRange,
                         description: form.description,
                         specs: form.specs || {},
-                        seo: form.seo || {}
+                        seo: form.seo || {},
                     }
                 })
             });
@@ -461,7 +506,8 @@ export function ProductEditor({ product, existingProducts, onRefresh }: { produc
                 method: 'POST',
                 body: JSON.stringify({
                     action: 'delete_document',
-                    data: { id: product._id }
+                    data: { id: product._id },
+                    range: currentRange 
                 })
             });
 
@@ -492,7 +538,8 @@ export function ProductEditor({ product, existingProducts, onRefresh }: { produc
                             badge: data.badge,
                             imageAssetId: data.imageAssetId,
                             galleryAssetIds: data.galleryAssetIds
-                        }
+                        },
+                        range: currentRange
                     }
                 })
             });
@@ -518,7 +565,8 @@ export function ProductEditor({ product, existingProducts, onRefresh }: { produc
                     data: {
                         productId: form._id,
                         variantKey
-                    }
+                    },
+                    range: currentRange
                 })
             });
             const json = await res.json();
@@ -541,6 +589,7 @@ export function ProductEditor({ product, existingProducts, onRefresh }: { produc
         const uploadPromises = files.map(async (file) => {
             const formData = new FormData();
             formData.append('file', file);
+            formData.append('range', currentRange);
             const res = await authenticatedFetch('/api/upload', { method: 'POST', body: formData });
             return res.json();
         });
@@ -564,7 +613,8 @@ export function ProductEditor({ product, existingProducts, onRefresh }: { produc
                     family,
                     imageAssetId: mainAssetId,
                     galleryAssetIds
-                }
+                },
+                range: currentRange
             })
         });
         await onRefresh();
@@ -782,6 +832,7 @@ export function ProductEditor({ product, existingProducts, onRefresh }: { produc
                                                     // Upload logic inline for simplicity
                                                     const formData = new FormData();
                                                     formData.append('file', file);
+                                                    formData.append('range', currentRange);
                                                     try {
                                                         const res = await authenticatedFetch('/api/upload', { method: 'POST', body: formData });
                                                         const json = await res.json();
@@ -791,6 +842,7 @@ export function ProductEditor({ product, existingProducts, onRefresh }: { produc
                                                                 method: 'POST',
                                                                 body: JSON.stringify({
                                                                     action: 'update_product',
+                                                                    range: currentRange,
                                                                     data: {
                                                                         _id: form._id,
                                                                         images: [{
@@ -830,14 +882,25 @@ export function ProductEditor({ product, existingProducts, onRefresh }: { produc
                                             placeholder="Select or Type New Category..."
                                         />
                                         <datalist id="category-options">
-                                            {/* Standard Categories */}
-                                            <option value="Brick Wall Tiles" />
-                                            <option value="Exposed Bricks" />
-                                            <option value="Jaali" />
-                                            <option value="Roof Tile" />
-                                            <option value="Floor Tiles" />
-                                            <option value="Terracotta Panels" />
-                                            <option value="Clay Ceiling Tile" />
+                                            {currentRange === 'hybrid' ? (
+                                                <>
+                                                    <option value="Concrete Wall Panels" />
+                                                    <option value="Engineered Stone" />
+                                                    <option value="Modern Cladding" />
+                                                    <option value="Architectural Slats" />
+                                                    <option value="Cast Concrete Tiles" />
+                                                </>
+                                            ) : (
+                                                <>
+                                                    <option value="Brick Wall Tiles" />
+                                                    <option value="Exposed Bricks" />
+                                                    <option value="Jaali" />
+                                                    <option value="Roof Tile" />
+                                                    <option value="Floor Tiles" />
+                                                    <option value="Terracotta Panels" />
+                                                    <option value="Clay Ceiling Tile" />
+                                                </>
+                                            )}
                                             {/* Dynamic Categories from existing products */}
                                             {Array.from(new Set(existingProducts.map(p => p.tag))).filter(tag =>
                                                 tag &&
@@ -848,7 +911,12 @@ export function ProductEditor({ product, existingProducts, onRefresh }: { produc
                                                     "Roof Tile",
                                                     "Floor Tiles",
                                                     "Terracotta Panels",
-                                                    "Clay Ceiling Tile"
+                                                    "Clay Ceiling Tile",
+                                                    "Concrete Wall Panels",
+                                                    "Engineered Stone",
+                                                    "Modern Cladding",
+                                                    "Architectural Slats",
+                                                    "Cast Concrete Tiles"
                                                 ].includes(tag)
                                             ).map(tag => (
                                                 <option key={tag} value={tag} />
@@ -1102,7 +1170,7 @@ export function ProductEditor({ product, existingProducts, onRefresh }: { produc
     );
 }
 
-function CategoryEditor({ category, onRefresh }: { category: Category, onRefresh: () => Promise<void> }) {
+function CategoryEditor({ category, onRefresh, currentRange }: { category: Category, onRefresh: () => Promise<void>, currentRange: 'clay' | 'hybrid' }) {
     const [form, setForm] = useState(category);
     const [isSaving, setIsSaving] = useState(false);
     const [pillarHeroImageFile, setPillarHeroImageFile] = useState<{ file: File; preview: string } | null>(null);
@@ -1115,6 +1183,7 @@ function CategoryEditor({ category, onRefresh }: { category: Category, onRefresh
             if (pillarHeroImageFile) {
                 const formData = new FormData();
                 formData.append('file', pillarHeroImageFile.file);
+                formData.append('range', currentRange);
                 const uploadRes = await authenticatedFetch('/api/upload', { method: 'POST', body: formData });
                 const uploadJson = await uploadRes.json();
                 if (uploadJson.success) pillarAssetId = uploadJson.asset._id;
@@ -1125,6 +1194,7 @@ function CategoryEditor({ category, onRefresh }: { category: Category, onRefresh
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     action: 'update_category',
+                    range: currentRange,
                     data: {
                         _id: form._id,
                         title: form.title,

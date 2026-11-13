@@ -54,7 +54,7 @@ const LeadCapture: React.FC<LeadCaptureProps> = ({ city, category, title, subtit
 
     if (step === 2) {
         return (
-            <div className="bg-[#2A1E16] text-white p-10 rounded-2xl text-center border border-white/10 shadow-2xl">
+            <div className="bg-[#2A1E16] dark-hero p-10 rounded-2xl text-center border border-white/10 shadow-2xl">
                 <div className="text-5xl mb-6">📦</div>
                 <h3 className="text-2xl font-serif mb-4">Sample Box Request Received!</h3>
                 <p className="text-white/70 mb-8 max-w-sm mx-auto">

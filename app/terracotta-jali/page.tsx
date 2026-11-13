@@ -1,15 +1,48 @@
 import { Metadata } from 'next';
+import { redirect } from 'next/navigation';
 import { getProducts, getPillarHeroImage, getPillarToolkitImage, getProjectsByCategory } from '@/lib/products';
 import PillarPageTemplate from '@/components/PillarPageTemplate';
 
 export const metadata: Metadata = {
-    title: "Terracotta screen blocks & Architectural clay Jali India | UrbanClay",
-    description: "Premium architectural terracotta jali blocks for natural ventilation, privacy screens, and facade sun breakers. Handcrafted clay breezeway blocks for sustainable cooling.",
-    keywords: "breezeway clay blocks, clay jali screens architectural, sun breaker terracotta screens, terracotta screen blocks, clay ventilation blocks, UrbanClay",
+    title: "Terracotta Jali Screen Blocks & Architectural Clay Breeze Blocks India | UrbanClay",
+    description: "Premium architectural terracotta jali blocks for natural ventilation, privacy screens, and facade sun breakers. Handcrafted clay breezeway blocks for sustainable passive cooling.",
+    keywords: [
+        'terracotta jali blocks india',
+        'breezeway clay blocks',
+        'clay jali screens architectural',
+        'sun breaker terracotta screens',
+        'terracotta screen blocks',
+        'clay ventilation blocks',
+        'UrbanClay terracotta jali',
+        'jaali design architecture',
+        'terracotta breeze blocks price',
+        'passive cooling facade india'
+    ],
+    openGraph: {
+        title: 'Terracotta Jali Screen Blocks | Architectural Clay Breeze Blocks India | UrbanClay',
+        description: 'Handcrafted terracotta jali blocks for passive cooling, privacy screens, and facade sun shading. Sustainable architecture solution.',
+        url: 'https://claytile.in/terracotta-jali',
+        siteName: 'UrbanClay',
+        locale: 'en_IN',
+        type: 'website',
+        images: [{ url: 'https://claytile.in/images/products/terracotta-jali.jpg', width: 1200, height: 630, alt: 'UrbanClay Terracotta Jali Blocks — Clay Breeze Screens India' }]
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: 'Terracotta Jali Blocks | Clay Breeze Screens India | UrbanClay',
+        description: 'Handcrafted clay jali blocks for passive cooling and architectural screening. Pan-India delivery.',
+        images: ['https://claytile.in/images/products/terracotta-jali.jpg']
+    },
     alternates: { canonical: 'https://claytile.in/terracotta-jali' }
 };
 
-export default async function TerracottaJaliPillar() {
+export default async function TerracottaJaliPillar({
+    searchParams,
+}: {
+    searchParams: Promise<{ range?: string }>;
+}) {
+    const params = await searchParams;
+    if (params.range === 'hybrid') redirect('/products?range=hybrid');
     const [products, heroImage, specifierToolkitImage, projects] = await Promise.all([
         getProducts(),
         getPillarHeroImage('terracotta-jaalis', 'terracotta-jali').then(img => img || "/images/products/pressed-texture.jpg"),

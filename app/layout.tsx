@@ -1,24 +1,46 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Manrope } from "next/font/google";
+import { Space_Grotesk, Manrope, Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import "./globals.css";
 import React from "react";
 import dynamic from "next/dynamic";
 import { SampleProvider } from '@/context/SampleContext';
+import { MaterialRangeProvider } from '@/context/MaterialRangeContext';
 import SecurityProvider from "@/components/SecurityProvider";
 import PageTransition from "@/components/PageTransition";
+import RangeTransition from "@/components/RangeTransition";
 import ResourceHints from "@/components/ResourceHints";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-space-grotesk",
   display: "swap",
+  preload: true,
 });
 
 const manrope = Manrope({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-manrope",
   display: "swap",
+  preload: true,
+});
+
+const inter = Bricolage_Grotesque({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-bricolage",
+  display: "swap",
+  preload: false, // Only for Modern Look — lazy load
+});
+
+const plusJakartaSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-dm-sans",
+  display: "swap",
+  preload: false, // Only for Modern Look — lazy load
 });
 
 export const viewport: Viewport = {
@@ -117,8 +139,7 @@ import { Toaster } from 'sonner';
 import JsonLd from "@/components/JsonLd";
 import { generateGlobalSchema, generateServiceSchema } from "@/lib/schema";
 import GlobalClientFeatures from "@/components/GlobalClientFeatures";
-
-import MakeInIndiaBadge from "@/components/MakeInIndiaBadge";
+import ThemeManager from "@/components/ThemeManager";
 
 export default function RootLayout({
   children,
@@ -129,16 +150,64 @@ export default function RootLayout({
     <html lang="en-IN" suppressHydrationWarning>
       <head>
         <ResourceHints />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  const urlParams = new URLSearchParams(window.location.search);
+                  const range = urlParams.get('range');
+                  if (range === 'hybrid') {
+                    document.documentElement.setAttribute('data-range', 'hybrid');
+                  } else {
+                    document.documentElement.setAttribute('data-range', 'clay');
+                  }
+                  const path = window.location.pathname;
+                  if (path.startsWith('/dashboard') || path.startsWith('/studio')) {
+                    document.documentElement.setAttribute('data-dashboard', 'true');
+                  }
+                  // Restore sweep cover immediately so there is zero flash
+                  var sweepColor = sessionStorage.getItem('uc_sweep_out');
+                  if (sweepColor) {
+                    sessionStorage.removeItem('uc_sweep_out');
+                    var cover = document.createElement('div');
+                    cover.id = 'uc-ssr-sweep';
+                    cover.style.cssText = 'position:fixed;inset:0;z-index:99999;background-color:' + sweepColor + ';pointer-events:all;will-change:transform;';
+                    document.documentElement.appendChild(cover);
+                    // After DOM is painted, animate sweep-out
+                    window.addEventListener('DOMContentLoaded', function() {
+                      requestAnimationFrame(function() {
+                        requestAnimationFrame(function() {
+                          var el = document.getElementById('uc-ssr-sweep');
+                          if (el) {
+                            el.style.transition = 'transform 380ms cubic-bezier(0.76, 0, 0.24, 1)';
+                            el.style.transform = 'translateX(101%)';
+                            el.addEventListener('transitionend', function() { el.remove(); });
+                            // Safety fallback
+                            setTimeout(function() { if (el.parentNode) el.remove(); }, 500);
+                          }
+                        });
+                      });
+                    });
+                  }
+                } catch (e) {}
+              })();
+            `,
+          }}
+        />
       </head>
-      <body className={`${manrope.variable} ${spaceGrotesk.variable} font-sans antialiased`} suppressHydrationWarning>
+      <body className={`${manrope.variable} ${spaceGrotesk.variable} ${inter.variable} ${plusJakartaSans.variable} font-sans antialiased`} suppressHydrationWarning>
         <SecurityProvider>
-          <SampleProvider>
-            <GlobalClientFeatures />
-            <JsonLd data={[...generateGlobalSchema(), generateServiceSchema()]} />
-            <MakeInIndiaBadge />
-            <PageTransition>{children}</PageTransition>
-            <Toaster position="top-right" richColors />
-          </SampleProvider>
+          <MaterialRangeProvider>
+            <ThemeManager />
+            <SampleProvider>
+              <GlobalClientFeatures />
+              <RangeTransition />
+              <JsonLd data={[...generateGlobalSchema(), generateServiceSchema()]} />
+              <PageTransition>{children}</PageTransition>
+              <Toaster position="top-right" richColors />
+            </SampleProvider>
+          </MaterialRangeProvider>
         </SecurityProvider>
         <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID || ''} />
         <SpeedInsights />

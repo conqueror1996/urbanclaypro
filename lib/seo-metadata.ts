@@ -3,6 +3,57 @@ import { Metadata } from 'next';
 import { Product } from './types';
 import { getCollectionBySlug, getProducts } from './products';
 
+// ─── MODERN LOOK (urbanclay.in) HYBRID CATEGORY METADATA ─────────────────────
+
+export const HYBRID_CATEGORY_METADATA: Record<string, {
+    displayTitle: string;
+    metaTitle: string;
+    metaDescription: string;
+    keywords: string[];
+    canonicalBase: string;
+}> = {
+    'cultured-stone': {
+        displayTitle: 'Cultured Stone',
+        metaTitle: 'Cultured Stone Panels India | Engineered Stone Cladding | UrbanClay Modern Look',
+        metaDescription: 'Premium Cultured Stone cladding panels — the look of natural quarried stone at 60% less weight. Perfect for villa facades, compound walls, feature walls. Pan-India delivery.',
+        keywords: ['cultured stone india', 'engineered stone panels', 'faux stone cladding', 'artificial stone facade', 'stone cladding for house', 'modern stone veneer india', 'stone wall cladding price'],
+        canonicalBase: 'https://urbanclay.in'
+    },
+    'concrete-brick-tile': {
+        displayTitle: 'EarthCast Concrete Brick Tile',
+        metaTitle: 'EarthCast Engineered Brick Tiles | Concrete Brick Cladding | UrbanClay Modern',
+        metaDescription: 'EarthCast engineered concrete brick tiles — precise dimensions, uniform colour, low maintenance. Achieve modern exposed brick look without the irregularities of natural clay.',
+        keywords: ['concrete brick tiles india', 'engineered brick cladding', 'modern exposed brick', 'concrete brick veneer', 'earthcast brick tiles', 'uniform brick wall tiles', 'concrete wall cladding india'],
+        canonicalBase: 'https://urbanclay.in'
+    },
+    'flexible-sheet': {
+        displayTitle: 'Flexible Sheet Stone',
+        metaTitle: 'Flexible Stone Sheets | Thin Stone Veneer India | Curves & Arches | UrbanClay',
+        metaDescription: 'Ultra-thin real stone veneer on flexible fiberglass mesh. Bend around curves, columns, arches and irregular surfaces. Lightest stone cladding available in India.',
+        keywords: ['flexible stone veneer india', 'thin stone sheets', 'stone veneer for curves', 'curved wall stone cladding', 'fiberglass stone sheet', 'column stone cladding', 'arch stone veneer india'],
+        canonicalBase: 'https://urbanclay.in'
+    },
+    'rope-weave': {
+        displayTitle: 'Rope Weave Stone',
+        metaTitle: 'Rope Weave Stone Panels | Textured Facade Cladding India | UrbanClay Modern',
+        metaDescription: 'Distinctive rope weave textured engineered stone panels. Create woven-pattern feature walls and facades that make an architectural statement. Unique in India.',
+        keywords: ['rope weave stone panels', 'textured stone facade india', 'woven pattern wall cladding', 'feature wall stone panels', 'unique facade cladding india', 'textured concrete panels', 'rope texture wall tiles'],
+        canonicalBase: 'https://urbanclay.in'
+    },
+};
+
+export const resolveHybridCategoryKey = (slug: string): string | undefined => {
+    if (HYBRID_CATEGORY_METADATA[slug]) return slug;
+    const normalize = slug.toLowerCase();
+    if (normalize.includes('cultured')) return 'cultured-stone';
+    if (normalize.includes('earthcast') || normalize.includes('concrete-brick') || normalize.includes('brick-tile')) return 'concrete-brick-tile';
+    if (normalize.includes('flexible') || normalize.includes('sheet')) return 'flexible-sheet';
+    if (normalize.includes('rope') || normalize.includes('weave')) return 'rope-weave';
+    return undefined;
+};
+
+// ─── CLASSIC LOOK (claytile.in) CATEGORY METADATA ────────────────────────────
+
 export const CATEGORY_METADATA: Record<string, {
     displayTitle: string;
     metaTitle: string;

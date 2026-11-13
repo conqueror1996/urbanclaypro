@@ -1,15 +1,48 @@
 import { Metadata } from 'next';
+import { redirect } from 'next/navigation';
 import { getProducts, getPillarHeroImage, getPillarToolkitImage, getProjectsByCategory } from '@/lib/products';
 import PillarPageTemplate from '@/components/PillarPageTemplate';
 
 export const metadata: Metadata = {
     title: "Handmade Brick Tiles & Cladding | Bespoke Artisanal Masonry India | UrbanClay",
     description: "Architectural grade handmade brick tiles and cladding for heritage restoration and bespoke luxury projects. Precision-fired natural Indian clay for artisanal textures & industrial durability.",
-    keywords: "handmade brick tiles india, handmade cladding, bespoke artisanal cladding, rustic brick wall tiles, heritage restoration bricks, reclaimed style bricks, UrbanClay",
+    keywords: [
+        'handmade brick tiles india',
+        'handmade cladding',
+        'bespoke artisanal cladding',
+        'rustic brick wall tiles',
+        'heritage restoration bricks',
+        'reclaimed style bricks',
+        'antique brick tiles india',
+        'UrbanClay handmade bricks',
+        'handcrafted clay tiles',
+        'textured brick wall cladding'
+    ],
+    openGraph: {
+        title: 'Handmade Brick Tiles & Artisanal Cladding India | UrbanClay',
+        description: 'Heritage-grade handmade clay brick tiles for luxury and restoration projects. Unique textures, varied tones, pan-India delivery.',
+        url: 'https://claytile.in/handmade-brick-tiles',
+        siteName: 'UrbanClay',
+        locale: 'en_IN',
+        type: 'website',
+        images: [{ url: 'https://claytile.in/images/products/handmade-brick.jpg', width: 1200, height: 630, alt: 'UrbanClay Handmade Brick Tiles — Artisanal Clay Cladding India' }]
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: 'Handmade Brick Tiles | Artisanal Cladding India | UrbanClay',
+        description: 'Heritage-grade handmade clay brick tiles for luxury projects. Pan-India delivery.',
+        images: ['https://claytile.in/images/products/handmade-brick.jpg']
+    },
     alternates: { canonical: 'https://claytile.in/handmade-brick-tiles' }
 };
 
-export default async function HandmadeBrickTilesPillar() {
+export default async function HandmadeBrickTilesPillar({
+    searchParams,
+}: {
+    searchParams: Promise<{ range?: string }>;
+}) {
+    const params = await searchParams;
+    if (params.range === 'hybrid') redirect('/products?range=hybrid');
     const [products, heroImage, specifierToolkitImage, projects_a, projects_b] = await Promise.all([
         getProducts(),
         getPillarHeroImage('handmade-brick-tiles', 'brick-wall-tiles').then(img => img || "/images/products/pressed-texture.jpg"),

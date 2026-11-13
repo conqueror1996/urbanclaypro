@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import Header from '@/components/Header';
@@ -28,7 +29,13 @@ async function getWikiData() {
 
 import WikiHubClient from '@/components/WikiHubClient';
 
-export default async function WikiHub() {
+export default async function WikiHub({
+    searchParams,
+}: {
+    searchParams: Promise<{ range?: string }>;
+}) {
+    const params = await searchParams;
+    if (params.range === 'hybrid') redirect('/products?range=hybrid');
     const { articles } = await getWikiData();
     const categories = ['installation', 'technical', 'maintenance', 'science', 'history'];
 

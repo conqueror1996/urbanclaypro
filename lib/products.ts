@@ -1,25 +1,11 @@
-import { createClient, type SanityClient } from 'next-sanity';
 import { groq } from 'next-sanity';
 import { Product, Project } from './types';
 import { enhanceProducts, enhanceProduct } from './seo-content';
+import { getSanityClient } from '@/sanity/lib/client';
 
 export type { Product, Project };
 
-let client: SanityClient;
-try {
-    client = createClient({
-        apiVersion: '2024-11-28',
-        dataset: 'production',
-        projectId: '22qqjddz',
-        useCdn: false, // Disable CDN for immediate updates
-    });
-} catch (e) {
-    console.error("Sanity client creation failed:", e);
-    // Mock client to prevent build crash
-    client = {
-        fetch: async () => []
-    } as unknown as SanityClient;
-}
+// Removed hardcoded client initialization to use getSanityClient helper
 
 
 
@@ -89,10 +75,13 @@ const productBySlugQuery = groq`*[_type == "product" && slug.current == $slug][0
 }`;
 
 // Fetch functions
-export async function getProducts(): Promise<Product[]> {
+export async function getProducts(range: 'clay' | 'hybrid' = 'clay'): Promise<Product[]> {
     try {
-        console.log('Fetching products from Sanity...');
-        const products = await client.fetch(productsQuery, {}, { next: { revalidate: 0 } });
+        const client = getSanityClient(range).withConfig({ useCdn: true }); // Use CDN for faster reads
+        console.log(`Fetching ${range} products from Sanity...`);
+        const products = await client.fetch(productsQuery, {}, { 
+            next: { revalidate: 300 } // Cache for 5 minutes
+        });
 
         if (!products || products.length === 0) {
             console.warn('No products found in Sanity.');
@@ -108,11 +97,11 @@ export async function getProducts(): Promise<Product[]> {
     }
 }
 
-export async function getDashboardProducts(): Promise<Product[]> {
+export async function getDashboardProducts(range: 'clay' | 'hybrid' = 'clay'): Promise<Product[]> {
     try {
-        const adminClient = client.withConfig({ useCdn: false });
-        console.log('Fetching fresh products for dashboard...');
-        const products = await adminClient.fetch(productsQuery, {}, {
+        const client = getSanityClient(range).withConfig({ useCdn: false });
+        console.log(`Fetching fresh ${range} products for dashboard...`);
+        const products = await client.fetch(productsQuery, { range }, {
             next: { revalidate: 0 },
             cache: 'no-store'
         });
@@ -124,8 +113,9 @@ export async function getDashboardProducts(): Promise<Product[]> {
     }
 }
 
-export async function getCategories(): Promise<string[]> {
+export async function getCategories(range: 'clay' | 'hybrid' = 'clay'): Promise<any[]> {
     try {
+        const client = getSanityClient(range);
         const categories = await client.fetch(groq`*[_type == "category"] | order(title asc) { title }`, {}, { next: { revalidate: 60 } });
         return categories.map((c: any) => c.title);
     } catch (error) {
@@ -134,9 +124,10 @@ export async function getCategories(): Promise<string[]> {
     }
 }
 
-export async function getDashboardCategories(): Promise<any[]> {
+export async function getDashboardCategories(range: 'clay' | 'hybrid' = 'clay'): Promise<any[]> {
     try {
-        console.log('Fetching dashboard categories...');
+        const client = getSanityClient(range);
+        console.log(`Fetching dashboard categories for ${range}...`);
         const categories = await client.fetch(groq`*[_type == "category"] | order(displayOrder asc, title asc) { 
             _id, 
             title, 
@@ -145,7 +136,7 @@ export async function getDashboardCategories(): Promise<any[]> {
             bottomContent,
             "imageUrl": image.asset->url,
             "pillarHeroImageUrl": pillarHeroImage.asset->url
-        }`, {}, { next: { revalidate: 0 } });
+        }`, {}, { next: { revalidate: 60 } });
         return categories;
     } catch (error) {
         console.error('Error fetching dashboard categories:', error);
@@ -153,9 +144,17 @@ export async function getDashboardCategories(): Promise<any[]> {
     }
 }
 
-export async function getProduct(slug: string): Promise<Product | undefined> {
+export async function getProduct(slug: string, range: 'clay' | 'hybrid' = 'clay'): Promise<Product | undefined> {
     try {
-        const product = await client.fetch(productBySlugQuery, { slug }, { next: { revalidate: 60 } });
+        const client = getSanityClient(range).withConfig({ useCdn: false });
+        console.log(`Fetching product detail for slug: ${slug} in range: ${range}`);
+        
+        const product = await client.fetch(productBySlugQuery, { slug, range }, { 
+            cache: 'no-store',
+            next: { revalidate: 0 }
+        });
+        
+        console.log(`Product found: ${product ? 'yes' : 'no'}`);
         if (!product) {
             return undefined;
         }
@@ -167,8 +166,8 @@ export async function getProduct(slug: string): Promise<Product | undefined> {
     }
 }
 
-export async function getRelatedProducts(category: string, currentSlug: string): Promise<Product[]> {
-    const products = await getProducts();
+export async function getRelatedProducts(category: string, currentSlug: string, range: 'clay' | 'hybrid' = 'clay'): Promise<Product[]> {
+    const products = await getProducts(range);
     // Filter by category match (simple string match for now)
     return products
         .filter(p => (p.tag === category || p.category?.title === category || p.category?.slug === category) && p.slug !== currentSlug)
@@ -176,7 +175,7 @@ export async function getRelatedProducts(category: string, currentSlug: string):
 }
 
 // Enhanced Collection Fetcher (Unifies Category and Collection documents)
-export async function getCollectionBySlug(collectionSlug: string): Promise<any | undefined> {
+export async function getCollectionBySlug(collectionSlug: string, range: 'clay' | 'hybrid' = 'clay'): Promise<any | undefined> {
     try {
         const query = groq`*[(_type == "collection" || _type == "category") && slug.current == $slug][0] {
             "id": _id,
@@ -199,6 +198,7 @@ export async function getCollectionBySlug(collectionSlug: string): Promise<any |
             )
         }`;
 
+        const client = getSanityClient(range); // Use the requested range
         const collection = await client.fetch(query, { slug: collectionSlug }, { next: { revalidate: 60 } });
         return collection || undefined;
     } catch (error) {
@@ -208,7 +208,7 @@ export async function getCollectionBySlug(collectionSlug: string): Promise<any |
 }
 
 // Optimized query for OG Image generation for Categories
-export async function getCategoryHero(categorySlug: string): Promise<{ title: string, imageUrl: string } | undefined> {
+export async function getCategoryHero(categorySlug: string, range?: 'clay' | 'hybrid'): Promise<{ title: string, imageUrl: string } | undefined> {
     try {
         // 1. Try to find the actual Category document first
         const categoryQuery = groq`*[_type == "category" && slug.current == $slug][0] {
@@ -216,6 +216,7 @@ export async function getCategoryHero(categorySlug: string): Promise<{ title: st
             "imageUrl": image.asset->url
         }`;
 
+        const client = getSanityClient(range);
         const categoryDoc = await client.fetch(categoryQuery, { slug: categorySlug }, { next: { revalidate: 3600 } });
 
         // 2. Fallback: Find a representative product
@@ -257,7 +258,7 @@ export async function getCategoryHero(categorySlug: string): Promise<{ title: st
 
 
 
-export async function getPillarHeroImage(categorySlug: string, fallbackSlug?: string): Promise<string | undefined> {
+export async function getPillarHeroImage(categorySlug: string, fallbackSlug?: string, range?: 'clay' | 'hybrid'): Promise<string | undefined> {
     try {
         const query = groq`*[_type == "category" && slug.current in $slugs] | order(select(slug.current == $primary => 0, 1) asc)[0] {
             "imageUrl": pillarHeroImage.asset->url
@@ -265,6 +266,7 @@ export async function getPillarHeroImage(categorySlug: string, fallbackSlug?: st
         const slugs = [categorySlug];
         if (fallbackSlug) slugs.push(fallbackSlug);
 
+        const client = getSanityClient(range);
         const result = await client.fetch(query, { slugs, primary: categorySlug }, { next: { revalidate: 60 } });
         return result?.imageUrl;
     } catch (e) {
@@ -273,7 +275,7 @@ export async function getPillarHeroImage(categorySlug: string, fallbackSlug?: st
     }
 }
 
-export async function getPillarToolkitImage(categorySlug: string, fallbackSlug?: string): Promise<string | undefined> {
+export async function getPillarToolkitImage(categorySlug: string, fallbackSlug?: string, range?: 'clay' | 'hybrid'): Promise<string | undefined> {
     try {
         const query = groq`*[_type == "category" && slug.current in $slugs] | order(select(slug.current == $primary => 0, 1) asc)[0] {
             "imageUrl": specifierToolkitImage.asset->url
@@ -281,6 +283,7 @@ export async function getPillarToolkitImage(categorySlug: string, fallbackSlug?:
         const slugs = [categorySlug];
         if (fallbackSlug) slugs.push(fallbackSlug);
 
+        const client = getSanityClient(range);
         const result = await client.fetch(query, { slugs, primary: categorySlug }, { next: { revalidate: 60 } });
         return result?.imageUrl;
     } catch (e) {
@@ -322,8 +325,9 @@ const projectBySlugQuery = groq`*[_type == "project" && slug.current == $slug] |
   }
 }`;
 
-export async function getProjects(): Promise<Project[]> {
+export async function getProjects(range?: 'clay' | 'hybrid'): Promise<Project[]> {
     try {
+        const client = getSanityClient(range);
         const rawProjects = await client.fetch(projectsQuery, {}, { next: { revalidate: 60 } });
         if (!rawProjects) return [];
 
@@ -346,10 +350,10 @@ export async function getProjects(): Promise<Project[]> {
     }
 }
 
-export async function getDashboardProjects(): Promise<Project[]> {
+export async function getDashboardProjects(range?: 'clay' | 'hybrid'): Promise<Project[]> {
     try {
-        const adminClient = client.withConfig({ useCdn: false });
-        const rawProjects = await adminClient.fetch(projectsQuery, {}, {
+        const client = getSanityClient(range).withConfig({ useCdn: false });
+        const rawProjects = await client.fetch(projectsQuery, {}, {
             next: { revalidate: 0 },
             cache: 'no-store'
         });
@@ -365,7 +369,7 @@ export async function getDashboardProjects(): Promise<Project[]> {
  * Used by Pillar Pages to show relevant "Field Evidence" projects.
  * @param categorySlug - the slug of the category (e.g. 'terracotta-jaali', 'exposed-bricks')
  */
-export async function getProjectsByCategory(categorySlug: string): Promise<Project[]> {
+export async function getProjectsByCategory(categorySlug: string, range?: 'clay' | 'hybrid'): Promise<Project[]> {
     try {
         const query = groq`*[_type == "project" && $categorySlug in categories[]->slug.current] | order(isFeatured desc) {
             _id,
@@ -383,6 +387,7 @@ export async function getProjectsByCategory(categorySlug: string): Promise<Proje
                 "imageUrl": images[0].asset->url
             }
         }`;
+        const client = getSanityClient(range);
         const projects = await client.fetch(query, { categorySlug }, { next: { revalidate: 60 } });
         return projects || [];
     } catch (error) {
@@ -391,8 +396,9 @@ export async function getProjectsByCategory(categorySlug: string): Promise<Proje
     }
 }
 
-export async function getProject(slug: string): Promise<Project | undefined> {
+export async function getProject(slug: string, range?: 'clay' | 'hybrid'): Promise<Project | undefined> {
     try {
+        const client = getSanityClient(range);
         const project = await client.fetch(projectBySlugQuery, { slug }, { next: { revalidate: 3600 } });
         if (!project) {
             return undefined;
@@ -424,8 +430,9 @@ const homePageQuery = groq`*[_type == "homePage"][0] {
   trustedFirms
 }`;
 
-export async function getHomePageData(): Promise<HomePageData | null> {
+export async function getHomePageData(range?: 'clay' | 'hybrid'): Promise<HomePageData | null> {
     try {
+        const client = getSanityClient(range);
         const data = await client.fetch(homePageQuery, {}, { next: { revalidate: 60 } });
         return data;
     } catch (error) {
@@ -471,6 +478,7 @@ const guideQuery = groq`*[_type == "selectionGuide"][0] {
 
 export async function getGuideData(): Promise<GuideData | null> {
     try {
+        const client = getSanityClient();
         const data = await client.fetch(guideQuery, {}, { next: { revalidate: 60 } });
         return data;
     } catch (error) {
@@ -487,8 +495,9 @@ const architectsGuideQuery = groq`*[_type == "architectsGuide"][0] {
   "heroImageUrl": heroImage.asset->url
 }`;
 
-export async function getArchitectsGuideData(): Promise<ArchitectsGuideData | null> {
+export async function getArchitectsGuideData(range?: 'clay' | 'hybrid'): Promise<ArchitectsGuideData | null> {
     try {
+        const client = getSanityClient(range);
         const data = await client.fetch(architectsGuideQuery, {}, { next: { revalidate: 60 } });
         return data;
     } catch (error) {
@@ -507,7 +516,7 @@ export interface Resource {
     _createdAt: string;
 }
 
-export async function getResources(): Promise<Resource[]> {
+export async function getResources(range?: 'clay' | 'hybrid'): Promise<Resource[]> {
     try {
         const query = groq`*[_type == "resource"] | order(_createdAt desc) {
             _id,
@@ -518,6 +527,7 @@ export async function getResources(): Promise<Resource[]> {
             size,
             _createdAt
         }`;
+        const client = getSanityClient(range);
         const resources = await client.fetch(query, {}, { next: { revalidate: 60 } });
         return resources || [];
     } catch (error) {
@@ -526,7 +536,7 @@ export async function getResources(): Promise<Resource[]> {
     }
 }
 
-export async function getTextures(): Promise<any[]> {
+export async function getTextures(range?: 'clay' | 'hybrid'): Promise<any[]> {
     try {
         const query = groq`*[_type == "product" && defined(texturePackage.seamlessPreview)] {
             _id,
@@ -534,6 +544,7 @@ export async function getTextures(): Promise<any[]> {
             "previewUrl": texturePackage.seamlessPreview.asset->url,
             "downloadUrl": texturePackage.downloadFile.asset->url
         }`;
+        const client = getSanityClient(range);
         const textures = await client.fetch(query, {}, { next: { revalidate: 60 } });
         return textures || [];
     } catch (error) {

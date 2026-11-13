@@ -4,42 +4,81 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
+import { useMaterialRange, MaterialRange } from '@/context/MaterialRangeContext';
 
-const PRODUCT_CATEGORIES = [
+const CLAY_CATEGORIES = [
     {
         title: 'Flexible Brick Tiles',
         subtitle: 'Ultra-Thin Cladding',
         href: '/flexible-brick-tiles',
         color: 'from-[#b45a3c]/80 to-[#96472d]/80',
-        image: '/images/megamenu/menu_flexible_brick_1775251589486.png'
+        image: '/images/megamenu/menu_flexible_brick_1775251589486.webp'
     },
     {
         title: 'Terracotta Panels',
         subtitle: 'Rainscreen Facades',
         href: '/terracotta-panels',
         color: 'from-[#8c7b70] to-[#5d554f]',
-        image: '/images/megamenu/menu_terracotta_panel_1775251606050.png'
+        image: '/images/megamenu/menu_terracotta_panel_1775251606050.webp'
     },
     {
         title: 'Exposed Bricks',
         subtitle: 'Authentic Masonry',
         href: '/exposed-brick',
         color: 'from-[#d6cbb8] to-[#bfae96]',
-        image: '/images/megamenu/menu_exposed_brick_smooth_1775251795568.png'
+        image: '/images/megamenu/menu_exposed_brick_smooth_1775251795568.webp'
     },
     {
         title: 'Handmade Cladding',
         subtitle: 'Artisanal Brick Tiles',
         href: '/handmade-brick-tiles',
         color: 'from-[#EBE5E0] to-[#d6cbb8]',
-        image: '/images/megamenu/menu_handmade_brick_1775251638671.png'
+        image: '/images/megamenu/menu_handmade_brick_1775251638671.webp'
     },
     {
         title: 'Terracotta Jaali',
         subtitle: 'Breathable Screens',
         href: '/terracotta-jali',
         color: 'from-[#2A1E16] to-[#1a1512]',
-        image: '/images/megamenu/menu_terracotta_jaali_1775251656687.png'
+        image: '/images/megamenu/menu_terracotta_jaali_1775251656687.webp'
+    }
+];
+
+const HYBRID_CATEGORIES = [
+    {
+        title: 'Cultured Stone Cladding',
+        subtitle: 'Eco-Engineered Stone',
+        href: '/products/cultured-stone?range=hybrid',
+        color: 'from-[#8c7b70] to-[#5d554f]',
+        image: '/images/products/hybrid/cultured_stone.png'
+    },
+    {
+        title: 'Flexible Brick Tile',
+        subtitle: 'Ultra-Thin Hybrid',
+        href: '/products/flexible-brick-tiles?range=hybrid',
+        color: 'from-[#b45a3c] to-[#96472d]',
+        image: '/images/megamenu/menu_flexible_brick_1775251589486.webp'
+    },
+    {
+        title: 'Concrete Brick Tile',
+        subtitle: 'Industrial Tectonic',
+        href: '/products/concrete-brick-tile?range=hybrid',
+        color: 'from-[#6b7280] to-[#374151]',
+        image: '/images/products/hybrid/earthcast.png'
+    },
+    {
+        title: 'Flexible Sheet',
+        subtitle: 'Rollable Surface',
+        href: '/products/flexible-sheet?range=hybrid',
+        color: 'from-[#374151] to-[#111827]',
+        image: '/images/products/hybrid/flexible-sheet.png'
+    },
+    {
+        title: 'RopeWeave Cladding',
+        subtitle: 'Woven Architecture',
+        href: '/products/rope-weave?range=hybrid',
+        color: 'from-[#9ca3af] to-[#4b5563]',
+        image: '/images/products/hybrid/rope-knit.png'
     }
 ];
 
@@ -47,9 +86,14 @@ interface MegaMenuProps {
     onClose: () => void;
     onMouseEnter: () => void;
     onMouseLeave: () => void;
+    currentRange?: MaterialRange; // Manual prop injection to ensure sync
 }
 
-export default function MegaMenu({ onClose, onMouseEnter, onMouseLeave }: MegaMenuProps) {
+export default function MegaMenu({ onClose, onMouseEnter, onMouseLeave, currentRange }: MegaMenuProps) {
+    const { range: contextRange } = useMaterialRange();
+    const activeRange = currentRange || contextRange;
+    const categories = activeRange === 'clay' ? CLAY_CATEGORIES : HYBRID_CATEGORIES;
+
     return (
         <motion.div
             initial={{ opacity: 0, y: -10 }}
@@ -64,19 +108,26 @@ export default function MegaMenu({ onClose, onMouseEnter, onMouseLeave }: MegaMe
                 <div className="grid grid-cols-12 gap-12">
                     {/* Intro Column */}
                     <div className="col-span-3">
-                        <h3 className="font-serif text-2xl text-[var(--ink)] mb-3">Refined Earth</h3>
+                        <h3 className="font-serif text-2xl text-[var(--ink)] mb-3">
+                            {activeRange === 'clay' ? 'Refined Earth' : 'Modern Synthesis'}
+                        </h3>
                         <p className="text-sm text-[var(--ink)]/60 leading-relaxed mb-6">
-                            Explore our curated collection of handcrafted terracotta and clay products designed for modern architecture.
+                            {activeRange === 'clay' 
+                                ? 'Explore our curated collection of handcrafted terracotta and clay products designed for modern architecture.'
+                                : 'Discover high-performance architectural systems utilizing advanced polymers, sustainable concrete, and fiber-reinforced textiles.'}
                         </p>
-                        <Link href="/products" className="text-xs font-bold uppercase tracking-wider text-[var(--terracotta)] hover:text-[var(--ink)] transition-colors flex items-center gap-2">
+                        <Link 
+                            href={`/products${activeRange === 'hybrid' ? '?range=hybrid' : ''}`} 
+                            className="text-xs font-bold uppercase tracking-wider text-[var(--terracotta)] hover:text-[var(--ink)] transition-colors flex items-center gap-2"
+                        >
                             View Full Catalog
                             <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
                         </Link>
                     </div>
 
                     {/* Visual Categories Grid */}
-                    <div className="col-span-9 grid grid-cols-5 gap-4">
-                        {PRODUCT_CATEGORIES.map((cat, idx) => (
+                    <div className={`col-span-9 grid ${categories.length === 5 ? 'grid-cols-5' : 'grid-cols-4'} gap-4`}>
+                        {categories.map((cat, idx) => (
                             <Link
                                 key={idx}
                                 href={cat.href}

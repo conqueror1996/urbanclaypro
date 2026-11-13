@@ -1,4 +1,5 @@
 import React from 'react';
+import { redirect } from 'next/navigation';
 import { Metadata } from 'next';
 import OurStoryContent from '@/components/OurStoryContent';
 
@@ -38,7 +39,13 @@ import { getAboutPageData } from '@/lib/company';
 
 import JsonLd from '@/components/JsonLd';
 
-export default async function OurStory() {
+export default async function OurStory({
+    searchParams,
+}: {
+    searchParams: Promise<{ range?: string }>;
+}) {
+    const params = await searchParams;
+    if (params.range === 'hybrid') redirect('/products?range=hybrid');
     const data = await getAboutPageData();
 
     const jsonLd = {

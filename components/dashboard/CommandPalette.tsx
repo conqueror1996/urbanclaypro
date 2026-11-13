@@ -7,7 +7,7 @@ import {
     Search, X, ArrowRight, LayoutDashboard, Target, Users,
     Receipt, Package, ShoppingBag, RotateCcw, Activity,
     Truck, Cpu, PenTool, Globe, BookOpen, MessageSquare,
-    LayoutTemplate, Settings, Plus, DollarSign, FileText
+    LayoutTemplate, Settings, Plus, DollarSign, FileText, Layers
 } from 'lucide-react';
 
 interface CommandItem {
@@ -60,11 +60,13 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
         { id: 'nav-leads', label: 'Sales Leads', icon: Users, href: '/dashboard/leads', group: 'Navigation', keywords: ['leads', 'inbox'] },
         { id: 'nav-orders', label: 'Orders & Payments', icon: Receipt, href: '/dashboard/orders', group: 'Navigation', keywords: ['orders', 'billing'] },
         { id: 'nav-stocks', label: 'Inventory Management', icon: Package, href: '/dashboard/stocks', group: 'Navigation', keywords: ['stock', 'inventory'] },
-        { id: 'nav-products', label: 'Product Catalog', icon: ShoppingBag, href: '/dashboard/products', group: 'Navigation', keywords: ['products', 'items'] },
+        { id: 'nav-products', label: 'Classic Look Catalog', icon: ShoppingBag, href: '/dashboard/products', group: 'Navigation', keywords: ['products', 'classic', 'clay', 'terracotta', 'brick'] },
+        { id: 'nav-modern-products', label: 'Modern Look Catalog', icon: Layers, href: '/dashboard/modern-products', group: 'Navigation', keywords: ['modern', 'hybrid', 'concrete', 'stone', 'engineered'] },
 
         // Actions
         { id: 'act-payment', label: 'Create Payment Link', icon: DollarSign, href: '/dashboard/orders/create', group: 'Quick Actions', keywords: ['new', 'payment', 'link', 'generate'] },
-        { id: 'act-product', label: 'Add New Product', icon: Plus, href: '/dashboard/products/new', group: 'Quick Actions', keywords: ['new', 'product', 'create'] },
+        { id: 'act-modern-product', label: 'Add Modern Look Product', icon: Plus, href: '/dashboard/modern-products?action=create', group: 'Quick Actions', keywords: ['new', 'modern', 'hybrid', 'concrete', 'product', 'create'] },
+        { id: 'act-product', label: 'Add Classic Look Product', icon: Plus, href: '/dashboard/products', group: 'Quick Actions', keywords: ['new', 'product', 'create', 'classic', 'clay', 'terracotta'] },
         { id: 'act-campaign', label: 'Start New Campaign', icon: PenTool, href: '/dashboard/campaigns/new', group: 'Quick Actions', keywords: ['marketing', 'email', 'new'] },
 
         // Tools

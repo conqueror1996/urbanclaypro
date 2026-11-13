@@ -18,9 +18,10 @@ interface VariantEditorProps {
     onClose: () => void;
     onSave: (data: { variantKey: string, name: string; family?: string; badge?: string; imageAssetId: string; galleryAssetIds: string[] }) => Promise<void>;
     onDelete: (variantKey: string) => Promise<void>;
+    range?: 'clay' | 'hybrid';
 }
 
-export default function VariantEditor({ variant, onClose, onSave, onDelete }: VariantEditorProps) {
+export default function VariantEditor({ variant, onClose, onSave, onDelete, range = 'clay' }: VariantEditorProps) {
     const [name, setName] = useState(variant.name);
     const [family, setFamily] = useState(variant.family || '');
     // State for main image
@@ -56,6 +57,7 @@ export default function VariantEditor({ variant, onClose, onSave, onDelete }: Va
             const uploadPromises = Array.from(files).map(async (file) => {
                 const formData = new FormData();
                 formData.append('file', file);
+                formData.append('range', range);
                 const res = await authenticatedFetch('/api/upload', { method: 'POST', body: formData });
                 return res.json();
             });
@@ -85,6 +87,7 @@ export default function VariantEditor({ variant, onClose, onSave, onDelete }: Va
         try {
             const formData = new FormData();
             formData.append('file', file);
+            formData.append('range', range);
             const res = await authenticatedFetch('/api/upload', { method: 'POST', body: formData });
             const json = await res.json();
 

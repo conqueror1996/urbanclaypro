@@ -3,7 +3,7 @@ import React from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { getJournalPost, getSuggestedPosts } from '@/lib/journal';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -15,6 +15,7 @@ import JsonLd from '@/components/JsonLd';
 
 interface PageProps {
     params: Promise<{ slug: string }>;
+    searchParams: Promise<{ range?: string }>;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -122,8 +123,9 @@ const ptComponents = {
     }
 }
 
-export default async function BlogPostPage({ params }: PageProps) {
-    const { slug } = await params;
+export default async function BlogPostPage({ params, searchParams }: PageProps) {
+    const [{ slug }, sp] = await Promise.all([params, searchParams]);
+    if (sp.range === 'hybrid') redirect('/products?range=hybrid');
     const post = await getJournalPost(slug);
     const suggestedPosts = await getSuggestedPosts(slug);
 
@@ -292,7 +294,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                     <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl mb-8 leading-tight">
                         Bring this aesthetic to your project.
                     </h2>
-                    <p className="text-white/70 text-lg md:text-xl mb-12 max-w-2xl mx-auto font-light">
+                    <p className="text-[#D4CFC9] text-lg md:text-xl mb-12 max-w-2xl mx-auto font-light">
                         Explore our curated collection of premium terracotta tiles and facades.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-6 justify-center">

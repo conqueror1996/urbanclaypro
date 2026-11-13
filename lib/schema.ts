@@ -1,6 +1,211 @@
 
 import { Product, Project } from "./types";
 
+// ─── MODERN LOOK (urbanclay.in) SCHEMAS ──────────────────────────────────────
+
+export function generateHybridGlobalSchema() {
+    return [
+        {
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            '@id': 'https://urbanclay.in/#website',
+            name: 'UrbanClay Modern Look',
+            alternateName: 'UrbanClay Engineered Stone',
+            url: 'https://urbanclay.in',
+            publisher: { '@id': 'https://urbanclay.in/#organization' },
+            potentialAction: {
+                '@type': 'SearchAction',
+                target: 'https://urbanclay.in/products?q={search_term_string}&range=hybrid',
+                'query-input': 'required name=search_term_string'
+            }
+        },
+        {
+            '@context': 'https://schema.org',
+            '@type': 'Organization',
+            '@id': 'https://urbanclay.in/#organization',
+            name: 'UrbanClay Modern Look',
+            legalName: 'UrbanClay India Private Limited',
+            url: 'https://urbanclay.in',
+            logo: {
+                '@type': 'ImageObject',
+                url: 'https://urbanclay.in/urbanclay-logo.png',
+                width: 112,
+                height: 112
+            },
+            sameAs: [
+                'https://www.instagram.com/urbanclay.in',
+                'https://www.linkedin.com/company/urbanclay',
+                'https://www.facebook.com/urbanclay.in',
+                'https://in.pinterest.com/urbanclay_in',
+                'https://www.youtube.com/@urbanclay',
+                'https://twitter.com/urbanclay_in'
+            ],
+            contactPoint: {
+                '@type': 'ContactPoint',
+                telephone: '+91-8080081951',
+                contactType: 'sales',
+                areaServed: 'IN',
+                availableLanguage: ['en', 'hi', 'mr', 'kn', 'ta', 'gu']
+            },
+            address: {
+                '@type': 'PostalAddress',
+                addressLocality: 'Mumbai',
+                addressRegion: 'Maharashtra',
+                postalCode: '400053',
+                addressCountry: 'IN'
+            },
+            serviceArea: { '@type': 'Country', name: 'India' },
+            foundingDate: '2018-05-15',
+            knowsAbout: [
+                'Engineered Stone Cladding',
+                'Cultured Stone Panels',
+                'Concrete Facade Systems',
+                'EarthCast Stone Veneer',
+                'Flexible Sheet Stone',
+                'Modern Architecture Cladding India'
+            ]
+        },
+        {
+            '@context': 'https://schema.org',
+            '@type': 'LocalBusiness',
+            '@id': 'https://urbanclay.in/#localbusiness',
+            name: 'UrbanClay Modern Look — Engineered Stone India',
+            image: 'https://urbanclay.in/urbanclay-logo.png',
+            telephone: '+91-8080081951',
+            url: 'https://urbanclay.in',
+            address: {
+                '@type': 'PostalAddress',
+                addressLocality: 'Mumbai',
+                addressRegion: 'Maharashtra',
+                addressCountry: 'IN'
+            },
+            geo: {
+                '@type': 'GeoCoordinates',
+                latitude: '19.1130',
+                longitude: '72.8279'
+            },
+            priceRange: '₹₹₹',
+            openingHoursSpecification: [
+                {
+                    '@type': 'OpeningHoursSpecification',
+                    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+                    opens: '09:00',
+                    closes: '19:00'
+                }
+            ]
+        }
+    ];
+}
+
+export function generateHybridServiceSchema() {
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        '@id': 'https://urbanclay.in/#service-cladding',
+        serviceType: 'Engineered Stone Cladding Supply & Specification',
+        provider: { '@id': 'https://urbanclay.in/#organization' },
+        areaServed: { '@id': 'https://en.wikipedia.org/wiki/India' },
+        description: 'Premium engineered concrete stone panels, cultured stone cladding, and modern facade systems for architects and developers across India.',
+        hasOfferCatalog: {
+            '@type': 'OfferCatalog',
+            name: 'Modern Look Products',
+            itemListElement: [
+                {
+                    '@type': 'Offer',
+                    itemOffered: {
+                        '@type': 'Product',
+                        name: 'Cultured Stone Panels',
+                        description: 'High-fidelity engineered stone panels replicating natural quarried stone. 60% lighter, pan-India delivery.'
+                    }
+                },
+                {
+                    '@type': 'Offer',
+                    itemOffered: {
+                        '@type': 'Product',
+                        name: 'EarthCast Concrete Brick Tiles',
+                        description: 'Engineered exposed concrete brick tiles with uniform colour and surface. Perfect for modern exposed brick aesthetics.'
+                    }
+                },
+                {
+                    '@type': 'Offer',
+                    itemOffered: {
+                        '@type': 'Product',
+                        name: 'Flexible Sheet Stone',
+                        description: 'Ultra-thin real stone veneer on fiberglass mesh. Curves, curves, curved surfaces and arches made easy.'
+                    }
+                },
+                {
+                    '@type': 'Offer',
+                    itemOffered: {
+                        '@type': 'Product',
+                        name: 'Rope Weave Stone Panels',
+                        description: 'Textured woven-rope pattern engineered stone panels for distinctive architectural statements.'
+                    }
+                }
+            ]
+        }
+    };
+}
+
+export function generateHybridProductSchema(product: Product, canonicalUrl: string) {
+    const images = [
+        product.imageUrl,
+        ...(product.images || []),
+        ...(product.variants?.map(v => v.imageUrl) || [])
+    ].filter(Boolean);
+
+    let lowPrice = 350;
+    let highPrice = 2500;
+    if (product.priceRange === '$$') { lowPrice = 650; highPrice = 3500; }
+    if (product.priceRange === '$$$') { lowPrice = 1200; highPrice = 6000; }
+
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        '@id': `${canonicalUrl}/#product`,
+        name: product.title,
+        description: product.seo?.metaDescription || product.description,
+        image: images,
+        sku: product.sku || product._id,
+        brand: {
+            '@type': 'Brand',
+            name: 'UrbanClay Modern Look'
+        },
+        material: 'Engineered Concrete Composite',
+        manufacturer: {
+            '@type': 'Organization',
+            '@id': 'https://urbanclay.in/#organization'
+        },
+        offers: {
+            '@type': 'AggregateOffer',
+            url: canonicalUrl,
+            priceCurrency: 'INR',
+            lowPrice,
+            highPrice,
+            offerCount: product.variants?.length || 1,
+            availability: 'https://schema.org/InStock',
+            offers: [{
+                '@type': 'Offer',
+                priceCurrency: 'INR',
+                price: lowPrice,
+                availability: 'https://schema.org/InStock',
+                itemCondition: 'https://schema.org/NewCondition',
+                url: canonicalUrl,
+                seller: { '@id': 'https://urbanclay.in/#organization' }
+            }],
+            seller: { '@id': 'https://urbanclay.in/#organization' }
+        },
+        additionalProperty: [
+            { '@type': 'PropertyValue', name: 'Weight Reduction', value: '60% lighter than natural stone' },
+            { '@type': 'PropertyValue', name: 'Fire Rating', value: 'Non-Combustible' },
+            { '@type': 'PropertyValue', name: 'Water Absorption', value: 'Low (<6%)' },
+            { '@type': 'PropertyValue', name: 'Install Method', value: 'Direct adhesive or mechanical fix' }
+        ]
+    };
+}
+
+// ─── CLASSIC LOOK (claytile.in) SCHEMAS ──────────────────────────────────────
+
 export function generateGlobalSchema() {
     return [
         {
@@ -241,7 +446,7 @@ export function generateProductSchema(product: Product, canonicalUrl: string) {
     };
 }
 
-export function generateBreadcrumbSchema(items: { name: string; item: string }[]) {
+export function generateBreadcrumbSchema(items: { name: string; item: string }[], baseUrl: string = 'https://claytile.in') {
     return {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
@@ -249,16 +454,18 @@ export function generateBreadcrumbSchema(items: { name: string; item: string }[]
             '@type': 'ListItem',
             position: index + 1,
             name: crumb.name,
-            item: `https://claytile.in${crumb.item.startsWith('/') ? crumb.item : `/${crumb.item}`}`
+            item: `${baseUrl}${crumb.item.startsWith('/') ? crumb.item : `/${crumb.item}`}`
         }))
     };
 }
 
-export function generateProjectSchema(project: Project) {
+export function generateProjectSchema(project: Project, range: string = 'clay') {
+    const baseUrl = range === 'hybrid' ? 'https://urbanclay.in' : 'https://claytile.in';
+    const rangeParam = range === 'hybrid' ? '?range=hybrid' : '';
     return {
         '@context': 'https://schema.org',
         '@type': 'CreativeWork',
-        '@id': `https://claytile.in/projects/${project.slug}/#project`,
+        '@id': `${baseUrl}/projects/${project.slug}/${rangeParam}#project`,
         headline: project.title,
         name: project.title,
         description: project.description,
@@ -270,13 +477,13 @@ export function generateProjectSchema(project: Project) {
         mentions: project.productsUsed?.map((p: any) => ({
             '@type': 'Product',
             name: p.title,
-            url: `https://claytile.in/products/${p.category || 'collection'}/${p.slug}`
+            url: `${baseUrl}/products/${p.category || 'collection'}/${p.slug}${rangeParam}`
         })),
-        author: { '@id': 'https://claytile.in/#organization' },
-        publisher: { '@id': 'https://claytile.in/#organization' },
+        author: { '@id': `${baseUrl}/#organization` },
+        publisher: { '@id': `${baseUrl}/#organization` },
         mainEntityOfPage: {
             '@type': 'WebPage',
-            '@id': `https://claytile.in/projects/${project.slug}`
+            '@id': `${baseUrl}/projects/${project.slug}${rangeParam}`
         }
     };
 }

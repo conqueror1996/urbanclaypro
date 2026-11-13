@@ -10,16 +10,21 @@ export default function PageTransition({
 }) {
     const pathname = usePathname();
     const isStudio = pathname?.startsWith('/studio');
-    
+
     if (isStudio) return <>{children}</>;
 
+    // Only key on pathname — NOT range. Range switch handled by RangeTransition sweep.
+    // Keying on range caused full page remount = jump.
     return (
         <motion.div
             key={pathname}
-            initial={{ opacity: 0.4 }}
+            initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.15, ease: 'easeOut' }}
-            className="min-h-screen bg-[var(--sand)]"
+            transition={{
+                duration: 0.2,
+                ease: 'easeOut'
+            }}
+            className="min-h-screen bg-[var(--sand)] relative transform-gpu overflow-x-hidden"
         >
             {children}
         </motion.div>

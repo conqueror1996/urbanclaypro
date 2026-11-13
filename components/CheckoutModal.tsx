@@ -34,7 +34,7 @@ export default function CheckoutModal({ isOpen, onClose, sampleType }: CheckoutM
     }, [isOpen]);
 
     const pricing = {
-        regular: { price: 999, label: '5 Samples', description: 'Your selected samples' },
+        regular: { price: 999, label: '3 Samples', description: 'Your selected samples' },
         curated: { price: 2000, label: 'Curated Collection', description: 'Expert curated premium samples' }
     };
 

@@ -1,4 +1,5 @@
 import React from 'react';
+import { redirect } from 'next/navigation';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Metadata } from 'next';
@@ -40,7 +41,13 @@ export const metadata: Metadata = {
     }
 };
 
-export default async function ResourcesPage() {
+export default async function ResourcesPage({
+    searchParams,
+}: {
+    searchParams: Promise<{ range?: string }>;
+}) {
+    const params = await searchParams;
+    if (params.range === 'hybrid') redirect('/products?range=hybrid');
     const resources = await getResources();
     const textures = await getTextures();
     const fetchedFaqs = await getFAQs();
@@ -84,7 +91,7 @@ export default async function ResourcesPage() {
                         <h1 className="text-5xl md:text-7xl font-serif text-white mb-8 leading-[1.1]">
                             Resources <br /> <span className="opacity-50">&amp; Tools</span>
                         </h1>
-                        <p className="text-white/60 max-w-xl text-lg md:text-xl font-light leading-relaxed">
+                        <p className="text-[#C8C3BC] max-w-xl text-lg md:text-xl font-light leading-relaxed">
                             A curated collection of digital tools, installation guides, and technical documentation to support your design process.
                         </p>
                     </div>
@@ -126,7 +133,7 @@ export default async function ResourcesPage() {
                                 </div>
                                 <div className="mt-8">
                                     <h3 className="text-xl font-serif text-white mb-2 group-hover:text-[var(--terracotta)] transition-colors">{item.title}</h3>
-                                    <p className="text-sm text-white/60 mb-6 line-clamp-2">{item.description}</p>
+                                    <p className="text-sm text-[#C8C3BC] mb-6 line-clamp-2">{item.description}</p>
                                     <span className="text-[10px] font-mono text-white/30 border border-white/10 px-2 py-1 rounded uppercase">
                                         {item.type} {item.size ? `• ${item.size}` : ''}
                                     </span>
@@ -160,7 +167,7 @@ export default async function ResourcesPage() {
                                 {faq.question}
                                 <span className="transform group-open:rotate-180 transition-transform text-[var(--terracotta)]">▼</span>
                             </summary>
-                            <p className="mt-4 text-white/60 leading-relaxed font-light">{faq.answer}</p>
+                            <p className="mt-4 text-[#C8C3BC] leading-relaxed font-light">{faq.answer}</p>
                         </details>
                     ))}
                 </div>

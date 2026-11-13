@@ -175,7 +175,7 @@ function CreateProjectWizard({ onCancel, onCreate }: { onCancel: () => void, onC
     )
 }
 
-export function ProjectEditor({ project, onRefresh }: { project: Project, onRefresh: () => void }) {
+function ProjectEditor({ project, onRefresh }: { project: Project, onRefresh: () => void }) {
     const [form, setForm] = useState(project);
     const [isSaving, setIsSaving] = useState(false);
 

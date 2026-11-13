@@ -1,4 +1,5 @@
 import React from 'react';
+import { redirect } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Metadata } from 'next';
@@ -8,12 +9,25 @@ import FAQSchema from '@/components/FAQSchema';
 import JsonLd from '@/components/JsonLd';
 
 export const metadata: Metadata = {
-    title: 'Terracotta Tiles India | Premium Clay Facade & Brick Cladding Manufacturer',
-    description: 'India\'s premier manufacturer of high-precision clay facades. Delivering flexible brick tiles, large format terracotta panels, and bespoke handmade bricks across India.',
-    keywords: 'terracotta tiles India, clay facade panels India, brick cladding tiles India, terracotta jaali manufacturers, exposed wirecut bricks, sustainable building materials India, architectural ceramic facades, high-precision clay tiles',
+    title: 'Terracotta Tiles India | Premium Clay Facade & Brick Cladding Manufacturer | UrbanClay',
+    description: "India's premier manufacturer of high-precision clay facades. Delivering flexible brick tiles, large format terracotta panels, and bespoke handmade bricks across all Indian states.",
+    keywords: [
+        'terracotta tiles india',
+        'clay facade panels india',
+        'brick cladding tiles india',
+        'terracotta jaali manufacturers',
+        'exposed wirecut bricks',
+        'sustainable building materials india',
+        'architectural ceramic facades',
+        'high-precision clay tiles',
+        'terracotta tile manufacturer india',
+        'flexible brick tiles price india',
+        'buy terracotta tiles india',
+        'clay wall tiles india'
+    ],
     openGraph: {
         title: 'Terracotta Tiles & Clay Facades India | UrbanClay',
-        description: 'Discover premium terracotta and clay products for modern architecture. Direct from manufacturer.',
+        description: "India's premier manufacturer of high-precision clay facades, terracotta tiles, and brick cladding. Direct from manufacturer, pan-India delivery.",
         url: 'https://claytile.in/terracotta-tiles-india',
         siteName: 'UrbanClay',
         locale: 'en_IN',
@@ -23,16 +37,28 @@ export const metadata: Metadata = {
                 url: 'https://claytile.in/images/products/wirecut-texture.jpg',
                 width: 1200,
                 height: 630,
-                alt: 'Premium Terracotta Tiles India'
+                alt: 'Premium Terracotta Tiles India — UrbanClay Manufacturer'
             }
         ]
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: 'Terracotta Tiles India | UrbanClay Manufacturer',
+        description: "India's premier clay facade manufacturer. Flexible brick tiles, terracotta panels, exposed bricks. Pan-India delivery.",
+        images: ['https://claytile.in/images/products/wirecut-texture.jpg']
     },
     alternates: {
         canonical: 'https://claytile.in/terracotta-tiles-india'
     }
 };
 
-export default function TerracottaTilesIndia() {
+export default async function TerracottaTilesIndia({
+    searchParams,
+}: {
+    searchParams: Promise<{ range?: string }>;
+}) {
+    const params = await searchParams;
+    if (params.range === 'hybrid') redirect('/products?range=hybrid');
     const jsonLd = {
         "@context": "https://schema.org",
         "@type": "Organization",
@@ -76,11 +102,11 @@ export default function TerracottaTilesIndia() {
                         />
                         <div className="absolute inset-0 bg-black/40" />
                     </div>
-                    <div className="relative z-10 max-w-5xl mx-auto px-6 text-center text-white">
+                    <div className="relative z-10 max-w-5xl mx-auto px-6 text-center text-[#F5F0EB]">
                         <h1 className="text-4xl md:text-6xl font-serif font-bold mb-6 leading-tight">
                             Premium Terracotta Tiles Manufacturer in India
                         </h1>
-                        <p className="text-lg md:text-xl max-w-3xl mx-auto text-gray-100 mb-8 font-light">
+                        <p className="text-lg md:text-xl max-w-3xl mx-auto text-[#D4CFC9] mb-8 font-light">
                             Transforming modern Indian architecture with sustainable, high-performance clay facade panels, brick cladding, and exposed wirecut bricks.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -184,7 +210,7 @@ export default function TerracottaTilesIndia() {
                 </section>
 
                 {/* WHY CHOOSE US */}
-                <section className="py-20 bg-[#2A1E16] text-white">
+                <section className="py-20 bg-[#2A1E16] dark-cta">
                     <div className="max-w-7xl mx-auto px-6">
                         <div className="grid md:grid-cols-2 gap-16 items-center">
                             <div>

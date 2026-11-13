@@ -1,4 +1,4 @@
-import dynamic from 'next/dynamic';
+import nextDynamic from 'next/dynamic';
 import { Suspense } from 'react';
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
@@ -8,28 +8,29 @@ import { getProducts, getProjects, getHomePageData } from '@/lib/products';
 import { extractSearchTerm, generateDynamicTitle } from '@/lib/search-injection';
 import { Metadata } from 'next';
 
-const KilnPreview = dynamic(() => import('@/components/KilnAnimationWrapper'));
+const KilnPreview = nextDynamic(() => import('@/components/KilnAnimationWrapper'));
 
-const SignatureCollection = dynamic(() => import('@/components/SignatureCollection'));
-const Architects = dynamic(() => import('@/components/Architects'));
-const Projects = dynamic(() => import('@/components/Projects'));
-const ProjectAtlas = dynamic(() => import('@/components/ProjectAtlas'));
+const SignatureCollection = nextDynamic(() => import('@/components/SignatureCollection'));
+const Architects = nextDynamic(() => import('@/components/Architects'));
+const Projects = nextDynamic(() => import('@/components/Projects'));
+const ProjectAtlas = nextDynamic(() => import('@/components/ProjectAtlas'));
 
-const FacadeSpecificationDesk = dynamic(() => import('@/components/FacadeSpecificationDesk'));
-const Footer = dynamic(() => import('@/components/Footer'));
-const OurStoryTeaser = dynamic(() => import('@/components/OurStoryTeaser'));
-const FAQSchema = dynamic(() => import('@/components/FAQSchema'));
-const HomeSEOContent = dynamic(() => import('@/components/HomeSEOContent'));
+const FacadeSpecificationDesk = nextDynamic(() => import('@/components/FacadeSpecificationDesk'));
+const Footer = nextDynamic(() => import('@/components/Footer'));
+const OurStoryTeaser = nextDynamic(() => import('@/components/OurStoryTeaser'));
+const FAQSchema = nextDynamic(() => import('@/components/FAQSchema'));
+const HomeSEOContent = nextDynamic(() => import('@/components/HomeSEOContent'));
 
 // New UX Strategy Components
-const TrustBar = dynamic(() => import('@/components/TrustBar'));
-const TechnicalEdge = dynamic(() => import('@/components/TechnicalEdge'));
-const Sustainability = dynamic(() => import('@/components/Sustainability'));
-const TechnicalFAQ = dynamic(() => import('@/components/TechnicalFAQ'));
+const TrustBar = nextDynamic(() => import('@/components/TrustBar'));
+const TechnicalEdge = nextDynamic(() => import('@/components/TechnicalEdge'));
+const Sustainability = nextDynamic(() => import('@/components/Sustainability'));
+const TechnicalFAQ = nextDynamic(() => import('@/components/TechnicalFAQ'));
+const HybridLab = nextDynamic(() => import('@/components/HybridLab'));
 
 
 
-export const revalidate = 60; // Revalidate every 60 seconds
+export const revalidate = 60;
 
 import { SEO_KEYWORDS } from "@/lib/constants";
 
@@ -40,17 +41,61 @@ type Props = {
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
     const resolvedParams = await searchParams;
     const term = extractSearchTerm(resolvedParams);
+    const rawRange = resolvedParams.range;
+    const range = (Array.isArray(rawRange) ? rawRange[0] : rawRange) === 'hybrid' ? 'hybrid' : 'clay';
+    
     // Only override if a term exists
     if (term) {
         return {
-            title: generateDynamicTitle('Terracotta Tiles', term),
-            description: "High-performance large format terracotta panels for architectural rainscreen cladding. Engineered for zero-failure thermal insulation and weather resistance in Indian climates. Get a free sample today.",
+            title: generateDynamicTitle(range === 'hybrid' ? 'Concrete Stone Panels' : 'Terracotta Tiles', term),
+            description: range === 'hybrid' 
+                ? "High-performance engineered concrete stone panels for modern architectural cladding. Factory-manufactured for precision and durability."
+                : "High-performance large format terracotta panels for architectural rainscreen cladding. Engineered for zero-failure thermal insulation and weather resistance in Indian climates. Get a free sample today.",
             openGraph: {
                 title: `Premium ${term} - UrbanClay India`,
                 description: `India's trusted source for ${term}. Serving 100+ cities nationwide with premium quality.`,
             },
             alternates: {
-                canonical: 'https://claytile.in',
+                canonical: range === 'hybrid' ? 'https://urbanclay.in' : 'https://claytile.in',
+            }
+        };
+    }
+
+    if (range === 'hybrid') {
+        return {
+            title: "UrbanClay® Modern Look | Engineered Concrete Stone Cladding India",
+            description: "India's premier engineered concrete stone panels — Cultured Stone, EarthCast Brick Tiles, Flexible Sheet Stone & Rope Weave. Modern architectural cladding systems for contemporary facades. Factory-manufactured precision. Pan-India delivery.",
+            keywords: [
+                'engineered concrete stone india',
+                'cultured stone panels india',
+                'modern cladding systems',
+                'concrete stone facade',
+                'architectural stone veneer',
+                'urbanclay modern look',
+                'earthcast brick tiles',
+                'flexible stone veneer',
+                'modern facade materials india',
+                'concrete wall cladding india',
+                'stone look wall panels',
+                'artificial stone tiles india'
+            ],
+            openGraph: {
+                title: "UrbanClay® Modern Look | Engineered Stone Cladding India",
+                description: "Cultured Stone, EarthCast, Flexible Sheet Stone — India's most advanced engineered concrete stone systems. For modern architects and developers.",
+                url: 'https://urbanclay.in',
+                siteName: 'UrbanClay Modern Look',
+                locale: 'en_IN',
+                type: 'website',
+                images: [{ url: 'https://urbanclay.in/og-image-modern.png', width: 1200, height: 630, alt: 'UrbanClay Modern Look — Engineered Stone Cladding India' }]
+            },
+            twitter: {
+                card: 'summary_large_image',
+                title: 'UrbanClay® Modern Look | Engineered Stone India',
+                description: 'Cultured Stone, EarthCast, Flexible Sheet — modern architectural cladding systems. Pan-India delivery.',
+                images: ['https://urbanclay.in/og-image-modern.png']
+            },
+            alternates: {
+                canonical: 'https://urbanclay.in',
             }
         };
     }
@@ -72,9 +117,17 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 export default async function Home({ searchParams }: Props) {
     const resolvedParams = await searchParams;
     const injectedKeyword = extractSearchTerm(resolvedParams);
+    
+    // Sanitize range parameter to handle both string and array types safely
+    const rawRange = resolvedParams?.range;
+    const range = (Array.isArray(rawRange) ? rawRange[0] : rawRange) === 'hybrid' ? 'hybrid' : 'clay';
 
-    const products = await getProducts()
-    const allProjects = await getProjects();
+    // Run all 3 Sanity fetches in PARALLEL — 3x faster than sequential awaits
+    const [products, allProjects, homePageData] = await Promise.all([
+        getProducts(range),
+        getProjects(range),
+        getHomePageData(range),
+    ]);
 
     // Deduplicate projects to prevent showing the same project multiple times on the homepage
     const uniqueProjectsMap = new Map();
@@ -90,7 +143,6 @@ export default async function Home({ searchParams }: Props) {
     }
     const deduplicatedProjects = Array.from(uniqueProjectsMap.values());
     const recentProjects = deduplicatedProjects.slice(0, 3);
-    const homePageData = await getHomePageData();
 
     const jsonLd = {
         '@context': 'https://schema.org',
@@ -281,15 +333,60 @@ export default async function Home({ searchParams }: Props) {
         ]
     };
 
+    // ── GEO: Organization schema for urbanclay.in (Modern Look entity) ──
+    const hybridOrgSchema = range === 'hybrid' ? {
+        '@context': 'https://schema.org',
+        '@type': 'Organization',
+        '@id': 'https://urbanclay.in/#organization',
+        name: 'UrbanClay Modern Look',
+        alternateName: ['UrbanClay', 'Urban Clay Modern', 'UrbanClay Engineered Stone'],
+        url: 'https://urbanclay.in',
+        logo: 'https://urbanclay.in/urbanclay-hybrid-logo.png',
+        description: 'UrbanClay Modern Look manufactures engineered concrete stone cladding panels — cultured stone, EarthCast brick tiles, flexible stone sheets and Rope Weave panels — for contemporary architecture across India. Products are factory-cast in Mumbai and shipped pan-India.',
+        telephone: '+91-8080081951',
+        email: 'info@urbanclay.in',
+        address: {
+            '@type': 'PostalAddress',
+            streetAddress: 'Laxmi Industrial Estate, Andheri West',
+            addressLocality: 'Mumbai',
+            addressRegion: 'Maharashtra',
+            postalCode: '400053',
+            addressCountry: 'IN',
+        },
+        areaServed: { '@type': 'Country', name: 'India' },
+        foundingLocation: { '@type': 'City', name: 'Mumbai' },
+        knowsAbout: [
+            'Cultured Stone Cladding', 'Engineered Stone Panels', 'Manufactured Stone India',
+            'Concrete Stone Cladding', 'EarthCast Brick Tile', 'Flexible Stone Sheet',
+            'Modern Facade Cladding', 'Architectural Stone Panels', 'Stone Veneer India',
+        ],
+        sameAs: [
+            'https://claytile.in',
+            'https://www.instagram.com/urbanclay.in',
+            'https://www.linkedin.com/company/urbanclay',
+        ],
+        hasOfferCatalog: {
+            '@type': 'OfferCatalog',
+            name: 'Engineered Stone Cladding Products',
+            itemListElement: [
+                { '@type': 'Offer', itemOffered: { '@type': 'Product', name: 'Cultured Stone Cladding', description: 'Factory-cast concrete fieldstone replica, 25–35mm, mortar bed system. From ₹110/sqft.' } },
+                { '@type': 'Offer', itemOffered: { '@type': 'Product', name: 'EarthCast Brick Tile', description: 'Precision concrete brick tile, industrial-modern aesthetic, zero efflorescence. From ₹85/sqft.' } },
+                { '@type': 'Offer', itemOffered: { '@type': 'Product', name: 'Flexible Stone Sheet', description: 'Ultra-thin 8–12mm mesh-backed stone sheet for curves and columns. From ₹95/sqft.' } },
+                { '@type': 'Offer', itemOffered: { '@type': 'Product', name: 'Rope Weave Panel', description: 'Textural woven-pattern luxury concrete panel. From ₹140/sqft.' } },
+            ],
+        },
+    } : null;
+
     return (
         <div className="min-h-screen bg-[var(--sand)] text-[var(--ink)]">
             <JsonLd data={jsonLd} />
+            {hybridOrgSchema && <JsonLd data={hybridOrgSchema} />}
             <FAQSchema />
-            <Header />
+            <Header range={range} />
 
             <main>
                 {/* 1. IDENTITY HERO - System vs. Product Positioning */}
-                <Hero data={homePageData} injectedKeyword={injectedKeyword} />
+                <Hero data={homePageData} injectedKeyword={injectedKeyword} range={range} />
 
                 {/* 2. THE FAILURE PROTOCOL - Eliminating Architectural Pain Points */}
                 {/* Strategic placement: Solving for Efflorescence/Warpage before browsing collection */}
@@ -302,8 +399,15 @@ export default async function Home({ searchParams }: Props) {
 
                 {/* 4. SYSTEM ARCHITECTURES - Application-Based Discovery */}
                 <ScrollReveal>
-                    <SignatureCollection products={products} />
+                    <SignatureCollection products={products} range={range} />
                 </ScrollReveal>
+
+                {/* 4.5 HYBRID INNOVATION LAB - Specifically for engineered range */}
+                {range === 'hybrid' && (
+                    <ScrollReveal>
+                        <HybridLab />
+                    </ScrollReveal>
+                )}
 
                 {/* 2.5 TECHNICAL DEEP DIVE - Knowledge for Specifiers */}
                 <ScrollReveal>
@@ -312,15 +416,17 @@ export default async function Home({ searchParams }: Props) {
 
                 {/* 5. PROJECT ARCHIVE - Commercial & Luxury Residential Evidence */}
                 <ScrollReveal>
-                    <Projects projects={recentProjects} />
+                    <Projects projects={recentProjects} range={range} />
                 </ScrollReveal>
 
 
 
-                {/* 6. FACADE SPECIFICATION DESK */}
-                <ScrollReveal id="specify">
-                    <FacadeSpecificationDesk />
-                </ScrollReveal>
+                {/* 6. FACADE SPECIFICATION DESK — Classic Look only (terracotta specifier tool) */}
+                {range !== 'hybrid' && (
+                    <ScrollReveal id="specify">
+                        <FacadeSpecificationDesk />
+                    </ScrollReveal>
+                )}
             </main>
 
             {/* FOOTER & LOGISTICS BADGE */}

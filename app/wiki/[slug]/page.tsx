@@ -1,7 +1,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { Metadata } from 'next';
 import { PortableText } from '@portabletext/react';
 import { client } from '@/sanity/lib/client';
@@ -15,6 +15,7 @@ export const revalidate = 3600;
 
 interface PageProps {
     params: Promise<{ slug: string }>;
+    searchParams: Promise<{ range?: string }>;
 }
 
 export async function generateStaticParams() {
@@ -145,8 +146,9 @@ const ptComponents = {
 
 import JsonLd from '@/components/JsonLd';
 
-export default async function WikiArticlePage({ params }: PageProps) {
-    const { slug } = await params;
+export default async function WikiArticlePage({ params, searchParams }: PageProps) {
+    const [{ slug }, sp] = await Promise.all([params, searchParams]);
+    if (sp.range === 'hybrid') redirect('/products?range=hybrid');
 
     // Fetch full article with relations
     const article = await client.fetch(`

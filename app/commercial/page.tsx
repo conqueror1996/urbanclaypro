@@ -1,4 +1,5 @@
 import React from 'react';
+import { redirect } from 'next/navigation';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/Header';
@@ -23,7 +24,13 @@ export const metadata: Metadata = {
     }
 };
 
-export default function CommercialPage() {
+export default async function CommercialPage({
+    searchParams,
+}: {
+    searchParams: Promise<{ range?: string }>;
+}) {
+    const params = await searchParams;
+    if (params.range === 'hybrid') redirect('/products?range=hybrid');
     return (
         <div className="bg-white min-h-screen text-[#2A1E16]">
             <Header />
@@ -91,19 +98,19 @@ export default function CommercialPage() {
                     <div className="grid md:grid-cols-4 gap-6 text-center">
                         <div className="p-6 bg-white/5 rounded-xl backdrop-blur-sm">
                             <h4 className="font-bold uppercase tracking-wider mb-2">Hospitality</h4>
-                            <p className="text-xs text-white/50">Hotels & Resorts</p>
+                            <p className="text-xs text-[#B8B3AD]">Hotels & Resorts</p>
                         </div>
                         <div className="p-6 bg-white/5 rounded-xl backdrop-blur-sm">
                             <h4 className="font-bold uppercase tracking-wider mb-2">Healthcare</h4>
-                            <p className="text-xs text-white/50">Hospitals & Clinics</p>
+                            <p className="text-xs text-[#B8B3AD]">Hospitals & Clinics</p>
                         </div>
                         <div className="p-6 bg-white/5 rounded-xl backdrop-blur-sm">
                             <h4 className="font-bold uppercase tracking-wider mb-2">Education</h4>
-                            <p className="text-xs text-white/50">University Campuses</p>
+                            <p className="text-xs text-[#B8B3AD]">University Campuses</p>
                         </div>
                         <div className="p-6 bg-white/5 rounded-xl backdrop-blur-sm">
                             <h4 className="font-bold uppercase tracking-wider mb-2">Residential</h4>
-                            <p className="text-xs text-white/50">High-Rise Townships</p>
+                            <p className="text-xs text-[#B8B3AD]">High-Rise Townships</p>
                         </div>
                     </div>
                 </div>

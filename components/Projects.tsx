@@ -10,9 +10,10 @@ interface ProjectsProps {
     projects?: Project[];
     showLink?: boolean;
     layoutMode?: 'default' | 'mixed';
+    range?: 'clay' | 'hybrid';
 }
 
-const ParallaxProjectCard = ({ project, index, isMixed, isLarge }: { project: Project, index: number, isMixed: boolean, isLarge: boolean }) => {
+const ParallaxProjectCard = ({ project, index, isMixed, isLarge, range }: { project: Project, index: number, isMixed: boolean, isLarge: boolean, range?: 'clay' | 'hybrid' }) => {
     const ref = React.useRef(null);
     const { scrollYProgress } = useScroll({
         target: ref,
@@ -23,7 +24,7 @@ const ParallaxProjectCard = ({ project, index, isMixed, isLarge }: { project: Pr
 
     return (
         <Link
-            href={`/projects/${project.slug || '#'}`}
+            href={`/projects/${project.slug || '#'}${range === 'hybrid' ? '?range=hybrid' : ''}`}
             className={`
                 ${isMixed
                     ? `block h-full ${isLarge ? 'md:col-span-2' : 'md:col-span-1'}`
@@ -88,7 +89,7 @@ const ParallaxProjectCard = ({ project, index, isMixed, isLarge }: { project: Pr
     );
 };
 
-export default function Projects({ projects = [], showLink = true, layoutMode = 'default' }: ProjectsProps) {
+export default function Projects({ projects = [], showLink = true, layoutMode = 'default', range }: ProjectsProps) {
     // Mixed Layout: 1 Large (2 cols), 2 Small (1 col each)
     // Pattern repeats every 3 items.
     const isMixed = layoutMode === 'mixed';
@@ -117,13 +118,13 @@ export default function Projects({ projects = [], showLink = true, layoutMode = 
                 {projects.map((p, index) => {
                     // Calculate span for mixed layout
                     const isLarge = isMixed && (index % 3 === 0);
-                    return <ParallaxProjectCard key={index} project={p} index={index} isMixed={isMixed} isLarge={isLarge} />;
+                    return <ParallaxProjectCard key={index} project={p} index={index} isMixed={isMixed} isLarge={isLarge} range={range} />;
                 })}
             </div>
 
             {showLink && (
                 <div className="text-center mt-16">
-                    <Link href="/projects" className="btn-link-dotted text-[10px] md:text-xs font-semibold uppercase tracking-[0.2em]">
+                    <Link href={`/projects${range === 'hybrid' ? '?range=hybrid' : ''}`} className="btn-link-dotted text-[10px] md:text-xs font-semibold uppercase tracking-[0.2em]">
                         View All Projects
                         <span>→</span>
                     </Link>

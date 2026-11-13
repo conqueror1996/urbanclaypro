@@ -9,7 +9,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { getProduct, getRelatedProducts, getCollectionBySlug, getProducts } from '@/lib/products';
 import { getJournalPosts } from '@/lib/journal';
-import { generateProductSchema, generateBreadcrumbSchema } from '@/lib/schema';
+import { generateProductSchema, generateHybridProductSchema, generateBreadcrumbSchema } from '@/lib/schema';
 
 
 // Components
@@ -42,8 +42,20 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
     const { variant } = await searchParams;
     const pathSlug = Array.isArray(slug) ? slug[slug.length - 1] : slug;
 
+    const { range: rawRange } = await searchParams;
+    let selectedRange: 'clay' | 'hybrid' = (Array.isArray(rawRange) ? rawRange[0] : rawRange) === 'hybrid' ? 'hybrid' : 'clay';
+
     // 1. Try resolving as Product
-    const product = await getProduct(pathSlug);
+    let product = await getProduct(pathSlug, selectedRange);
+
+    // Auto-detect range if not found in primary
+    if (!product && !rawRange) {
+        const potentialHybrid = await getProduct(pathSlug, 'hybrid');
+        if (potentialHybrid) {
+            product = potentialHybrid;
+            selectedRange = 'hybrid';
+        }
+    }
 
     if (product) {
         // ... (Existing Product Metadata Logic)
@@ -87,6 +99,9 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
         let metaDescription = truncate(product.seo?.metaDescription || product.description || `Buy premium ${product.title} ${categoryBrand}. Architectural terracotta, wirecut cladding & sustainable facades by UrbanClay India. Pan-India delivery.`, 160);
 
         // Gather all possible images for a rich preview
+        const DEFAULT_OG_IMAGE_RANGE = selectedRange === 'hybrid'
+            ? 'https://urbanclay.in/api/og?title=UrbanClay+Modern&subtitle=Engineered+Stone+Panels'
+            : DEFAULT_OG_IMAGE;
         const productImages = [
             product.seo?.openGraphImage,
             product.imageUrl,
@@ -97,7 +112,9 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
         const uniqueOgImages = Array.from(new Set(productImages)).slice(0, 5);
         let currentOgImages = uniqueOgImages;
 
-        let canonicalUrl = `https://claytile.in/products/${product.category?.slug || 'collection'}/${product.slug}`;
+        let canonicalUrl = selectedRange === 'hybrid'
+            ? `https://urbanclay.in/products/${product.category?.slug || 'collection'}/${product.slug}?range=hybrid`
+            : `https://claytile.in/products/${product.category?.slug || 'collection'}/${product.slug}`;
 
         // Handle Variant Specific Metadata
         const variantName = typeof variant === 'string' ? variant : undefined;
@@ -128,13 +145,19 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
                 currentOgImages = [selectedVariant.imageUrl, ...uniqueOgImages.filter(img => img !== selectedVariant.imageUrl)];
             }
 
-            // 5. Update Canonical
-            canonicalUrl += `?variant=${encodeURIComponent(selectedVariant.name)}`;
+            // 5. Update Canonical — append variant properly
+            if (selectedRange === 'hybrid') {
+                canonicalUrl = canonicalUrl.includes('?')
+                    ? `${canonicalUrl}&variant=${encodeURIComponent(selectedVariant.name)}`
+                    : `${canonicalUrl}?variant=${encodeURIComponent(selectedVariant.name)}&range=hybrid`;
+            } else {
+                canonicalUrl += `?variant=${encodeURIComponent(selectedVariant.name)}`;
+            }
         }
 
         // Safety Fallback for Product Images
         if (currentOgImages.length === 0) {
-            currentOgImages = [DEFAULT_OG_IMAGE];
+            currentOgImages = [DEFAULT_OG_IMAGE_RANGE];
         }
 
         return {
@@ -162,7 +185,16 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
     }
 
     // 2. Try resolving as Dynamic Collection (Sanity Category or Collection)
-    const dynamicCollection = await getCollectionBySlug(pathSlug);
+    let dynamicCollection = await getCollectionBySlug(pathSlug, selectedRange);
+
+    if (!dynamicCollection && !rawRange) {
+        const potentialHybrid = await getCollectionBySlug(pathSlug, 'hybrid');
+        if (potentialHybrid) {
+            dynamicCollection = potentialHybrid;
+            selectedRange = 'hybrid';
+        }
+    }
+
     if (dynamicCollection) {
         // Fetch products in this collection to extract images and keywords if SEO is sparse
         const allProducts = await getProducts();
@@ -272,16 +304,28 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
 
 export default async function SmartProductRouter({ params, searchParams }: PageProps) {
     const { slug } = await params;
-    const { variant } = await searchParams;
+    const { variant, range: rawRange } = await searchParams;
+    
+    // Sanitize range parameter to handle both string and array types safely
+    let selectedRange: 'clay' | 'hybrid' = (Array.isArray(rawRange) ? rawRange[0] : rawRange) === 'hybrid' ? 'hybrid' : 'clay';
     const pathSlug = Array.isArray(slug) ? slug[slug.length - 1] : slug;
 
     // A. CHECK FOR PRODUCT (Priority)
-    const product = await getProduct(pathSlug);
+    let product = await getProduct(pathSlug, selectedRange);
+
+    // Auto-detect range if not found in primary
+    if (!product && !rawRange) {
+        const potentialHybrid = await getProduct(pathSlug, 'hybrid');
+        if (potentialHybrid) {
+            product = potentialHybrid;
+            selectedRange = 'hybrid';
+        }
+    }
 
     if (product) {
         // Render Product Page
         const categoryIdentifier = product.category?.slug || product.tag;
-        const relatedProducts = await getRelatedProducts(categoryIdentifier, pathSlug);
+        const relatedProducts = await getRelatedProducts(categoryIdentifier, pathSlug, selectedRange); 
         const journalPosts = (await getJournalPosts()).slice(0, 3);
         const quoteUrl = `/?product=${encodeURIComponent(product.title)}${typeof variant === 'string' ? `&variant=${encodeURIComponent(variant)}` : ''}#quote`;
 
@@ -305,7 +349,7 @@ export default async function SmartProductRouter({ params, searchParams }: PageP
         // Generate unique FAQs for this product (Prioritize CMS > Dynamic Category)
         const productFaqs = (product.faq && product.faq.length > 0) 
             ? product.faq 
-            : getCategoryFaqs(product.category?.title || product.tag || 'Terracotta', product.title);
+            : getCategoryFaqs(product.category?.title || product.tag || 'Terracotta', product.title, selectedRange);
 
         const faqJsonLd = {
             '@context': 'https://schema.org',
@@ -320,10 +364,14 @@ export default async function SmartProductRouter({ params, searchParams }: PageP
             }))
         };
 
-        const canonicalUrl = `https://claytile.in/products/${categoryIdentifier}/${product.slug}${selectedVariant ? `?variant=${encodeURIComponent(selectedVariant.name)}` : ''}`;
+        const canonicalUrl = selectedRange === 'hybrid'
+            ? `https://urbanclay.in/products/${categoryIdentifier}/${product.slug}${selectedVariant ? `?variant=${encodeURIComponent(selectedVariant.name)}&range=hybrid` : '?range=hybrid'}`
+            : `https://claytile.in/products/${categoryIdentifier}/${product.slug}${selectedVariant ? `?variant=${encodeURIComponent(selectedVariant.name)}` : ''}`;
 
-        // Use Centralized Advanced Schema Generator
-        const jsonLd = generateProductSchema(product, canonicalUrl);
+        // Use range-aware schema generator
+        const jsonLd = selectedRange === 'hybrid'
+            ? generateHybridProductSchema(product, canonicalUrl)
+            : generateProductSchema(product, canonicalUrl);
 
         // Override specific fields if variant is selected (Schema Generator is generic)
         if (selectedVariant) {
@@ -337,13 +385,13 @@ export default async function SmartProductRouter({ params, searchParams }: PageP
             { name: 'Products', item: '/products' },
             { name: product.category?.title || 'Collection', item: `/products/${categoryIdentifier}` },
             { name: product.title, item: `/products/${categoryIdentifier}/${product.slug}` }
-        ]);
+        ], selectedRange === 'hybrid' ? 'https://urbanclay.in' : 'https://claytile.in');
 
 
         return (
             <div className="bg-[var(--background)] min-h-screen">
                 <JsonLd data={[jsonLd, faqJsonLd, breadcrumbJsonLd]} />
-                <Header />
+                <Header range={selectedRange} />
                 <ProductPageAnimate
                     product={product}
                     relatedProducts={relatedProducts}
@@ -357,7 +405,15 @@ export default async function SmartProductRouter({ params, searchParams }: PageP
     }
 
     // B. TRY RESOLVING DYNAMIC COLLECTION (Sanity)
-    const dynamicCollection = await getCollectionBySlug(pathSlug);
+    let dynamicCollection = await getCollectionBySlug(pathSlug, selectedRange);
+
+    if (!dynamicCollection && !rawRange) {
+        const potentialHybrid = await getCollectionBySlug(pathSlug, 'hybrid');
+        if (potentialHybrid) {
+            dynamicCollection = potentialHybrid;
+            selectedRange = 'hybrid';
+        }
+    }
 
     // C. TRY RESOLVING HARDCODED CATEGORY (Fallback)
     const categoryKey = resolveCategoryKey(pathSlug);
@@ -376,7 +432,7 @@ export default async function SmartProductRouter({ params, searchParams }: PageP
         const { title, description } = collection;
 
         // Fetch ALL products, then filter server-side
-        const allProducts = await getProducts();
+        const allProducts = await getProducts(selectedRange);
 
         // Dynamic Filter Logic
         // If we have explicit filter tags from Sanity, use them.
@@ -394,7 +450,7 @@ export default async function SmartProductRouter({ params, searchParams }: PageP
             )
         ) : [];
 
-        const faqs = getCategoryFaqs(title);
+        const faqs = getCategoryFaqs(title, undefined, selectedRange);
         const faqJsonLd = {
             '@context': 'https://schema.org',
             '@type': 'FAQPage',
@@ -413,7 +469,7 @@ export default async function SmartProductRouter({ params, searchParams }: PageP
             '@type': 'CollectionPage',
             name: `${title} Collection`,
             description: description,
-            url: `https://claytile.in/products/${pathSlug}`
+            url: `https://claytile.in/products/${pathSlug}${selectedRange === 'hybrid' ? '?range=hybrid' : ''}`
         };
 
         const breadcrumbJsonLd = {
@@ -429,7 +485,7 @@ export default async function SmartProductRouter({ params, searchParams }: PageP
         return (
             <div className="bg-[var(--background)] min-h-screen text-[var(--foreground)] overflow-x-hidden">
                 <JsonLd data={[jsonLdCat, faqJsonLd, breadcrumbJsonLd]} />
-                <Header />
+                <Header range={selectedRange} />
                 <main className="pt-36 lg:pt-48 pb-20 px-4 md:px-6 max-w-[1800px] mx-auto min-h-screen">
                     {/* Category Hero */}
                     <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8 border-b border-[var(--line)] pb-12">

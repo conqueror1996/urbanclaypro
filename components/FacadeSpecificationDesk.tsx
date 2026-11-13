@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, CheckCircle2, ChevronRight, Download, Building2, Home, Landmark, Hotel, Building, LayoutTemplate, Layers, Frame, Cuboid, ChevronLeft } from 'lucide-react';
+import { useMaterialRange } from '@/context/MaterialRangeContext';
 import { submitLead } from '@/app/actions/submit-lead';
 import Image from 'next/image';
 import JsonLd from './JsonLd';
@@ -80,11 +81,42 @@ const SYSTEMS: Record<string, RecommendedSystem> = {
     }
 };
 
+const HYBRID_SYSTEMS: Record<string, RecommendedSystem> = {
+    earthcast: {
+        name: "EarthCast Concrete System",
+        description: "Bio-engineered, carbon-neutral concrete tiles with organic textures and extreme environmental resistance.",
+        specs: ["Material: Bio-Concrete", "Carbon Footprint: -5kg/sqm", "Durability: 50+ Years"],
+        link: "/products/earthcast-concrete",
+        image: "/images/products/hybrid/earthcast.png"
+    },
+    rope: {
+        name: "Rope Knit Woven System",
+        description: "Textile-inspired fiber-reinforced architectural skins for dynamic, soft-touch facades.",
+        specs: ["Composition: Fiber-Polymer", "Flexibility: High (R=100mm)", "Weight: 3.5 kg/sqm"],
+        link: "/products/rope-knit",
+        image: "/images/products/hybrid/rope-knit.png"
+    },
+    sheet: {
+        name: "Flexible Surface Sheet",
+        description: "Ultra-thin rollable architectural sheets for wrapping complex 3D geometries and retrofits.",
+        specs: ["Thickness: 1.5-2.5 mm", "Format: Roll (1.2m x 10m)", "Application: Seamless Adhesive"],
+        link: "/products/flexible-sheet",
+        image: "/images/products/hybrid/flexible-sheet.png"
+    }
+};
+
 const getRecommendation = (
     projectType: ProjectType,
     wallCondition: WallCondition,
-    priority: PerformancePriority
+    priority: PerformancePriority,
+    range: string = 'clay'
 ): RecommendedSystem => {
+    if (range === 'hybrid') {
+        if (priority === "Lightweight Cladding" || wallCondition === "Existing Building Retrofit") return HYBRID_SYSTEMS.sheet;
+        if (priority === "Decorative Screen") return HYBRID_SYSTEMS.rope;
+        return HYBRID_SYSTEMS.earthcast;
+    }
+
     if (priority === "Ventilated Facade") {
         if (projectType === "High Rise") return SYSTEMS.airbrick2;
         return SYSTEMS.airbrick;
@@ -124,6 +156,7 @@ const PERFORMANCE_PRIORITIES = [
 ];
 
 export default function FacadeSpecificationDesk() {
+    const { range } = useMaterialRange();
     const [step, setStep] = useState(1);
     const [isMobileOpen, setIsMobileOpen] = useState(false);
     const [direction, setDirection] = useState(1); // 1 for forward, -1 for backward
@@ -182,7 +215,7 @@ export default function FacadeSpecificationDesk() {
     const handlePrioritySelect = (priority: PerformancePriority) => {
         setPerformancePriority(priority);
         if (window.innerWidth >= 1024) {
-            const rec = getRecommendation(projectType, wallCondition, priority);
+            const rec = getRecommendation(projectType, wallCondition, priority, range);
             setRecommendation(rec);
             setStep(4);
         }
@@ -191,7 +224,7 @@ export default function FacadeSpecificationDesk() {
     const handleNextMobile = () => {
         setDirection(1);
         if (step === 3) {
-            const rec = getRecommendation(projectType, wallCondition, performancePriority);
+            const rec = getRecommendation(projectType, wallCondition, performancePriority, range);
             setRecommendation(rec);
             setStep(4);
         } else {

@@ -12,11 +12,13 @@ export const dynamic = 'force-dynamic';
 
 interface PageProps {
     params: Promise<{ slug: string }>;
+    searchParams: Promise<{ range?: string }>;
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-    const { slug } = await params;
-    const project = await getProject(slug);
+export async function generateMetadata({ params, searchParams }: PageProps): Promise<Metadata> {
+    const [{ slug }, sp] = await Promise.all([params, searchParams]);
+    const range = sp.range === 'hybrid' ? 'hybrid' : 'clay';
+    const project = await getProject(slug, range);
 
     if (!project) {
         return {
@@ -28,14 +30,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const baseKeywords = [project.title, project.location, project.type, 'Architectural Facade', 'UrbanClay Projects'];
     const keywords = Array.from(new Set([...baseKeywords, ...productsUsedNames]));
 
+    const isHybrid = range === 'hybrid';
+    const baseUrl = isHybrid ? 'https://urbanclay.in' : 'https://claytile.in';
+
     return {
-        title: `${project.title} | Premium ${project.type || 'Architectural Ceramics'} in ${project.location || 'India'} | UrbanClay`,
-        description: project.description?.slice(0, 160) || `Explore the architectural excellence of ${project.title} in ${project.location}. Premium ${project.type || 'materials'} engineered by UrbanClay.`,
+        title: `${project.title} | ${isHybrid ? 'Modern Look' : 'Premium'} ${project.type || 'Architectural'} in ${project.location || 'India'} | UrbanClay`,
+        description: project.description?.slice(0, 160) || `Explore the architectural excellence of ${project.title} in ${project.location}. ${isHybrid ? 'Engineered concrete stone' : 'Premium terracotta materials'} by UrbanClay.`,
         keywords: keywords,
         openGraph: {
             title: project.title,
             description: project.description?.slice(0, 160),
-            url: `https://claytile.in/projects/${slug}`,
+            url: `${baseUrl}/projects/${slug}${isHybrid ? '?range=hybrid' : ''}`,
             siteName: 'UrbanClay',
             locale: 'en_IN',
             type: 'website',
@@ -49,7 +54,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
             ],
         },
         alternates: {
-            canonical: `https://claytile.in/projects/${slug}`
+            canonical: `${baseUrl}/projects/${slug}${isHybrid ? '?range=hybrid' : ''}`
         },
         twitter: {
             card: 'summary_large_image',
@@ -60,21 +65,25 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
 }
 
-export default async function ProjectDetailPage({ params }: PageProps) {
-    const { slug } = await params;
-    const project = await getProject(slug);
+export default async function ProjectDetailPage({ params, searchParams }: PageProps) {
+    const [{ slug }, sp] = await Promise.all([params, searchParams]);
+    const range = sp.range === 'hybrid' ? 'hybrid' : 'clay';
+    const project = await getProject(slug, range);
 
     if (!project) {
         notFound();
     }
 
+    const isHybrid = range === 'hybrid';
+    const baseUrl = isHybrid ? 'https://urbanclay.in' : 'https://claytile.in';
+
     const breadcrumbJsonLd = {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         'itemListElement': [
-            { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://claytile.in' },
-            { '@type': 'ListItem', 'position': 2, 'name': 'Projects', 'item': 'https://claytile.in/projects' },
-            { '@type': 'ListItem', 'position': 3, 'name': project.title, 'item': `https://claytile.in/projects/${project.slug}` }
+            { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': baseUrl },
+            { '@type': 'ListItem', 'position': 2, 'name': 'Projects', 'item': `${baseUrl}/projects` },
+            { '@type': 'ListItem', 'position': 3, 'name': project.title, 'item': `${baseUrl}/projects/${project.slug}${isHybrid ? '?range=hybrid' : ''}` }
         ]
     };
 
@@ -82,7 +91,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         '@context': 'https://schema.org',
         '@type': 'CreativeWork',
         'name': project.title,
-        'description': project.description || `Architectural project in ${project.location} featuring UrbanClay materials.`,
+        'description': project.description || `Architectural project in ${project.location} featuring UrbanClay ${isHybrid ? 'Modern Look' : ''} materials.`,
         'image': project.imageUrl,
         'contentLocation': {
             '@type': 'Place',
@@ -95,14 +104,14 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         'about': project.productsUsed?.map(p => ({
             '@type': 'Product',
             'name': p.title,
-            'url': `https://claytile.in/products/${p.category || 'collection'}/${p.slug}`
+            'url': `${baseUrl}/products/${p.category || 'collection'}/${p.slug}${isHybrid ? '?range=hybrid' : ''}`
         })) || []
     };
 
     return (
         <React.Fragment>
             <JsonLd data={[breadcrumbJsonLd, projectJsonLd]} />
-            <Header />
+            <Header range={range} />
             <main>
                 <ProjectDetailView project={project} />
             </main>

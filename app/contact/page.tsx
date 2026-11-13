@@ -3,61 +3,138 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import QuoteForm from '@/components/QuoteForm';
 import { MapPin, Phone, Mail, Clock } from 'lucide-react';
+import { Metadata } from 'next';
+import JsonLd from '@/components/JsonLd';
 
-export const metadata = {
-    title: 'Contact Us | UrbanClay Experience Center',
-    description: 'Visit our Mumbai studio or contact us for pan-India delivery of premium terracotta tiles and facades. Phone: +91 80800 81951.',
-    keywords: [
-        'contact urbanclay',
-        'terracotta tiles mumbai',
-        'clay tile showroom',
-        'buy terracotta tiles',
-        'urbanclay address',
-        'facade suppliers india'
-    ],
-    openGraph: {
-        title: 'Contact UrbanClay | Experience Center & Studio',
-        description: 'Visit our studio in Mumbai or get in touch for projects nationwide.',
-        url: 'https://claytile.in/contact',
-        siteName: 'UrbanClay',
-        locale: 'en_IN',
-        type: 'website',
-        images: [
-            {
-                url: 'https://claytile.in/images/studio-entrance.jpg',
-                width: 1200,
-                height: 630,
-                alt: 'UrbanClay Studio Entrance'
-            }
-        ]
-    },
-    alternates: {
-        canonical: 'https://claytile.in/contact'
+interface ContactPageProps {
+    searchParams: Promise<{ range?: string }>;
+}
+
+export async function generateMetadata({ searchParams }: ContactPageProps): Promise<Metadata> {
+    const { range } = await searchParams;
+    if (range === 'hybrid') {
+        return {
+            title: 'Contact Us | UrbanClay Modern Look',
+            description: 'Get in touch for engineered concrete stone panel inquiries. UrbanClay Modern Look — pan-India delivery. Phone: +91 80800 81951.',
+            keywords: ['contact urbanclay modern look', 'concrete stone panels inquiry', 'engineered facade india', 'modern cladding inquiry'],
+            openGraph: {
+                title: 'Contact UrbanClay Modern Look',
+                description: 'Engineered concrete stone panel inquiries and project consultations.',
+                url: 'https://urbanclay.in/contact',
+                siteName: 'UrbanClay',
+                locale: 'en_IN',
+                type: 'website',
+            },
+            alternates: { canonical: 'https://urbanclay.in/contact' },
+        };
     }
-};
+    return {
+        title: 'Contact Us | UrbanClay Experience Center',
+        description: 'Visit our Mumbai studio or contact us for pan-India delivery of premium terracotta tiles and facades. Phone: +91 80800 81951.',
+        keywords: [
+            'contact urbanclay',
+            'terracotta tiles mumbai',
+            'clay tile showroom',
+            'buy terracotta tiles',
+            'urbanclay address',
+            'facade suppliers india'
+        ],
+        openGraph: {
+            title: 'Contact UrbanClay | Experience Center & Studio',
+            description: 'Visit our studio in Mumbai or get in touch for projects nationwide.',
+            url: 'https://claytile.in/contact',
+            siteName: 'UrbanClay',
+            locale: 'en_IN',
+            type: 'website',
+            images: [{ url: 'https://claytile.in/images/studio-entrance.jpg', width: 1200, height: 630, alt: 'UrbanClay Studio Entrance' }]
+        },
+        alternates: { canonical: 'https://claytile.in/contact' },
+    };
+}
 
-export default function ContactPage() {
+export default async function ContactPage({ searchParams }: ContactPageProps) {
+    const { range } = await searchParams;
+    const isHybrid = range === 'hybrid';
+
+    const baseUrl = isHybrid ? 'https://urbanclay.in' : 'https://claytile.in';
+    const orgId = `${baseUrl}/#organization`;
+
+    const contactPageSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'ContactPage',
+        '@id': `${baseUrl}/contact`,
+        name: isHybrid ? 'Contact UrbanClay Modern Look' : 'Contact UrbanClay',
+        url: `${baseUrl}/contact`,
+        description: isHybrid
+            ? 'Get in touch for engineered concrete stone panel inquiries. UrbanClay Modern Look — pan-India delivery.'
+            : 'Visit our Mumbai studio or contact us for pan-India delivery of terracotta tiles and facades.',
+        mainEntity: {
+            '@type': 'LocalBusiness',
+            '@id': `${baseUrl}/#localbusiness`,
+            name: isHybrid ? 'UrbanClay Modern Look' : 'UrbanClay Experience Center',
+            image: `${baseUrl}/urbanclay-logo.png`,
+            telephone: '+91-8080081951',
+            email: 'urbanclay@claytile.in',
+            url: baseUrl,
+            address: {
+                '@type': 'PostalAddress',
+                streetAddress: 'Laxmi Industrial Estate, Andheri West',
+                addressLocality: 'Mumbai',
+                addressRegion: 'Maharashtra',
+                postalCode: '400053',
+                addressCountry: 'IN'
+            },
+            geo: {
+                '@type': 'GeoCoordinates',
+                latitude: '19.1130',
+                longitude: '72.8279'
+            },
+            openingHoursSpecification: [
+                {
+                    '@type': 'OpeningHoursSpecification',
+                    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+                    opens: '10:00',
+                    closes: '19:00'
+                }
+            ],
+            priceRange: isHybrid ? '₹₹₹' : '₹₹',
+            areaServed: { '@type': 'Country', name: 'India' },
+            sameAs: [
+                'https://www.instagram.com/urbanclay.in',
+                'https://www.linkedin.com/company/urbanclay',
+            ]
+        }
+    };
+
     return (
         <div className="min-h-screen bg-[#FAF9F6] selection:bg-[var(--terracotta)] selection:text-white">
-            <Header hideAnnouncement={true} />
+            <JsonLd data={contactPageSchema} />
+            <Header hideAnnouncement={true} range={isHybrid ? 'hybrid' : 'clay'} />
 
             <main>
                 {/* HERO SECTION */}
-                <section className="relative pt-32 pb-40 md:pt-48 md:pb-48 px-6 bg-[#1a1512] overflow-hidden">
+                <section className="relative pt-32 pb-40 md:pt-48 md:pb-48 px-6 overflow-hidden" style={{ backgroundColor: isHybrid ? '#0F172A' : '#1a1512' }}>
                     {/* Background Texture & Gradient */}
                     <div className="absolute inset-0 opacity-30 mix-blend-overlay bg-[url('/images/clay-texture.png')] bg-cover bg-center"></div>
-                    <div className="absolute inset-0 bg-gradient-to-b from-[#1a1512] via-transparent to-[#1a1512] opacity-80"></div>
-                    <div className="absolute right-0 top-0 w-[800px] h-[800px] bg-[var(--terracotta)]/20 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2"></div>
+                    <div className="absolute inset-0 opacity-80" style={{ background: isHybrid ? 'linear-gradient(to bottom, #0F172A, transparent, #0F172A)' : 'linear-gradient(to bottom, #1a1512, transparent, #1a1512)' }}></div>
+                    <div className="absolute right-0 top-0 w-[800px] h-[800px] rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2" style={{ backgroundColor: isHybrid ? 'rgba(59,130,246,0.15)' : 'rgba(var(--terracotta-rgb),0.20)' }}></div>
 
                     <div className="max-w-7xl mx-auto relative z-10 text-center">
-                        <span className="inline-block py-1.5 px-4 rounded-full border border-white/10 bg-white/5 backdrop-blur-md text-[var(--terracotta)] text-[10px] md:text-xs font-bold tracking-[0.2em] uppercase mb-8">
-                            Get in Touch
+                        <span className="inline-block py-1.5 px-4 rounded-full border border-white/10 bg-white/5 backdrop-blur-md text-[10px] md:text-xs font-bold tracking-[0.2em] uppercase mb-8" style={{ color: isHybrid ? '#6B8FA3' : 'var(--terracotta)' }}>
+                            {isHybrid ? 'Modern Look Inquiry' : 'Get in Touch'}
                         </span>
-                        <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl text-white mb-8 tracking-tight">
-                            Contact Our <i className="text-[var(--terracotta)]">Studio</i>
+                        <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl text-[#F5F0EB] mb-8 tracking-tight drop-shadow-lg">
+                            {isHybrid ? (
+                                <>Contact Our <i style={{ color: '#6B8FA3' }}>Team</i></>
+                            ) : (
+                                <>Contact Our <i className="text-[var(--terracotta)]">Studio</i></>
+                            )}
                         </h1>
-                        <p className="text-white/60 max-w-2xl mx-auto text-lg md:text-xl leading-relaxed font-light">
-                            We ship nationwide. Whether you are an architect working on a large facade or a homeowner looking for statement tiles, we are here to help.
+                        <p className="text-[#C8C3BC] max-w-2xl mx-auto text-lg md:text-xl leading-relaxed font-light drop-shadow-sm">
+                            {isHybrid
+                                ? 'We deliver engineered concrete stone panels pan-India. Whether you are an architect designing a modern facade or a developer looking for premium cladding systems, we are here.'
+                                : 'We ship nationwide. Whether you are an architect working on a large facade or a homeowner looking for statement tiles, we are here to help.'
+                            }
                         </p>
                     </div>
                 </section>
@@ -157,8 +234,15 @@ export default function ContactPage() {
 
                 <section id="partner" className="py-24 max-w-6xl mx-auto px-6">
                     <div className="text-center mb-12">
-                        <h2 className="text-4xl font-serif text-[#2A1E16] mb-4">Project Inquiry</h2>
-                        <p className="text-gray-500">Submit your BOQ or Requirements.</p>
+                        <h2 className="text-4xl font-serif text-[#2A1E16] mb-4">
+                            {isHybrid ? 'Modern Look Inquiry' : 'Project Inquiry'}
+                        </h2>
+                        <p className="text-gray-500">
+                            {isHybrid
+                                ? 'Share your project requirements for engineered concrete stone panels.'
+                                : 'Submit your BOQ or Requirements.'
+                            }
+                        </p>
                     </div>
                     <QuoteForm isEmbedded={true} />
                 </section>

@@ -15,6 +15,7 @@ const SplashLoader = dynamic(() => import("@/components/SplashLoader"), { ssr: f
 export default function GlobalClientFeatures() {
     const pathname = usePathname();
     const isStudio = pathname?.startsWith('/studio');
+    const isDashboard = pathname?.startsWith('/dashboard');
 
     // Bypass ALL global UI features if in Sanity Studio to maximize performance
     // and prevent collisions with Studio's internal scrolling and UI logic.
@@ -22,7 +23,8 @@ export default function GlobalClientFeatures() {
 
     return (
         <>
-            <SmoothScroll />
+            {/* SmoothScroll (Lenis) — only on public pages, NOT dashboard */}
+            {!isDashboard && <SmoothScroll />}
             <SplashLoader />
             <FootprintTracker />
             <WebVitalsReporter />

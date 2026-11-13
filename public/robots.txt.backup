@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+
+# Block dashboard and private routes
+Disallow: /dashboard/
+Disallow: /studio/
+Disallow: /api/
+Disallow: /zoho-setup/
+
+# Sitemap
+Sitemap: https://claytile.in/sitemap.xml
+Sitemap: https://urbanclay.in/sitemap.xml
+

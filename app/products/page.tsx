@@ -7,15 +7,43 @@ import ProductsPageAnimate from '@/components/ProductsPageAnimate';
 // import Footer from '@/components/Footer';
 import { Metadata } from 'next';
 
-import { getCategoryMetadata } from '@/lib/seo-metadata';
+import { getCategoryMetadata, HYBRID_CATEGORY_METADATA, resolveHybridCategoryKey } from '@/lib/seo-metadata';
 import { capitalizeWords } from '@/lib/utils'; // Helper or inline
 
 interface ProductsPageProps {
-    searchParams: Promise<{ category?: string; search?: string }>;
+    searchParams: Promise<{ category?: string; search?: string; range?: string }>;
 }
 
 export async function generateMetadata({ searchParams }: ProductsPageProps): Promise<Metadata> {
-    const { category, search } = await searchParams;
+    const { category, search, range } = await searchParams;
+
+    // 0. Modern Look (hybrid) — always return hybrid-specific metadata
+    if (range === 'hybrid') {
+        return {
+            title: 'Engineered Concrete Stone Collection | UrbanClay Modern Look',
+            description: "Browse India's premier engineered concrete stone panels, modern cladding systems and architectural surface materials. Factory-manufactured precision for contemporary facades.",
+            keywords: [
+                'engineered concrete stone panels india',
+                'modern cladding systems',
+                'concrete facade panels',
+                'architectural stone veneer india',
+                'cultured stone panels',
+                'urbanclay modern look',
+                'hybrid concrete stone',
+                'modern facade materials',
+            ],
+            openGraph: {
+                title: 'Modern Look Collection | UrbanClay Engineered Stone',
+                description: "India's premier engineered concrete stone and modern cladding systems.",
+                url: 'https://urbanclay.in/products',
+                siteName: 'UrbanClay',
+                type: 'website',
+                locale: 'en_IN',
+                images: [{ url: 'https://urbanclay.in/images/modern-concrete-hero.webp', width: 1200, height: 630, alt: 'UrbanClay Modern Look Collection' }],
+            },
+            alternates: { canonical: 'https://urbanclay.in/products' },
+        };
+    }
 
     // 1. Dynamic Search Handling (Highest Priority for Long-Tail SEO)
     if (search) {
@@ -39,8 +67,40 @@ export async function generateMetadata({ searchParams }: ProductsPageProps): Pro
         };
     }
 
-    // 2. Category Handling
+    // 2. Category Handling — Hybrid or Classic
     if (category) {
+        // 2a. Hybrid category metadata (urbanclay.in)
+        if (range === 'hybrid') {
+            const hybridKey = resolveHybridCategoryKey(category);
+            const hybridData = hybridKey ? HYBRID_CATEGORY_METADATA[hybridKey] : null;
+            if (hybridData) {
+                return {
+                    title: hybridData.metaTitle,
+                    description: hybridData.metaDescription,
+                    keywords: hybridData.keywords,
+                    openGraph: {
+                        title: hybridData.metaTitle,
+                        description: hybridData.metaDescription,
+                        url: `https://urbanclay.in/products?category=${category}&range=hybrid`,
+                        siteName: 'UrbanClay',
+                        type: 'website',
+                        locale: 'en_IN',
+                        images: [{ url: 'https://urbanclay.in/og-image-modern.png', width: 1200, height: 630, alt: `${hybridData.displayTitle} — UrbanClay Modern Look` }],
+                    },
+                    twitter: {
+                        card: 'summary_large_image',
+                        title: hybridData.metaTitle,
+                        description: hybridData.metaDescription,
+                        images: ['https://urbanclay.in/og-image-modern.png'],
+                    },
+                    alternates: {
+                        canonical: `https://urbanclay.in/products?category=${category}&range=hybrid`
+                    }
+                };
+            }
+        }
+
+        // 2b. Classic category metadata (claytile.in)
         const categoryMetadata = await getCategoryMetadata(category);
         if (categoryMetadata) {
             return {
@@ -95,13 +155,40 @@ export async function generateMetadata({ searchParams }: ProductsPageProps): Pro
 export const revalidate = 60;
 
 import FAQSchema from '@/components/FAQSchema';
+import JsonLd from '@/components/JsonLd';
 
 export default async function ProductsPage({ searchParams }: ProductsPageProps) {
-    const products = await getProducts();
     const resolvedParams = await searchParams;
+    const range = (resolvedParams.range as 'clay' | 'hybrid') || 'clay';
+    const isHybrid = range === 'hybrid';
+    const products = await getProducts(range);
+
+    const baseUrl = isHybrid ? 'https://urbanclay.in' : 'https://claytile.in';
+
+    const collectionSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        '@id': `${baseUrl}/products`,
+        name: isHybrid ? 'UrbanClay Modern Look — Engineered Stone Collection' : 'UrbanClay Classic Look — Terracotta & Clay Products',
+        description: isHybrid
+            ? "India's premier engineered concrete stone panels, cultured stone cladding, and modern facade systems."
+            : "India's finest terracotta facade panels, flexible brick tiles, exposed wirecut bricks, and clay floor tiles.",
+        url: `${baseUrl}/products`,
+        publisher: { '@id': `${baseUrl}/#organization` },
+        numberOfItems: products?.length || 0,
+        ...(products?.length > 0 && {
+            itemListElement: products.slice(0, 10).map((p, i) => ({
+                '@type': 'ListItem',
+                position: i + 1,
+                name: p.title,
+                url: `${baseUrl}/products/${p.category?.slug || 'collection'}/${p.slug}${isHybrid ? '?range=hybrid' : ''}`
+            }))
+        })
+    };
 
     return (
         <>
+            <JsonLd data={collectionSchema} />
             <FAQSchema />
             <ProductsPageAnimate
                 products={products}

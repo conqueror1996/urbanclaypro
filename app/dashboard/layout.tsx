@@ -8,7 +8,7 @@ import {
     ChevronLeft, ChevronRight, LayoutDashboard, Target, Users,
     Receipt, Package, ShoppingBag, RotateCcw, Activity,
     Truck, Cpu, PenTool, Globe, BookOpen, MessageSquare,
-    LayoutTemplate, LogOut, Search, Briefcase
+    LayoutTemplate, LogOut, Search, Briefcase, Layers
 } from 'lucide-react';
 import CommandPalette from '@/components/dashboard/CommandPalette';
 import { verifyAdminPassword } from '@/lib/auth-actions';
@@ -117,7 +117,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             items: [
                 { label: 'Payment Links', href: '/dashboard/orders', icon: Receipt },
                 { label: 'Inventory', href: '/dashboard/stocks', icon: Package },
-                { label: 'Product Catalog', href: '/dashboard/products', icon: ShoppingBag },
+                { label: 'Classic Look', href: '/dashboard/products', icon: ShoppingBag },
+                { label: 'Modern Look', href: '/dashboard/modern-products', icon: Layers },
                 { label: 'Returns/Disputes', href: '/dashboard/returns', icon: RotateCcw },
             ]
         },
@@ -133,6 +134,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             title: "Content & Growth",
             items: [
                 { label: 'Projects', href: '/dashboard/projects', icon: Briefcase },
+                { label: 'Modern Projects', href: '/dashboard/modern-projects', icon: Briefcase },
                 { label: 'Campaigns', href: '/dashboard/campaigns', icon: PenTool },
                 { label: 'SEO Suite', href: '/dashboard/seo', icon: Globe },
                 { label: 'Journal Manager', href: '/dashboard/journal', icon: BookOpen },

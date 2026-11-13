@@ -4,8 +4,9 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
+import { useMaterialRange } from '@/context/MaterialRangeContext';
 
-const PRODUCT_CATEGORIES = [
+const CLAY_CATEGORIES = [
     {
         title: 'Flexible Brick Tiles',
         subtitle: 'Ultra-Thin Cladding',
@@ -43,6 +44,44 @@ const PRODUCT_CATEGORIES = [
     }
 ];
 
+const HYBRID_CATEGORIES = [
+    {
+        title: 'Cultured Stone Cladding',
+        subtitle: 'Eco-Engineered Stone',
+        href: '/products/cultured-stone?range=hybrid',
+        color: 'from-[#8c7b70] to-[#5d554f]',
+        image: '/images/products/hybrid/cultured_stone.png'
+    },
+    {
+        title: 'Flexible Brick Tile',
+        subtitle: 'Ultra-Thin Hybrid',
+        href: '/products/flexible-brick-tiles?range=hybrid',
+        color: 'from-[#b45a3c] to-[#96472d]',
+        image: '/images/megamenu/menu_flexible_brick_1775251589486.webp'
+    },
+    {
+        title: 'Concrete Brick Tile',
+        subtitle: 'Industrial Tectonic',
+        href: '/products/concrete-brick-tile?range=hybrid',
+        color: 'from-[#6b7280] to-[#374151]',
+        image: '/images/products/hybrid/earthcast.png'
+    },
+    {
+        title: 'Flexible Sheet',
+        subtitle: 'Rollable Surface',
+        href: '/products/flexible-sheet?range=hybrid',
+        color: 'from-[#374151] to-[#111827]',
+        image: '/images/products/hybrid/flexible-sheet.png'
+    },
+    {
+        title: 'RopeWeave Cladding',
+        subtitle: 'Woven Architecture',
+        href: '/products/rope-weave?range=hybrid',
+        color: 'from-[#9ca3af] to-[#4b5563]',
+        image: '/images/products/hybrid/rope-knit.png'
+    }
+];
+
 interface MobileMenuProps {
     isOpen: boolean;
     onClose: () => void;
@@ -62,6 +101,9 @@ export default function MobileMenu({
     boxLength,
     setBoxOpen
 }: MobileMenuProps) {
+    const { range, setRange } = useMaterialRange();
+    const categories = range === 'clay' ? CLAY_CATEGORIES : HYBRID_CATEGORIES;
+
     return (
         <>
             <motion.div
@@ -83,15 +125,47 @@ export default function MobileMenu({
                 <div className="p-6 flex flex-col gap-6">
                     {/* Header in Menu */}
                     <div className="flex items-center justify-between mb-2">
-                        <Link href="/" onClick={onClose}>
+                        <Link href={range === 'hybrid' ? '/?range=hybrid' : '/'} onClick={onClose}>
                             <Image
-                                src="/urbanclay-logo.png"
+                                src={range === 'hybrid' ? "/urbanclay-hybrid-logo.png" : "/urbanclay-logo.png"}
                                 alt="UrbanClay"
                                 width={120}
                                 height={32}
-                                className="h-8 w-auto"
+                                className={`h-8 w-auto ${range === 'hybrid' ? 'mix-blend-multiply contrast-[1.1] brightness-[1.1]' : ''}`}
                             />
                         </Link>
+                        
+                        {/* Mobile Range Toggle - Premium Sliding Switcher */}
+                        <div className="flex bg-[var(--line)] p-0.5 rounded-full border border-gray-100 relative overflow-hidden h-9">
+                            {/* Sliding Active Background */}
+                            <motion.div
+                                className="absolute top-0.5 bottom-0.5 rounded-full z-0 h-[calc(100%-4px)]"
+                                initial={false}
+                                animate={{
+                                    left: range === 'clay' ? '2px' : 'calc(50% + 1px)',
+                                    width: 'calc(50% - 3px)',
+                                    backgroundColor: range === 'clay' ? 'var(--terracotta)' : 'var(--ink)'
+                                }}
+                                transition={{
+                                    type: "spring",
+                                    stiffness: 400,
+                                    damping: 30
+                                }}
+                            />
+                            
+                            <button 
+                                onClick={() => setRange('clay')}
+                                className={`flex-1 px-4 py-1.5 text-[9px] font-black uppercase tracking-widest rounded-full transition-colors duration-500 relative z-10 ${range === 'clay' ? 'text-white' : 'text-gray-400'}`}
+                            >
+                                Classic Look
+                            </button>
+                            <button 
+                                onClick={() => setRange('hybrid')}
+                                className={`flex-1 px-4 py-1.5 text-[9px] font-black uppercase tracking-widest rounded-full transition-colors duration-500 relative z-10 ${range === 'hybrid' ? 'text-white' : 'text-[var(--foreground)]/40'}`}
+                            >
+                                Modern Look
+                            </button>
+                        </div>
                     </div>
 
                     <nav className="flex flex-col gap-2">
@@ -101,16 +175,19 @@ export default function MobileMenu({
                                 Products
                             </h4>
                             <div className="pl-2 flex flex-col gap-1 border-l border-gray-100">
-                                {PRODUCT_CATEGORIES.map((cat, idx) => {
-                                    const isActive = pathname === cat.href || (cat.href.includes('?') && pathname === cat.href.split('?')[0] && searchParams.toString() === cat.href.split('?')[1]);
+                                {categories.map((cat, idx) => {
+                                    const isActive = pathname === cat.href;
+                                    const rangeAwareHref = range === 'hybrid' 
+                                        ? `${cat.href}${cat.href.includes('?') ? '&' : '?'}range=hybrid`
+                                        : cat.href;
                                     return (
                                         <Link
                                             key={idx}
-                                            href={cat.href}
+                                            href={rangeAwareHref}
                                             onClick={onClose}
                                             className={`py-3.5 flex flex-col group active:bg-gray-50 transition-colors rounded-lg px-2 -mx-2 mb-1 ${isActive ? 'bg-gray-50' : ''}`}
                                         >
-                                            <span className={`text-[13px] font-bold uppercase tracking-wider transition-colors leading-none mb-1.5 ${isActive ? 'text-[var(--terracotta)]' : 'text-[#2A1E16]'}`}>
+                                            <span className={`text-[13px] font-bold uppercase tracking-wider transition-colors leading-none mb-1.5 ${isActive ? (range === 'clay' ? 'text-[var(--terracotta)]' : 'text-[#4A6B82]') : 'text-[var(--ink)]'}`}>
                                                 {cat.title}
                                             </span>
                                             <span className="text-[9px] uppercase tracking-[0.1em] text-gray-400 font-medium leading-none">{cat.subtitle}</span>
@@ -118,7 +195,7 @@ export default function MobileMenu({
                                     );
                                 })}
                                 <Link
-                                    href="/products"
+                                    href={range === 'hybrid' ? '/products?range=hybrid' : '/products'}
                                     onClick={onClose}
                                     className="mt-4 py-4 text-[11px] font-black uppercase tracking-[0.2em] text-[var(--terracotta)] flex items-center gap-2 group border-t border-gray-50"
                                 >
@@ -132,12 +209,15 @@ export default function MobileMenu({
 
                         {navLinks.filter(l => l.label !== 'Products').map((link) => {
                             const isActive = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href));
+                            const rangeAwareHref = range === 'hybrid' 
+                                ? `${link.href}${link.href.includes('?') ? '&' : '?'}range=hybrid`
+                                : link.href;
                             return (
                                 <Link
                                     key={link.href}
-                                    href={link.href}
+                                    href={rangeAwareHref}
                                     onClick={onClose}
-                                    className={`min-h-[52px] py-4 text-lg font-serif font-medium flex justify-between items-center border-b border-gray-50 last:border-0 active:bg-gray-50 transition-colors rounded-lg px-2 -mx-2 ${isActive ? 'text-[var(--terracotta)] font-bold bg-gray-50' : 'text-[#2A1E16]'}`}
+                                    className={`min-h-[52px] py-4 text-lg font-serif font-medium flex justify-between items-center border-b border-gray-50 last:border-0 active:bg-gray-50 transition-colors rounded-lg px-2 -mx-2 ${isActive ? 'text-[var(--terracotta)] font-bold bg-gray-50' : 'text-[var(--ink)]'}`}
                                 >
                                     {link.label}
                                     <svg className={`w-4 h-4 ${isActive ? 'text-[var(--terracotta)]' : 'text-gray-600'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
@@ -160,7 +240,7 @@ export default function MobileMenu({
                         </button>
                         <div className="text-center pt-2">
                             <p className="text-xs text-gray-600 mb-2">Need help?</p>
-                            <a href="tel:+918080081951" className="text-base font-medium text-[#2A1E16] block min-h-[44px] flex items-center justify-center hover:text-[var(--terracotta)] transition-colors">+91 80800 81951</a>
+                             <a href="tel:+918080081951" className="text-base font-medium text-[var(--ink)] block min-h-[44px] flex items-center justify-center hover:text-[var(--terracotta)] transition-colors">+91 80800 81951</a>
                         </div>
                     </div>
                 </div>

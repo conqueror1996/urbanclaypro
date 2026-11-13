@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
   /* Performance Optimizations */
   output: 'standalone',
   reactCompiler: true,
+  // Fix: Set turbopack root to this project to avoid lockfile conflict
+  turbopack: {
+    root: '/Users/urbanclay/.gemini/antigravity/scratch/urbanclaypro',
+  },
 
   // Compression
   compress: true,
@@ -35,6 +39,8 @@ const nextConfig: NextConfig = {
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256],
+    qualities: [75, 80, 85],  // Removes the console warning about quality 95
+    minimumCacheTTL: 60 * 60 * 24 * 30, // Cache images 30 days
   },
 
   // Experimental features for performance

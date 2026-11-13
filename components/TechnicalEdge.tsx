@@ -2,42 +2,44 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Ruler, Flame, ShieldCheck, Thermometer, ArrowRight } from 'lucide-react';
+import { 
+  Ruler, 
+  Flame, 
+  ShieldCheck, 
+  Thermometer, 
+  ArrowRight 
+} from 'lucide-react';
 import Link from 'next/link';
+import { useMaterialRange } from '@/context/MaterialRangeContext';
 
 interface TechnicalEdgeProps {
     imageUrl?: string;
 }
 
 export default function TechnicalEdge({ imageUrl }: TechnicalEdgeProps) {
-    const features = [
-        {
-            icon: <Ruler className="w-4 h-4" />,
-            label: "0.2mm Precision",
-            desc: "Industrial-grade joins."
-        },
-        {
-            icon: <Flame className="w-4 h-4" />,
-            label: "Vitrified",
-            desc: "Zero water absorption."
-        },
-        {
-            icon: <ShieldCheck className="w-4 h-4" />,
-            label: "Salt-Free",
-            desc: "No white staining."
-        },
-        {
-            icon: <Thermometer className="w-4 h-4" />,
-            label: "Thermal",
-            desc: "30% HVAC efficiency."
-        }
+    const { range } = useMaterialRange();
+
+    const clayFeatures = [
+        { icon: <Ruler className="w-4 h-4" />, label: "0.2mm Precision", desc: "Industrial-grade joins." },
+        { icon: <Flame className="w-4 h-4" />, label: "Vitrified", desc: "Zero water absorption." },
+        { icon: <ShieldCheck className="w-4 h-4" />, label: "Salt-Free", desc: "No white staining." },
+        { icon: <Thermometer className="w-4 h-4" />, label: "Thermal", desc: "30% HVAC efficiency." }
     ];
 
+    const hybridFeatures = [
+        { icon: <Ruler className="w-4 h-4" />, label: "Hyper-Flex", desc: "Engineered curvature." },
+        { icon: <Flame className="w-4 h-4" />, label: "Self-Extinguish", desc: "Fire safety class A1." },
+        { icon: <ShieldCheck className="w-4 h-4" />, label: "Zero-Failure", desc: "Impact resilient." },
+        { icon: <Thermometer className="w-4 h-4" />, label: "Active Break", desc: "Advanced thermal cutoff." }
+    ];
+
+    const features = range === 'clay' ? clayFeatures : hybridFeatures;
+
     return (
-        <section className="py-24 md:py-32 lg:py-40 min-h-[90vh] flex items-center bg-[#F9F8F6] text-[var(--ink)] overflow-hidden relative border-y border-[var(--line)]/50">
-            {/* Background Engineering Grid - Subtle contrast for light theme */}
+        <section className={`py-24 md:py-32 lg:py-40 min-h-[90vh] flex items-center overflow-hidden relative border-y border-[var(--line)]/50 ${range === 'hybrid' ? 'bg-white text-[var(--ink)]' : 'bg-[#F9F8F6] text-[var(--ink)]'}`}>
+            {/* Background Engineering Grid */}
             <div className="absolute inset-0 opacity-[0.05] pointer-events-none"
-                style={{ backgroundImage: 'radial-gradient(var(--ink) 1px, transparent 0)', backgroundSize: '60px 60px' }} />
+                style={{ backgroundImage: `radial-gradient(${range === 'hybrid' ? '#4A6B82' : 'var(--ink)'} 1px, transparent 0)`, backgroundSize: '60px 60px' }} />
 
             <div className="max-w-7xl mx-auto px-6 relative z-10">
                 <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
@@ -55,9 +57,11 @@ export default function TechnicalEdge({ imageUrl }: TechnicalEdgeProps) {
                                 Engineering
                             </span>
 
-                            <h2 className="text-3xl md:text-5xl font-serif leading-[1] mb-6 tracking-tighter text-[var(--ink)]">
-                                High-Performance <br />
-                                <span className="text-[var(--ink)]/40 italic">Facade Engineering.</span>
+                            <h2 className="text-3xl md:text-5xl font-serif leading-[1] mb-6 tracking-tighter">
+                                {range === 'hybrid' ? 'Advanced' : 'High-Performance'} <br />
+                                <span className={`italic ${range === 'hybrid' ? 'text-blue-400' : 'text-[var(--ink)]/40'}`}>
+                                    {range === 'hybrid' ? 'Tectonic Synthesis.' : 'Facade Engineering.'}
+                                </span>
                             </h2>
 
                             {/* Feature Grid - More compact 2-column layout */}

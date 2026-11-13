@@ -1,4 +1,5 @@
 import React from 'react';
+import { redirect } from 'next/navigation';
 import { Metadata } from 'next';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -10,7 +11,13 @@ export const metadata: Metadata = {
     description: 'Compare UrbanClay industrial-grade terracotta systems against conventional clay products. See the difference in tolerance, firing temperature, and failure rates.',
 };
 
-export default function ComparisonPage() {
+export default async function ComparisonPage({
+    searchParams,
+}: {
+    searchParams: Promise<{ range?: string }>;
+}) {
+    const params = await searchParams;
+    if (params.range === 'hybrid') redirect('/products?range=hybrid');
     return (
         <main className="min-h-screen bg-[var(--sand)] text-[var(--ink)]">
             <Header />

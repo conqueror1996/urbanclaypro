@@ -4,10 +4,12 @@ import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Product } from '@/lib/products';
+import { useMaterialRange } from '@/context/MaterialRangeContext';
 import PremiumImage from './PremiumImage';
 
 interface SignatureCollectionProps {
     products: Product[];
+    range?: 'clay' | 'hybrid';
 }
 
 interface DisplayProduct {
@@ -23,16 +25,15 @@ interface DisplayProduct {
 
 // ... existing categories ...
 
-const SIGNATURE_CATEGORIES = [
+const CLAY_SIGNATURE_CATEGORIES = [
     {
         id: 'flexible-brick-tiles',
         label: 'Flexible Brick Tiles',
         subtitle: 'Ultra-Thin Cladding',
         description: 'Advanced 3mm bendable clay tiles that wrap around columns and curved facades with authentic brick texture and zero load.',
         match: (p: Product) => {
-            const title = p.title?.toLowerCase() || '';
-            const catSlug = p.category?.slug?.toLowerCase() || '';
-            return title.includes('flexible') || catSlug.includes('flexible');
+            const searchText = [p.title, p.category?.title, p.category?.slug, p.tag].join(' ').toLowerCase();
+            return searchText.includes('flexible') || searchText.includes('bendable');
         }
     },
     {
@@ -41,9 +42,9 @@ const SIGNATURE_CATEGORIES = [
         subtitle: 'Rainscreen Facades',
         description: 'Large-format, precision-engineered terracotta facade systems designed for high-rise thermal efficiency and zero-failure longevity.',
         match: (p: Product) => {
-            const title = p.title?.toLowerCase() || '';
-            const catSlug = p.category?.slug?.toLowerCase() || '';
-            return title.includes('panel') || title.includes('facade') || catSlug.includes('panel') || catSlug.includes('facade');
+            const searchText = [p.title, p.category?.title, p.category?.slug, p.tag].join(' ').toLowerCase();
+            const terms = ['facade', 'panel', 'system', 'rainscreen', 'cladding', 'elevation'];
+            return terms.some(t => searchText.includes(t));
         }
     },
     {
@@ -52,12 +53,12 @@ const SIGNATURE_CATEGORIES = [
         subtitle: 'Structural Masonry',
         description: 'High-precision full-depth clay bricks engineered for load-bearing and self-supporting facades with zero efflorescence.',
         match: (p: Product) => {
-            const title = p.title?.toLowerCase() || '';
-            const catSlug = p.category?.slug?.toLowerCase() || '';
-            const isFlex = title.includes('flexible') || catSlug.includes('flexible');
-            const isTile = title.includes('tile') || catSlug.includes('tile');
-            if (isFlex || isTile) return false;
-            return catSlug === 'exposed-brick' || catSlug === 'exposed-bricks' || title.includes('exposed');
+            const searchText = [p.title, p.category?.title, p.category?.slug, p.tag].join(' ').toLowerCase();
+            // Allow brick products that aren't specifically flexible or thin sheet
+            const terms = ['exposed', 'wirecut', 'brick', 'structural'];
+            const isFlex = searchText.includes('flexible') || searchText.includes('bendable');
+            // If it's a structural 'brick', we show it even if it says tile (wirecut bricks are often called brick tiles)
+            return terms.some(t => searchText.includes(t)) && !isFlex;
         }
     },
     {
@@ -66,23 +67,82 @@ const SIGNATURE_CATEGORIES = [
         subtitle: 'Artisanal Cladding',
         description: 'Individually hand-moulded brick veneers that capture the raw, organic beauty of traditional earth-fired ceramics.',
         match: (p: Product) => {
-            const title = p.title?.toLowerCase() || '';
-            const catSlug = p.category?.slug?.toLowerCase() || '';
-            const range = p.range?.toLowerCase() || '';
-            const tag = p.tag?.toLowerCase() || '';
-            const terms = ['handmade', 'handcrafted', 'artisanal', 'antique', 'rustic'];
-            const searchText = [title, catSlug, range, tag].join(' ');
-            return terms.some(t => searchText.includes(t));
+            const searchText = [p.title, p.category?.title, p.category?.slug, p.tag].join(' ').toLowerCase();
+            const terms = ['handmade', 'handcrafted', 'artisanal', 'antique', 'rustic', 'hand-moulded', 'cladding'];
+            return terms.some(t => searchText.includes(t)) || (p.category?.title || '').toLowerCase().includes('handmade');
         }
     }
 ];
 
-export default function SignatureCollection({ products }: SignatureCollectionProps) {
-    const [activeTab, setActiveTab] = useState(SIGNATURE_CATEGORIES[0].id);
+const HYBRID_SIGNATURE_CATEGORIES = [
+    {
+        id: 'cultured-stone',
+        label: 'Cultured Stone',
+        subtitle: 'Eco-Engineered Stone',
+        description: 'Bio-synthetic stone vectors engineered for high-performance facades. Capturing the raw tectonics of natural stone with a Carbon Zero manufacturing process.',
+        match: (p: Product) => {
+            const searchText = [(p.title || ''), (p.category?.slug || ''), (p.category?.title || ''), (p.tag || '')].join(' ').toLowerCase();
+            return searchText.includes('stone') || searchText.includes('cultured') || searchText.includes('granite') || searchText.includes('marble');
+        }
+    },
+    {
+        id: 'flexible-brick-tile',
+        label: 'Flexible Brick Tile',
+        subtitle: 'Ultra-Thin Hybrid',
+        description: '0.8mm rollable hybrid ceramic sheets. Offering extreme curvature performance for complex facade geometries with authentic brick texture.',
+        match: (p: Product) => {
+            const searchText = [(p.title || ''), (p.category?.slug || ''), (p.category?.title || ''), (p.tag || '')].join(' ').toLowerCase();
+            return (searchText.includes('flexible') || searchText.includes('rollable')) && (searchText.includes('brick') || searchText.includes('tile'));
+        }
+    },
+    {
+        id: 'concrete-brick-tile',
+        label: 'Concrete Brick Tile',
+        subtitle: 'Industrial Tectonic',
+        description: 'Next-generation industrial concrete systems with carbon-negative aggregates. A high-performance solution for monolithic energy-efficient facades.',
+        match: (p: Product) => {
+            const searchText = [(p.title || ''), (p.category?.slug || ''), (p.category?.title || ''), (p.tag || '')].join(' ').toLowerCase();
+            return searchText.includes('concrete') || searchText.includes('industrial') || searchText.includes('cement') || searchText.includes('tectonic');
+        }
+    },
+    {
+        id: 'flexible-sheet',
+        label: 'Flexible Sheet',
+        subtitle: 'Rollable Surface cladding',
+        description: 'Ultra-thin architectural skins designed for aerodynamic facades and complex curvature cladding with zero structural load.',
+        match: (p: Product) => {
+            const searchText = [(p.title || ''), (p.category?.slug || ''), (p.category?.title || ''), (p.tag || '')].join(' ').toLowerCase();
+            return searchText.includes('sheet') || searchText.includes('mcm') || searchText.includes('skin') || searchText.includes('membrane');
+        }
+    },
+    {
+        id: 'rope-weave',
+        label: 'RopeWeave Cladding',
+        subtitle: 'Woven Architecture',
+        description: 'Industrial-grade fiber composites woven into flexible architectural skins. Redefining facade geometry through textile-driven high-stress engineering.',
+        match: (p: Product) => {
+            const searchText = [(p.title || ''), (p.category?.slug || ''), (p.tag || '')].join(' ').toLowerCase();
+            return searchText.includes('rope') || searchText.includes('weave') || searchText.includes('knit');
+        }
+    }
+];
+
+export default function SignatureCollection({ products, range: propRange }: SignatureCollectionProps) {
+    const { range: contextRange } = useMaterialRange();
+    const range = contextRange || 'clay';
+    const categoriesList = range === 'clay' ? CLAY_SIGNATURE_CATEGORIES : HYBRID_SIGNATURE_CATEGORIES;
+    const [activeTab, setActiveTab] = useState(categoriesList[0].id);
+
+    // Reset tab when range changes
+    React.useEffect(() => {
+        setActiveTab(categoriesList[0].id);
+    }, [range, categoriesList]);
 
     // Filter products for each category
     const categoryData = useMemo(() => {
-        return SIGNATURE_CATEGORIES.map(cat => {
+        const categories = range === 'hybrid' ? HYBRID_SIGNATURE_CATEGORIES : CLAY_SIGNATURE_CATEGORIES;
+
+        return (categories as any[]).map(cat => {
             const matches = products.filter(cat.match);
 
             // Expand variants
@@ -193,7 +253,7 @@ export default function SignatureCollection({ products }: SignatureCollectionPro
                 items: selectedItems.slice(0, 4)
             };
         });
-    }, [products]);
+    }, [products, range]);
 
     const activeCategory = categoryData.find(c => c.id === activeTab) || categoryData[0];
 
@@ -214,7 +274,8 @@ export default function SignatureCollection({ products }: SignatureCollectionPro
                             System Specifications
                         </span>
                         <h2 className="mb-4">
-                            Engineered Facade <br /> & Cladding Systems
+                            {range === 'clay' ? 'Engineered Facade' : 'Future Synthesis'} <br /> 
+                            {range === 'clay' ? '& Cladding Systems' : '& Modern Surfaces'}
                         </h2>
                     </motion.div>
 
@@ -283,13 +344,16 @@ export default function SignatureCollection({ products }: SignatureCollectionPro
 
                             {/* Products Grid - Smaller Cards (4 cols) */}
                             <div className="flex flex-wrap justify-center gap-6 md:gap-8">
-                                {activeCategory.items.map((item, index) => (
-                                    <ProductCard
-                                        key={item._id}
-                                        product={item}
-                                        index={index}
-                                    />
-                                ))}
+                                <AnimatePresence mode="popLayout">
+                                    {activeCategory.items.map((item: DisplayProduct, index: number) => (
+                                        <ProductCard
+                                            key={item._id}
+                                            product={item}
+                                            index={index}
+                                            range={range}
+                                        />
+                                    ))}
+                                </AnimatePresence>
 
                                 {activeCategory.items.length === 0 && (
                                     <div className="col-span-full py-20 text-center border border-dashed border-[var(--ink)]/20 rounded-2xl">
@@ -303,7 +367,7 @@ export default function SignatureCollection({ products }: SignatureCollectionPro
                             {/* View All - Bottom centered */}
                             <div className="mt-16 md:mt-24 text-center">
                                 <Link
-                                    href={`/${activeCategory.id}`}
+                                    href={`/${activeCategory.id}${range === 'hybrid' ? '?range=hybrid' : ''}`}
                                     className="btn-link-dotted text-[10px] md:text-xs font-extrabold uppercase tracking-[0.2em]"
                                 >
                                     Explore {activeCategory.label} Pillar
@@ -318,18 +382,20 @@ export default function SignatureCollection({ products }: SignatureCollectionPro
     );
 }
 
-function ProductCard({ product, index }: { product: DisplayProduct, index: number }) {
+function ProductCard({ product, index, range }: { product: DisplayProduct, index: number, range?: 'clay' | 'hybrid' }) {
     const { title, subtitle, imageUrl, categorySlug, slug, variantName } = product;
 
     return (
         <motion.div
+            layout
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.2 } }}
             transition={{ duration: 0.5, delay: index * 0.1 }}
             className="group relative w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.5rem)]"
         >
             <Link
-                href={`/products/${categorySlug || 'products'}/${slug}${variantName ? `?variant=${encodeURIComponent(variantName)}` : ''}`}
+                href={`/products/${categorySlug || 'products'}/${slug}${variantName ? `?variant=${encodeURIComponent(variantName)}${range === 'hybrid' ? '&range=hybrid' : ''}` : `${range === 'hybrid' ? '?range=hybrid' : ''}`}`}
                 className="block h-full bg-transparent rounded-3xl p-0 transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] border-none hover:-translate-y-2"
             >
                 {/* Image Card - Increased Radius & Smaller Aspect */}

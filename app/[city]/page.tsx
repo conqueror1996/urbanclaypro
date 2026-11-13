@@ -2,7 +2,7 @@
 import { Metadata } from 'next';
 import { SEO_KEYWORDS } from '@/lib/constants';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
@@ -18,6 +18,7 @@ export const revalidate = 3600;
 
 interface PageProps {
     params: Promise<{ city: string }>;
+    searchParams: Promise<{ range?: string }>;
 }
 
 export async function generateStaticParams() {
@@ -75,8 +76,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 import LeadCapture from '@/components/LeadCapture';
 import { KNOWLEDGE_BASE } from '@/lib/knowledge-base';
 
-export default async function CityPage({ params }: PageProps) {
-    const { city } = await params;
+export default async function CityPage({ params, searchParams }: PageProps) {
+    const [{ city }, sp] = await Promise.all([params, searchParams]);
+    if (sp.range === 'hybrid') redirect('/products?range=hybrid');
 
     const query = `*[_type == "cityPage" && slug.current == $city][0]{
         name,
@@ -249,7 +251,7 @@ export default async function CityPage({ params }: PageProps) {
                             <div className="lg:col-span-2">
                                 <span className="text-[10px] uppercase tracking-[0.4em] text-[var(--terracotta)] font-bold mb-4 block">Architectural Intelligence</span>
                                 <h2 className="text-3xl md:text-5xl font-serif mb-8 leading-tight">Technical Data for {data.name} Architects</h2>
-                                <p className="text-white/60 mb-8 font-light leading-relaxed">
+                                <p className="text-[#C8C3BC] mb-8 font-light leading-relaxed">
                                     Our materials are engineered using advanced thermodynamics. Explore why terracotta is the most sustainable choice for {data.name}'s specific weather context.
                                 </p>
                             </div>
@@ -257,7 +259,7 @@ export default async function CityPage({ params }: PageProps) {
                                 {relevantKnowledge.map((k, i) => (
                                     <div key={i} className="p-6 bg-white/5 rounded-2xl border border-white/10 hover:bg-white/10 transition-colors cursor-help group">
                                         <h4 className="font-serif text-xl mb-3 text-[var(--terracotta)]">{k.term}</h4>
-                                        <p className="text-xs text-white/50 leading-relaxed line-clamp-4 group-hover:line-clamp-none transition-all">
+                                        <p className="text-xs text-[#B8B3AD] leading-relaxed line-clamp-4 group-hover:line-clamp-none transition-all">
                                             {k.technicalDetail}
                                         </p>
                                     </div>
@@ -299,7 +301,7 @@ export default async function CityPage({ params }: PageProps) {
                                             />
                                             <div className="absolute bottom-6 left-6 z-20">
                                                 <h3 className="text-2xl font-serif text-white mb-1">{p.title}</h3>
-                                                <div className="flex items-center text-white/70 text-[10px] uppercase tracking-widest font-bold">
+                                                <div className="flex items-center text-[#D4CFC9] text-[10px] uppercase tracking-widest font-bold">
                                                     Best Seller in {data.name}
                                                 </div>
                                             </div>
@@ -369,7 +371,7 @@ export default async function CityPage({ params }: PageProps) {
                     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[var(--terracotta)]/5 rounded-full blur-[120px]"></div>
                     <div className="max-w-4xl mx-auto text-center px-4 relative z-10">
                         <h2 className="text-4xl md:text-6xl font-serif mb-8 leading-tight">Elevate your {data.name} project with architectural clay.</h2>
-                        <p className="text-lg md:text-xl mb-12 text-white/50 font-light leading-relaxed max-w-2xl mx-auto">
+                        <p className="text-lg md:text-xl mb-12 text-[#B8B3AD] font-light leading-relaxed max-w-2xl mx-auto">
                             Trusted by luxury architectural firms across {data.name}. Get a technical consultation and physical sample box within 48 hours.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-6 justify-center">

@@ -6,49 +6,11 @@ import Image from 'next/image';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useSampleBox } from '@/context/SampleContext'; // Use context to show badge
-import dynamic from 'next/dynamic';
+import { useMaterialRange } from '@/context/MaterialRangeContext';
+import MegaMenu from './header/MegaMenu';
+import MobileMenu from './header/MobileMenu';
 
-const MegaMenu = dynamic(() => import('./header/MegaMenu'), { ssr: false });
-const MobileMenu = dynamic(() => import('./header/MobileMenu'), { ssr: false });
-
-// --- PREMIUM MEGA MENU CONFIGURATION ---
-const PRODUCT_CATEGORIES = [
-    {
-        title: 'Flexible Brick Tiles',
-        subtitle: 'Ultra-Thin Cladding',
-        href: '/flexible-brick-tiles',
-        color: 'from-[#b45a3c] to-[#96472d]',
-        image: '/images/flexible-brick-showcase.png'
-    },
-    {
-        title: 'Terracotta Panels',
-        subtitle: 'Rainscreen Facades',
-        href: '/terracotta-panels',
-        color: 'from-[#8c7b70] to-[#5d554f]',
-        image: '/images/premium-terracotta-facade.png'
-    },
-    {
-        title: 'Exposed Bricks',
-        subtitle: 'Authentic Masonry',
-        href: '/exposed-brick',
-        color: 'from-[#d6cbb8] to-[#bfae96]',
-        image: '/images/exposed-brick-guide.png'
-    },
-    {
-        title: 'Handmade Cladding',
-        subtitle: 'Artisanal Brick Tiles',
-        href: '/handmade-brick-tiles',
-        color: 'from-[#EBE5E0] to-[#d6cbb8]',
-        image: '/images/raw-brick.jpg'
-    },
-    {
-        title: 'Terracotta Jaali',
-        subtitle: 'Breathable Screens',
-        href: '/terracotta-jali',
-        color: 'from-[#2A1E16] to-[#1a1512]',
-        image: '/images/breeze-block-interior.png'
-    }
-];
+// --- NAVIGATION CONFIGURATION ---
 
 
 type NavLink = {
@@ -58,26 +20,39 @@ type NavLink = {
     isSpecial?: boolean;
 };
 
-const navLinks: NavLink[] = [
+const CLAY_NAV_LINKS: NavLink[] = [
     { href: '/products', label: 'Products', hasDropdown: true },
-
     { href: '/projects', label: 'Projects' },
     { href: '/guide', label: 'Selection Guide' },
     { href: '/architects', label: 'For Architects' },
     { href: '/contact', label: 'Contact' }
 ];
 
+const HYBRID_NAV_LINKS: NavLink[] = [
+    { href: '/products', label: 'Collection', hasDropdown: true },
+    { href: '/projects', label: 'Cases' },
+    { href: '/guide', label: 'Hybrid Guide' },
+    { href: '/architects', label: 'Systems' },
+    { href: '/contact', label: 'Contact' }
+];
 
 
-export default function Header({ hideAnnouncement = false }: { hideAnnouncement?: boolean }) {
+
+export default function Header({ hideAnnouncement = false, range: propRange }: { hideAnnouncement?: boolean, range?: 'clay' | 'hybrid' }) {
     const pathname = usePathname();
     const searchParams = useSearchParams();
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
     const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
     const { box, setBoxOpen } = useSampleBox();
-    const closeTimeoutRef = React.useRef<NodeJS.Timeout | null>(null);
+    const { range: contextRange, setRange } = useMaterialRange();
     const [isMounted, setIsMounted] = useState(false);
+    
+    // Range from context is the primary reactive source
+    const range = contextRange || 'clay';
+    const navLinks = range === 'clay' ? CLAY_NAV_LINKS : HYBRID_NAV_LINKS;
+    
+    const closeTimeoutRef = React.useRef<NodeJS.Timeout | null>(null);
 
     const handleMouseEnter = (dropdown: string) => {
         if (closeTimeoutRef.current) {
@@ -125,13 +100,13 @@ export default function Header({ hideAnnouncement = false }: { hideAnnouncement?
                                 transition={{ type: "spring", stiffness: 100, damping: 20, delay: 0.1 }}
                                 className="w-full"
                             >
-                                <Link href="/flexible-brick-tiles" className="group relative w-full block bg-[var(--background)] hover:bg-[var(--line)] transition-colors duration-500 z-50 overflow-hidden mb-2 shadow-sm border-b border-[var(--line)]">
+                                <Link href={range === 'hybrid' ? '/products?range=hybrid' : '/flexible-brick-tiles'} className="group relative w-full block bg-[var(--background)] hover:bg-[var(--line)] transition-colors duration-500 z-50 overflow-hidden mb-2 shadow-sm border-b border-[var(--line)]">
                                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 md:py-2.5 flex items-center justify-center relative z-10">
                                         <span className="text-[var(--foreground)] text-[9px] sm:text-[10px] md:text-xs font-medium tracking-[0.1em] sm:tracking-[0.15em] md:tracking-[0.2em] text-center flex items-center justify-center gap-1 sm:gap-1.5 uppercase px-2">
                                             <span className="animate-pulse origin-bottom group-hover:animate-bounce">🚀</span>
                                             <span className="opacity-90 font-bold ml-1 text-[var(--terracotta)] transition-colors hidden sm:inline">NOW TESTING:</span>
-                                            <span className="font-semibold tracking-[0.2em] ml-1">Flexible Brick Tiles</span>
-                                            <span className="opacity-70 hidden md:inline ml-1 font-normal">– Ultra Thin 3mm Clay System</span>
+                                            <span className="font-semibold tracking-[0.2em] ml-1">{range === 'hybrid' ? 'Concrete Stone Panels' : 'Flexible Brick Tiles'}</span>
+                                            <span className="opacity-70 hidden md:inline ml-1 font-normal">{range === 'hybrid' ? '– Engineered Modern Cladding' : '– Ultra Thin 3mm Clay System'}</span>
                                             <span className="ml-1 transform -translate-x-2 opacity-0 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 hidden sm:inline">→</span>
                                         </span>
                                     </div>
@@ -145,70 +120,123 @@ export default function Header({ hideAnnouncement = false }: { hideAnnouncement?
                 </div>
             )}
 
-            <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between relative pt-1 md:pt-2">
-                <Link href="/" className="flex items-center group relative z-50">
+            <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 lg:gap-8 relative pt-1 md:pt-2">
+                <Link href={isMounted && range === 'hybrid' ? '/?range=hybrid' : '/'} className="flex items-center group relative z-50 shrink-0">
                     <Image
-                        src="/urbanclay-logo.png"
+                        src={isMounted && range === 'hybrid' ? "/urbanclay-hybrid-logo.png" : "/urbanclay-logo.png"}
                         alt="UrbanClay Logo"
-                        width={240}
-                        height={120}
-                        className="h-10 sm:h-12 md:h-16 lg:h-20 w-auto group-hover:opacity-80 transition-opacity duration-300"
+                        width={isMounted && range === 'hybrid' ? 501 : 200}
+                        height={isMounted && range === 'hybrid' ? 353 : 100}
+                        className={`h-10 sm:h-12 md:h-14 lg:h-16 w-auto group-hover:opacity-80 transition-opacity duration-300`}
                         priority
                     />
                 </Link>
 
                 {/* Desktop Navigation */}
-                <nav className="hidden md:flex items-center gap-10 h-full">
+                <nav className="hidden md:flex flex-1 justify-center items-center gap-5 lg:gap-8 h-full relative z-50">
                     {navLinks.map((link) => {
                         const isSpecial = link.isSpecial;
                         const isActive = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href));
+                        
+                        // Dynamically append range to href if in hybrid mode (only after mount)
+                        const rangeAwareHref = (isMounted && range === 'hybrid')
+                            ? `${link.href}${link.href.includes('?') ? '&' : '?'}range=hybrid`
+                            : link.href;
+
                         return (
                             <div
                                 key={link.href}
-                                className="relative h-full flex items-center"
+                                className="relative flex items-center"
                                 onMouseEnter={() => link.hasDropdown ? handleMouseEnter('products') : handleMouseLeave()}
                             >
                                 <Link
-                                    href={link.href}
+                                    href={rangeAwareHref}
                                     aria-label={link.label}
-                                    className={`text-[13px] uppercase tracking-[0.05em] font-medium transition-colors duration-300 py-4 ${isActive || (activeDropdown === 'products' && link.hasDropdown)
+                                    className={`whitespace-nowrap text-[11px] lg:text-[12px] uppercase tracking-[0.1em] font-bold transition-all duration-300 py-2 ${isActive || (activeDropdown === 'products' && link.hasDropdown)
                                         ? 'text-[var(--terracotta)]'
-                                        : 'text-[#5d554f] hover:text-[#2A1E16]'
-                                        } ${isSpecial ? 'bg-gradient-to-r from-[var(--terracotta)] to-blue-600 bg-clip-text text-transparent font-bold' : ''}`}
+                                        : 'text-[var(--foreground)]/60 hover:text-[var(--ink)]'
+                                        } ${isSpecial ? 'bg-gradient-to-r from-[var(--terracotta)] to-[#4A6B82] bg-clip-text text-transparent' : ''}`}
                                 >
                                     {link.label}
-
                                 </Link>
                             </div>
                         );
                     })}
                 </nav>
 
-                {/* Desktop CTA */}
-                <div className="hidden md:flex items-center gap-4 relative z-50">
-                    <div className="hidden lg:flex flex-col items-end mr-2 text-right">
-                        <span className="text-[9px] font-black uppercase tracking-widest text-[var(--foreground)]/40 mb-0.5">Specifier Hotline</span>
-                        <a href="tel:+918080081951" className="text-[11px] font-bold text-[var(--ink)] hover:text-[var(--terracotta)] transition-colors">+91 80800 81951</a>
+                {/* Desktop CTA Group */}
+                <div className="hidden md:flex items-center gap-4 lg:gap-6 relative z-50 shrink-0">
+                    <div className="flex items-center pr-4 lg:pr-6 border-r border-[var(--line)]">
+                        {/* Material Range Toggle - Premium Sliding Switcher */}
+                        <div className={`
+                            flex items-center p-0.5 rounded-full border border-[var(--line)] relative overflow-hidden transition-colors duration-500
+                            ${isScrolled || activeDropdown || range === 'hybrid' ? 'bg-slate-100' : 'bg-[#1a1a1a]/5 backdrop-blur-md'}
+                        `}>
+                            {/* Sliding Active Background */}
+                            <motion.div
+                                className="absolute top-0.5 bottom-0.5 rounded-full z-0"
+                                initial={false}
+                                animate={{
+                                    left: range === 'clay' ? '2px' : 'calc(50% + 1px)',
+                                    width: 'calc(50% - 3px)',
+                                    backgroundColor: range === 'clay' ? '#b45a3c' : '#4A6B82'
+                                }}
+                                transition={{
+                                    type: "spring",
+                                    stiffness: 400,
+                                    damping: 30
+                                }}
+                                style={{ height: 'calc(100% - 4px)' }}
+                            />
+                            <button
+                                onClick={() => setRange('clay')}
+                                className={`
+                                    flex-1 px-4 py-1.5 text-[9px] uppercase tracking-[0.15em] font-black rounded-full transition-colors duration-500 relative z-10 whitespace-nowrap
+                                    ${(!isMounted || range === 'clay') ? 'text-white' : 'text-slate-400 hover:text-slate-900'}
+                                `}
+                            >
+                                Classic Look
+                            </button>
+                            <button
+                                onClick={() => setRange('hybrid')}
+                                className={`
+                                    flex-1 px-4 py-1.5 text-[9px] uppercase tracking-[0.15em] font-black rounded-full transition-colors duration-500 relative z-10 whitespace-nowrap
+                                    ${(isMounted && range === 'hybrid') ? 'text-white' : 'text-slate-400 hover:text-slate-900'}
+                                `}
+                            >
+                                Modern Look
+                            </button>
+                        </div>
                     </div>
 
-                    <button
-                        onClick={() => setBoxOpen(true)}
-                        className={`
-                            px-6 py-2.5 text-xs font-bold uppercase tracking-wider rounded-full transition-all duration-300 
-                            shadow-lg hover:shadow-orange-900/10 transform hover:-translate-y-0.5 relative overflow-hidden group
-                            ${isScrolled || activeDropdown ? 'bg-[var(--ink)] text-white hover:bg-[var(--terracotta)]' : 'bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--line)]'}
-                        `}
-                        aria-label={box.length > 0 ? `Order samples, ${box.length} items in tray` : "Order samples"}
-                    >
-                        <span className="relative z-10 flex items-center gap-2">
-                            <span>Order Samples</span>
-                            {box.length > 0 && (
-                                <span className="bg-[var(--terracotta)] text-white text-[9px] w-4 h-4 flex items-center justify-center rounded-full">
-                                    {box.length}
-                                </span>
-                            )}
-                        </span>
-                    </button>
+                    <div className="flex items-center gap-4 lg:gap-6">
+                        <div className="hidden lg:flex flex-col items-end justify-center">
+                            <span className="text-[8px] font-black uppercase tracking-[0.2em] text-[var(--foreground)]/30 mb-0.5 leading-none">Hotline</span>
+                            <a href="tel:+918080081951" className="text-[11px] font-bold text-[var(--ink)] hover:text-[var(--terracotta)] transition-colors tracking-tight leading-none whitespace-nowrap">+91 80800 81951</a>
+                        </div>
+                        
+                        <button
+                            onClick={() => setBoxOpen(true)}
+                            className={`
+                                px-6 py-2.5 text-[10px] font-black uppercase tracking-[0.2em] rounded-full transition-all duration-500 
+                                shadow-lg transform hover:-translate-y-0.5 relative overflow-hidden group whitespace-nowrap
+                                ${range === 'hybrid' 
+                                    ? 'text-white hover:opacity-90 shadow-lg' 
+                                    : (isScrolled || activeDropdown ? 'bg-[var(--ink)] text-white hover:bg-[var(--terracotta)]' : 'bg-white text-[var(--foreground)] hover:bg-[var(--line)]')}
+                            `}
+                            style={range === 'hybrid' ? { backgroundColor: '#4A6B82' } : undefined}
+                            aria-label={box.length > 0 ? `Order samples, ${box.length} items in tray` : "Order samples"}
+                        >
+                            <span className="relative z-10 flex items-center gap-2">
+                                 SAMPLES
+                                {box.length > 0 && (
+                                    <span className={`text-white text-[9px] w-4 h-4 flex items-center justify-center rounded-full ${range === 'hybrid' ? 'bg-white/20' : 'bg-[var(--terracotta)]'}`}>
+                                        {box.length}
+                                    </span>
+                                )}
+                            </span>
+                        </button>
+                    </div>
                 </div>
 
                 {/* Mobile Navigation Actions */}
@@ -249,6 +277,8 @@ export default function Header({ hideAnnouncement = false }: { hideAnnouncement?
             <AnimatePresence>
                 {activeDropdown === 'products' && (
                     <MegaMenu
+                        key={range}
+                        currentRange={range}
                         onClose={() => setActiveDropdown(null)}
                         onMouseEnter={() => {
                             if (closeTimeoutRef.current) {

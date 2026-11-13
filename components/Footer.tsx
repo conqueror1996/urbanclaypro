@@ -1,14 +1,20 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 
 import { usePathname } from 'next/navigation';
+import { useMaterialRange } from '@/context/MaterialRangeContext';
 
 export default function Footer() {
     const pathname = usePathname();
+    const { range: contextRange } = useMaterialRange();
+    // Use 'clay' until mounted to match SSR — prevents hydration mismatch
+    const [mounted, setMounted] = useState(false);
+    useEffect(() => { setMounted(true); }, []);
+    const range = mounted ? contextRange : 'clay';
 
     const handleQuoteClick = (e: React.MouseEvent) => {
         const element = document.getElementById('specify');
@@ -26,16 +32,18 @@ export default function Footer() {
                     <div className="space-y-8">
                         <Link href="/" className="block" aria-label="UrbanClay Home">
                             <Image
-                                src="/urbanclay-logo.png"
+                                src={range === 'hybrid' ? "/urbanclay-hybrid-logo.png" : "/urbanclay-logo.png"}
                                 alt="UrbanClay"
                                 width={140}
                                 height={44}
-                                className="h-8 md:h-10 w-auto opacity-90"
+                                className={`h-8 md:h-10 w-auto opacity-90 ${range === 'hybrid' ? 'mix-blend-multiply contrast-[1.1] brightness-[1.1]' : ''}`}
                             />
                         </Link>
 
                         <p className="text-[var(--foreground)]/80 text-sm leading-relaxed max-w-xs font-light">
-                            India's premier manufacturer of high-precision clay facades and handcrafted architectural ceramics.
+                            {range === 'hybrid' 
+                                ? "India's premier manufacturer of engineered concrete stone cladding and modern architectural panels."
+                                : "India's premier manufacturer of high-precision clay facades and handcrafted architectural ceramics."}
                         </p>
 
                         <div className="space-y-4">
@@ -49,34 +57,62 @@ export default function Footer() {
                         </div>
                     </div>
 
-                    {/* Column 2: Products */}
+                    {/* Column 2: Collections — Range Aware */}
                     <FooterSection title="Collections">
-                        <ul className="space-y-3 text-[13px] md:text-sm text-[var(--foreground)]/70">
-                            <li className="flex items-center gap-2">
-                                <FooterLink href="/flexible-brick-tiles">Flexible Brick Tiles</FooterLink>
-                                <Link href="/knowledge/vitrification" className="text-[9px] text-[var(--terracotta)]/50 border border-[var(--terracotta)]/30 px-1 rounded hover:bg-[var(--terracotta)]/10 transition-colors">WIKI</Link>
-                            </li>
-                            <li className="flex items-center gap-2">
-                                <FooterLink href="/terracotta-panels">Facade Systems</FooterLink>
-                                <Link href="/knowledge/rainscreen-cladding" className="text-[9px] text-[var(--terracotta)]/50 border border-[var(--terracotta)]/30 px-1 rounded hover:bg-[var(--terracotta)]/10 transition-colors">WIKI</Link>
-                            </li>
-                            <li className="flex items-center gap-2">
-                                <FooterLink href="/exposed-brick">Wirecut Bricks</FooterLink>
-                                <Link href="/knowledge/wirecut-process" className="text-[9px] text-[var(--terracotta)]/50 border border-[var(--terracotta)]/30 px-1 rounded hover:bg-[var(--terracotta)]/10 transition-colors">WIKI</Link>
-                            </li>
-                            <li><FooterLink href="/terracotta-jali">Terracotta Jaali</FooterLink></li>
-                            <li><FooterLink href="/products">View All Catalog</FooterLink></li>
-                        </ul>
+                        {range === 'hybrid' ? (
+                            <ul className="space-y-3 text-[13px] md:text-sm text-[var(--foreground)]/70">
+                                <li>
+                                    <FooterLink href="/products/cultured-stone?range=hybrid">Cultured Stone</FooterLink>
+                                </li>
+                                <li>
+                                    <FooterLink href="/products/concrete-brick-tile?range=hybrid">EarthCast Brick Tile</FooterLink>
+                                </li>
+                                <li>
+                                    <FooterLink href="/products/flexible-sheet?range=hybrid">Flexible Sheet Stone</FooterLink>
+                                </li>
+                                <li>
+                                    <FooterLink href="/products/rope-weave?range=hybrid">Rope Weave Cladding</FooterLink>
+                                </li>
+                                <li><FooterLink href="/products?range=hybrid">View All Catalog</FooterLink></li>
+                            </ul>
+                        ) : (
+                            <ul className="space-y-3 text-[13px] md:text-sm text-[var(--foreground)]/70">
+                                <li className="flex items-center gap-2">
+                                    <FooterLink href="/flexible-brick-tiles">Flexible Brick Tiles</FooterLink>
+                                    <Link href="/knowledge/vitrification" className="text-[9px] text-[var(--terracotta)]/50 border border-[var(--terracotta)]/30 px-1 rounded hover:bg-[var(--terracotta)]/10 transition-colors">WIKI</Link>
+                                </li>
+                                <li className="flex items-center gap-2">
+                                    <FooterLink href="/terracotta-panels">Facade Systems</FooterLink>
+                                    <Link href="/knowledge/rainscreen-cladding" className="text-[9px] text-[var(--terracotta)]/50 border border-[var(--terracotta)]/30 px-1 rounded hover:bg-[var(--terracotta)]/10 transition-colors">WIKI</Link>
+                                </li>
+                                <li className="flex items-center gap-2">
+                                    <FooterLink href="/exposed-brick">Wirecut Bricks</FooterLink>
+                                    <Link href="/knowledge/wirecut-process" className="text-[9px] text-[var(--terracotta)]/50 border border-[var(--terracotta)]/30 px-1 rounded hover:bg-[var(--terracotta)]/10 transition-colors">WIKI</Link>
+                                </li>
+                                <li><FooterLink href="/terracotta-jali">Terracotta Jaali</FooterLink></li>
+                                <li><FooterLink href="/products">View All Catalog</FooterLink></li>
+                            </ul>
+                        )}
                     </FooterSection>
 
-                    {/* Column 3: Expertise */}
+                    {/* Column 3: Expertise — Range Aware */}
                     <FooterSection title="Expertise">
                         <ul className="space-y-3 text-[13px] md:text-sm text-[var(--foreground)]/70">
-                            <li><FooterLink href="/architects">For Architects</FooterLink></li>
-                            <li><FooterLink href="/projects">Project Showcase</FooterLink></li>
-                            <li><FooterLink href="/knowledge/thermal-mass">Thermal Mass Guide</FooterLink></li>
-                            <li><FooterLink href="/knowledge/efflorescence">Maintenance Guide</FooterLink></li>
-                            <li><FooterLink href="/wiki">Technical Wiki</FooterLink></li>
+                            <li><FooterLink href={range === 'hybrid' ? '/architects?range=hybrid' : '/architects'}>For Architects</FooterLink></li>
+                            <li><FooterLink href={range === 'hybrid' ? '/projects?range=hybrid' : '/projects'}>Project Showcase</FooterLink></li>
+                            {range === 'hybrid' ? (
+                                <>
+                                    <li><FooterLink href="/guide?range=hybrid">Installation Guide</FooterLink></li>
+                                    <li><FooterLink href="/contact?range=hybrid">Technical Support</FooterLink></li>
+                                    <li><FooterLink href="/sustainability?range=hybrid">Carbon Zero Story</FooterLink></li>
+                                </>
+                            ) : (
+                                <>
+                                    <li><FooterLink href="/knowledge/thermal-mass">Thermal Mass Guide</FooterLink></li>
+                                    <li><FooterLink href="/knowledge/efflorescence">Maintenance Guide</FooterLink></li>
+                                    <li><FooterLink href="/wiki">Technical Wiki</FooterLink></li>
+                                </>
+                            )}
                         </ul>
                     </FooterSection>
 
@@ -160,9 +196,9 @@ export default function Footer() {
                 <div className="mt-12 md:mt-24 pt-8 border-t border-[var(--line)] flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-[var(--foreground)]/80 text-center md:text-left">
                     <p>© {new Date().getFullYear()} UrbanClay. All rights reserved.</p>
                     <div className="flex gap-6">
-                        <Link href="/privacy-policy" className="hover:text-[var(--terracotta)] transition-colors">Privacy Policy</Link>
-                        <Link href="/terms" className="hover:text-[var(--terracotta)] transition-colors">Terms of Use</Link>
-                        <Link href="/return-policy" className="hover:text-[var(--terracotta)] transition-colors">Return Policy</Link>
+                        <Link href={range === 'hybrid' ? '/privacy-policy?range=hybrid' : '/privacy-policy'} className="hover:text-[var(--terracotta)] transition-colors">Privacy Policy</Link>
+                        <Link href={range === 'hybrid' ? '/terms?range=hybrid' : '/terms'} className="hover:text-[var(--terracotta)] transition-colors">Terms of Use</Link>
+                        <Link href={range === 'hybrid' ? '/return-policy?range=hybrid' : '/return-policy'} className="hover:text-[var(--terracotta)] transition-colors">Return Policy</Link>
                     </div>
                 </div>
             </div>
@@ -227,8 +263,13 @@ function FooterSection({ title, children }: { title: string, children: React.Rea
 }
 
 function FooterLink({ href, children, onClick }: { href: string; children: React.ReactNode; onClick?: (e: React.MouseEvent) => void }) {
+    const { range } = useMaterialRange();
+    const rangeAwareHref = range === 'hybrid' && !href.startsWith('http')
+        ? `${href}${href.includes('?') ? '&' : '?'}range=hybrid`
+        : href;
+        
     return (
-        <Link href={href} onClick={onClick} className="text-[var(--foreground)]/80 hover:text-[var(--terracotta)] hover:translate-x-1 transition-all duration-300 inline-block font-normal">
+        <Link href={rangeAwareHref} onClick={onClick} className="text-[var(--foreground)]/80 hover:text-[var(--terracotta)] hover:translate-x-1 transition-all duration-300 inline-block font-normal">
             {children}
         </Link>
     );
