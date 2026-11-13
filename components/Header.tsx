@@ -83,7 +83,7 @@ export default function Header({ hideAnnouncement = false, range: propRange }: {
         <header
             suppressHydrationWarning
             className={`fixed top-0 left-0 right-0 z-[100] flex flex-col transition-all duration-500 ease-[cubic-bezier(0.25,0.8,0.25,1)] pb-4 ${isScrolled || mobileMenuOpen || activeDropdown || (isMounted && shouldShowWhiteHeader)
-                ? 'bg-[var(--background)] border-b border-[var(--line)] shadow-[0_4px_30px_-5px_rgba(0,0,0,0.03)]'
+                ? 'bg-[var(--background)] border-b border-[#E5E7EB] shadow-[0_4px_30px_-5px_rgba(0,0,0,0.06)]'
                 : 'bg-transparent border-transparent'
                 }`}
             onMouseLeave={handleMouseLeave}
@@ -100,7 +100,7 @@ export default function Header({ hideAnnouncement = false, range: propRange }: {
                                 transition={{ type: "spring", stiffness: 100, damping: 20, delay: 0.1 }}
                                 className="w-full"
                             >
-                                <Link href={range === 'hybrid' ? '/products?range=hybrid' : '/flexible-brick-tiles'} className="group relative w-full block bg-[var(--background)] hover:bg-[var(--line)] transition-colors duration-500 z-50 overflow-hidden mb-2 shadow-sm border-b border-[var(--line)]">
+                                <Link href={range === 'hybrid' ? '/products?range=hybrid' : '/flexible-brick-tiles'} className="group relative w-full block bg-[var(--background)] hover:bg-[#F0F0F0] transition-colors duration-500 z-50 overflow-hidden mb-2 shadow-sm border-b border-[#E5E7EB]">
                                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 md:py-2.5 flex items-center justify-center relative z-10">
                                         <span className="text-[var(--foreground)] text-[9px] sm:text-[10px] md:text-xs font-medium tracking-[0.1em] sm:tracking-[0.15em] md:tracking-[0.2em] text-center flex items-center justify-center gap-1 sm:gap-1.5 uppercase px-2">
                                             <span className="animate-pulse origin-bottom group-hover:animate-bounce">🚀</span>
@@ -166,10 +166,10 @@ export default function Header({ hideAnnouncement = false, range: propRange }: {
 
                 {/* Desktop CTA Group */}
                 <div className="hidden md:flex items-center gap-4 lg:gap-6 relative z-50 shrink-0">
-                    <div className="flex items-center pr-4 lg:pr-6 border-r border-[var(--line)]">
+                    <div className="flex items-center pr-4 lg:pr-6 border-r border-[#E5E7EB]">
                         {/* Material Range Toggle - Premium Sliding Switcher */}
                         <div className={`
-                            flex items-center p-0.5 rounded-full border border-[var(--line)] relative overflow-hidden transition-colors duration-500
+                            flex items-center p-0.5 rounded-full border border-[#E5E7EB] relative overflow-hidden transition-colors duration-500
                             ${isScrolled || activeDropdown || range === 'hybrid' ? 'bg-slate-100' : 'bg-[#1a1a1a]/5 backdrop-blur-md'}
                         `}>
                             {/* Sliding Active Background */}

@@ -139,7 +139,7 @@
   --terracotta: #4A6B82; /* Muted Steel Blue — replaces electric #3B82F6 */
   --ink: #121417;        /* Deep Slate / Obsidian */
   --sand: #F8F9FA;       /* Off-White / Alabaster */
-  --line: #374151;       /* Warm Charcoal — borders, dividers */
+  --line: #E5E7EB;       /* Light Grey — navbar border, dividers (NOT dark charcoal) */
   --background: var(--sand);
   --foreground: #374151; /* Body text — Warm Charcoal */
 
@@ -149,6 +149,8 @@
   --accent-sub: #374151;
   --accent-brand: #4A6B82;
   --accent-brand-dark: #3A5468;
+  --border-ui: #E5E7EB;      /* Light UI borders (navbar, cards, toggles) */
+  --border-strong: #374151;  /* Strong borders, pills, dividers */
 
   /* Typography Override */
   --font-sans: var(--font-dm-sans);
