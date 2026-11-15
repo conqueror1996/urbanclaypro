@@ -67,7 +67,7 @@ export default function WhatsAppFloat() {
                 initial={{ opacity: 0, y: 50, scale: 0.8 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.8 }}
-                className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-[9999] flex flex-col items-end gap-2"
+                className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-[9999] hidden md:flex flex-col items-end gap-2"
             >
                 {/* Chat Bubble - Desktop only */}
                 <div className="hidden md:block bg-white px-4 py-3 rounded-2xl rounded-br-none shadow-xl border border-gray-100 relative mb-1">
