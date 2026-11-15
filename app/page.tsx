@@ -402,7 +402,7 @@ export default async function Home({ searchParams }: Props) {
                 <Hero data={homePageData} injectedKeyword={injectedKeyword} range={range} />
 
                 {/* 2. TRUST + COMPARISON (replaces old TechnicalEdge + TrustBar + TechnicalFAQ) */}
-                <TrustBar firms={homePageData?.trustedFirms} />
+                <TrustBar firms={homePageData?.trustedFirms} range={range} />
 
                 {/* 3. PRODUCTS */}
                 <ScrollReveal>

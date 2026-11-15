@@ -11,13 +11,14 @@ const TRUST_STATS = [
     { icon: Truck, value: '48hr', label: 'Sample Delivery', sublabel: 'Free, anywhere' },
 ];
 
-const PRICE_COMPARISON = [
+// ── Classic Look (clay) ─────────────────────────────────────────────────────
+const CLAY_COMPARISON = [
     { material: 'Exterior Paint', initial: '₹15–30', maintenance: 'Repaint every 5yr', tenYear: '₹7,500', winner: false },
     { material: 'Clay Brick', initial: '₹45–95', maintenance: 'Zero — lifetime', tenYear: '₹7,000', winner: true, tag: 'Best Value' },
     { material: 'Natural Stone', initial: '₹200–2000', maintenance: 'Sealing needed', tenYear: '₹45,000', winner: false },
 ];
 
-const QUICK_FAQS = [
+const CLAY_FAQS = [
     {
         q: 'Does clay cladding really cost less than paint over time?',
         a: 'Yes. Paint needs repainting every 5-7 years (₹15-30/sqft each time). Clay brick cladding is a one-time ₹45-95/sqft investment with zero maintenance for 50+ years. Over 10 years, a 100 sqft wall costs ₹7,000 with clay vs ₹7,500 with paint.',
@@ -32,6 +33,28 @@ const QUICK_FAQS = [
     },
 ];
 
+// ── Modern Look (engineered stone) ──────────────────────────────────────────
+const STONE_COMPARISON = [
+    { material: 'Natural Stone', initial: '₹200–2000', maintenance: 'Sealing every 3yr', tenYear: '₹45,000', winner: false },
+    { material: 'Cultured Stone', initial: '₹85–160', maintenance: 'Zero — lifetime', tenYear: '₹12,000', winner: true, tag: 'Best Value' },
+    { material: 'ACP Panels', initial: '₹150–350', maintenance: 'Cleaning + fading', tenYear: '₹25,000', winner: false },
+];
+
+const STONE_FAQS = [
+    {
+        q: 'How is cultured stone different from natural stone?',
+        a: 'Cultured stone is factory-cast concrete that looks identical to natural stone but weighs 60% less and costs 70% less. No quarry needed — UV-stable mineral pigments give permanent colour. 25-year warranty.',
+    },
+    {
+        q: 'Can stone cladding be installed on existing walls?',
+        a: 'Yes. Our engineered stone panels are 25-40mm thick and install with mortar or adhesive directly on concrete, plaster, or brick walls. No structural reinforcement needed.',
+    },
+    {
+        q: 'Is engineered stone durable in coastal / humid cities?',
+        a: 'Yes. Rated for 500hr salt spray (ASTM B117) and freeze-thaw to -20°C. Ideal for Mumbai, Chennai, Goa, and all coastal locations. Zero water absorption issues.',
+    },
+];
+
 const DEFAULT_FIRMS = [
     { name: 'Morphogenesis' },
     { name: 'Sanjay Puri' },
@@ -42,11 +65,17 @@ const DEFAULT_FIRMS = [
 
 interface TrustBarProps {
     firms?: { name: string }[];
+    range?: string;
 }
 
-export default function TrustBar({ firms }: TrustBarProps) {
+export default function TrustBar({ firms, range }: TrustBarProps) {
     const displayFirms = (firms && firms.length > 0) ? firms : DEFAULT_FIRMS;
     const [openFaq, setOpenFaq] = useState<number | null>(null);
+
+    const isModern = range === 'hybrid';
+    const comparison = isModern ? STONE_COMPARISON : CLAY_COMPARISON;
+    const faqs = isModern ? STONE_FAQS : CLAY_FAQS;
+    const headline = isModern ? 'Engineered Stone.' : 'Clay.';
 
     return (
         <section className="section-padding border-y border-[var(--line)] overflow-hidden bg-white/50 backdrop-blur-sm">
@@ -80,12 +109,12 @@ export default function TrustBar({ firms }: TrustBarProps) {
                             style={{ fontSize: 'clamp(1.25rem, 0.9rem + 1.5vw, 2rem)' }}
                         >
                             Why Smart Homeowners{' '}
-                            <span className="italic text-[var(--terracotta)]">Choose Clay.</span>
+                            <span className="italic text-[var(--terracotta)]">Choose {headline}</span>
                         </h2>
                         <p className="text-xs text-[#999] mb-5">10-year cost for 100 sqft wall</p>
 
                         <div className="space-y-2">
-                            {PRICE_COMPARISON.map((row) => (
+                            {comparison.map((row) => (
                                 <div
                                     key={row.material}
                                     className={`rounded-lg px-4 py-3 flex items-center justify-between border ${row.winner
@@ -123,7 +152,7 @@ export default function TrustBar({ firms }: TrustBarProps) {
                         <p className="text-xs text-[#999] mb-5">Quick answers for homeowners</p>
 
                         <div className="space-y-2">
-                            {QUICK_FAQS.map((faq, i) => (
+                            {faqs.map((faq, i) => (
                                 <div key={i} className="border border-[var(--line)] rounded-lg overflow-hidden bg-white">
                                     <button
                                         onClick={() => setOpenFaq(openFaq === i ? null : i)}
