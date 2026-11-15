@@ -166,6 +166,9 @@ export default function RootLayout({
             href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,700,600,500,400&display=swap"
           />
         </noscript>
+        {/* AI Discovery — LLM-readable site summaries */}
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable site summary" />
+        <link rel="alternate" type="text/plain" href="/llms-full.txt" title="LLM-readable full site content" />
         <script
           dangerouslySetInnerHTML={{
             __html: `

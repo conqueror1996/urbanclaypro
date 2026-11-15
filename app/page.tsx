@@ -4,6 +4,7 @@ import Header from '@/components/Header';
 import Hero from '@/components/Hero';
 import ScrollReveal from '@/components/ScrollReveal';
 import JsonLd from '@/components/JsonLd';
+import SpeakableSchema from '@/components/SpeakableSchema';
 import { getProducts, getProjects, getHomePageData } from '@/lib/products';
 import { extractSearchTerm, generateDynamicTitle } from '@/lib/search-injection';
 import { Metadata } from 'next';
@@ -382,6 +383,7 @@ export default async function Home({ searchParams }: Props) {
             <JsonLd data={jsonLd} />
             {hybridOrgSchema && <JsonLd data={hybridOrgSchema} />}
             <FAQSchema />
+            <SpeakableSchema url={range === 'hybrid' ? 'https://urbanclay.in' : 'https://claytile.in'} />
             <Header range={range} />
 
             <main>
