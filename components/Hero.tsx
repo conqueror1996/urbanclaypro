@@ -31,9 +31,9 @@ export default function Hero({ data, injectedKeyword, range: propRange }: HeroPr
             badge: "Premium Clay Wall Cladding",
             title: (
                 <>
-                    Real Vintage Brick <br className="hidden md:block" />
-                    <span className="text-[var(--terracotta)] italic transition-colors duration-700">for Your</span> <br className="hidden md:block" />
-                    Dream Home.
+                    India&apos;s Most Trusted <br className="hidden md:block" />
+                    <span className="text-[var(--terracotta)] italic transition-colors duration-700">Clay</span> <br className="hidden md:block" />
+                    Facade Systems.
                 </>
             ),
             description: "Monsoon-proof. Zero maintenance. Looks like real heritage brick — lasts forever. Delivered across India in 3-5 days.",
