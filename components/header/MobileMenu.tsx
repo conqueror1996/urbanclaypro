@@ -119,11 +119,11 @@ export default function MobileMenu({
                 animate={{ x: 0 }}
                 exit={{ x: '-100%' }}
                 transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-                className="fixed left-0 top-0 bottom-0 w-[85%] max-w-[320px] bg-[var(--background)] shadow-2xl md:hidden z-[999] overflow-y-auto overscroll-contain border-r border-[var(--line)] touch-pan-y"
-                style={{ WebkitOverflowScrolling: 'touch' }}
+                className="fixed left-0 top-0 w-[85%] max-w-[320px] bg-[var(--background)] shadow-2xl md:hidden z-[999] overflow-y-auto overscroll-contain border-r border-[var(--line)] touch-pan-y"
+                style={{ WebkitOverflowScrolling: 'touch', height: '100dvh' }}
                 data-lenis-prevent
             >
-                <div className="p-6 flex flex-col gap-6">
+                <div className="p-6 pb-24 flex flex-col gap-6 min-h-full">
                     {/* Header in Menu */}
                     <div className="flex items-center justify-between mb-2">
                         <Link href={range === 'hybrid' ? '/?range=hybrid' : '/'} onClick={onClose}>
