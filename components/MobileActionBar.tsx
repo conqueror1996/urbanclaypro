@@ -54,7 +54,7 @@ export default function MobileActionBar() {
                 }`}
             >
                 {/* Glass backdrop */}
-                <div className="bg-white/95 backdrop-blur-xl border-t border-gray-200 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] safe-area-bottom">
+                <div className="bg-white/95 backdrop-blur-xl border-t border-gray-200 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] pb-[env(safe-area-inset-bottom)]">
                     <div className="grid grid-cols-3 gap-0">
                         {/* Call */}
                         <a

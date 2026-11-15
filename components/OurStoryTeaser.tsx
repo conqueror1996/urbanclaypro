@@ -20,7 +20,7 @@ export default function OurStoryTeaser({ data }: OurStoryTeaserProps) {
             {/* Subtle Background Animation */}
             <div className="absolute inset-0 pointer-events-none">
                 <motion.div
-                    className="absolute -top-[20%] -left-[10%] w-[70%] h-[70%] rounded-full bg-[#b45a3c]/10 blur-3xl"
+                    className="absolute -top-[20%] -left-[10%] w-[70%] h-[70%] rounded-full bg-[#b45a3c]/10 blur-3xl will-change-transform"
                     animate={{
                         x: [0, 50, 0],
                         y: [0, 30, 0],
@@ -33,7 +33,7 @@ export default function OurStoryTeaser({ data }: OurStoryTeaserProps) {
                     }}
                 />
                 <motion.div
-                    className="absolute top-[40%] -right-[10%] w-[60%] h-[60%] rounded-full bg-[#2f2a26]/5 blur-3xl"
+                    className="absolute top-[40%] -right-[10%] w-[60%] h-[60%] rounded-full bg-[#2f2a26]/5 blur-3xl will-change-transform"
                     animate={{
                         x: [0, -30, 0],
                         y: [0, 40, 0],
@@ -104,7 +104,7 @@ export default function OurStoryTeaser({ data }: OurStoryTeaserProps) {
                     </motion.div>
 
                     <motion.div
-                        className="relative h-[500px] md:h-[600px] rounded-2xl overflow-hidden shadow-2xl"
+                        className="relative h-[360px] md:h-[600px] rounded-2xl overflow-hidden shadow-2xl"
                         initial={{ opacity: 0, scale: 0.95 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
