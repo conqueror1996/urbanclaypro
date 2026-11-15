@@ -15,7 +15,7 @@ export default function GuidePageAnimate({ heroImage }: GuidePageAnimateProps) {
     const heroY = useTransform(scrollY, [0, 500], [0, 150]);
     const heroOpacity = useTransform(scrollY, [0, 400], [1, 0.4]);
 
-    const defaultHeroImage = "/images/guide-hero-dark.png";
+    const defaultHeroImage = "/images/guide-hero-classic.jpg";
 
     const systemCards = [
         {
