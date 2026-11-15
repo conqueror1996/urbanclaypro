@@ -75,6 +75,21 @@ export default function Header({ hideAnnouncement = false, range: propRange }: {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
+    // Lock body scroll when mobile menu is open
+    useEffect(() => {
+        if (mobileMenuOpen) {
+            document.body.style.overflow = 'hidden';
+            document.body.style.touchAction = 'none';
+        } else {
+            document.body.style.overflow = '';
+            document.body.style.touchAction = '';
+        }
+        return () => {
+            document.body.style.overflow = '';
+            document.body.style.touchAction = '';
+        };
+    }, [mobileMenuOpen]);
+
     // Pages that should have white header when not scrolled
     const whiteHeaderPages = ['/architects', '/projects', '/guide', '/journal', '/products'];
     const shouldShowWhiteHeader = whiteHeaderPages.some(page => pathname?.startsWith(page));

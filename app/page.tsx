@@ -9,14 +9,10 @@ import { getProducts, getProjects, getHomePageData } from '@/lib/products';
 import { extractSearchTerm, generateDynamicTitle } from '@/lib/search-injection';
 import { Metadata } from 'next';
 
-const KilnPreview = nextDynamic(() => import('@/components/KilnAnimationWrapper'));
-
 const SignatureCollection = nextDynamic(() => import('@/components/SignatureCollection'));
 const Architects = nextDynamic(() => import('@/components/Architects'));
 const Projects = nextDynamic(() => import('@/components/Projects'));
-const ProjectAtlas = nextDynamic(() => import('@/components/ProjectAtlas'));
 
-const FacadeSpecificationDesk = nextDynamic(() => import('@/components/FacadeSpecificationDesk'));
 const Footer = nextDynamic(() => import('@/components/Footer'));
 const OurStoryTeaser = nextDynamic(() => import('@/components/OurStoryTeaser'));
 const FAQSchema = nextDynamic(() => import('@/components/FAQSchema'));
@@ -25,7 +21,7 @@ const HomeSEOContent = nextDynamic(() => import('@/components/HomeSEOContent'));
 // New UX Strategy Components
 const TrustBar = nextDynamic(() => import('@/components/TrustBar'));
 const TechnicalEdge = nextDynamic(() => import('@/components/TechnicalEdge'));
-const Sustainability = nextDynamic(() => import('@/components/Sustainability'));
+
 const TechnicalFAQ = nextDynamic(() => import('@/components/TechnicalFAQ'));
 const HybridLab = nextDynamic(() => import('@/components/HybridLab'));
 

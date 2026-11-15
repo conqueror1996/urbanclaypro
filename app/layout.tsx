@@ -35,14 +35,6 @@ const inter = Inter({
   preload: false, // Only for Modern Look — lazy load
 });
 
-const plusJakartaSans = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-inter-alt",
-  display: "swap",
-  preload: false,
-});
-
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
