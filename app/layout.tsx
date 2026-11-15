@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Manrope, Bricolage_Grotesque, DM_Sans } from "next/font/google";
+import { Space_Grotesk, Manrope, Inter } from "next/font/google";
 import "./globals.css";
 import React from "react";
 import dynamic from "next/dynamic";
@@ -27,20 +27,20 @@ const manrope = Manrope({
   preload: true,
 });
 
-const inter = Bricolage_Grotesque({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-bricolage",
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-inter",
   display: "swap",
   preload: false, // Only for Modern Look — lazy load
 });
 
-const plusJakartaSans = DM_Sans({
+const plusJakartaSans = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-dm-sans",
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-inter-alt",
   display: "swap",
-  preload: false, // Only for Modern Look — lazy load
+  preload: false,
 });
 
 export const viewport: Viewport = {
@@ -150,6 +150,20 @@ export default function RootLayout({
     <html lang="en-IN" suppressHydrationWarning>
       <head>
         <ResourceHints />
+        {/* Cabinet Grotesk — PP Neue Montreal alternative for Modern Look headings */}
+        <link
+          rel="stylesheet"
+          href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,700,600,500,400&display=swap"
+          media="print"
+          // @ts-ignore
+          onLoad="this.media='all'"
+        />
+        <noscript>
+          <link
+            rel="stylesheet"
+            href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,700,600,500,400&display=swap"
+          />
+        </noscript>
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -196,7 +210,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${manrope.variable} ${spaceGrotesk.variable} ${inter.variable} ${plusJakartaSans.variable} font-sans antialiased`} suppressHydrationWarning>
+      <body className={`${manrope.variable} ${spaceGrotesk.variable} ${inter.variable} font-sans antialiased`} suppressHydrationWarning>
         <SecurityProvider>
           <MaterialRangeProvider>
             <ThemeManager />

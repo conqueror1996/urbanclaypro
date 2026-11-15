@@ -7,9 +7,8 @@ import HybridGuidePage from '@/components/hybrid/HybridGuidePage';
 import { getGuideData } from '@/lib/products';
 import JsonLd from '@/components/JsonLd';
 
-// Heavy animation component — load only on client after page paint
+// Heavy animation component — deferred loading for performance
 const GuidePageAnimate = dynamic(() => import('@/components/GuidePageAnimate'), {
-    ssr: false,
     loading: () => <div className="w-full h-[70vh] bg-[#1a1512]" />,
 });
 

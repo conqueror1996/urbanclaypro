@@ -6,6 +6,7 @@ import React from 'react';
 
 const FootprintTracker = dynamic(() => import("@/components/FootprintTracker"), { ssr: false });
 const WhatsAppFloat = dynamic(() => import("@/components/WhatsAppFloat"), { ssr: false });
+const MobileActionBar = dynamic(() => import("@/components/MobileActionBar"), { ssr: false });
 const SmartExitPopup = dynamic(() => import("@/components/SmartExitPopup"), { ssr: false });
 const GlobalSampleModal = dynamic(() => import("@/components/GlobalSampleModal"), { ssr: false });
 const WebVitalsReporter = dynamic(() => import("../components/WebVitalsReporter"), { ssr: false });
@@ -31,6 +32,7 @@ export default function GlobalClientFeatures() {
             <GlobalSampleModal />
             <SmartExitPopup />
             <WhatsAppFloat />
+            <MobileActionBar />
         </>
     );
 }

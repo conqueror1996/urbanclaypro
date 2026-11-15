@@ -15,6 +15,10 @@ export default function ResourceHints() {
             <link rel="preconnect" href="https://fonts.googleapis.com" />
             <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
 
+            {/* Preconnect to Fontshare — Cabinet Grotesk (Modern Look headings) */}
+            <link rel="preconnect" href="https://api.fontshare.com" />
+            <link rel="dns-prefetch" href="https://api.fontshare.com" />
+
             {/* Preconnect to Google Analytics */}
             <link rel="preconnect" href="https://www.googletagmanager.com" />
             <link rel="dns-prefetch" href="https://www.googletagmanager.com" />

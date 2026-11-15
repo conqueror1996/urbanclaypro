@@ -152,9 +152,59 @@
   --border-ui: #E5E7EB;      /* Light UI borders (navbar, cards, toggles) */
   --border-strong: #374151;  /* Strong borders, pills, dividers */
 
-  /* Typography Override */
-  --font-sans: var(--font-dm-sans);
-  --font-serif: var(--font-bricolage);
+  /* Typography Override — Modern Look */
+  /* Cabinet Grotesk: PP Neue Montreal alternative — geometric, architectural, industrial precision */
+  /* Inter: crisp legibility for body, specs, tabular data */
+  --font-heading: 'Cabinet Grotesk', system-ui, sans-serif;
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-inter);
+}
+
+/* ── Modern Look Typography: Cabinet Grotesk + Inter ──
+   Cabinet Grotesk → headings, hero titles, nav accents (PP Neue Montreal alternative)
+   Inter → body copy, specs, tabular data, captions
+   Classic Look is UNTOUCHED (Manrope + Space Grotesk)
+   ─────────────────────────────────────────────────── */
+
+/* Primary headings & hero titles → Cabinet Grotesk */
+[data-range="hybrid"] h1,
+[data-range="hybrid"] h2,
+[data-range="hybrid"] h3,
+[data-range="hybrid"] h4,
+[data-range="hybrid"] h5,
+[data-range="hybrid"] h6 {
+  font-family: 'Cabinet Grotesk', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Nav links & accent text → Cabinet Grotesk */
+[data-range="hybrid"] nav a,
+[data-range="hybrid"] nav span,
+[data-range="hybrid"] nav button,
+[data-range="hybrid"] .font-serif {
+  font-family: 'Cabinet Grotesk', system-ui, sans-serif;
+}
+
+/* Body copy, paragraphs, specs, tables, captions → Inter */
+[data-range="hybrid"] p,
+[data-range="hybrid"] li,
+[data-range="hybrid"] td,
+[data-range="hybrid"] th,
+[data-range="hybrid"] label,
+[data-range="hybrid"] input,
+[data-range="hybrid"] textarea,
+[data-range="hybrid"] .text-sm,
+[data-range="hybrid"] .text-xs,
+[data-range="hybrid"] .text-base,
+[data-range="hybrid"] caption,
+[data-range="hybrid"] figcaption {
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+/* Body root → Inter */
+[data-range="hybrid"] body,
+[data-range="hybrid"] .font-sans {
+  font-family: var(--font-inter), system-ui, sans-serif;
 }
 
 /* ── Light section headings: deep slate (obsidian) ── */

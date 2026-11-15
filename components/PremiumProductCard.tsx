@@ -148,9 +148,15 @@ export default function PremiumProductCard({ product, variant, index }: PremiumP
                             <h4 className="text-sm md:text-base font-serif text-[var(--foreground)] group-hover:text-[var(--terracotta)] transition-colors leading-tight flex-1">
                                 {variant.name}
                             </h4>
-                            <span className="text-[9px] font-bold text-[var(--terracotta)] bg-[var(--terracotta)]/5 px-2 py-0.5 rounded-full flex items-center gap-1 shrink-0 mt-1">
-                                <span className="text-[7px]">★</span> 4.9
-                            </span>
+                            {product.priceRange && product.priceRange !== 'On Request' ? (
+                                <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full shrink-0 mt-1 whitespace-nowrap">
+                                    {product.priceRange.split('/')[0]}/sqft
+                                </span>
+                            ) : (
+                                <span className="text-[9px] font-bold text-[var(--terracotta)] bg-[var(--terracotta)]/5 px-2 py-0.5 rounded-full flex items-center gap-1 shrink-0 mt-1">
+                                    <span className="text-[7px]">★</span> 4.9
+                                </span>
+                            )}
                         </div>
                     </div>
                     <div className="flex items-center justify-between">

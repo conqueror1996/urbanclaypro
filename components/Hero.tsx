@@ -28,41 +28,43 @@ export default function Hero({ data, injectedKeyword, range: propRange }: HeroPr
 
     const content = {
         clay: {
-            badge: "Global Specification Grade",
+            badge: "Premium Clay Wall Cladding",
             title: (
                 <>
-                    India&apos;s #1 <br className="hidden md:block" />
-                    <span className="text-[var(--terracotta)] italic transition-colors duration-700">Engineered</span> <br className="hidden md:block" />
-                    Facade Systems.
+                    Real Vintage Brick <br className="hidden md:block" />
+                    <span className="text-[var(--terracotta)] italic transition-colors duration-700">for Your</span> <br className="hidden md:block" />
+                    Dream Home.
                 </>
             ),
-            description: "Purpose-built for the Indian climate. Zero efflorescence, zero maintenance, infinite durability.",
-            primaryBtn: "Explore products",
-            secondaryBtn: "Request Quote",
+            description: "Monsoon-proof. Zero maintenance. Looks like real heritage brick — lasts forever. Delivered across India in 3-5 days.",
+            primaryBtn: "Explore Collection",
+            secondaryBtn: "Get Free Samples",
             primaryColor: "var(--terracotta)",
             secondaryColor: "#a85638",
             badges: [
-                { text: "A1 Fire Rated", icon: ShieldCheck },
-                { text: "1000y+ Life", icon: Clock },
-                { text: "Non-Combustible", icon: Zap }
+                { text: "₹40/sqft onwards", icon: Sparkles },
+                { text: "Zero Maintenance", icon: ShieldCheck },
+                { text: "Pan-India Delivery", icon: Zap }
             ]
         },
         hybrid: {
-            badge: "Low-Carbon Engineered Cladding",
+            badge: "Engineered Stone Cladding",
             title: (
                 <>
-                    High-Performance <br className="hidden md:block" />
-                    <span className="text-blue-600 italic transition-colors duration-700">Enclosure Systems.</span>
+                    Premium Stone Look <br className="hidden md:block" />
+                    <span className="text-[#4A6B82] italic transition-colors duration-700">for Modern</span> <br className="hidden md:block" />
+                    Architecture.
                 </>
             ),
-            description: "", // Removed: Nobody cares at hero level
-            primaryBtn: "Explore Systems",
-            secondaryBtn: "Get Quote",
-            primaryColor: "#0f172a",
-            secondaryColor: "#1e293b",
+            description: "Looks like natural stone, weighs 70% less. Cultured stone, concrete brick, flexible sheet — from ₹85/sqft. Free samples pan-India.",
+            primaryBtn: "Explore Collection",
+            secondaryBtn: "Get Free Samples",
+            primaryColor: "#1C1F24",
+            secondaryColor: "#2d3139",
             badges: [
-                { text: "Carbon Zero", icon: Sparkles },
-                { text: "Bio-Engineered", icon: Layers }
+                { text: "₹85/sqft onwards", icon: Sparkles },
+                { text: "50-Year Life", icon: Clock },
+                { text: "3-Day Delivery", icon: Zap }
             ]
         }
     }[activeRange];
@@ -144,21 +146,7 @@ export default function Hero({ data, injectedKeyword, range: propRange }: HeroPr
                                     </motion.button>
                                 </Link>
                                 <motion.button
-                                    onClick={() => {
-                                        const { toast } = require('sonner');
-                                        if (window.innerWidth < 1024) {
-                                            toast.loading('Starting Specification Desk...');
-                                            window.dispatchEvent(new CustomEvent('openSpecDesk'));
-                                        } else {
-                                            toast.info('Navigating to Specification Desk');
-                                            const el = document.getElementById('specify') || document.getElementById('facade-specification-desk');
-                                            if (el) {
-                                                el.scrollIntoView({ behavior: 'smooth' });
-                                            } else {
-                                                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-                                            }
-                                        }
-                                    }}
+                                    onClick={() => setBoxOpen(true)}
                                     className="bg-transparent text-[#222] h-[60px] px-12 rounded-full border border-[#222]/20 font-semibold text-base hover:bg-[#222]/5 transition-all active:scale-95 flex items-center justify-center font-serif italic"
                                     whileHover={{ y: -2 }}
                                     whileTap={{ scale: 0.98 }}
