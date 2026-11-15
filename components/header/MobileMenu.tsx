@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
@@ -104,23 +105,25 @@ export default function MobileMenu({
     const { range, setRange } = useMaterialRange();
     const categories = range === 'clay' ? CLAY_CATEGORIES : HYBRID_CATEGORIES;
 
-    return (
+    // Use portal to render outside the fixed <header> — fixes iOS scroll inside fixed parent
+    if (typeof document === 'undefined') return null;
+
+    return createPortal(
         <>
             <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onClick={onClose}
-                className="fixed inset-0 bg-black/40 backdrop-blur-sm md:hidden z-40"
-                style={{ top: '0' }}
+                className="fixed inset-0 bg-black/40 backdrop-blur-sm md:hidden z-[9998]"
             />
             <motion.div
                 initial={{ x: '-100%' }}
                 animate={{ x: 0 }}
                 exit={{ x: '-100%' }}
                 transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-                className="fixed left-0 top-0 w-[85%] max-w-[320px] bg-[var(--background)] shadow-2xl md:hidden z-[999] overflow-y-auto overscroll-contain border-r border-[var(--line)] touch-pan-y"
-                style={{ WebkitOverflowScrolling: 'touch', height: '100dvh' }}
+                className="fixed left-0 top-0 bottom-0 w-[85%] max-w-[320px] bg-[var(--background)] shadow-2xl md:hidden z-[9999] overflow-y-auto overscroll-contain border-r border-[var(--line)]"
+                style={{ WebkitOverflowScrolling: 'touch' }}
                 data-lenis-prevent
             >
                 <div className="p-6 pb-24 flex flex-col gap-6 min-h-full">
@@ -247,6 +250,7 @@ export default function MobileMenu({
                     </div>
                 </div>
             </motion.div>
-        </>
+        </>,
+        document.body
     );
 }

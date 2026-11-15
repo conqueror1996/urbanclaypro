@@ -7,19 +7,29 @@ import { useMaterialRange } from '@/context/MaterialRangeContext';
 
 export default function WhatsAppFloat() {
     const [isVisible, setIsVisible] = useState(false);
+    const [isDesktop, setIsDesktop] = useState(false);
     const pathname = usePathname();
     const { range } = useMaterialRange();
 
-    // Show after 3 seconds on ALL public pages
+    // Detect desktop (md breakpoint = 768px) — mobile users have MobileActionBar WhatsApp CTA
     useEffect(() => {
-        // Don't show on dashboard/studio
+        const mql = window.matchMedia('(min-width: 768px)');
+        setIsDesktop(mql.matches);
+        const handler = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+        mql.addEventListener('change', handler);
+        return () => mql.removeEventListener('change', handler);
+    }, []);
+
+    // Show after 3 seconds on desktop public pages only
+    useEffect(() => {
+        if (!isDesktop) return;
         if (pathname?.startsWith('/dashboard') || pathname?.startsWith('/studio')) return;
 
         const timer = setTimeout(() => {
             setIsVisible(true);
         }, 3000);
         return () => clearTimeout(timer);
-    }, [pathname]);
+    }, [pathname, isDesktop]);
 
     const whatsappNumber = "918080081951";
 
@@ -58,8 +68,8 @@ export default function WhatsAppFloat() {
         window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(getMessage())}`, '_blank');
     };
 
-    // Don't show on dashboard/studio
-    if (!isVisible || pathname?.startsWith('/dashboard') || pathname?.startsWith('/studio') || pathname?.startsWith('/pay')) return null;
+    // Desktop only — mobile users use MobileActionBar WhatsApp CTA
+    if (!isDesktop || !isVisible || pathname?.startsWith('/dashboard') || pathname?.startsWith('/studio') || pathname?.startsWith('/pay')) return null;
 
     return (
         <AnimatePresence>
@@ -67,10 +77,10 @@ export default function WhatsAppFloat() {
                 initial={{ opacity: 0, y: 50, scale: 0.8 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.8 }}
-                className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-[9999] hidden md:flex flex-col items-end gap-2"
+                className="fixed bottom-8 right-8 z-[9999] flex flex-col items-end gap-2"
             >
-                {/* Chat Bubble - Desktop only */}
-                <div className="hidden md:block bg-white px-4 py-3 rounded-2xl rounded-br-none shadow-xl border border-gray-100 relative mb-1">
+                {/* Chat Bubble */}
+                <div className="bg-white px-4 py-3 rounded-2xl rounded-br-none shadow-xl border border-gray-100 relative mb-1">
                     <p className="text-xs font-bold text-gray-800">
                         Need help choosing? <span className="text-[#25D366]">Chat now!</span>
                     </p>
@@ -92,11 +102,11 @@ export default function WhatsAppFloat() {
                     </svg>
                 </button>
 
-                {/* Dismiss (only desktop, subtle) */}
+                {/* Dismiss */}
                 <button
                     onClick={() => setIsVisible(false)}
                     aria-label="Close WhatsApp"
-                    className="hidden md:block text-[10px] text-gray-400 hover:text-gray-600 transition-colors"
+                    className="text-[10px] text-gray-400 hover:text-gray-600 transition-colors"
                 >
                     dismiss
                 </button>
