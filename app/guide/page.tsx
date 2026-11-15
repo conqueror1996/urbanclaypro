@@ -3,7 +3,6 @@ import { Metadata } from 'next';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import HybridGuidePage from '@/components/hybrid/HybridGuidePage';
-import { getGuideData } from '@/lib/products';
 import JsonLd from '@/components/JsonLd';
 
 import GuidePageAnimate from '@/components/GuidePageAnimate';
@@ -167,12 +166,11 @@ export default async function SelectionGuide({ searchParams }: GuidePageProps) {
         );
     }
 
-    const guideData = await getGuideData();
     return (
         <div className="bg-[var(--background)] text-[var(--foreground)]">
             <JsonLd data={classicHowToSchema} />
             <Header />
-            <GuidePageAnimate heroImage={guideData?.heroImageUrl} />
+            <GuidePageAnimate heroImage="/images/guide-hero-clay.jpg" />
             <Footer />
         </div>
     );

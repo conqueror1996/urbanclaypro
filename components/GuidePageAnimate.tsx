@@ -117,11 +117,16 @@ export default function GuidePageAnimate({ heroImage }: GuidePageAnimateProps) {
 
                 <div className="max-w-7xl mx-auto px-6 pt-[140px] pb-16 md:pt-[192px] lg:pt-[246px] lg:pb-32 relative z-50">
                     <div className="max-w-4xl mx-auto text-center">
-                        <div className="relative z-[60]">
+                        <motion.div
+                            initial={{ opacity: 0, y: 30 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.8, ease: "easeOut" }}
+                            className="relative z-[60]"
+                        >
                             <div className="flex justify-center mb-8 opacity-80 text-white">
                                 <Breadcrumbs items={[{ name: 'Selection Guide', href: '/guide' }]} />
                             </div>
-                            
+
                             <div className="flex items-center justify-center gap-3 mb-6">
                                 <span className="h-[1px] w-6 bg-[var(--terracotta)]" />
                                 <span className="text-[10px] font-black uppercase tracking-[0.2em] text-white">Architect&apos;s Guide</span>
@@ -161,20 +166,20 @@ export default function GuidePageAnimate({ heroImage }: GuidePageAnimateProps) {
                             </div>
 
                             <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4">
-                                <Link 
-                                    href="#systems" 
+                                <Link
+                                    href="#systems"
                                     className="bg-[var(--terracotta)] text-white h-[56px] px-10 rounded-full font-semibold text-base tracking-[0.3px] shadow-lg hover:shadow-xl hover:bg-[#a85638] transition-all active:scale-95 flex items-center justify-center w-full sm:w-auto"
                                 >
                                     Explore All 5 Systems ↓
                                 </Link>
-                                <Link 
-                                    href="#comparison" 
+                                <Link
+                                    href="#comparison"
                                     className="bg-transparent text-white h-[56px] px-10 rounded-full border border-white/20 font-semibold text-base hover:bg-white/10 transition-all active:scale-95 flex items-center justify-center w-full sm:w-auto backdrop-blur-sm"
                                 >
                                     Quick Comparison Table
                                 </Link>
                             </div>
-                        </div>
+                        </motion.div>
                     </div>
                 </div>
             </section>
@@ -224,7 +229,7 @@ export default function GuidePageAnimate({ heroImage }: GuidePageAnimateProps) {
                                     <div className="flex items-center gap-4 mb-4">
                                         <span className="text-[var(--terracotta)] font-serif text-5xl md:text-6xl font-light opacity-30">0{idx + 1}</span>
                                     </div>
-                                    
+
                                     <h3 className="text-3xl md:text-4xl font-serif mb-2 text-[var(--foreground)]">{system.title}</h3>
                                     <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--terracotta)] mb-6">{system.tag}</p>
 
@@ -261,8 +266,8 @@ export default function GuidePageAnimate({ heroImage }: GuidePageAnimateProps) {
                                         </ul>
                                     </div>
 
-                                    <Link 
-                                        href={system.link} 
+                                    <Link
+                                        href={system.link}
                                         className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--terracotta)] hover:gap-4 transition-all group/link"
                                     >
                                         View {system.title} Collection
@@ -295,11 +300,11 @@ export default function GuidePageAnimate({ heroImage }: GuidePageAnimateProps) {
                                 <thead>
                                     <tr className="border-b border-white/10">
                                         <th className="py-5 px-5 font-serif text-base font-medium text-white/60 w-[18%]">Spec</th>
-                                        <th className="py-5 px-4 font-bold text-[var(--terracotta)] text-center w-[16.4%]">Exposed<br/><span className="font-normal text-white/40 text-xs">Wirecut</span></th>
-                                        <th className="py-5 px-4 font-bold text-white/90 text-center w-[16.4%]">Flexible<br/><span className="font-normal text-white/40 text-xs">3mm Tile</span></th>
-                                        <th className="py-5 px-4 font-bold text-white/90 text-center w-[16.4%]">Handmade<br/><span className="font-normal text-white/40 text-xs">Artisan</span></th>
-                                        <th className="py-5 px-4 font-bold text-white/90 text-center w-[16.4%]">Panels<br/><span className="font-normal text-white/40 text-xs">Rainscreen</span></th>
-                                        <th className="py-5 px-4 font-bold text-white/90 text-center w-[16.4%]">Jali<br/><span className="font-normal text-white/40 text-xs">Perforated</span></th>
+                                        <th className="py-5 px-4 font-bold text-[var(--terracotta)] text-center w-[16.4%]">Exposed<br /><span className="font-normal text-white/40 text-xs">Wirecut</span></th>
+                                        <th className="py-5 px-4 font-bold text-white/90 text-center w-[16.4%]">Flexible<br /><span className="font-normal text-white/40 text-xs">3mm Tile</span></th>
+                                        <th className="py-5 px-4 font-bold text-white/90 text-center w-[16.4%]">Handmade<br /><span className="font-normal text-white/40 text-xs">Artisan</span></th>
+                                        <th className="py-5 px-4 font-bold text-white/90 text-center w-[16.4%]">Panels<br /><span className="font-normal text-white/40 text-xs">Rainscreen</span></th>
+                                        <th className="py-5 px-4 font-bold text-white/90 text-center w-[16.4%]">Jali<br /><span className="font-normal text-white/40 text-xs">Perforated</span></th>
                                     </tr>
                                 </thead>
                                 <tbody className="text-white/70">
@@ -330,8 +335,8 @@ export default function GuidePageAnimate({ heroImage }: GuidePageAnimateProps) {
                             >
                                 Request Free Sample Kit
                             </a>
-                            <Link 
-                                href="/products" 
+                            <Link
+                                href="/products"
                                 className="bg-transparent text-white h-[56px] px-10 rounded-full border border-white/20 font-semibold text-base hover:bg-white/10 transition-all active:scale-95 flex items-center justify-center w-full sm:w-auto"
                             >
                                 Browse Full Collection
