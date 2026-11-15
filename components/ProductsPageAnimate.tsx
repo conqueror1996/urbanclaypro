@@ -207,7 +207,7 @@ export default function ProductsPageAnimate({ products, initialCategory, initial
                             The<br />Archive
                         </h1>
                     </div>
-                    <div className="max-w-md text-white/70 text-sm leading-loose md:text-right">
+                    <div className="max-w-md text-[var(--foreground)]/60 text-sm leading-loose md:text-right">
                         <p>Explore our curated collection of handcrafted terracotta iron-rich clay, blended for strength and fired at controlled temperatures.</p>
                     </div>
                 </div>
@@ -450,7 +450,7 @@ export default function ProductsPageAnimate({ products, initialCategory, initial
                                         <span className="text-[var(--terracotta)] font-black tracking-[0.2em] uppercase text-[10px] mb-4 block">
                                             {category}
                                         </span>
-                                        <h2 className="text-[clamp(3.75rem,2.5rem+5.5vw,8rem)] font-serif text-[var(--foreground)] font-bold uppercase tracking-tighter leading-[0.8] select-none opacity-[0.03] absolute -mt-4 pointer-events-none">
+                                        <h2 className="text-[clamp(2.5rem,1.5rem+5.5vw,8rem)] font-serif text-[var(--foreground)] font-bold uppercase tracking-tighter leading-[0.8] select-none opacity-[0.03] absolute -mt-4 pointer-events-none overflow-hidden max-w-full">
                                             {category.split(' ')[0]}
                                         </h2>
                                         <h2 className="text-[clamp(1.75rem,1.2rem+2.4vw,3rem)] font-serif text-[var(--ink)] font-medium">
