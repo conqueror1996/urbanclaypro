@@ -18,9 +18,9 @@ export async function generateMetadata({
 
     if (range === 'hybrid') {
         return {
-            title: 'Cultured Stone Cladding Hyderabad | Engineered Stone Panels | UrbanClay Modern Look',
+            title: 'Stone Cladding Hyderabad | For Architects & Developers | From ₹85/sqft | UrbanClay',
             description:
-                "Hyderabad's #1 supplier of cultured stone cladding, EarthCast brick tiles & flexible stone panels. For architects, builders & developers in HITEC City, Gachibowli, Jubilee Hills. From ₹85/sqft. Free samples.",
+                "Hyderabad's #1 stone cladding manufacturer for architects & developers. Cultured Stone, EarthCast, Flexible Stone for HITEC City IT parks, Jubilee Hills villas & Gachibowli commercial. From ₹85/sqft. Free architect sample kit.",
             keywords: [
                 'cultured stone cladding hyderabad',
                 'engineered stone panels hyderabad',
@@ -51,9 +51,9 @@ export async function generateMetadata({
                 'township facade hyderabad',
             ],
             openGraph: {
-                title: 'Cultured Stone Cladding Hyderabad | UrbanClay Modern Look',
+                title: 'Stone Cladding Hyderabad | For Architects & Developers | UrbanClay',
                 description:
-                    "Hyderabad's #1 cultured stone & engineered stone cladding supplier. HITEC City, Gachibowli, Jubilee Hills. From ₹85/sqft. Free samples.",
+                    "Hyderabad's #1 stone cladding for architects & developers. HITEC City, Gachibowli, Jubilee Hills. From ₹85/sqft.",
                 url: 'https://urbanclay.in/hyderabad',
                 siteName: 'UrbanClay Modern Look',
                 locale: 'en_IN',

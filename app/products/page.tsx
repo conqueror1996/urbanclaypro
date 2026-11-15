@@ -20,8 +20,8 @@ export async function generateMetadata({ searchParams }: ProductsPageProps): Pro
     // 0. Modern Look (hybrid) — always return hybrid-specific metadata
     if (range === 'hybrid') {
         return {
-            title: 'Engineered Concrete Stone Collection | UrbanClay Modern Look',
-            description: "Browse India's premier engineered concrete stone panels, modern cladding systems and architectural surface materials. Factory-manufactured precision for contemporary facades.",
+            title: 'Engineered Stone Cladding Collection | For Architects & Developers | UrbanClay',
+            description: "Architect-grade engineered stone panels from ₹85/sqft. Cultured Stone, EarthCast Brick, Flexible Sheet — bulk pricing for developers, IT campuses & commercial projects. Factory-direct, pan-India.",
             keywords: [
                 'engineered concrete stone panels india',
                 'modern cladding systems',
@@ -46,8 +46,8 @@ export async function generateMetadata({ searchParams }: ProductsPageProps): Pro
                 'IT campus facade cladding',
             ],
             openGraph: {
-                title: 'Modern Look Collection | UrbanClay Engineered Stone',
-                description: "India's premier engineered concrete stone and modern cladding systems.",
+                title: 'Engineered Stone Collection | UrbanClay for Architects & Developers',
+                description: "Architect-specified engineered stone cladding. Bulk developer pricing from ₹85/sqft. IT parks, hotels, villas & commercial projects.",
                 url: 'https://urbanclay.in/products',
                 siteName: 'UrbanClay',
                 type: 'website',

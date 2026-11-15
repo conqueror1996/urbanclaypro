@@ -18,9 +18,9 @@ export async function generateMetadata({
 
     if (range === 'hybrid') {
         return {
-            title: 'Cultured Stone Cladding Bengaluru | Engineered Stone Panels | UrbanClay Modern Look',
+            title: 'Stone Cladding Bengaluru | For Architects & Developers | From ₹85/sqft | UrbanClay',
             description:
-                "Bengaluru's #1 supplier of cultured stone cladding, EarthCast brick tiles & flexible stone panels. For architects, builders & developers. From ₹85/sqft. 2–3 day delivery across Bengaluru. Free samples.",
+                "Bengaluru's #1 stone cladding manufacturer for architects & developers. Cultured Stone, EarthCast, Flexible Stone for Whitefield IT parks, Koramangala villas & commercial facades. From ₹85/sqft. Free architect sample kit.",
             keywords: [
                 'cultured stone cladding bengaluru',
                 'engineered stone panels bangalore',
@@ -53,9 +53,9 @@ export async function generateMetadata({
                 'township facade bangalore',
             ],
             openGraph: {
-                title: 'Cultured Stone Cladding Bengaluru | UrbanClay Modern Look',
+                title: 'Stone Cladding Bengaluru | For Architects & Developers | UrbanClay',
                 description:
-                    "Bengaluru's #1 cultured stone & engineered stone cladding supplier. From ₹85/sqft. 2–3 day delivery.",
+                    "Bengaluru's #1 stone cladding for architects & developers. Whitefield IT parks, Koramangala villas. From ₹85/sqft.",
                 url: 'https://urbanclay.in/bengaluru',
                 siteName: 'UrbanClay Modern Look',
                 locale: 'en_IN',

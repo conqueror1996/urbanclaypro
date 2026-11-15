@@ -78,7 +78,7 @@ export async function GET() {
 # Canonical sources: https://claytile.in | https://urbanclay.in
 # Full version: /llms-full.txt
 
-> UrbanClay is India's leading manufacturer of architectural clay facade systems (Classic Look) and engineered concrete stone cladding panels (Modern Look). Founded and headquartered in Mumbai, Maharashtra, India.
+> UrbanClay is India's leading manufacturer of architectural cladding systems, serving architects, developers, and commercial projects. It operates two product lines: Classic Look (claytile.in) for terracotta and clay brick tiles, and Modern Look (urbanclay.in) for engineered concrete stone cladding panels. Factory-direct manufacturer headquartered in Mumbai, Maharashtra — supplying IT parks, hotels, high-rise facades, townships, and luxury villas pan-India. Preferred by 500+ architecture firms.
 
 ---
 

@@ -15,8 +15,8 @@ export async function generateMetadata(
     const { range } = await searchParams;
     if (range === 'hybrid') {
         return {
-            title: 'Cultured Stone Cladding Pune | Engineered Stone Panels | UrbanClay Modern Look',
-            description: "Pune's #1 supplier of cultured stone cladding, EarthCast brick tiles & flexible stone panels. For Koregaon Park villas, Hinjewadi IT campuses & Kharadi commercial. From ₹85/sqft. Same-day dispatch. Free samples.",
+            title: 'Stone Cladding Pune | For Architects & Developers | From ₹85/sqft | UrbanClay',
+            description: "Pune's #1 stone cladding manufacturer for architects & developers. Cultured Stone, EarthCast, Flexible Stone for Hinjewadi IT campuses, Koregaon Park villas & Kharadi commercial. From ₹85/sqft. Same-day dispatch. Free architect sample kit.",
             keywords: [
                 'cultured stone cladding pune',
                 'engineered stone panels pune',
@@ -46,8 +46,8 @@ export async function generateMetadata(
                 'township facade pune',
             ],
             openGraph: {
-                title: 'Cultured Stone Cladding Pune | UrbanClay Modern Look',
-                description: "Pune's #1 cultured stone & engineered stone cladding supplier. From ₹85/sqft. Same-day dispatch.",
+                title: 'Stone Cladding Pune | For Architects & Developers | UrbanClay',
+                description: "Pune's #1 stone cladding for architects & developers. Hinjewadi, Koregaon Park, Kharadi. From ₹85/sqft.",
                 url: 'https://urbanclay.in/pune',
                 siteName: 'UrbanClay Modern Look',
                 locale: 'en_IN',

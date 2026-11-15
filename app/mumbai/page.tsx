@@ -15,8 +15,8 @@ export async function generateMetadata(
     const { range } = await searchParams;
     if (range === 'hybrid') {
         return {
-            title: 'Cultured Stone Cladding Mumbai | Engineered Stone Panels | UrbanClay Modern Look',
-            description: "Mumbai's #1 supplier of cultured stone cladding, EarthCast brick tiles & flexible stone panels. For architects, builders & developers. From ₹85/sqft. Same-day dispatch from Andheri West. Free samples.",
+            title: 'Stone Cladding Mumbai | For Architects & Developers | From ₹85/sqft | UrbanClay',
+            description: "Mumbai's #1 stone cladding manufacturer for architects & developers. Cultured Stone, EarthCast, Flexible Stone — bulk pricing for IT parks, hotels, high-rises & villas. Same-day dispatch from Andheri West. Free architect sample kit.",
             keywords: [
                 'cultured stone cladding mumbai',
                 'engineered stone panels mumbai',
@@ -49,8 +49,8 @@ export async function generateMetadata(
                 'township facade mumbai',
             ],
             openGraph: {
-                title: 'Cultured Stone Cladding Mumbai | UrbanClay Modern Look',
-                description: "Mumbai's #1 cultured stone & engineered stone cladding supplier. From ₹85/sqft. Same-day dispatch.",
+                title: 'Stone Cladding Mumbai | For Architects & Developers | UrbanClay',
+                description: "Mumbai's #1 stone cladding for architects & developers. Cultured Stone, EarthCast — from ₹85/sqft. Same-day dispatch.",
                 url: 'https://urbanclay.in/mumbai',
                 siteName: 'UrbanClay Modern Look',
                 locale: 'en_IN',
@@ -59,8 +59,8 @@ export async function generateMetadata(
             },
             twitter: {
                 card: 'summary_large_image',
-                title: 'Cultured Stone Cladding Mumbai | UrbanClay',
-                description: "Mumbai's #1 cultured stone & engineered stone cladding supplier. From ₹85/sqft.",
+                title: 'Stone Cladding Mumbai | For Architects & Developers | UrbanClay',
+                description: "Mumbai's #1 stone cladding for architects & developers. From ₹85/sqft. Same-day dispatch.",
                 images: ['https://urbanclay.in/og-image-modern.png']
             },
             alternates: { canonical: 'https://urbanclay.in/mumbai' }

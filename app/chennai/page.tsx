@@ -18,9 +18,9 @@ export async function generateMetadata({
 
     if (range === 'hybrid') {
         return {
-            title: 'Cultured Stone Cladding Chennai | Engineered Stone Panels | UrbanClay Modern Look',
+            title: 'Stone Cladding Chennai | For Architects & Developers | From ₹85/sqft | UrbanClay',
             description:
-                "Chennai's #1 supplier of cultured stone cladding, EarthCast brick tiles & flexible stone panels. Boat Club villas, OMR IT corridor, ECR beach houses. From ₹85/sqft. Free samples to all Chennai areas.",
+                "Chennai's #1 stone cladding manufacturer for architects & developers. Cultured Stone, EarthCast, Flexible Stone for OMR IT corridor, Boat Club villas & ECR projects. From ₹85/sqft. Free architect sample kit.",
             keywords: [
                 'cultured stone cladding chennai',
                 'engineered stone panels chennai',
@@ -50,9 +50,9 @@ export async function generateMetadata({
                 'township facade chennai',
             ],
             openGraph: {
-                title: 'Cultured Stone Cladding Chennai | UrbanClay Modern Look',
+                title: 'Stone Cladding Chennai | For Architects & Developers | UrbanClay',
                 description:
-                    "Chennai's #1 cultured stone & engineered stone cladding supplier. From ₹85/sqft. Boat Club, OMR, ECR, Nungambakkam delivered fast.",
+                    "Chennai's #1 stone cladding for architects & developers. OMR, Boat Club, ECR, Nungambakkam. From ₹85/sqft.",
                 url: 'https://urbanclay.in/chennai',
                 siteName: 'UrbanClay Modern Look',
                 locale: 'en_IN',

@@ -15,8 +15,8 @@ export async function generateMetadata(
     const { range } = await searchParams;
     if (range === 'hybrid') {
         return {
-            title: 'Cultured Stone Cladding Delhi NCR | Engineered Stone Panels | UrbanClay Modern Look',
-            description: "Delhi NCR's premium supplier of cultured stone cladding, EarthCast brick tiles & engineered stone panels. For architects, builders & developers in Delhi, Gurgaon, Noida, Faridabad. From ₹85/sqft. Free samples.",
+            title: 'Stone Cladding Delhi NCR | For Architects & Developers | From ₹85/sqft | UrbanClay',
+            description: "Delhi NCR's premium stone cladding manufacturer for architects & developers. Cultured Stone, EarthCast, Flexible Stone for Gurgaon villas, Noida IT campuses & Delhi commercial projects. From ₹85/sqft. Free architect sample kit.",
             keywords: [
                 'cultured stone cladding delhi',
                 'engineered stone panels delhi ncr',
@@ -49,8 +49,8 @@ export async function generateMetadata(
                 'township facade delhi ncr',
             ],
             openGraph: {
-                title: 'Cultured Stone Cladding Delhi NCR | UrbanClay Modern Look',
-                description: "Delhi NCR's premium cultured stone & engineered stone cladding supplier. For Gurgaon villas, Noida IT campuses & Delhi luxury projects. From ₹85/sqft.",
+                title: 'Stone Cladding Delhi NCR | For Architects & Developers | UrbanClay',
+                description: "Delhi NCR's premium stone cladding for architects & developers. Gurgaon villas, Noida IT campuses, Delhi commercial. From ₹85/sqft.",
                 url: 'https://urbanclay.in/delhi',
                 siteName: 'UrbanClay Modern Look',
                 locale: 'en_IN',
@@ -59,8 +59,8 @@ export async function generateMetadata(
             },
             twitter: {
                 card: 'summary_large_image',
-                title: 'Cultured Stone Cladding Delhi NCR | UrbanClay',
-                description: "Delhi NCR's premium cultured stone & engineered stone cladding. From ₹85/sqft.",
+                title: 'Stone Cladding Delhi NCR | For Architects & Developers | UrbanClay',
+                description: "Delhi NCR's premium stone cladding for architects & developers. From ₹85/sqft.",
                 images: ['https://urbanclay.in/og-image-modern.png']
             },
             alternates: { canonical: 'https://urbanclay.in/delhi' }
