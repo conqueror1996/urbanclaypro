@@ -106,7 +106,7 @@ export default function Hero({ data, injectedKeyword, range: propRange }: HeroPr
                                 </div>
                                 <h1
                                     className={`font-serif leading-[1.05] font-extrabold tracking-tight mb-8 transition-colors duration-1000 ${activeRange === 'hybrid' ? 'text-[#121417]' : 'text-[#111]'}`}
-                                    style={{ fontSize: 'clamp(2.5rem, 1.5rem + 4.5vw, 6rem)' }}
+                                    style={{ fontSize: 'clamp(2rem, 1.2rem + 2.5vw, 3.5rem)' }}
                                 >
                                     {content.title}
                                 </h1>

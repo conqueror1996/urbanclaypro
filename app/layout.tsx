@@ -152,11 +152,13 @@ export default function RootLayout({
         <ResourceHints />
         {/* Cabinet Grotesk — PP Neue Montreal alternative for Modern Look headings */}
         <link
+          rel="preload"
+          as="style"
+          href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,700,600,500,400&display=swap"
+        />
+        <link
           rel="stylesheet"
           href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,700,600,500,400&display=swap"
-          media="print"
-          // @ts-ignore
-          onLoad="this.media='all'"
         />
         <noscript>
           <link
