@@ -1,5 +1,4 @@
 import React from 'react';
-import dynamic from 'next/dynamic';
 import { Metadata } from 'next';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -7,10 +6,7 @@ import HybridGuidePage from '@/components/hybrid/HybridGuidePage';
 import { getGuideData } from '@/lib/products';
 import JsonLd from '@/components/JsonLd';
 
-// Heavy animation component — deferred loading for performance
-const GuidePageAnimate = dynamic(() => import('@/components/GuidePageAnimate'), {
-    loading: () => <div className="w-full h-[70vh] bg-[#1a1512]" />,
-});
+import GuidePageAnimate from '@/components/GuidePageAnimate';
 
 interface GuidePageProps {
     searchParams: Promise<{ range?: string }>;

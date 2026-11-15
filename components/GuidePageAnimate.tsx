@@ -15,7 +15,7 @@ export default function GuidePageAnimate({ heroImage }: GuidePageAnimateProps) {
     const heroY = useTransform(scrollY, [0, 500], [0, 150]);
     const heroOpacity = useTransform(scrollY, [0, 400], [1, 0.4]);
 
-    const defaultHeroImage = "/images/guide-hero-classic.jpg";
+    const defaultHeroImage = "/images/guide-hero-clay.jpg";
 
     const systemCards = [
         {
@@ -117,12 +117,7 @@ export default function GuidePageAnimate({ heroImage }: GuidePageAnimateProps) {
 
                 <div className="max-w-7xl mx-auto px-6 pt-[140px] pb-16 md:pt-[192px] lg:pt-[246px] lg:pb-32 relative z-50">
                     <div className="max-w-4xl mx-auto text-center">
-                        <motion.div
-                            initial={{ opacity: 0, y: 30 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8, ease: "easeOut" }}
-                            className="relative z-[60]"
-                        >
+                        <div className="relative z-[60]">
                             <div className="flex justify-center mb-8 opacity-80 text-white">
                                 <Breadcrumbs items={[{ name: 'Selection Guide', href: '/guide' }]} />
                             </div>
@@ -179,7 +174,7 @@ export default function GuidePageAnimate({ heroImage }: GuidePageAnimateProps) {
                                     Quick Comparison Table
                                 </Link>
                             </div>
-                        </motion.div>
+                        </div>
                     </div>
                 </div>
             </section>
