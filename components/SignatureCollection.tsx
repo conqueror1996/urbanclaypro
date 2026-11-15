@@ -43,8 +43,14 @@ const CLAY_SIGNATURE_CATEGORIES = [
         description: 'Large-format, precision-engineered terracotta facade systems designed for high-rise thermal efficiency and zero-failure longevity.',
         match: (p: Product) => {
             const searchText = [p.title, p.category?.title, p.category?.slug, p.tag].join(' ').toLowerCase();
-            const terms = ['facade', 'panel', 'system', 'rainscreen', 'cladding', 'elevation'];
-            return terms.some(t => searchText.includes(t));
+            // Must match facade/panel-specific terms
+            const panelTerms = ['facade', 'panel', 'rainscreen', 'elevation'];
+            const hasPanelTerm = panelTerms.some(t => searchText.includes(t));
+            // Exclude products that are primarily exposed brick or wirecut
+            const isExposedBrick = searchText.includes('exposed') || searchText.includes('wirecut');
+            // Exclude products that are primarily flexible brick tiles
+            const isFlexible = searchText.includes('flexible') || searchText.includes('bendable');
+            return hasPanelTerm && !isExposedBrick && !isFlexible;
         }
     },
     {
@@ -55,10 +61,10 @@ const CLAY_SIGNATURE_CATEGORIES = [
         match: (p: Product) => {
             const searchText = [p.title, p.category?.title, p.category?.slug, p.tag].join(' ').toLowerCase();
             // Allow brick products that aren't specifically flexible or thin sheet
-            const terms = ['exposed', 'wirecut', 'brick', 'structural'];
+            const terms = ['exposed', 'wirecut', 'structural'];
             const isFlex = searchText.includes('flexible') || searchText.includes('bendable');
-            // If it's a structural 'brick', we show it even if it says tile (wirecut bricks are often called brick tiles)
-            return terms.some(t => searchText.includes(t)) && !isFlex;
+            const isFacadePanel = searchText.includes('facade panel') || searchText.includes('rainscreen') || (p.category?.slug || '').includes('terracotta-panel');
+            return terms.some(t => searchText.includes(t)) && !isFlex && !isFacadePanel;
         }
     },
     {
