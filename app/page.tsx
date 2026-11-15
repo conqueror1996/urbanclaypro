@@ -398,48 +398,28 @@ export default async function Home({ searchParams }: Props) {
             <Header range={range} />
 
             <main>
-                {/* 1. IDENTITY HERO - System vs. Product Positioning */}
+                {/* 1. HERO */}
                 <Hero data={homePageData} injectedKeyword={injectedKeyword} range={range} />
 
-                {/* 2. THE FAILURE PROTOCOL - Eliminating Architectural Pain Points */}
-                {/* Strategic placement: Solving for Efflorescence/Warpage before browsing collection */}
-                <ScrollReveal>
-                    <TechnicalEdge imageUrl={homePageData?.technicalEdgeImageUrl} />
-                </ScrollReveal>
-
-                {/* 3. PEER VALIDATION - National Scale & Trusted Partnerships */}
+                {/* 2. TRUST + COMPARISON (replaces old TechnicalEdge + TrustBar + TechnicalFAQ) */}
                 <TrustBar firms={homePageData?.trustedFirms} />
 
-                {/* 4. SYSTEM ARCHITECTURES - Application-Based Discovery */}
+                {/* 3. PRODUCTS */}
                 <ScrollReveal>
                     <SignatureCollection products={products} range={range} />
                 </ScrollReveal>
 
-                {/* 4.5 HYBRID INNOVATION LAB - Specifically for engineered range */}
+                {/* 3.5 HYBRID INNOVATION LAB — Modern Look only */}
                 {range === 'hybrid' && (
                     <ScrollReveal>
                         <HybridLab />
                     </ScrollReveal>
                 )}
 
-                {/* 2.5 TECHNICAL DEEP DIVE - Knowledge for Specifiers */}
-                <ScrollReveal>
-                    <TechnicalFAQ />
-                </ScrollReveal>
-
-                {/* 5. PROJECT ARCHIVE - Commercial & Luxury Residential Evidence */}
+                {/* 4. PROJECTS — visual proof */}
                 <ScrollReveal>
                     <Projects projects={recentProjects} range={range} />
                 </ScrollReveal>
-
-
-
-                {/* 6. FACADE SPECIFICATION DESK — Classic Look only (terracotta specifier tool) */}
-                {range !== 'hybrid' && (
-                    <ScrollReveal id="specify">
-                        <FacadeSpecificationDesk />
-                    </ScrollReveal>
-                )}
             </main>
 
             {/* FOOTER & LOGISTICS BADGE */}
