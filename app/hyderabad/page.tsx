@@ -38,6 +38,17 @@ export async function generateMetadata({
                 'it campus facade stone panels hyderabad',
                 'earthcast brick tile hyderabad',
                 'flexible stone sheet hyderabad',
+                // Competitor capture
+                'artificial stone cladding hyderabad price',
+                'manufactured stone veneer hyderabad',
+                'best stone cladding brand hyderabad',
+                // Whale client targeting
+                'architect specification stone cladding hyderabad',
+                'developer facade materials hyderabad',
+                'commercial building cladding hyderabad',
+                'hotel lobby stone wall hyderabad',
+                'IT park cladding hitec city',
+                'township facade hyderabad',
             ],
             openGraph: {
                 title: 'Cultured Stone Cladding Hyderabad | UrbanClay Modern Look',

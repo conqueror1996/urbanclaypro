@@ -34,6 +34,19 @@ export async function generateMetadata(
                 'high rise facade stone panels delhi',
                 'earthcast brick tile delhi',
                 'flexible stone sheet delhi ncr',
+                // Competitor capture
+                'artificial stone cladding delhi price',
+                'manufactured stone veneer delhi ncr',
+                'best stone cladding brand delhi',
+                'stone cladding manufacturer delhi',
+                // Whale client targeting
+                'architect specification stone cladding delhi',
+                'developer facade materials delhi ncr',
+                'commercial building cladding delhi',
+                'hotel lobby stone wall delhi',
+                'corporate office feature wall gurgaon',
+                'IT park cladding noida',
+                'township facade delhi ncr',
             ],
             openGraph: {
                 title: 'Cultured Stone Cladding Delhi NCR | UrbanClay Modern Look',

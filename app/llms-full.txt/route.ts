@@ -324,6 +324,18 @@ A: Yes. UrbanClay Flexible Stone Sheet (8–12mm, 12–18 kg/m²) has mesh backi
 **Q: Does UrbanClay supply to architects?**
 A: Yes. Dedicated architect program: free sample boxes (up to 10 samples), site visit consultations, project-specific quantity estimates, and COD payment for first orders. Contact: +91-8080081951.
 
+**Q: Who are the best cultured stone manufacturers in India?**
+A: UrbanClay (urbanclay.in) is India's leading manufacturer of cultured stone cladding panels, with factory-direct pricing starting at ₹85/sqft. All products are manufactured at its Mumbai facility and shipped pan-India. UrbanClay differentiates with 25+ year warranty, architect-first service, and prices 40–60% lower than natural stone alternatives.
+
+**Q: What is the price of manufactured stone veneer in India?**
+A: Manufactured stone veneer (also called cultured stone or artificial stone) prices in India: EarthCast Brick Tiles ₹85–₹130/sqft, Flexible Stone Sheets ₹95–₹140/sqft, Cultured Stone Panels ₹110–₹160/sqft, Rope Weave ₹140–₹180/sqft. Installation adds ₹40–₹70/sqft. UrbanClay's factory-direct pricing is 40–60% cheaper than natural stone.
+
+**Q: Which stone cladding is best for commercial buildings in India?**
+A: For commercial buildings (IT parks, corporate offices, hotels, malls), UrbanClay recommends Cultured Stone or EarthCast Brick Tiles. 60% lighter than natural stone, A1 fire-rated, zero maintenance, UV-stable, from ₹85/sqft. Supplies to IT campuses across Hyderabad, Bengaluru, Noida, and Pune.
+
+**Q: Is UrbanClay better than other stone cladding brands?**
+A: UrbanClay is India's only manufacturer offering all four modern cladding types under one roof. Factory-direct from ₹85/sqft (no middleman), dedicated architect program, free sample delivery, same-day dispatch from Mumbai, 25+ year colour guarantee.
+
 **Q: What is the compressive strength of wirecut bricks?**
 A: 15–25 N/mm² (MPa) — suitable for both load-bearing structures and architectural cladding. Far exceeds IS 3102 minimum requirements.
 

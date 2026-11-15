@@ -34,6 +34,19 @@ export async function generateMetadata(
                 'high rise facade stone panels mumbai',
                 'earthcast brick tile mumbai',
                 'flexible stone sheet mumbai',
+                // Competitor capture
+                'artificial stone cladding mumbai price',
+                'manufactured stone veneer mumbai',
+                'best stone cladding brand mumbai',
+                'stone cladding manufacturer mumbai',
+                // Whale client targeting
+                'architect specification stone cladding mumbai',
+                'developer facade materials mumbai',
+                'commercial building cladding mumbai',
+                'hotel lobby stone wall mumbai',
+                'corporate office feature wall mumbai',
+                'IT park cladding mumbai',
+                'township facade mumbai',
             ],
             openGraph: {
                 title: 'Cultured Stone Cladding Mumbai | UrbanClay Modern Look',

@@ -37,6 +37,17 @@ export async function generateMetadata({
                 'omr commercial stone facade chennai',
                 'earthcast brick tile chennai',
                 'flexible stone sheet chennai',
+                // Competitor capture
+                'artificial stone cladding chennai price',
+                'manufactured stone veneer chennai',
+                'best stone cladding brand chennai',
+                // Whale client targeting
+                'architect specification stone cladding chennai',
+                'developer facade materials chennai',
+                'commercial building cladding chennai',
+                'hotel lobby stone wall chennai',
+                'IT park cladding omr chennai',
+                'township facade chennai',
             ],
             openGraph: {
                 title: 'Cultured Stone Cladding Chennai | UrbanClay Modern Look',

@@ -62,7 +62,17 @@ export function generateHybridGlobalSchema() {
                 'Concrete Facade Systems',
                 'EarthCast Stone Veneer',
                 'Flexible Sheet Stone',
-                'Modern Architecture Cladding India'
+                'Modern Architecture Cladding India',
+                'Manufactured Stone Veneer',
+                'Artificial Stone Cladding',
+                'Commercial Facade Systems',
+                'High-Rise Cladding India',
+                'Architect Specification Cladding',
+                'Hotel and Hospitality Cladding',
+                'IT Park Exterior Facades',
+                'Residential Villa Stone Cladding',
+                'Developer Facade Materials India',
+                'Flexible Cladding Systems'
             ]
         },
         {

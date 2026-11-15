@@ -38,6 +38,19 @@ export async function generateMetadata({
                 'it campus facade stone panels bangalore',
                 'earthcast brick tile bangalore',
                 'flexible stone sheet bangalore',
+                // Competitor capture
+                'artificial stone cladding bangalore price',
+                'manufactured stone veneer bangalore',
+                'best stone cladding brand bangalore',
+                'stone cladding manufacturer bangalore',
+                // Whale client targeting
+                'architect specification stone cladding bangalore',
+                'developer facade materials bangalore',
+                'commercial building cladding bangalore',
+                'hotel lobby stone wall bangalore',
+                'corporate office feature wall bangalore',
+                'IT park cladding whitefield',
+                'township facade bangalore',
             ],
             openGraph: {
                 title: 'Cultured Stone Cladding Bengaluru | UrbanClay Modern Look',

@@ -31,6 +31,19 @@ export async function generateMetadata({ searchParams }: ProductsPageProps): Pro
                 'urbanclay modern look',
                 'hybrid concrete stone',
                 'modern facade materials',
+                // Competitor capture
+                'manufactured stone veneer india',
+                'artificial stone cladding price',
+                'veneer stone panels india',
+                'cultured stone manufacturer india',
+                'flexible cladding panels india',
+                // Whale client targeting
+                'architect specification cladding',
+                'developer facade panels',
+                'commercial building stone cladding',
+                'high rise cladding panels india',
+                'hotel exterior wall cladding',
+                'IT campus facade cladding',
             ],
             openGraph: {
                 title: 'Modern Look Collection | UrbanClay Engineered Stone',

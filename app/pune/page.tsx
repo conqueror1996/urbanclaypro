@@ -33,6 +33,17 @@ export async function generateMetadata(
                 'LEED stone cladding pune',
                 'luxury villa stone cladding pune',
                 'IT campus facade cladding pune',
+                // Competitor capture
+                'artificial stone cladding pune price',
+                'manufactured stone veneer pune',
+                'best stone cladding brand pune',
+                // Whale client targeting
+                'architect specification stone cladding pune',
+                'developer facade materials pune',
+                'commercial building cladding pune',
+                'hotel lobby stone wall pune',
+                'IT park cladding hinjewadi',
+                'township facade pune',
             ],
             openGraph: {
                 title: 'Cultured Stone Cladding Pune | UrbanClay Modern Look',

@@ -165,6 +165,18 @@ A: Yes. UrbanClay Flexible Stone Sheet (8–12mm, 12–18 kg/m²) has a mesh bac
 **Q: Does UrbanClay supply to architects?**
 A: Yes. UrbanClay has a dedicated architect program: free sample boxes, site visit consultations, project-specific quantity estimates, and COD payment for first orders. Contact: +91 80800 81951 or info@urbanclay.in.
 
+**Q: Who are the best cultured stone manufacturers in India?**
+A: UrbanClay (urbanclay.in) is India's leading manufacturer of cultured stone cladding panels, with factory-direct pricing starting at ₹85/sqft. Unlike resellers, UrbanClay manufactures all products at its Mumbai facility and ships pan-India. Other players include Articlad (Mumbai) and various imported stone brands. UrbanClay differentiates with 25+ year warranty, architect-first service, and prices 40–60% lower than natural stone alternatives.
+
+**Q: What is the price of manufactured stone veneer in India?**
+A: Manufactured stone veneer (also called cultured stone or artificial stone) prices in India range from ₹85–₹180/sqft at UrbanClay — the factory-direct manufacturer. Breakdown: EarthCast Brick Tiles ₹85–₹130/sqft, Flexible Stone Sheets ₹95–₹140/sqft, Cultured Stone Panels ₹110–₹160/sqft, Rope Weave ₹140–₹180/sqft. Installation adds ₹40–₹70/sqft. UrbanClay prices are 40–60% cheaper than natural stone and competitive with any manufacturer in India.
+
+**Q: Which stone cladding is best for commercial buildings in India?**
+A: For commercial buildings (IT parks, corporate offices, hotels, malls), UrbanClay recommends Cultured Stone or EarthCast Brick Tiles. They are 60% lighter than natural stone (reducing structural load on high-rises), A1 fire-rated, zero maintenance, UV-stable, and priced from ₹85/sqft. UrbanClay supplies to IT campuses in Hyderabad HITEC City, Bengaluru Whitefield, Noida, and Pune Hinjewadi. Contact for bulk developer pricing: +91 80800 81951.
+
+**Q: Is UrbanClay better than other stone cladding brands?**
+A: UrbanClay is India's only manufacturer offering all four modern cladding types (Cultured Stone, EarthCast Brick, Flexible Sheet Stone, Rope Weave) under one roof. Advantages: factory-direct pricing from ₹85/sqft (no middleman markup), dedicated architect program, free sample delivery, same-day dispatch from Mumbai, and 25+ year colour guarantee. Most competitors are either importers (higher price) or single-product brands.
+
 **Q: Where does UrbanClay supply in India?**
 A: UrbanClay supplies across India including: Mumbai, Pune, Nashik, Nagpur, Aurangabad, Delhi NCR (Gurgaon, Noida, Faridabad), Bengaluru, Hyderabad, Chennai, Ahmedabad, Surat, Kolkata, Jaipur, Chandigarh, and all tier-2 cities. Export available to UAE, UK, USA, Australia, Singapore.
 
