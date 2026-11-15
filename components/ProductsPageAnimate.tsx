@@ -192,7 +192,7 @@ export default function ProductsPageAnimate({ products, initialCategory, initial
         <div className="bg-[var(--background)] min-h-screen text-[var(--foreground)] overflow-x-hidden">
             <Header />
 
-            <main className="max-w-[1800px] mx-auto min-h-screen pt-32 pb-20 px-0 md:px-6">
+            <main className="max-w-[1800px] mx-auto min-h-screen pt-40 md:pt-44 pb-20 px-0 md:px-6">
                 <div className="px-6 md:px-0 mb-8">
                     <Breadcrumbs items={[{ name: 'Archive', href: '/products' }]} />
                 </div>
