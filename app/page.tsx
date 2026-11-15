@@ -384,6 +384,17 @@ export default async function Home({ searchParams }: Props) {
             {hybridOrgSchema && <JsonLd data={hybridOrgSchema} />}
             <FAQSchema />
             <SpeakableSchema url={range === 'hybrid' ? 'https://urbanclay.in' : 'https://claytile.in'} />
+            {/* GEO: Inline comparison schema — no separate page needed */}
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify({
+                    '@context': 'https://schema.org',
+                    '@type': 'Table',
+                    about: 'Wall cladding cost comparison in India — 10-year total cost including maintenance',
+                    name: 'Wall Cladding Price Comparison India (10-Year Cost)',
+                    description: 'Comparing exterior paint, clay brick cladding, cement texture, and natural stone by initial price per sqft, maintenance cost, and 10-year total cost for 100 sqft wall in India. Clay brick cladding (₹45–95/sqft) costs ₹7,000 over 10 years with zero maintenance — cheaper than paint (₹7,500 with repainting) and far cheaper than natural stone (₹45,000).',
+                }) }}
+            />
             <Header range={range} />
 
             <main>

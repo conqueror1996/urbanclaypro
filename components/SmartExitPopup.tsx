@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useSampleBox } from '@/context/SampleContext';
-import { X, ArrowRight, Download, Package } from 'lucide-react';
+import { X, ArrowRight, Package, MessageCircle } from 'lucide-react';
 import { submitLead } from '@/app/actions/submit-lead';
 import { usePathname } from 'next/navigation';
 
@@ -15,16 +15,15 @@ export default function SmartExitPopup() {
     const [isSuccess, setIsSuccess] = useState(false);
     const pathname = usePathname();
 
-    // Form data for the "Catalogue" flow
-    const [email, setEmail] = useState('');
+    // WhatsApp-first form
+    const [name, setName] = useState('');
+    const [phone, setPhone] = useState('');
 
     useEffect(() => {
-        // Don't run on dashboard/studio routes
         if (pathname?.startsWith('/dashboard') || pathname?.startsWith('/studio') || pathname?.startsWith('/pay')) {
             return;
         }
 
-        // Check if already dismissed in this session
         const dismissed = sessionStorage.getItem('urbanclay_exit_dismissed');
         if (dismissed) {
             setHasBeenDismissed(true);
@@ -33,7 +32,6 @@ export default function SmartExitPopup() {
 
         const handleExitIntent = (e: MouseEvent) => {
             if (e.clientY <= 0) {
-                // User moved mouse above the viewport (to tab bar/URL bar)
                 if (!hasBeenDismissed && !isVisible) {
                     setIsVisible(true);
                 }
@@ -41,10 +39,7 @@ export default function SmartExitPopup() {
         };
 
         document.addEventListener('mouseleave', handleExitIntent);
-
-        return () => {
-            document.removeEventListener('mouseleave', handleExitIntent);
-        };
+        return () => document.removeEventListener('mouseleave', handleExitIntent);
     }, [hasBeenDismissed, isVisible, pathname]);
 
     const handleDismiss = () => {
@@ -58,41 +53,43 @@ export default function SmartExitPopup() {
         handleDismiss();
     };
 
-    const handleCatalogueSubmit = async (e: React.FormEvent) => {
+    const handleWhatsAppSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (!email) return;
+        if (!phone) return;
 
         setIsSubmitting(true);
 
         try {
-            // Submit as a lead
             await submitLead({
-                role: 'Visitor', // Generic role
-                email: email,
-                product: 'General Catalogue',
-                notes: 'Exit Intent Catalogue Request',
+                role: 'Visitor',
+                name: name || undefined,
+                phone: phone,
+                product: 'Exit Intent — WhatsApp Price Request',
+                notes: `Exit intent lead from ${pathname}`,
                 isSampleRequest: false
             });
 
-            setIsSuccess(true);
+            // Redirect to WhatsApp with pre-filled message
+            const message = encodeURIComponent(
+                `Hi, I'm ${name || 'interested'} — I'd like to know pricing for wall cladding. Can you share the catalogue?`
+            );
+            window.open(`https://wa.me/918080081951?text=${message}`, '_blank');
 
-            // Auto-dismiss after success
-            setTimeout(() => {
-                handleDismiss();
-            }, 3000);
+            setIsSuccess(true);
+            setTimeout(() => handleDismiss(), 2500);
         } catch (error) {
             console.error('Failed to submit exit lead', error);
+            // Still open WhatsApp even if lead submission fails
+            const message = encodeURIComponent('Hi, I want to know about wall cladding prices.');
+            window.open(`https://wa.me/918080081951?text=${message}`, '_blank');
+            handleDismiss();
         } finally {
             setIsSubmitting(false);
         }
     };
 
-    // Don't render anything if:
-    // 1. Not visible
-    // 2. On dashboard/studio routes (double safety)
     if (!isVisible || pathname?.startsWith('/dashboard') || pathname?.startsWith('/studio') || pathname?.startsWith('/pay')) return null;
 
-    // Determine Mode: 'AbandonedCart' vs 'LeadMagnet'
     const mode = box.length > 0 ? 'AbandonedCart' : 'LeadMagnet';
 
     return (
@@ -120,104 +117,115 @@ export default function SmartExitPopup() {
 
                         <button
                             onClick={handleDismiss}
-                            className="absolute top-4 right-4 p-2 text-gray-600 hover:text-[var(--ink)] transition-colors rounded-full hover:bg-gray-100"
+                            className="absolute top-4 right-4 p-2 text-gray-600 hover:text-[var(--ink)] transition-colors rounded-full hover:bg-gray-100 z-10"
                         >
                             <X size={20} />
                         </button>
 
-                        <div className="p-8 md:p-10">
+                        <div className="p-6 sm:p-8">
                             {mode === 'AbandonedCart' ? (
-                                // Abandoned Cart View
-                                <div className="text-center">
-                                    <div className="w-16 h-16 rounded-full bg-[var(--terracotta)]/10 flex items-center justify-center mx-auto mb-6 text-[var(--terracotta)]">
-                                        <Package size={32} />
+                                /* ── Abandoned Cart Mode ── */
+                                <div>
+                                    <div className="flex items-center gap-3 mb-4">
+                                        <div className="p-2 bg-[var(--terracotta)]/10 rounded-xl">
+                                            <Package size={24} className="text-[var(--terracotta)]" />
+                                        </div>
+                                        <div>
+                                            <h3 className="text-xl font-serif font-bold text-[var(--ink)]">
+                                                You have {box.length} sample{box.length !== 1 ? 's' : ''} waiting
+                                            </h3>
+                                            <p className="text-gray-600 text-sm">Free delivery, no commitment</p>
+                                        </div>
                                     </div>
-                                    <h3 className="text-2xl font-serif font-bold text-[var(--ink)] mb-3">
-                                        Wait! You have samples waiting.
-                                    </h3>
-                                    <p className="text-gray-600 mb-8">
-                                        You have <span className="font-semibold text-[var(--terracotta)]">{box.length} item{box.length > 1 ? 's' : ''}</span> in your sample tray.
-                                        Don't miss out on seeing our premium textures in person.
-                                    </p>
 
-                                    <div className="flex flex-col gap-3">
-                                        <button
-                                            onClick={handleOpenTray}
-                                            className="w-full py-4 rounded-xl bg-[var(--terracotta)] text-white font-medium hover:bg-[#a85638] transition-all shadow-lg flex items-center justify-center gap-2"
-                                        >
-                                            Complete Request <ArrowRight size={18} />
-                                        </button>
-                                        <button
-                                            onClick={handleDismiss}
-                                            className="text-sm text-gray-600 hover:text-gray-600 underline decoration-1 underline-offset-4"
-                                        >
-                                            I'll do it later
-                                        </button>
+                                    <div className="space-y-2 mb-6 bg-gray-50 rounded-xl p-4">
+                                        {box.slice(0, 3).map((item, i) => (
+                                            <div key={i} className="flex items-center gap-2 text-sm text-[var(--ink)]">
+                                                <div className="w-1.5 h-1.5 rounded-full bg-[var(--terracotta)]" />
+                                                {item.name || 'Sample tile'}
+                                            </div>
+                                        ))}
+                                        {box.length > 3 && (
+                                            <p className="text-xs text-gray-500 ml-3.5">+ {box.length - 3} more</p>
+                                        )}
                                     </div>
+
+                                    <button
+                                        onClick={handleOpenTray}
+                                        className="w-full py-3.5 rounded-xl bg-[var(--terracotta)] text-white font-medium hover:opacity-90 transition-all shadow-lg flex items-center justify-center gap-2"
+                                    >
+                                        Complete Your Free Sample Order
+                                        <ArrowRight size={16} />
+                                    </button>
                                 </div>
                             ) : (
-                                // Lead Magnet View (Catalogue)
-                                <div>
-                                    {!isSuccess ? (
-                                        <>
-                                            <div className="flex items-start gap-5 mb-6">
-                                                <div className="shrink-0 w-12 h-12 rounded-xl bg-[var(--ink)] flex items-center justify-center text-white">
-                                                    <Download size={24} />
-                                                </div>
-                                                <div>
-                                                    <h3 className="text-2xl font-serif font-bold text-[var(--ink)] mb-2">
-                                                        Get the 2025 Design Kit
-                                                    </h3>
-                                                    <p className="text-gray-600 text-sm leading-relaxed">
-                                                        Curated for architects & builders. Includes our full catalogue, technical specs, and exclusive B2B price list.
-                                                    </p>
-                                                </div>
+                                /* ── WhatsApp Lead Magnet Mode ── */
+                                !isSuccess ? (
+                                    <div>
+                                        <div className="flex items-center gap-3 mb-5">
+                                            <div className="p-2.5 bg-green-100 rounded-xl">
+                                                <MessageCircle size={24} className="text-green-600" />
                                             </div>
-
-                                            <form onSubmit={handleCatalogueSubmit} className="space-y-4">
-                                                <div>
-                                                    <label className="text-xs font-semibold uppercase tracking-wider text-[#7a6f66] ml-1 mb-1 block">Email Address</label>
-                                                    <input
-                                                        type="email"
-                                                        value={email}
-                                                        onChange={(e) => setEmail(e.target.value)}
-                                                        placeholder="architect@firm.com" // Suggestive placeholder
-                                                        className="w-full px-4 py-3 rounded-xl bg-[#f9f9f9] border border-transparent focus:bg-white focus:border-[var(--terracotta)] focus:ring-0 transition-all outline-none text-[var(--ink)] placeholder:text-gray-600"
-                                                        required
-                                                    />
-                                                </div>
-
-                                                <button
-                                                    type="submit"
-                                                    disabled={isSubmitting}
-                                                    className="w-full py-3.5 rounded-xl bg-[var(--ink)] text-white font-medium hover:opacity-90 transition-all shadow-lg flex items-center justify-center gap-2 disabled:opacity-70"
-                                                >
-                                                    {isSubmitting ? 'Sending...' : 'Send Me The Kit'}
-                                                    {!isSubmitting && <ArrowRight size={16} />}
-                                                </button>
-                                            </form>
-
-                                            <div className="mt-6 pt-6 border-t border-gray-100">
-                                                <div className="flex items-center gap-3 text-xs text-gray-600">
-                                                    <div className="flex -space-x-2">
-                                                        {[1, 2, 3].map(i => (
-                                                            <div key={i} className="w-6 h-6 rounded-full border border-white bg-gray-200" style={{ backgroundColor: `hsl(30, ${10 + i * 10}%, ${80 - i * 10}%)` }} />
-                                                        ))}
-                                                    </div>
-                                                    <p>Trusted by 500+ firms in India</p>
-                                                </div>
+                                            <div>
+                                                <h3 className="text-xl font-serif font-bold text-[var(--ink)]">
+                                                    Get Instant Prices on WhatsApp
+                                                </h3>
+                                                <p className="text-gray-600 text-sm">
+                                                    Catalogue + prices in 2 minutes
+                                                </p>
                                             </div>
-                                        </>
-                                    ) : (
-                                        <div className="text-center py-8 animate-in fade-in zoom-in duration-300">
-                                            <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4 text-green-600">
-                                                <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
-                                            </div>
-                                            <h3 className="text-xl font-bold text-[var(--ink)] mb-2">Check your inbox!</h3>
-                                            <p className="text-gray-600">We've sent the design kit to <strong>{email}</strong>.</p>
                                         </div>
-                                    )}
-                                </div>
+
+                                        <form onSubmit={handleWhatsAppSubmit} className="space-y-3">
+                                            <div>
+                                                <input
+                                                    type="text"
+                                                    value={name}
+                                                    onChange={(e) => setName(e.target.value)}
+                                                    placeholder="Your name"
+                                                    className="w-full px-4 py-3 rounded-xl bg-[#f9f9f9] border border-transparent focus:bg-white focus:border-[var(--terracotta)] focus:ring-0 transition-all outline-none text-[var(--ink)] placeholder:text-gray-400"
+                                                />
+                                            </div>
+                                            <div>
+                                                <input
+                                                    type="tel"
+                                                    value={phone}
+                                                    onChange={(e) => setPhone(e.target.value)}
+                                                    placeholder="WhatsApp number"
+                                                    pattern="[0-9]{10}"
+                                                    className="w-full px-4 py-3 rounded-xl bg-[#f9f9f9] border border-transparent focus:bg-white focus:border-[var(--terracotta)] focus:ring-0 transition-all outline-none text-[var(--ink)] placeholder:text-gray-400"
+                                                    required
+                                                />
+                                            </div>
+
+                                            <button
+                                                type="submit"
+                                                disabled={isSubmitting}
+                                                className="w-full py-3.5 rounded-xl bg-green-600 text-white font-medium hover:bg-green-700 transition-all shadow-lg flex items-center justify-center gap-2 disabled:opacity-70"
+                                            >
+                                                <MessageCircle size={18} />
+                                                {isSubmitting ? 'Opening WhatsApp...' : 'Get Prices on WhatsApp'}
+                                            </button>
+                                        </form>
+
+                                        <div className="mt-5 pt-5 border-t border-gray-100 flex items-center gap-3 text-xs text-gray-500">
+                                            <div className="flex -space-x-2">
+                                                {[1, 2, 3].map(i => (
+                                                    <div key={i} className="w-6 h-6 rounded-full border-2 border-white bg-gray-200" style={{ backgroundColor: `hsl(30, ${10 + i * 10}%, ${80 - i * 10}%)` }} />
+                                                ))}
+                                            </div>
+                                            <p>1,000+ homeowners got prices this month</p>
+                                        </div>
+                                    </div>
+                                ) : (
+                                    <div className="text-center py-8 animate-in fade-in zoom-in duration-300">
+                                        <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4 text-green-600">
+                                            <MessageCircle size={28} />
+                                        </div>
+                                        <h3 className="text-xl font-bold text-[var(--ink)] mb-2">Opening WhatsApp!</h3>
+                                        <p className="text-gray-600">Our team will reply in under 5 minutes.</p>
+                                    </div>
+                                )
                             )}
                         </div>
                     </motion.div>
