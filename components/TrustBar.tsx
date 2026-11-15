@@ -23,7 +23,7 @@ export default function TrustBar({ firms }: TrustBarProps) {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex flex-col items-center mb-10 md:mb-16">
                     <span className="text-[var(--terracotta)] font-black tracking-[0.3em] uppercase text-[10px] mb-4">Masterpiece Portfolio</span>
-                    <h2 className="text-center text-3xl md:text-5xl font-serif text-[var(--ink)] tracking-tight mb-4">
+                    <h2 className="text-center font-serif text-[var(--ink)] tracking-tight mb-4" style={{ fontSize: 'clamp(1.75rem, 1.2rem + 2.4vw, 3rem)' }}>
                         The National Specification <br /> <span className="italic opacity-60">Standard.</span>
                     </h2>
                     <p className="text-center text-[10px] uppercase tracking-[0.2em] md:tracking-[0.2em] text-[#777] font-semibold max-w-lg mx-auto leading-relaxed">

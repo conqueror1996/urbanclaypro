@@ -538,7 +538,7 @@ export default function FacadeSpecificationDesk() {
                 <div className="max-w-6xl mx-auto px-6">
                     <div className="text-center lg:text-left mb-12 lg:mb-16">
                         <span className="text-[var(--terracotta)] text-xs font-bold tracking-widest uppercase mb-4 block">Engineered Solutions</span>
-                        <h2 className="text-4xl md:text-5xl font-serif text-[var(--ink)] mb-4 lg:mb-6">Facade Specification Desk</h2>
+                        <h2 className="text-[clamp(2rem,1.4rem+2.5vw,3rem)] font-serif text-[var(--ink)] mb-4 lg:mb-6">Facade Specification Desk</h2>
                         <p className="text-[var(--ink)]/60 text-base lg:text-lg max-w-2xl mx-auto lg:mx-0">
                             Specify the right facade system and receive technical drawings, pricing guidance, and samples for your project.
                         </p>

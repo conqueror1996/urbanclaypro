@@ -26,7 +26,7 @@ const HybridExperience = () => {
                             A New Architectural DNA
                         </span>
                         
-                        <h2 className="text-5xl md:text-8xl font-serif text-[#121417] mb-8 leading-[0.85] tracking-tighter">
+                        <h2 className="font-serif text-[#121417] mb-8 leading-[0.85] tracking-tighter" style={{ fontSize: 'clamp(2.5rem, 1.5rem + 4.5vw, 6rem)' }}>
                             The Skin of <br/>
                             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-400 italic font-light">Tomorrow.</span>
                         </h2>

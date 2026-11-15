@@ -66,7 +66,7 @@ export default function WikiHubClient({ initialArticles, categories }: WikiHubCl
             {/* Hero Search Section */}
             <div className="text-center mb-16">
                 <p className="text-[var(--terracotta)] font-bold tracking-widest uppercase text-xs mb-4">The Clay Encyclopedia</p>
-                <h1 className="text-4xl md:text-6xl font-serif text-[#2A1E16] mb-6">
+                <h1 className="text-[clamp(2rem,1.3rem+3vw,3.75rem)] font-serif text-[#2A1E16] mb-6">
                     Master the Art of Clay.
                 </h1>
                 <p className="text-xl text-gray-500 max-w-2xl mx-auto mb-10">

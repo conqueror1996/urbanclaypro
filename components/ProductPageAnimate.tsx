@@ -222,10 +222,10 @@ export default function ProductPageAnimate({ product, relatedProducts, quoteUrl,
                             </span>
 
                             {/* H1: Commanding, Minimal - Reduced mobile size to prevent crowding */}
-                            <h1 className="text-3xl md:text-7xl lg:text-8xl font-serif text-[var(--foreground)] leading-[1] md:leading-[0.9] mb-4 lg:mb-8 tracking-tight break-words hyphens-auto w-full max-w-full overflow-hidden">
+                            <h1 className="text-[clamp(1.875rem,1rem+4vw,6rem)] font-serif text-[var(--foreground)] leading-[1] md:leading-[0.9] mb-4 lg:mb-8 tracking-tight break-words hyphens-auto w-full max-w-full overflow-hidden">
                                 {product.title}
                                 {(selectedVariant?.name || product.variants?.find(v => v.imageUrl === activeImage)?.name) && (
-                                    <span className="block text-2xl md:text-5xl lg:text-6xl text-[var(--terracotta)] mt-3 font-light italic break-words">
+                                    <span className="block text-[clamp(1.5rem,1rem+3vw,3.75rem)] text-[var(--terracotta)] mt-3 font-light italic break-words">
                                         {selectedVariant?.name || product.variants?.find(v => v.imageUrl === activeImage)?.name}
                                     </span>
                                 )}
@@ -544,7 +544,7 @@ export default function ProductPageAnimate({ product, relatedProducts, quoteUrl,
                             <div className="h-px w-16 bg-[var(--line)]" />
                             <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[var(--foreground)]/70">The Narrative</span>
                         </div>
-                        <h2 className="text-3xl md:text-5xl font-serif mb-8 text-[var(--foreground)] leading-tight">
+                        <h2 className="text-[clamp(1.75rem,1.2rem+2.4vw,3rem)] font-serif mb-8 text-[var(--foreground)] leading-tight">
                             Distinctive Character
                         </h2>
                         <div className="prose prose-invert prose-lg md:prose-xl max-w-none text-[var(--foreground)] leading-loose font-light">

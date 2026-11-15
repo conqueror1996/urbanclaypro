@@ -11,7 +11,7 @@ export default function HomeSEOContent() {
                     <span className="text-[var(--terracotta)] text-xs font-bold tracking-[0.25em] uppercase mb-6 block">
                         The Authority in Clay
                     </span>
-                    <h2 className="text-4xl md:text-6xl font-serif leading-[1.1] text-[#1a1512] mb-8">
+                    <h2 className="text-[clamp(2rem,1.3rem+3vw,3.75rem)] font-serif leading-[1.1] text-[#1a1512] mb-8">
                         India's Premier Destination for <br className="hidden md:block" />
                         <span className="italic text-[#5d554f]">Terracotta & Clay Products</span>
                     </h2>

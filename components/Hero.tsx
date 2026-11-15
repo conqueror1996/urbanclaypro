@@ -104,7 +104,10 @@ export default function Hero({ data, injectedKeyword, range: propRange }: HeroPr
                                         {content.badge}
                                     </span>
                                 </div>
-                                <h1 className={`font-serif text-5xl md:text-7xl lg:text-8xl leading-[1.2] font-extrabold tracking-tight mb-8 transition-colors duration-1000 ${activeRange === 'hybrid' ? 'text-[#121417]' : 'text-[#111]'}`}>
+                                <h1
+                                    className={`font-serif leading-[1.05] font-extrabold tracking-tight mb-8 transition-colors duration-1000 ${activeRange === 'hybrid' ? 'text-[#121417]' : 'text-[#111]'}`}
+                                    style={{ fontSize: 'clamp(2.5rem, 1.5rem + 4.5vw, 6rem)' }}
+                                >
                                     {content.title}
                                 </h1>
                             </div>
@@ -121,7 +124,8 @@ export default function Hero({ data, injectedKeyword, range: propRange }: HeroPr
                             {content.description && (
                                 <motion.p
                                     key={`desc-${activeRange}`}
-                                    className={`text-lg md:text-[22px] font-light leading-snug max-w-lg mb-12 transition-colors duration-1000 ${activeRange === 'hybrid' ? 'text-slate-500' : 'text-[#555]'}`}
+                                    className={`font-light leading-relaxed max-w-lg mb-12 transition-colors duration-1000 ${activeRange === 'hybrid' ? 'text-slate-500' : 'text-[#555]'}`}
+                                    style={{ fontSize: 'clamp(1rem, 0.9rem + 0.5vw, 1.375rem)' }}
                                     initial={{ opacity: 0, y: 10 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ duration: 0.5 }}

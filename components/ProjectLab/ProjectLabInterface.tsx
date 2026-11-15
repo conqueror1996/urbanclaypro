@@ -153,7 +153,7 @@ export default function ProjectLabInterface() {
                             {step === 'analyzing_final' && "Phase IV: Synthesis"}
                             {step === 'report' && "Phase V: Directives"}
                         </span>
-                        <h2 className="text-3xl md:text-5xl font-serif text-[#EBE5D9] mb-4 leading-tight">
+                        <h2 className="text-[clamp(1.75rem,1.2rem+2.4vw,3rem)] font-serif text-[#EBE5D9] mb-4 leading-tight">
                             {step === 'upload' && "Define The Context"}
                             {step === 'analyzing_visual' && "Scanning Architecture..."}
                             {step === 'discovery' && "Analysis Complete. Initiate Alignment."}

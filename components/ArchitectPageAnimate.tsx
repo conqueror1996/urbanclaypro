@@ -107,7 +107,7 @@ export default function ArchitectPageAnimate({ heroImage }: ArchitectPageAnimate
                                 <span className="h-[1px] w-6 bg-[var(--terracotta)]" />
                             </div>
 
-                            <h1 className="text-5xl md:text-8xl font-serif !text-white tracking-tighter leading-[1] mb-8 drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
+                            <h1 className="text-[clamp(2.5rem,1.5rem+4.5vw,6rem)] font-serif !text-white tracking-tighter leading-[1] mb-8 drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
                                 Designed for <br />
                                 <span className="italic font-light !text-white">Visionaries</span>
                             </h1>
@@ -146,7 +146,7 @@ export default function ArchitectPageAnimate({ heroImage }: ArchitectPageAnimate
                         className="text-center mb-16 md:mb-24"
                     >
                         <span className="text-[var(--terracotta)] font-semibold tracking-[0.2em] uppercase text-[10px] md:text-xs mb-4 block">Professional Resources</span>
-                        <h2 className="text-4xl md:text-6xl font-serif text-[var(--ink)] mb-6">Material Library</h2>
+                        <h2 className="text-[clamp(2rem,1.3rem+3vw,3.75rem)] font-serif text-[var(--ink)] mb-6">Material Library</h2>
                         <p className="text-[var(--foreground)]/70 text-lg md:text-xl max-w-2xl mx-auto font-light leading-relaxed">
                             Everything you need to specify UrbanClay products with confidence and creative freedom.
                         </p>
@@ -173,7 +173,7 @@ export default function ArchitectPageAnimate({ heroImage }: ArchitectPageAnimate
                         className="text-center mb-16 md:mb-24"
                     >
                         <span className="text-[var(--terracotta)] font-semibold tracking-widest uppercase text-[10px] md:text-xs mb-4 block">Experimental Features</span>
-                        <h2 className="text-4xl md:text-6xl font-serif text-[var(--ink)] mb-6">AI Design Studio</h2>
+                        <h2 className="text-[clamp(2rem,1.3rem+3vw,3.75rem)] font-serif text-[var(--ink)] mb-6">AI Design Studio</h2>
                         <p className="text-[var(--foreground)]/70 text-lg md:text-xl max-w-2xl mx-auto font-light leading-relaxed">
                             Sync your architectural vision. Upload a site reference and let our AI match it to the UrbanClay palette.
                         </p>
@@ -195,7 +195,7 @@ export default function ArchitectPageAnimate({ heroImage }: ArchitectPageAnimate
                     <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
                         <div>
                             <span className="text-[var(--terracotta)] font-bold tracking-widest uppercase text-[10px] mb-4 block">Engineered for Excellence</span>
-                            <h2 className="text-3xl md:text-6xl font-serif mb-4 md:mb-8 leading-tight">
+                            <h2 className="text-[clamp(1.875rem,1.2rem+2.8vw,3.75rem)] font-serif mb-4 md:mb-8 leading-tight">
                                 Performance <br /> & Precision
                             </h2>
                             <p className="text-lg text-[#5d554f] mb-8 md:mb-12 leading-relaxed">
@@ -338,7 +338,7 @@ function MaterialCard({ resource, idx, setModalOpen }: { resource: any, idx: num
 
                         {/* Content */}
                         <div className="p-8 md:p-10 flex flex-col flex-grow">
-                            <h3 className="text-2xl md:text-3xl font-serif text-[var(--ink)] mb-4">{resource.title}</h3>
+                            <h3 className="text-[clamp(1.5rem,1.2rem+1.3vw,1.875rem)] font-serif text-[var(--ink)] mb-4">{resource.title}</h3>
                             <p className="text-[var(--foreground)]/60 text-sm leading-relaxed mb-8 flex-grow">
                                 {resource.description}
                             </p>

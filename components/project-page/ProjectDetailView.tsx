@@ -80,7 +80,7 @@ export default function ProjectDetailView({ project }: ProjectDetailViewProps) {
                             initial={{ opacity: 0, y: 30 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8, delay: 0.3 }}
-                            className="text-5xl md:text-7xl lg:text-[10rem] font-serif !text-white font-medium leading-[0.85] tracking-tight mb-8 max-w-6xl"
+                            className="text-[clamp(2.5rem,1rem+7vw,10rem)] font-serif !text-white font-medium leading-[0.85] tracking-tight mb-8 max-w-6xl"
                         >
                             {project.title}
                         </motion.h1>
@@ -195,7 +195,7 @@ export default function ProjectDetailView({ project }: ProjectDetailViewProps) {
                                 initial={{ opacity: 0, y: 30 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
-                                className="relative z-10 text-3xl md:text-5xl lg:text-7xl font-serif leading-[1.15] text-[var(--foreground)] text-balance"
+                                className="relative z-10 text-[clamp(1.75rem,1rem+4vw,4.5rem)] font-serif leading-[1.15] text-[var(--foreground)] text-balance"
                             >
                                 {project.description?.split('.')[0] || "A masterful integration of form, function, and earthy materiality."}.
                             </motion.h2>
@@ -256,7 +256,7 @@ export default function ProjectDetailView({ project }: ProjectDetailViewProps) {
                                 <div className="absolute inset-0 opacity-[0.03] pointer-events-none mix-blend-screen bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
 
                                 <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 border-b border-white/20 pb-8 gap-6 relative z-10">
-                                    <h2 className="text-4xl md:text-5xl lg:text-7xl font-serif leading-none">Studio <br className="hidden md:block" /><span className="text-[var(--terracotta)] italic font-light">Palette</span></h2>
+                                    <h2 className="text-[clamp(2rem,1.4rem+2.5vw,3rem)] lg:text-7xl font-serif leading-none">Studio <br className="hidden md:block" /><span className="text-[var(--terracotta)] italic font-light">Palette</span></h2>
                                     <span className="text-xs font-bold uppercase tracking-[0.2em] opacity-80 flex items-center gap-3">
                                         <span className="w-8 h-[1px] bg-white/60"></span>
                                         Curated Materials
@@ -311,7 +311,7 @@ export default function ProjectDetailView({ project }: ProjectDetailViewProps) {
                                 Next Chapter
                             </span>
                             <Link href="/projects" className="relative z-10 block group-hover:scale-105 transition-transform duration-700">
-                                <h3 className="text-4xl md:text-6xl lg:text-8xl font-serif text-white italic tracking-tight">
+                                <h3 className="text-[clamp(2.25rem,1.4rem+4.5vw,6rem)] font-serif text-white italic tracking-tight">
                                     Browse Portfolio
                                 </h3>
                             </Link>

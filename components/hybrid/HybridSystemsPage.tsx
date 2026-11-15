@@ -104,7 +104,7 @@ export default function HybridSystemsPage() {
                     <span className="inline-block py-1.5 px-4 rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-400 text-[10px] font-bold tracking-[0.2em] uppercase mb-6">
                         Systems
                     </span>
-                    <h1 className="font-serif text-5xl md:text-7xl mb-6 leading-tight" style={{ color: '#F5F0EB' }}>
+                    <h1 className="font-serif text-[clamp(2.25rem,1.5rem+3.5vw,4.5rem)] mb-6 leading-tight" style={{ color: '#F5F0EB' }}>
                         Technical<br />
                         <span style={{ color: '#4A6B82' }}>Specifications</span>
                     </h1>

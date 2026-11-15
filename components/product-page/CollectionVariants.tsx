@@ -30,7 +30,7 @@ export default function CollectionVariants({ variants, title }: CollectionVarian
                     <span className="text-[var(--terracotta)] text-xs font-bold tracking-widest uppercase mb-3 block">
                         Collection
                     </span>
-                    <h2 className="text-3xl md:text-4xl font-serif text-[#2A1E16]">
+                    <h2 className="text-[clamp(1.75rem,1.3rem+1.8vw,2.25rem)] font-serif text-[#2A1E16]">
                         {title || "More Options"}
                     </h2>
                 </div>

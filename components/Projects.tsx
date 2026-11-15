@@ -69,7 +69,7 @@ const ParallaxProjectCard = ({ project, index, isMixed, isLarge, range }: { proj
 
                 <div className="mt-4 flex-grow">
                     <div className="flex justify-between items-start mb-2">
-                        <h3 className="text-xl md:text-2xl font-serif text-[var(--foreground)] group-hover:text-[var(--terracotta)] transition-colors duration-300 font-normal">
+                        <h3 className="text-[clamp(1.25rem,1.1rem+0.7vw,1.5rem)] font-serif text-[var(--foreground)] group-hover:text-[var(--terracotta)] transition-colors duration-300 font-normal">
                             {project.title}
                         </h3>
                     </div>

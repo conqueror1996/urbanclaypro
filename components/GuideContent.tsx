@@ -190,7 +190,7 @@ export default function GuideContent({ data }: GuideContentProps) {
                         transition={{ duration: 0.6 }}
                         className="text-center mb-16"
                     >
-                        <h2 className="text-3xl md:text-5xl font-serif font-bold text-[#2A1E16] mb-6">Quick Comparison</h2>
+                        <h2 className="text-[clamp(1.75rem,1.2rem+2.4vw,3rem)] font-serif font-bold text-[#2A1E16] mb-6">Quick Comparison</h2>
                         <p className="text-[#5d554f] max-w-2xl mx-auto text-xl font-light">Compare technical specifications to find the perfect match for your architectural needs.</p>
                     </motion.div>
 

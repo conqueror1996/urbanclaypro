@@ -10,7 +10,7 @@ export default async function BlogGrid() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center mb-16">
                     <h2 className="text-[var(--terracotta)] font-bold uppercase tracking-widest text-sm mb-3">The Clay Journal</h2>
-                    <h1 className="font-serif text-4xl md:text-5xl text-[#2A1E16]">Insights on Architecture</h1>
+                    <h1 className="font-serif text-[clamp(2rem,1.4rem+2.5vw,3rem)] text-[#2A1E16]">Insights on Architecture</h1>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

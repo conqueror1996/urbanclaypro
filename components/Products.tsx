@@ -158,7 +158,7 @@ export default function Products({ products, featuredOnly }: ProductsProps) {
                 <span className="text-[var(--terracotta)] font-bold tracking-[0.2em] uppercase text-[10px] md:text-xs mb-3 block">
                     {featuredOnly ? 'Curated Collections' : 'Material Library'}
                 </span>
-                <h2 className="text-3xl md:text-5xl font-serif text-[#2A1E16]">
+                <h2 className="text-[clamp(1.75rem,1.2rem+2.4vw,3rem)] font-serif text-[#2A1E16]">
                     {featuredOnly ? 'Signature Clay Products' : 'Explore Our Range'}
                 </h2>
 

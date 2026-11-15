@@ -71,33 +71,25 @@
   --font-sans: var(--font-manrope);
   --font-serif: var(--font-space-grotesk);
 
-  /* Strict Type Scale (14, 16, 20, 28, 40, 64) */
-  --h1: 4rem;
-  /* 64px */
-  --h2: 2.5rem;
-  /* 40px */
-  --h3: 1.75rem;
-  /* 28px */
-  --h4: 1.25rem;
-  /* 20px */
-  --body: 1rem;
-  /* 16px */
-  --small: 0.875rem;
-  /* 14px */
+  /* ── Fluid Type Scale ──
+     Uses clamp() for smooth scaling across all screen widths.
+     Mobile (320px) → Tablet (768px) → Desktop (1024px) → Large (1440px+)
+     No jumps, no breakpoints needed for font sizes.
+  */
+  --h1: clamp(2.25rem, 1.5rem + 3.2vw, 4.5rem);        /* 36px → 72px */
+  --h2: clamp(1.75rem, 1.2rem + 2.4vw, 3rem);           /* 28px → 48px */
+  --h3: clamp(1.25rem, 0.95rem + 1.3vw, 2rem);          /* 20px → 32px */
+  --h4: clamp(1.0625rem, 0.9rem + 0.7vw, 1.5rem);       /* 17px → 24px */
+  --body: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);  /* 15px → 17px */
+  --small: clamp(0.8125rem, 0.78rem + 0.15vw, 0.9375rem);/* 13px → 15px */
 
-  /* Mobile Scale (Adjusted for narrow viewports but following logic) */
-  --h1-m: 2.5rem;
-  /* 40px */
-  --h2-m: 1.75rem;
-  /* 28px */
-  --h3-m: 1.25rem;
-  /* 20px */
-  --h4-m: 1rem;
-  /* 16px */
-  --body-m: 1rem;
-  /* 16px */
-  --small-m: 0.875rem;
-  /* 14px */
+  /* Mobile overrides (kept for backward compat — components using --h1-m etc.) */
+  --h1-m: clamp(2.25rem, 1.5rem + 3.2vw, 4.5rem);
+  --h2-m: clamp(1.75rem, 1.2rem + 2.4vw, 3rem);
+  --h3-m: clamp(1.25rem, 0.95rem + 1.3vw, 2rem);
+  --h4-m: clamp(1.0625rem, 0.9rem + 0.7vw, 1.5rem);
+  --body-m: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
+  --small-m: clamp(0.8125rem, 0.78rem + 0.15vw, 0.9375rem);
 
   /* Strict 8px Spacing System (8, 16, 24, 32, 48, 64, 96) */
   --space-1: 0.5rem;
@@ -453,53 +445,51 @@ h6 {
 }
 
 h1 {
-  font-size: var(--h1-m);
+  font-size: var(--h1);
   font-weight: 800;
 }
 
 h2 {
-  font-size: var(--h2-m);
+  font-size: var(--h2);
   font-weight: 800;
 }
 
 h3 {
-  font-size: var(--h3-m);
+  font-size: var(--h3);
   font-weight: 600;
 }
 
 h4 {
-  font-size: var(--h4-m);
+  font-size: var(--h4);
   font-weight: 600;
 }
 
-@media (min-width: 1024px) {
-  h1 {
-    font-size: var(--h1);
-  }
+/* ── Fluid Typography Overrides ──
+   Replaces Tailwind's breakpoint-based font jumps (text-3xl md:text-5xl)
+   with smooth clamp() scaling. Applied globally so all components benefit
+   without individual file changes.
+   320px (mobile) → 768px (tablet) → 1024px (desktop) → 1440px+ (large)
+   ───────────────────────────────────────────────────────────────────── */
 
-  h2 {
-    font-size: var(--h2);
-  }
+/* Hero-level display headings */
+h1 { font-size: var(--h1); }
+h2 { font-size: var(--h2); }
+h3 { font-size: var(--h3); }
+h4 { font-size: var(--h4); }
 
-  h3 {
-    font-size: var(--h3);
-  }
-
-  h4 {
-    font-size: var(--h4);
-  }
+/* Body text fluid baseline */
+p, li, td, th, label, span, div {
+  font-size: inherit;
 }
 
+body {
+  font-size: var(--body);
+}
+
+/* Section padding fluid */
 .section-padding {
-  padding-top: var(--section-py-mobile);
-  padding-bottom: var(--section-py-mobile);
-}
-
-@media (min-width: 1024px) {
-  .section-padding {
-    padding-top: var(--section-py-desktop);
-    padding-bottom: var(--section-py-desktop);
-  }
+  padding-top: clamp(3rem, 2rem + 4vw, 6rem);
+  padding-bottom: clamp(3rem, 2rem + 4vw, 6rem);
 }
 
 .font-serif {

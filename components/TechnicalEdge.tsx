@@ -57,7 +57,7 @@ export default function TechnicalEdge({ imageUrl }: TechnicalEdgeProps) {
                                 Engineering
                             </span>
 
-                            <h2 className="text-3xl md:text-5xl font-serif leading-[1] mb-6 tracking-tighter">
+                            <h2 className="font-serif leading-[1] mb-6 tracking-tighter" style={{ fontSize: 'clamp(1.75rem, 1.2rem + 2.4vw, 3rem)' }}>
                                 {range === 'hybrid' ? 'Advanced' : 'High-Performance'} <br />
                                 <span className={`italic ${range === 'hybrid' ? 'text-blue-400' : 'text-[var(--ink)]/40'}`}>
                                     {range === 'hybrid' ? 'Tectonic Synthesis.' : 'Facade Engineering.'}

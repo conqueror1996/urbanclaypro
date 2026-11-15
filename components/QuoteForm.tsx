@@ -150,7 +150,7 @@ Sent from UrbanClay ${mode === 'export' ? 'Global' : ''}`;
                     <span className="text-[var(--terracotta)] font-bold tracking-[0.2em] uppercase text-[10px] md:text-xs mb-2 md:mb-4 block">
                         {mode === 'export' ? 'Global Export Division' : 'The Technical Desk'}
                     </span>
-                    <h2 className="text-2xl md:text-3xl lg:text-4xl text-[var(--foreground)] mb-3 md:mb-6">
+                    <h2 className="text-[clamp(1.5rem,1.1rem+1.8vw,2.25rem)] text-[var(--foreground)] mb-3 md:mb-6">
                         {keyword ? `Quote for ${keyword}` : (mode === 'export' ? 'Logistics' : "Let's Build")} <br className="hidden md:block" /> <span className="italic text-[var(--foreground)]/70">{mode === 'export' ? 'Simplified.' : 'Details.'}</span>
                     </h2>
                     <p className="text-sm md:text-base text-[var(--foreground)]/80 leading-relaxed font-light line-clamp-2 md:line-clamp-none">

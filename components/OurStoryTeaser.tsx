@@ -79,15 +79,15 @@ export default function OurStoryTeaser({ data }: OurStoryTeaserProps) {
 
                         <motion.div variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }} className="grid grid-cols-3 gap-8 mb-10 border-t border-[var(--line)] pt-8">
                             <div>
-                                <div className="text-4xl md:text-5xl font-serif font-bold text-[#2A1E16] mb-1">17+</div>
+                                <div className="text-[clamp(2rem,1.4rem+2.5vw,3rem)] font-serif font-bold text-[#2A1E16] mb-1">17+</div>
                                 <div className="text-xs font-bold text-[var(--terracotta)] uppercase tracking-widest">Years</div>
                             </div>
                             <div>
-                                <div className="text-4xl md:text-5xl font-serif font-bold text-[#2A1E16] mb-1">700+</div>
+                                <div className="text-[clamp(2rem,1.4rem+2.5vw,3rem)] font-serif font-bold text-[#2A1E16] mb-1">700+</div>
                                 <div className="text-xs font-bold text-[var(--terracotta)] uppercase tracking-widest">Projects</div>
                             </div>
                             <div>
-                                <div className="text-4xl md:text-5xl font-serif font-bold text-[#2A1E16] mb-1">10k+</div>
+                                <div className="text-[clamp(2rem,1.4rem+2.5vw,3rem)] font-serif font-bold text-[#2A1E16] mb-1">10k+</div>
                                 <div className="text-xs font-bold text-[var(--terracotta)] uppercase tracking-widest">Trees</div>
                             </div>
                         </motion.div>

@@ -190,7 +190,7 @@ export default function SampleModal({ isOpen, onClose, initialRequirements, init
                                             <span className="inline-block px-4 py-1.5 bg-[var(--terracotta)]/10 text-[var(--terracotta)] text-xs font-bold uppercase tracking-[0.2em] rounded-full mb-4">
                                                 Premium Samples
                                             </span>
-                                            <h2 className="text-4xl md:text-5xl font-serif font-light text-[#2A1E16] mb-3">
+                                            <h2 className="text-[clamp(2rem,1.4rem+2.5vw,3rem)] font-serif font-light text-[#2A1E16] mb-3">
                                                 Experience Our Premium Materials
                                             </h2>
                                             <p className="text-gray-600 text-sm max-w-md mx-auto">

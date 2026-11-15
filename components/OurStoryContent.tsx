@@ -59,7 +59,7 @@ export default function OurStoryContent({ data }: OurStoryContentProps) {
                             <span className="text-[var(--terracotta)] font-medium tracking-[0.2em] uppercase text-xs md:text-sm mb-6 block">
                                 {estYear}
                             </span>
-                            <h1 className="text-5xl md:text-8xl font-serif font-medium text-[#2A1E16] mb-8 leading-[1.1]">
+                            <h1 className="text-[clamp(2.5rem,1.5rem+4.5vw,6rem)] font-serif font-medium text-[#2A1E16] mb-8 leading-[1.1]">
                                 {heroHeading}
                             </h1>
                         </motion.div>
@@ -161,7 +161,7 @@ export default function OurStoryContent({ data }: OurStoryContentProps) {
                         viewport={{ once: true }}
                         transition={{ duration: 0.8 }}
                     >
-                        <h2 className="text-4xl md:text-5xl font-serif text-[#2A1E16] mb-8">{data?.vision.heading || 'Empowering Lives Through Design'}</h2>
+                        <h2 className="text-[clamp(2rem,1.4rem+2.5vw,3rem)] font-serif text-[#2A1E16] mb-8">{data?.vision.heading || 'Empowering Lives Through Design'}</h2>
                         <p className="text-xl text-[#5d554f] leading-relaxed mb-12 font-light">
                             {data?.vision.text || 'UrbanClay is more than a company—it’s a legacy. We offer a diverse range of products, from terracotta cladding to hollow clay blocks, all crafted from 100% natural clay.'}
                         </p>
@@ -200,7 +200,7 @@ function HorizontalTimeline({ events }: { events?: { year: string, title: string
                         <span className="text-[var(--terracotta)] font-medium tracking-[0.2em] uppercase text-xs md:text-sm block mb-2">
                             Our Journey
                         </span>
-                        <h2 className="text-4xl md:text-6xl font-serif text-white">Milestones</h2>
+                        <h2 className="text-[clamp(2rem,1.3rem+3vw,3.75rem)] font-serif text-white">Milestones</h2>
                     </div>
                 </div>
 
@@ -212,10 +212,10 @@ function HorizontalTimeline({ events }: { events?: { year: string, title: string
                             <div className="absolute top-8 left-0 w-3 h-3 rounded-full bg-[var(--terracotta)] -translate-y-1/2 ring-4 ring-[#2A1E16]" />
 
                             <div className="pt-16">
-                                <span className="text-6xl md:text-9xl font-serif font-black text-white/5 absolute -top-12 left-0 pointer-events-none select-none">
+                                <span className="text-[clamp(3.75rem,2.5rem+5.5vw,8rem)] font-serif font-black text-white/5 absolute -top-12 left-0 pointer-events-none select-none">
                                     {event.year}
                                 </span>
-                                <div className="text-3xl md:text-4xl font-serif text-[var(--terracotta)] mb-4 relative z-10">
+                                <div className="text-[clamp(1.75rem,1.3rem+1.8vw,2.25rem)] font-serif text-[var(--terracotta)] mb-4 relative z-10">
                                     {event.year}
                                 </div>
                                 <h3 className="text-2xl md:text-3xl font-serif font-medium text-white mb-4">
@@ -254,9 +254,9 @@ function StatItem({ value, label, suffix }: { value: number, label: string, suff
 
     return (
         <div ref={ref} className="flex flex-col items-center">
-            <div className="text-5xl md:text-7xl font-serif font-bold text-[var(--terracotta)] mb-4 flex items-baseline">
+            <div className="text-[clamp(2.25rem,1.5rem+3.5vw,4.5rem)] font-serif font-bold text-[var(--terracotta)] mb-4 flex items-baseline">
                 <motion.span>{displayValue}</motion.span>
-                <span className="text-3xl md:text-5xl ml-1">{suffix}</span>
+                <span className="text-[clamp(1.75rem,1.2rem+2.4vw,3rem)] ml-1">{suffix}</span>
             </div>
             <div className="text-sm md:text-base text-white/60 uppercase tracking-widest font-medium">{label}</div>
         </div>

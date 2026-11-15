@@ -30,7 +30,7 @@ export default function RelatedArticles({ posts = [] }: RelatedArticlesProps) {
                         <span className="block text-xs font-mono uppercase tracking-[0.2em] text-gray-600 mb-4">
                             The Journal
                         </span>
-                        <h2 className="text-3xl md:text-5xl font-serif text-[#2A1E16] leading-tight">
+                        <h2 className="text-[clamp(1.75rem,1.2rem+2.4vw,3rem)] font-serif text-[#2A1E16] leading-tight">
                             Design & <br /> Architecture
                         </h2>
                     </div>

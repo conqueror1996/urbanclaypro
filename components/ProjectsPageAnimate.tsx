@@ -82,7 +82,7 @@ export default function ProjectsPageAnimate({ projects, AtlasComponent }: Projec
                                 <span className="px-3 py-1 border border-white/20 rounded-full backdrop-blur-md uppercase tracking-widest text-[10px]">Featured Work</span>
                                 <span>{featuredProject.location}</span>
                             </div>
-                            <h1 className="text-5xl md:text-8xl font-serif !text-white leading-[0.9] mb-6 max-w-4xl">
+                            <h1 className="text-[clamp(2.5rem,1.5rem+4.5vw,6rem)] font-serif !text-white leading-[0.9] mb-6 max-w-4xl">
                                 {featuredProject.title}
                             </h1>
                             <div className="flex items-center gap-4 group-hover:gap-8 transition-all duration-300">

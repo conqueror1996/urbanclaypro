@@ -67,7 +67,7 @@ export default function ComparisonTable() {
                         <span className="text-[var(--terracotta)] font-bold tracking-[0.2em] uppercase text-[10px] md:text-xs mb-1 block">
                             The Standard
                         </span>
-                        <h3 className="font-serif text-xl md:text-3xl text-white">UrbanClay®</h3>
+                        <h3 className="font-serif text-[clamp(1.25rem,1rem+1.1vw,1.875rem)] text-white">UrbanClay®</h3>
                     </div>
                 </div>
                 <div className="col-span-1 text-center opacity-80">

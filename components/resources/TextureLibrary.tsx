@@ -24,7 +24,7 @@ export default function TextureLibrary({ textures = [] }: { textures: Texture[] 
                     <span className="text-[var(--terracotta)] font-mono text-xs tracking-widest uppercase mb-4 block">
                         Resource Archive
                     </span>
-                    <h2 className="text-4xl md:text-5xl font-serif text-white leading-tight">
+                    <h2 className="text-[clamp(2rem,1.4rem+2.5vw,3rem)] font-serif text-white leading-tight">
                         Material <span className="italic text-neutral-500">Systems</span>
                     </h2>
                 </div>

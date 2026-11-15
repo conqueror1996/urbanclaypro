@@ -62,7 +62,7 @@ export default function JournalLayout({ featured, posts }: JournalLayoutProps) {
                                 </span>
                             </div>
 
-                            <h2 className="font-serif text-5xl md:text-6xl xl:text-7xl leading-[1.05] text-[#1a1512] mb-8 font-medium">
+                            <h2 className="font-serif text-[clamp(2.5rem,1.5rem+4vw,4.5rem)] leading-[1.05] text-[#1a1512] mb-8 font-medium">
                                 {featured.title}
                             </h2>
 

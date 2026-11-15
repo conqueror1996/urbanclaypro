@@ -89,7 +89,7 @@ export default function GuidePageAnimate({ heroImage }: GuidePageAnimateProps) {
                                 <span className="h-[1px] w-6 bg-[var(--terracotta)]" />
                             </div>
 
-                            <h1 className="text-4xl md:text-8xl font-serif !text-white tracking-tighter leading-[1] mb-8 drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
+                            <h1 className="text-[clamp(2.25rem,1.4rem+4vw,6rem)] font-serif !text-white tracking-tighter leading-[1] mb-8 drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
                                 Choose the Right Material <br />
                                 <span className="italic font-light !text-white">Without Guesswork</span>
                             </h1>
@@ -123,7 +123,7 @@ export default function GuidePageAnimate({ heroImage }: GuidePageAnimateProps) {
             <section className="py-16 md:py-24 bg-white/40 relative z-10 border-t border-black/5 border-b border-black/5">
                 <div className="max-w-7xl mx-auto px-4 md:px-6">
                     <div className="text-center mb-16">
-                        <h2 className="text-3xl md:text-5xl font-serif mb-6 text-[var(--foreground)]">How to Choose</h2>
+                        <h2 className="text-[clamp(1.75rem,1.2rem+2.4vw,3rem)] font-serif mb-6 text-[var(--foreground)]">How to Choose</h2>
                         <p className="text-[var(--foreground)]/70 max-w-2xl mx-auto text-lg leading-relaxed font-light">
                             Not all clay products are the same. Your selection should depend on 3 things:
                         </p>
@@ -133,7 +133,7 @@ export default function GuidePageAnimate({ heroImage }: GuidePageAnimateProps) {
                         {/* 1. Application */}
                         <div className="min-w-[85vw] sm:min-w-[320px] md:min-w-0 snap-center shrink-0 md:shrink bg-white p-6 md:p-8 border border-black/5 group hover:border-[var(--terracotta)]/50 transition-colors rounded-2xl shadow-xl flex flex-col">
                             <div className="flex items-center gap-4 mb-6 md:mb-8 pb-4 md:pb-6 border-b border-black/5">
-                                <span className="text-[var(--terracotta)] font-serif text-3xl md:text-4xl block leading-none">01</span>
+                                <span className="text-[var(--terracotta)] font-serif text-[clamp(1.75rem,1.3rem+1.8vw,2.25rem)] block leading-none">01</span>
                                 <h3 className="text-xl md:text-2xl font-serif text-[var(--foreground)] group-hover:text-[var(--terracotta)] transition-colors m-0">Application</h3>
                             </div>
                             <ul className="space-y-4 md:space-y-6 flex-1">
@@ -155,7 +155,7 @@ export default function GuidePageAnimate({ heroImage }: GuidePageAnimateProps) {
                         {/* 2. Design Intent */}
                         <div className="min-w-[85vw] sm:min-w-[320px] md:min-w-0 snap-center shrink-0 md:shrink bg-white p-6 md:p-8 border border-black/5 group hover:border-[var(--terracotta)]/50 transition-colors rounded-2xl shadow-xl flex flex-col">
                             <div className="flex items-center gap-4 mb-6 md:mb-8 pb-4 md:pb-6 border-b border-black/5">
-                                <span className="text-[var(--terracotta)] font-serif text-3xl md:text-4xl block leading-none">02</span>
+                                <span className="text-[var(--terracotta)] font-serif text-[clamp(1.75rem,1.3rem+1.8vw,2.25rem)] block leading-none">02</span>
                                 <h3 className="text-xl md:text-2xl font-serif text-[var(--foreground)] group-hover:text-[var(--terracotta)] transition-colors m-0">Design Intent</h3>
                             </div>
                             <ul className="space-y-4 md:space-y-6 flex-1">
@@ -177,7 +177,7 @@ export default function GuidePageAnimate({ heroImage }: GuidePageAnimateProps) {
                         {/* 3. Performance Needs */}
                         <div className="min-w-[85vw] sm:min-w-[320px] md:min-w-0 snap-center shrink-0 md:shrink bg-white p-6 md:p-8 border border-black/5 group hover:border-[var(--terracotta)]/50 transition-colors rounded-2xl shadow-xl flex flex-col">
                             <div className="flex items-center gap-4 mb-6 md:mb-8 pb-4 md:pb-6 border-b border-black/5">
-                                <span className="text-[var(--terracotta)] font-serif text-3xl md:text-4xl block leading-none">03</span>
+                                <span className="text-[var(--terracotta)] font-serif text-[clamp(1.75rem,1.3rem+1.8vw,2.25rem)] block leading-none">03</span>
                                 <h3 className="text-xl md:text-2xl font-serif text-[var(--foreground)] group-hover:text-[var(--terracotta)] transition-colors m-0">Performance Needs</h3>
                             </div>
                             <ul className="space-y-4 md:space-y-6 flex-1">
@@ -202,7 +202,7 @@ export default function GuidePageAnimate({ heroImage }: GuidePageAnimateProps) {
             {/* --- THE SPECTRUM (Horizontal Scroll / Sticky) --- */}
             <section className="py-16 md:py-32 relative z-10">
                 <div className="max-w-7xl mx-auto px-4 md:px-6 mb-16 md:mb-20 text-center">
-                    <h2 className="text-4xl md:text-5xl font-serif mb-4 text-[var(--foreground)]">Material Types</h2>
+                    <h2 className="text-[clamp(2rem,1.4rem+2.5vw,3rem)] font-serif mb-4 text-[var(--foreground)]">Material Types</h2>
                     <p className="text-[var(--foreground)]/60 max-w-lg mx-auto">Three distinct manufacturing processes, three unique personalities.</p>
                 </div>
 

@@ -27,7 +27,7 @@ export default function TechnicalDetails({ product }: TechnicalDetailsProps) {
                             <span className="w-8 h-[1px] bg-[var(--terracotta)]"></span>
                             Technical Data
                         </span>
-                        <h2 className="text-3xl md:text-4xl font-serif text-[#2A1E16] mb-4 leading-tight">Engineered for <br />Performance</h2>
+                        <h2 className="text-[clamp(1.75rem,1.3rem+1.8vw,2.25rem)] font-serif text-[#2A1E16] mb-4 leading-tight">Engineered for <br />Performance</h2>
                         <p className="text-[#9C8C74] text-sm leading-relaxed">
                             Our terracotta is fired at 1150°C to ensure maximum strength, low water absorption, and lifetime durability.
                         </p>

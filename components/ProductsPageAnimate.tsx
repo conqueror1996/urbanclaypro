@@ -203,7 +203,7 @@ export default function ProductsPageAnimate({ products, initialCategory, initial
                         <span className="text-[var(--terracotta)] font-bold tracking-[0.2em] uppercase text-xs mb-6 block">
                             Material Library
                         </span>
-                        <h1 className="text-4xl md:text-6xl lg:text-8xl font-serif text-[var(--foreground)] leading-[0.9]">
+                        <h1 className="text-[clamp(2.25rem,1.4rem+4.5vw,6rem)] font-serif text-[var(--foreground)] leading-[0.9]">
                             The<br />Archive
                         </h1>
                     </div>
@@ -450,10 +450,10 @@ export default function ProductsPageAnimate({ products, initialCategory, initial
                                         <span className="text-[var(--terracotta)] font-black tracking-[0.2em] uppercase text-[10px] mb-4 block">
                                             {category}
                                         </span>
-                                        <h2 className="text-6xl md:text-8xl lg:text-9xl font-serif text-[var(--foreground)] font-bold uppercase tracking-tighter leading-[0.8] select-none opacity-[0.03] absolute -mt-4 pointer-events-none">
+                                        <h2 className="text-[clamp(3.75rem,2.5rem+5.5vw,8rem)] font-serif text-[var(--foreground)] font-bold uppercase tracking-tighter leading-[0.8] select-none opacity-[0.03] absolute -mt-4 pointer-events-none">
                                             {category.split(' ')[0]}
                                         </h2>
-                                        <h2 className="text-3xl md:text-5xl font-serif text-[var(--ink)] font-medium">
+                                        <h2 className="text-[clamp(1.75rem,1.2rem+2.4vw,3rem)] font-serif text-[var(--ink)] font-medium">
                                             {category}
                                         </h2>
                                     </div>

@@ -45,7 +45,7 @@ export default function ProductHero({ product, quoteUrl, otherVariants, selected
                 <span className="text-[var(--terracotta)] font-bold tracking-widest uppercase text-xs mb-2 block">
                     {product.tag || 'Collection'}
                 </span>
-                <h1 className="text-3xl md:text-4xl font-serif text-[#2A1E16] leading-[1.1] mb-2">{product.title}</h1>
+                <h1 className="text-[clamp(1.75rem,1.3rem+1.8vw,2.25rem)] font-serif text-[#2A1E16] leading-[1.1] mb-2">{product.title}</h1>
                 <p className="text-[#5d554f]">{product.subtitle || generateArtisticDescription(product)}</p>
             </div>
 

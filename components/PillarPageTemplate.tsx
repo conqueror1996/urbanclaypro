@@ -211,7 +211,7 @@ export default function PillarPageTemplate({
                                 {keyword} Engineering
                             </span>
 
-                            <h1 className="text-4xl md:text-7xl lg:text-[100px] font-serif leading-[0.9] text-[var(--foreground)] tracking-tighter mb-6 md:mb-8 text-balance">
+                            <h1 className="text-[clamp(2.25rem,1.5rem+5vw,6.25rem)] font-serif leading-[0.9] text-[var(--foreground)] tracking-tighter mb-6 md:mb-8 text-balance">
                                 {heroTitleOverride || (
                                     <>
                                         Higher <span className="text-[var(--terracotta)] italic">Performance</span>, <br className="hidden md:block" /> Zero Failures.
@@ -290,7 +290,7 @@ export default function PillarPageTemplate({
                     <div className="flex flex-col md:flex-row justify-between items-baseline mb-10 md:mb-16 gap-6">
                         <div className="max-w-2xl">
                             <span className="text-[var(--terracotta)] font-black tracking-[0.2em] uppercase text-[10px] mb-4 block">Specifiable Library</span>
-                            <h2 className="text-4xl md:text-6xl font-serif text-[var(--foreground)] tracking-tight">Available Systems <br /> & Finishes</h2>
+                            <h2 className="text-[clamp(2rem,1.3rem+3vw,3.75rem)] font-serif text-[var(--foreground)] tracking-tight">Available Systems <br /> & Finishes</h2>
                         </div>
                         <div className="flex items-center gap-4">
                             <Link href="/products" className="btn-link-dotted text-[10px] font-black uppercase tracking-[0.2em]">
@@ -340,7 +340,7 @@ export default function PillarPageTemplate({
 
                     <div className="flex flex-col">
                         <span className="text-[var(--terracotta)] font-black tracking-[0.2em] uppercase text-[10px] mb-4 block">Specifier Toolkit</span>
-                        <h2 className="text-3xl md:text-5xl font-serif text-[var(--foreground)] tracking-tight mb-6 md:mb-8 leading-tight">Fast-Track Your <br className="hidden md:block" /> Technical Specification</h2>
+                        <h2 className="text-[clamp(1.75rem,1.2rem+2.4vw,3rem)] font-serif text-[var(--foreground)] tracking-tight mb-6 md:mb-8 leading-tight">Fast-Track Your <br className="hidden md:block" /> Technical Specification</h2>
 
                         <div className="grid grid-cols-2 md:grid-cols-2 gap-3 md:gap-4 mb-10">
                             {[
@@ -379,7 +379,7 @@ export default function PillarPageTemplate({
                     <div className="flex flex-col md:flex-row justify-between items-baseline mb-8 md:mb-12 gap-8">
                         <div>
                             <span className="text-[var(--terracotta)] font-black tracking-[0.2em] uppercase text-[10px] mb-4 block">Field Evidence</span>
-                            <h2 className="text-4xl md:text-5xl font-serif text-[var(--foreground)] italic tracking-tight">Built Across India.</h2>
+                            <h2 className="text-[clamp(2rem,1.4rem+2.5vw,3rem)] font-serif text-[var(--foreground)] italic tracking-tight">Built Across India.</h2>
                         </div>
                         <div className="flex flex-col items-end gap-2">
                             <p className="text-[var(--foreground)]/70 max-w-sm text-sm uppercase font-bold tracking-widest">High-rise & large-scale implementations.</p>
@@ -485,7 +485,7 @@ export default function PillarPageTemplate({
                 <div className="max-w-4xl mx-auto space-y-8 md:space-y-12">
                     <div className="text-center">
                         <span className="text-[var(--terracotta)] font-black tracking-[0.2em] uppercase text-[10px] mb-4 block">Specification Guidance</span>
-                        <h2 className="text-3xl md:text-5xl font-serif tracking-tight">Why Architects Switch to UrbanClay</h2>
+                        <h2 className="text-[clamp(1.75rem,1.2rem+2.4vw,3rem)] font-serif tracking-tight">Why Architects Switch to UrbanClay</h2>
                     </div>
 
                     <div className="overflow-hidden border border-[var(--line)] rounded-3xl bg-[var(--sand)]">
@@ -566,7 +566,7 @@ export default function PillarPageTemplate({
                 <div className="max-w-6xl mx-auto">
                     <div className="text-center mb-10 md:mb-16">
                         <span className="text-[var(--terracotta)] text-[10px] font-black tracking-[0.2em] uppercase mb-4 block">Direct Project Inquiry</span>
-                        <h2 className="font-serif text-4xl md:text-5xl tracking-tight text-[var(--foreground)] mb-6">Specify {keyword}</h2>
+                        <h2 className="font-serif text-[clamp(2rem,1.4rem+2.5vw,3rem)] tracking-tight text-[var(--foreground)] mb-6">Specify {keyword}</h2>
                         <p className="text-[var(--foreground)]/70 max-w-2xl mx-auto">Get technical support, custom quotes, or arrange for sample delivery for your current project.</p>
                     </div>
 

@@ -170,7 +170,7 @@ export default function MaterialMatcher() {
                                 >
                                     <div className="mb-8">
                                         <span className="text-[var(--terracotta)] text-xs font-bold uppercase tracking-wider mb-2 block">Match Found</span>
-                                        <h3 className="text-4xl md:text-5xl font-serif text-[var(--ink)] leading-tight mb-4">
+                                        <h3 className="text-[clamp(2rem,1.4rem+2.5vw,3rem)] font-serif text-[var(--ink)] leading-tight mb-4">
                                             {result.suggestedName}
                                         </h3>
                                         <div className="flex flex-wrap gap-2">
@@ -223,7 +223,7 @@ export default function MaterialMatcher() {
                                     animate={{ opacity: 1 }}
                                     className="flex-1 flex flex-col justify-center text-center md:text-left"
                                 >
-                                    <h3 className="text-2xl md:text-3xl font-serif text-[var(--ink)] mb-6 leading-tight">
+                                    <h3 className="text-[clamp(1.5rem,1.2rem+1.3vw,1.875rem)] font-serif text-[var(--ink)] mb-6 leading-tight">
                                         Bring your vision <br /> to <span className="italic">Reality</span>
                                     </h3>
                                     <p className="text-gray-500 text-sm leading-relaxed mb-10 max-w-sm">
