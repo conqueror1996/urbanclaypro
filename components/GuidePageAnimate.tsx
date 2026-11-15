@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
 import UrbanClayImage from '@/components/UrbanClayImage';
 import Link from 'next/link';
 import { motion, useScroll, useTransform } from 'framer-motion';
@@ -18,44 +17,89 @@ export default function GuidePageAnimate({ heroImage }: GuidePageAnimateProps) {
 
     const defaultHeroImage = "/images/guide-hero-dark.png";
 
-    const spectrumItems = [
+    const systemCards = [
         {
-            title: 'Wirecut',
-            subtitle: 'Best for Modern Facades & Clean Architecture',
-            description: 'Machine-extruded and precision cut, wirecut bricks offer uniform size, sharp edges, and a clean finish — ideal for contemporary buildings and large-scale projects.',
+            id: 'exposed-brick',
+            title: 'Exposed Brick',
+            tag: 'Wirecut & Structural',
+            price: '₹45–₹95/sqft',
+            weight: '35–55 kg/m²',
+            thickness: '20–25mm',
+            description: 'Precision wirecut clay bricks for load-bearing walls and clean modern facades. Sharp edges, uniform size, zero efflorescence.',
+            bestFor: ['Modern facades', 'Load-bearing walls', 'Industrial interiors', 'Budget projects'],
             image: '/images/products/wirecut-texture.jpg',
-            features: ['You want a modern look', 'You need consistency across large areas', 'Budget matters'],
-            link: '/products?category=Exposed%20Brick'
+            link: '/products?category=Exposed%20Brick',
+            accent: '#b45a3c',
         },
         {
-            title: 'Handmade',
-            subtitle: 'Best for Luxury, Heritage & Statement Spaces',
-            description: 'Crafted by artisans, each piece carries natural variation and texture — creating depth, warmth, and a timeless character impossible to replicate with machines.',
+            id: 'flexible-brick',
+            title: 'Flexible Brick Tiles',
+            tag: 'Ultra-Thin 3mm',
+            price: '₹85–₹150/sqft',
+            weight: '6–8 kg/m²',
+            thickness: '3mm',
+            description: 'Bendable clay tiles that wrap columns, curves and irregular surfaces. 90% lighter than full brick — zero structural load.',
+            bestFor: ['Curved walls & columns', 'Renovation over existing tile', 'High-rise where weight matters', 'Restaurant & hotel interiors'],
             image: '/images/terracotta-texture.webp',
-            features: ['You want a premium, unique finish', 'Designing villas, resorts, or feature walls', 'Restoration or heritage projects'],
-            link: '/products?category=Exposed%20Brick'
+            link: '/flexible-brick-tiles',
+            accent: '#a85638',
         },
         {
-            title: 'Pressed',
-            subtitle: 'Best for Durability, Flooring & High-Performance Areas',
-            description: 'High-pressure manufacturing creates dense, low-absorption clay units — built for strength, longevity, and harsh environmental conditions.',
+            id: 'handmade',
+            title: 'Handmade Brick Tiles',
+            tag: 'Artisan Crafted',
+            price: '₹120–₹220/sqft',
+            weight: '15–25 kg/m²',
+            thickness: '12–18mm',
+            description: 'Hand-moulded by artisans — each piece unique. Natural variations create depth and character impossible to replicate with machines.',
+            bestFor: ['Luxury villas & resorts', 'Heritage restoration', 'Statement feature walls', 'Premium F&B spaces'],
             image: '/images/products/pressed-texture.jpg',
-            features: ['Flooring or heavy traffic areas', 'Exterior in extreme climates', 'Long-term durability is priority'],
-            link: '/products?category=Floor%20Tiles'
-        }
+            link: '/handmade-brick-tiles',
+            accent: '#8B4513',
+        },
+        {
+            id: 'terracotta-panels',
+            title: 'Terracotta Facade Panels',
+            tag: 'Rainscreen Systems',
+            price: '₹350–₹800/sqft',
+            weight: '25–45 kg/m²',
+            thickness: '18–30mm',
+            description: 'Large-format precision panels for architect-grade rainscreen facades. Ventilated cavity system for thermal performance and weather protection.',
+            bestFor: ['High-rise facades', 'Commercial buildings', 'Green building (LEED/IGBC)', 'Premium residential towers'],
+            image: '/images/guide-hero-dark.png',
+            link: '/terracotta-panels',
+            accent: '#c45a3c',
+        },
+        {
+            id: 'terracotta-jali',
+            title: 'Terracotta Jali',
+            tag: 'Perforated Screens',
+            price: '₹180–₹450/sqft',
+            weight: '20–40 kg/m²',
+            thickness: '40–100mm',
+            description: 'Perforated terracotta screens for privacy, ventilation and dappled light. Custom patterns available for signature facade identity.',
+            bestFor: ['Boundary walls & privacy screens', 'Staircase ventilation', 'Temple & institutional facades', 'Parking ventilation'],
+            image: '/images/terracotta-texture.webp',
+            link: '/terracotta-jali',
+            accent: '#a0522d',
+        },
     ];
 
-    const glossaryItems = [
-        { term: 'Efflorescence', def: 'White marks on surface — mostly aesthetic. Our treatment minimizes this.' },
-        { term: 'Water Absorption', def: 'Lower = better for exterior use. Prevents dampness & damage.' },
-        { term: 'Thermal Mass', def: 'Keeps interiors cooler in summer, warmer in winter.' },
-        { term: 'Strength', def: 'Important only if load-bearing. Not critical for wall cladding.' },
+    const comparisonData = [
+        { property: 'Price Range', exposed: '₹45–95', flexible: '₹85–150', handmade: '₹120–220', panels: '₹350–800', jali: '₹180–450' },
+        { property: 'Thickness', exposed: '20–25mm', flexible: '3mm', handmade: '12–18mm', panels: '18–30mm', jali: '40–100mm' },
+        { property: 'Weight', exposed: '35–55', flexible: '6–8', handmade: '15–25', panels: '25–45', jali: '20–40' },
+        { property: 'Curves', exposed: '✗', flexible: '✓', handmade: '✗', panels: '✗', jali: '✗' },
+        { property: 'Exterior', exposed: '✓', flexible: '✓', handmade: '✓', panels: '✓', jali: '✓' },
+        { property: 'Load-Bearing', exposed: '✓', flexible: '✗', handmade: '✗', panels: '✗', jali: '✗' },
+        { property: 'Renovation', exposed: '✗', flexible: '✓', handmade: 'Limited', panels: '✗', jali: '✗' },
+        { property: 'Fire Rating', exposed: 'A1', flexible: 'A1', handmade: 'A1', panels: 'A1', jali: 'A1' },
     ];
 
     return (
         <main className="bg-[var(--background)] text-[var(--foreground)] min-h-screen selection:bg-[var(--terracotta)] selection:text-white">
 
-            {/* --- HERO SECTION: Standardized Layout --- */}
+            {/* ━━━ HERO ━━━ */}
             <section className="relative overflow-hidden">
                 <motion.div
                     style={{ y: heroY, opacity: heroOpacity }}
@@ -65,10 +109,10 @@ export default function GuidePageAnimate({ heroImage }: GuidePageAnimateProps) {
                         src={heroImage || defaultHeroImage}
                         alt="Selection Guide Hero"
                         fill
-                        className="object-cover object-center brightness-[0.4]"
+                        className="object-cover object-center brightness-[0.35]"
                         priority
                     />
-                    <div className="absolute inset-0 bg-gradient-to-b from-[#1a1512]/30 via-transparent to-[#1a1512]" />
+                    <div className="absolute inset-0 bg-gradient-to-b from-[#1a1512]/40 via-transparent to-[#1a1512]" />
                 </motion.div>
 
                 <div className="max-w-7xl mx-auto px-6 pt-[140px] pb-16 md:pt-[192px] lg:pt-[246px] lg:pb-32 relative z-50">
@@ -85,275 +129,219 @@ export default function GuidePageAnimate({ heroImage }: GuidePageAnimateProps) {
                             
                             <div className="flex items-center justify-center gap-3 mb-6">
                                 <span className="h-[1px] w-6 bg-[var(--terracotta)]" />
-                                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-white">Curator's Guide</span>
+                                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-white">Architect&apos;s Guide</span>
                                 <span className="h-[1px] w-6 bg-[var(--terracotta)]" />
                             </div>
 
-                            <h1 className="text-[clamp(2.25rem,1.4rem+4vw,6rem)] font-serif !text-white tracking-tighter leading-[1] mb-8 drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
-                                Choose the Right Material <br />
-                                <span className="italic font-light !text-white">Without Guesswork</span>
+                            <h1 className="text-[clamp(2.25rem,1.4rem+4vw,5.5rem)] font-serif !text-white tracking-tighter leading-[0.95] mb-8 drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
+                                5 Clay Systems. <br />
+                                <span className="italic font-light !text-white">One Right Choice.</span>
                             </h1>
 
-                            <p className="text-lg md:text-[22px] font-light !text-white leading-snug max-w-2xl mx-auto mb-12 drop-shadow-[0_4px_12px_rgba(0,0,0,0.4)]">
-                                Whether you&apos;re designing a modern facade, restoring heritage, or building for durability — this guide helps you select the right clay system based on performance, aesthetics, and use-case.
+                            <p className="text-lg md:text-[22px] font-light !text-white/90 leading-snug max-w-2xl mx-auto mb-6 drop-shadow-[0_4px_12px_rgba(0,0,0,0.4)]">
+                                From ₹45/sqft wirecut to ₹800/sqft rainscreen panels — find the exact system for your project in under 2 minutes.
                             </p>
 
-                            <div className="mt-8 md:mt-10 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4">
+                            {/* Quick stat bar */}
+                            <div className="flex flex-wrap items-center justify-center gap-6 md:gap-10 mb-12 text-white/70">
+                                <div className="text-center">
+                                    <div className="text-2xl md:text-3xl font-serif text-white">5</div>
+                                    <div className="text-[10px] uppercase tracking-[0.15em] font-bold">Systems</div>
+                                </div>
+                                <div className="w-px h-8 bg-white/20 hidden md:block" />
+                                <div className="text-center">
+                                    <div className="text-2xl md:text-3xl font-serif text-white">₹45</div>
+                                    <div className="text-[10px] uppercase tracking-[0.15em] font-bold">Starting/sqft</div>
+                                </div>
+                                <div className="w-px h-8 bg-white/20 hidden md:block" />
+                                <div className="text-center">
+                                    <div className="text-2xl md:text-3xl font-serif text-white">A1</div>
+                                    <div className="text-[10px] uppercase tracking-[0.15em] font-bold">Fire Rated</div>
+                                </div>
+                                <div className="w-px h-8 bg-white/20 hidden md:block" />
+                                <div className="text-center">
+                                    <div className="text-2xl md:text-3xl font-serif text-white">50+</div>
+                                    <div className="text-[10px] uppercase tracking-[0.15em] font-bold">Year Lifespan</div>
+                                </div>
+                            </div>
+
+                            <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4">
+                                <Link 
+                                    href="#systems" 
+                                    className="bg-[var(--terracotta)] text-white h-[56px] px-10 rounded-full font-semibold text-base tracking-[0.3px] shadow-lg hover:shadow-xl hover:bg-[#a85638] transition-all active:scale-95 flex items-center justify-center w-full sm:w-auto"
+                                >
+                                    Explore All 5 Systems ↓
+                                </Link>
                                 <Link 
                                     href="#comparison" 
-                                    className="bg-[var(--terracotta)] text-white h-[60px] px-10 rounded-full font-semibold text-base tracking-[0.3px] shadow-lg hover:shadow-xl hover:bg-[#a85638] transition-all active:scale-95 flex items-center justify-center w-full sm:w-auto"
+                                    className="bg-transparent text-white h-[56px] px-10 rounded-full border border-white/20 font-semibold text-base hover:bg-white/10 transition-all active:scale-95 flex items-center justify-center w-full sm:w-auto backdrop-blur-sm"
                                 >
-                                    Compare Materials
+                                    Quick Comparison Table
                                 </Link>
-                                <a 
-                                    href="https://wa.me/918080081951" 
-                                    target="_blank" 
-                                    rel="noopener noreferrer" 
-                                    className="bg-transparent text-white h-[60px] px-10 rounded-full border border-white/20 font-semibold text-base hover:bg-white/10 transition-all active:scale-95 flex items-center justify-center font-serif italic w-full sm:w-auto backdrop-blur-sm"
-                                >
-                                    Talk to an Expert
-                                </a>
                             </div>
                         </motion.div>
                     </div>
                 </div>
             </section>
 
-            {/* --- HOW TO CHOOSE SECTION (NEW) --- */}
-            <section className="py-16 md:py-24 bg-white/40 relative z-10 border-t border-black/5 border-b border-black/5">
+            {/* ━━━ 5 SYSTEM CARDS ━━━ */}
+            <section id="systems" className="py-16 md:py-28 relative z-10 scroll-mt-24">
                 <div className="max-w-7xl mx-auto px-4 md:px-6">
-                    <div className="text-center mb-16">
-                        <h2 className="text-[clamp(1.75rem,1.2rem+2.4vw,3rem)] font-serif mb-6 text-[var(--foreground)]">How to Choose</h2>
-                        <p className="text-[var(--foreground)]/70 max-w-2xl mx-auto text-lg leading-relaxed font-light">
-                            Not all clay products are the same. Your selection should depend on 3 things:
-                        </p>
+                    <div className="text-center mb-16 md:mb-24">
+                        <span className="text-[var(--terracotta)] text-[10px] font-black uppercase tracking-[0.2em] mb-4 block">Complete Clay Facade Range</span>
+                        <h2 className="text-[clamp(1.75rem,1.2rem+2.8vw,3.5rem)] font-serif text-[var(--foreground)] mb-4">Every System. Every Spec.</h2>
+                        <p className="text-[var(--foreground)]/60 max-w-lg mx-auto">Pick the right clay system based on your budget, application, and design intent.</p>
                     </div>
 
-                    <div className="flex overflow-x-auto md:grid md:grid-cols-3 gap-6 md:gap-8 pb-8 md:pb-0 snap-x snap-mandatory scrollbar-hide -mx-4 px-4 md:mx-0 md:px-0">
-                        {/* 1. Application */}
-                        <div className="min-w-[85vw] sm:min-w-[320px] md:min-w-0 snap-center shrink-0 md:shrink bg-white p-6 md:p-8 border border-black/5 group hover:border-[var(--terracotta)]/50 transition-colors rounded-2xl shadow-xl flex flex-col">
-                            <div className="flex items-center gap-4 mb-6 md:mb-8 pb-4 md:pb-6 border-b border-black/5">
-                                <span className="text-[var(--terracotta)] font-serif text-[clamp(1.75rem,1.3rem+1.8vw,2.25rem)] block leading-none">01</span>
-                                <h3 className="text-xl md:text-2xl font-serif text-[var(--foreground)] group-hover:text-[var(--terracotta)] transition-colors m-0">Application</h3>
-                            </div>
-                            <ul className="space-y-4 md:space-y-6 flex-1">
-                                <li className="text-sm font-light text-[var(--foreground)]/80">
-                                    <span className="block text-[var(--foreground)] font-medium mb-1">Exterior facade</span>
-                                    Low absorption, high durability
-                                </li>
-                                <li className="text-sm font-light text-[var(--foreground)]/80">
-                                    <span className="block text-[var(--foreground)] font-medium mb-1">Interior feature wall</span>
-                                    Texture & aesthetics
-                                </li>
-                                <li className="text-sm font-light text-[var(--foreground)]/80">
-                                    <span className="block text-[var(--foreground)] font-medium mb-1">Flooring</span>
-                                    Strength & wear resistance
-                                </li>
-                            </ul>
-                        </div>
-
-                        {/* 2. Design Intent */}
-                        <div className="min-w-[85vw] sm:min-w-[320px] md:min-w-0 snap-center shrink-0 md:shrink bg-white p-6 md:p-8 border border-black/5 group hover:border-[var(--terracotta)]/50 transition-colors rounded-2xl shadow-xl flex flex-col">
-                            <div className="flex items-center gap-4 mb-6 md:mb-8 pb-4 md:pb-6 border-b border-black/5">
-                                <span className="text-[var(--terracotta)] font-serif text-[clamp(1.75rem,1.3rem+1.8vw,2.25rem)] block leading-none">02</span>
-                                <h3 className="text-xl md:text-2xl font-serif text-[var(--foreground)] group-hover:text-[var(--terracotta)] transition-colors m-0">Design Intent</h3>
-                            </div>
-                            <ul className="space-y-4 md:space-y-6 flex-1">
-                                <li className="text-sm font-light text-[var(--foreground)]/80">
-                                    <span className="block text-[var(--foreground)] font-medium mb-1">Modern</span>
-                                    Wirecut
-                                </li>
-                                <li className="text-sm font-light text-[var(--foreground)]/80">
-                                    <span className="block text-[var(--foreground)] font-medium mb-1">Rustic / Heritage</span>
-                                    Handmade
-                                </li>
-                                <li className="text-sm font-light text-[var(--foreground)]/80">
-                                    <span className="block text-[var(--foreground)] font-medium mb-1">Minimal / Industrial</span>
-                                    Pressed
-                                </li>
-                            </ul>
-                        </div>
-
-                        {/* 3. Performance Needs */}
-                        <div className="min-w-[85vw] sm:min-w-[320px] md:min-w-0 snap-center shrink-0 md:shrink bg-white p-6 md:p-8 border border-black/5 group hover:border-[var(--terracotta)]/50 transition-colors rounded-2xl shadow-xl flex flex-col">
-                            <div className="flex items-center gap-4 mb-6 md:mb-8 pb-4 md:pb-6 border-b border-black/5">
-                                <span className="text-[var(--terracotta)] font-serif text-[clamp(1.75rem,1.3rem+1.8vw,2.25rem)] block leading-none">03</span>
-                                <h3 className="text-xl md:text-2xl font-serif text-[var(--foreground)] group-hover:text-[var(--terracotta)] transition-colors m-0">Performance Needs</h3>
-                            </div>
-                            <ul className="space-y-4 md:space-y-6 flex-1">
-                                <li className="text-sm font-light text-[var(--foreground)]/80">
-                                    <span className="block text-[var(--foreground)] font-medium mb-1">High rainfall</span>
-                                    Pressed
-                                </li>
-                                <li className="text-sm font-light text-[var(--foreground)]/80">
-                                    <span className="block text-[var(--foreground)] font-medium mb-1">Budget-sensitive</span>
-                                    Wirecut
-                                </li>
-                                <li className="text-sm font-light text-[var(--foreground)]/80">
-                                    <span className="block text-[var(--foreground)] font-medium mb-1">Premium look</span>
-                                    Handmade
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* --- THE SPECTRUM (Horizontal Scroll / Sticky) --- */}
-            <section className="py-16 md:py-32 relative z-10">
-                <div className="max-w-7xl mx-auto px-4 md:px-6 mb-16 md:mb-20 text-center">
-                    <h2 className="text-[clamp(2rem,1.4rem+2.5vw,3rem)] font-serif mb-4 text-[var(--foreground)]">Material Types</h2>
-                    <p className="text-[var(--foreground)]/60 max-w-lg mx-auto">Three distinct manufacturing processes, three unique personalities.</p>
-                </div>
-
-                <div className="space-y-24 md:space-y-32 max-w-7xl mx-auto px-4 md:px-6">
-                    {spectrumItems.map((item, idx) => (
-                        <div key={idx} className={`flex flex-col md:flex-row gap-8 md:gap-24 items-center ${idx % 2 !== 0 ? 'md:flex-row-reverse' : ''}`}>
-                            <div className="flex-1 relative aspect-[4/5] w-full md:w-auto rounded-[2rem] overflow-hidden group shadow-2xl">
-                                <UrbanClayImage
-                                    src={item.image}
-                                    alt={item.title}
-                                    fill
-                                    className="object-cover transition-transform duration-1000 group-hover:scale-110"
-                                />
-                            </div>
-
-                            <div className="flex-1 space-y-8">
-                                <div>
-                                    <div className="flex items-center gap-4 mb-4">
-                                        <span className="text-[var(--terracotta)] font-serif text-5xl">0{idx + 1}</span>
-                                        <div className="h-px w-24 bg-black/10" />
+                    <div className="space-y-20 md:space-y-32">
+                        {systemCards.map((system, idx) => (
+                            <motion.div
+                                key={system.id}
+                                initial={{ opacity: 0, y: 40 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true, margin: "-100px" }}
+                                transition={{ duration: 0.6, ease: "easeOut" }}
+                                className={`flex flex-col md:flex-row gap-8 md:gap-16 items-stretch ${idx % 2 !== 0 ? 'md:flex-row-reverse' : ''}`}
+                            >
+                                {/* Image */}
+                                <div className="flex-1 relative aspect-[4/5] md:aspect-[3/4] w-full rounded-2xl md:rounded-3xl overflow-hidden group shadow-2xl">
+                                    <UrbanClayImage
+                                        src={system.image}
+                                        alt={system.title}
+                                        fill
+                                        className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                                    />
+                                    {/* Price badge */}
+                                    <div className="absolute top-4 left-4 md:top-6 md:left-6 bg-white/95 backdrop-blur-sm rounded-xl px-4 py-2.5 shadow-lg">
+                                        <div className="text-[10px] uppercase tracking-[0.15em] font-bold text-[var(--foreground)]/50 mb-0.5">From</div>
+                                        <div className="text-lg font-serif font-bold text-[var(--foreground)]">{system.price.split('–')[0]}/sqft</div>
                                     </div>
-                                    <h3 className="text-4xl font-serif mb-2 text-[var(--foreground)]">{item.title}</h3>
-                                    <p className="text-xs font-bold uppercase tracking-widest text-[var(--terracotta)]">{item.subtitle}</p>
+                                    {/* Tag */}
+                                    <div className="absolute bottom-4 left-4 md:bottom-6 md:left-6">
+                                        <span className="bg-black/70 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-[0.15em] px-3 py-1.5 rounded-full">
+                                            {system.tag}
+                                        </span>
+                                    </div>
                                 </div>
 
-                                <p className="text-[var(--foreground)]/70 leading-loose text-lg font-light border-l border-[var(--terracotta)] pl-6">
-                                    {item.description}
-                                </p>
+                                {/* Content */}
+                                <div className="flex-1 flex flex-col justify-center py-2 md:py-8">
+                                    <div className="flex items-center gap-4 mb-4">
+                                        <span className="text-[var(--terracotta)] font-serif text-5xl md:text-6xl font-light opacity-30">0{idx + 1}</span>
+                                    </div>
+                                    
+                                    <h3 className="text-3xl md:text-4xl font-serif mb-2 text-[var(--foreground)]">{system.title}</h3>
+                                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--terracotta)] mb-6">{system.tag}</p>
 
-                                <div className="space-y-4">
-                                    <h4 className="text-[var(--terracotta)] text-sm font-bold uppercase tracking-[0.2em]">Use it when:</h4>
-                                    <ul className="space-y-3 font-sans">
-                                        {item.features.map(f => (
-                                            <li key={f} className="text-sm text-[var(--foreground)]/80 flex items-start gap-3">
-                                                <span className="text-[var(--terracotta)] mt-[3px] text-lg font-bold leading-none shrink-0">&bull;</span>
-                                                <span className="leading-relaxed">{f}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
+                                    <p className="text-[var(--foreground)]/70 leading-relaxed text-base md:text-lg font-light mb-8 border-l-2 border-[var(--terracotta)]/30 pl-5">
+                                        {system.description}
+                                    </p>
+
+                                    {/* Quick specs */}
+                                    <div className="grid grid-cols-3 gap-4 mb-8 p-4 bg-[var(--foreground)]/[0.03] rounded-xl">
+                                        <div>
+                                            <div className="text-[10px] uppercase tracking-[0.12em] font-bold text-[var(--foreground)]/40 mb-1">Price</div>
+                                            <div className="text-sm font-semibold text-[var(--foreground)]">{system.price}</div>
+                                        </div>
+                                        <div>
+                                            <div className="text-[10px] uppercase tracking-[0.12em] font-bold text-[var(--foreground)]/40 mb-1">Thickness</div>
+                                            <div className="text-sm font-semibold text-[var(--foreground)]">{system.thickness}</div>
+                                        </div>
+                                        <div>
+                                            <div className="text-[10px] uppercase tracking-[0.12em] font-bold text-[var(--foreground)]/40 mb-1">Weight</div>
+                                            <div className="text-sm font-semibold text-[var(--foreground)]">{system.weight}</div>
+                                        </div>
+                                    </div>
+
+                                    {/* Best for */}
+                                    <div className="mb-8">
+                                        <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-[var(--terracotta)] mb-4">Best For</h4>
+                                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                            {system.bestFor.map(f => (
+                                                <li key={f} className="text-sm text-[var(--foreground)]/70 flex items-center gap-2.5">
+                                                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--terracotta)] shrink-0" />
+                                                    {f}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+
+                                    <Link 
+                                        href={system.link} 
+                                        className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--terracotta)] hover:gap-4 transition-all group/link"
+                                    >
+                                        View {system.title} Collection
+                                        <span className="transition-transform group-hover/link:translate-x-1">→</span>
+                                    </Link>
                                 </div>
-
-                                <Link href={item.link} className="inline-block border-b border-black/20 pb-1 text-sm text-[var(--foreground)]/80 hover:text-[var(--terracotta)] hover:border-[var(--terracotta)] transition-colors">
-                                    View Collection
-                                </Link>
-                            </div>
-                        </div>
-                    ))}
+                            </motion.div>
+                        ))}
+                    </div>
                 </div>
             </section>
 
-            {/* --- COMPARISON & GLOSSARY (Editorial Specs) --- */}
-            <section className="bg-[#e2dad3] text-[#1a1512] py-16 md:py-32 rounded-t-[2rem] md:rounded-t-[3rem] relative overflow-hidden">
-                <div className="absolute inset-0 opacity-[0.1] pointer-events-none mix-blend-multiply" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")` }}></div>
+            {/* ━━━ FULL COMPARISON TABLE ━━━ */}
+            <section id="comparison" className="py-16 md:py-28 bg-[#1a1512] text-white rounded-t-[2rem] md:rounded-t-[3rem] relative overflow-hidden scroll-mt-24">
+                {/* Noise texture */}
+                <div className="absolute inset-0 opacity-[0.06] pointer-events-none" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")` }} />
 
                 <div className="max-w-7xl mx-auto px-4 md:px-6 relative z-10">
-                    <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
+                    <div className="text-center mb-16">
+                        <span className="text-[var(--terracotta)] text-[10px] font-black uppercase tracking-[0.2em] mb-4 block">At a Glance</span>
+                        <h2 className="text-[clamp(1.75rem,1.2rem+2.8vw,3.5rem)] font-serif text-white mb-4">
+                            Full Spec Comparison
+                        </h2>
+                        <p className="text-white/50 max-w-lg mx-auto">All 5 systems side-by-side. Choose based on specs, not guesswork.</p>
+                    </div>
 
-                        {/* Comparison Matrix - Reimagined as "Specs Sheet" */}
-                        <div id="comparison" className="scroll-mt-24">
-                            <h2 className="text-3xl font-serif mb-4 flex items-center gap-4">
-                                Technical Matrix
-                                <span className="text-xs font-sans font-bold uppercase tracking-[0.15em] opacity-40 px-3 py-1 border border-black/10 rounded-full">Compare</span>
-                            </h2>
-                            <p className="text-[#5d554f] mb-8 font-medium">Quick Comparison — Choose based on performance, not just looks</p>
-
-                            <div className="bg-white p-6 md:p-8 rounded-xl shadow-xl border border-black/5">
-                                <div className="overflow-x-auto">
-                                    <table className="w-full text-left text-sm">
-                                        <thead>
-                                            <tr className="border-b border-black/10">
-                                                <th className="py-4 font-serif text-lg font-medium w-1/4">Property</th>
-                                                <th className="py-4 font-bold text-[var(--terracotta)] w-1/4">Wirecut</th>
-                                                <th className="py-4 font-bold text-[#1a1512]/60 w-1/4">Handmade</th>
-                                                <th className="py-4 font-bold text-[#1a1512]/60 w-1/4">Pressed</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody className="text-[#5d554f]">
-                                            <tr className="border-b border-black/5">
-                                                <td className="py-4 font-medium">Absorption</td>
-                                                <td className="py-4">10-12%</td>
-                                                <td className="py-4">12-15%</td>
-                                                <td className="py-4 text-green-700 font-bold">6-8%</td>
-                                            </tr>
-                                            <tr className="border-b border-black/5">
-                                                <td className="py-4 font-medium">Strength</td>
-                                                <td className="py-4">High</td>
-                                                <td className="py-4">Moderate</td>
-                                                <td className="py-4 font-bold text-[#1a1512]">Very High</td>
-                                            </tr>
-                                            <tr className="border-b border-black/5">
-                                                <td className="py-4 font-medium">Texture</td>
-                                                <td className="py-4">Smooth</td>
-                                                <td className="py-4">Rustic</td>
-                                                <td className="py-4">Matte</td>
-                                            </tr>
-                                            <tr>
-                                                <td className="py-4 font-medium">Variation</td>
-                                                <td className="py-4">Low</td>
-                                                <td className="py-4">High</td>
-                                                <td className="py-4">Uniform</td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
+                    <div className="bg-white/[0.05] border border-white/10 rounded-2xl overflow-hidden backdrop-blur-sm">
+                        <div className="overflow-x-auto">
+                            <table className="w-full text-left text-sm min-w-[700px]">
+                                <thead>
+                                    <tr className="border-b border-white/10">
+                                        <th className="py-5 px-5 font-serif text-base font-medium text-white/60 w-[18%]">Spec</th>
+                                        <th className="py-5 px-4 font-bold text-[var(--terracotta)] text-center w-[16.4%]">Exposed<br/><span className="font-normal text-white/40 text-xs">Wirecut</span></th>
+                                        <th className="py-5 px-4 font-bold text-white/90 text-center w-[16.4%]">Flexible<br/><span className="font-normal text-white/40 text-xs">3mm Tile</span></th>
+                                        <th className="py-5 px-4 font-bold text-white/90 text-center w-[16.4%]">Handmade<br/><span className="font-normal text-white/40 text-xs">Artisan</span></th>
+                                        <th className="py-5 px-4 font-bold text-white/90 text-center w-[16.4%]">Panels<br/><span className="font-normal text-white/40 text-xs">Rainscreen</span></th>
+                                        <th className="py-5 px-4 font-bold text-white/90 text-center w-[16.4%]">Jali<br/><span className="font-normal text-white/40 text-xs">Perforated</span></th>
+                                    </tr>
+                                </thead>
+                                <tbody className="text-white/70">
+                                    {comparisonData.map((row, i) => (
+                                        <tr key={row.property} className={i < comparisonData.length - 1 ? 'border-b border-white/5' : ''}>
+                                            <td className="py-4 px-5 font-medium text-white/80">{row.property}</td>
+                                            <td className="py-4 px-4 text-center">{row.exposed}</td>
+                                            <td className="py-4 px-4 text-center">{row.flexible}</td>
+                                            <td className="py-4 px-4 text-center">{row.handmade}</td>
+                                            <td className="py-4 px-4 text-center">{row.panels}</td>
+                                            <td className="py-4 px-4 text-center">{row.jali}</td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
                         </div>
+                    </div>
 
-                        {/* Glossary - Editorial List */}
-                        <div>
-                            <h2 className="text-3xl font-serif mb-12 flex items-center gap-4">
-                                Lexicon
-                                <span className="text-xs font-sans font-bold uppercase tracking-widest opacity-40 px-3 py-1 border border-black/10 rounded-full">Learn</span>
-                            </h2>
-
-                            <div className="space-y-8">
-                                {glossaryItems.map((item, i) => (
-                                    <div key={i} className="group cursor-default">
-                                        <div className="flex items-baseline gap-4 mb-2">
-                                            <h4 className="font-bold text-[#1a1512] text-lg group-hover:text-[var(--terracotta)] transition-colors">{item.term}</h4>
-                                            <div className="h-px flex-1 bg-black/10 group-hover:bg-[var(--terracotta)]/30 transition-colors" />
-                                        </div>
-                                        <p className="text-[#5d554f] leading-relaxed text-sm">
-                                            {item.def}
-                                        </p>
-                                    </div>
-                                ))}
-                            </div>
-
-                            <div className="mt-12 bg-black/5 rounded-xl p-6 md:p-8 border border-black/5 text-center">
-                                <p className="text-[#5d554f] font-medium mb-8">Still unsure? Don&apos;t risk a wrong material choice.</p>
-                                <div className="flex flex-col gap-4 font-sans">
-                                    <Link href="/project-lab" className="px-6 py-4 flex items-center justify-center bg-[#1a1512] text-white rounded-full font-bold text-sm uppercase tracking-[0.1em] hover:bg-[var(--terracotta)] transition-colors w-full">
-                                        Get Sample Kit
-                                    </Link>
-                                    <a
-                                        href="https://wa.me/918080081951"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="px-6 py-4 flex items-center justify-center border border-[#1a1512] text-[#1a1512] rounded-full font-bold text-sm uppercase tracking-[0.1em] hover:bg-black/5 transition-colors w-full"
-                                    >
-                                        Talk to a Material Expert
-                                    </a>
-                                </div>
-                                <div className="mt-6">
-                                    <Link href="/products" className="text-xs font-bold uppercase tracking-[0.15em] text-[var(--terracotta)] hover:underline">
-                                        View Full Collection
-                                    </Link>
-                                </div>
-                            </div>
+                    {/* Bottom CTA */}
+                    <div className="mt-16 text-center">
+                        <p className="text-white/50 mb-6 text-sm font-light">Still unsure? Get physical samples delivered to compare.</p>
+                        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                            <a
+                                href="https://wa.me/918080081951?text=Hi%2C%20I%27m%20an%20architect%20and%20need%20help%20choosing%20the%20right%20clay%20system%20for%20my%20project."
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="bg-[var(--terracotta)] text-white h-[56px] px-10 rounded-full font-semibold text-base shadow-lg hover:shadow-xl hover:bg-[#a85638] transition-all active:scale-95 flex items-center justify-center w-full sm:w-auto gap-2"
+                            >
+                                Request Free Sample Kit
+                            </a>
+                            <Link 
+                                href="/products" 
+                                className="bg-transparent text-white h-[56px] px-10 rounded-full border border-white/20 font-semibold text-base hover:bg-white/10 transition-all active:scale-95 flex items-center justify-center w-full sm:w-auto"
+                            >
+                                Browse Full Collection
+                            </Link>
                         </div>
-
                     </div>
                 </div>
             </section>
