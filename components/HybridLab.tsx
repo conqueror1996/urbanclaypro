@@ -61,8 +61,8 @@ const HybridExperience = () => {
                         className="relative aspect-[4/5] md:aspect-square rounded-2xl overflow-hidden shadow-2xl border border-white/5"
                     >
                         <Image 
-                            src="/hybrid_material_luxury_facade_1776418348834.png"
-                            alt="Hybrid Architectural Facade Detail"
+                            src="/images/hybrid-facade-hero.jpg"
+                            alt="UrbanClay Engineered Stone Facade — Cultured Stone Cladding on Modern Villa"
                             fill
                             className="object-cover group-hover:scale-105 transition-transform duration-[3s] ease-out"
                         />
