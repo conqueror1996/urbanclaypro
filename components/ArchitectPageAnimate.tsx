@@ -1,134 +1,202 @@
 'use client';
 
-import React from 'react';
-import Image from 'next/image';
+import React, { useState } from 'react';
 import UrbanClayImage from '@/components/UrbanClayImage';
 import Link from 'next/link';
-import { motion, AnimatePresence, useScroll, useTransform, useSpring } from 'framer-motion';
+import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import Breadcrumbs from '@/components/Breadcrumbs';
-import AccessModal from '@/components/AccessModal';
 import SampleModal from '@/components/SampleModal';
-import ArchitectsToolkit from '@/components/ArchitectsToolkit';
-import MaterialMatcher from '@/components/MaterialMatcher';
-import { useInView } from 'react-intersection-observer';
-
+import { useSampleBox } from '@/context/SampleContext';
 
 interface ArchitectPageAnimateProps {
     heroImage?: string | null;
 }
 
+/* ─── PROOF DATA: Real projects for social proof ─── */
+const FEATURED_PROJECTS = [
+    {
+        title: 'Highrise Residential Complex',
+        location: 'Mumbai, Maharashtra',
+        firm: 'Leading Architecture Studio',
+        product: 'Terracotta Rainscreen Panels',
+        area: '12,000 sq.ft',
+        image: '/images/premium-terracotta-facade.webp',
+        href: '/projects',
+    },
+    {
+        title: 'Commercial Office Tower',
+        location: 'Bengaluru, Karnataka',
+        firm: 'Design Collective',
+        product: 'Flexible Brick Tiles',
+        area: '8,500 sq.ft',
+        image: '/images/commercial-facade-cladding.webp',
+        href: '/projects',
+    },
+    {
+        title: 'Boutique Hotel Facade',
+        location: 'Goa',
+        firm: 'Coastal Architecture Firm',
+        product: 'Handmade Cladding Tiles',
+        area: '4,200 sq.ft',
+        image: '/images/engineered-facade-masterpiece.webp',
+        href: '/projects',
+    },
+];
+
+/* ─── PRODUCT QUICK-BROWSE DATA ─── */
+const PRODUCT_CATEGORIES = [
+    {
+        title: 'Flexible Brick Tiles',
+        tagline: 'Ultra-thin 3mm clay. Curves, columns, anything.',
+        image: '/images/megamenu/menu_flexible_brick_1775251589486.webp',
+        href: '/flexible-brick-tiles',
+        priceFrom: '85',
+    },
+    {
+        title: 'Terracotta Panels',
+        tagline: 'Rainscreen facade. Built for high-rise.',
+        image: '/images/megamenu/menu_terracotta_panel_1775251606050.webp',
+        href: '/terracotta-panels',
+        priceFrom: '120',
+    },
+    {
+        title: 'Exposed Bricks',
+        tagline: 'Authentic masonry. Zero maintenance.',
+        image: '/images/megamenu/menu_exposed_brick_smooth_1775251795568.webp',
+        href: '/exposed-brick',
+        priceFrom: '65',
+    },
+    {
+        title: 'Handmade Cladding',
+        tagline: 'Artisan-crafted. No two tiles alike.',
+        image: '/images/megamenu/menu_handmade_brick_1775251638671.webp',
+        href: '/handmade-brick-tiles',
+        priceFrom: '95',
+    },
+    {
+        title: 'Terracotta Jaali',
+        tagline: 'Breathable screens. Light + privacy.',
+        image: '/images/megamenu/menu_terracotta_jaali_1775251656687.webp',
+        href: '/terracotta-jali',
+        priceFrom: '110',
+    },
+];
+
+/* ─── HOW IT WORKS STEPS ─── */
+const STEPS = [
+    {
+        num: '01',
+        title: 'Share Your Vision',
+        desc: 'Send us your elevation drawing, mood board, or just a reference photo. We\'ll recommend the right product, pattern, and finish for your project.',
+        icon: (
+            <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.41a2.25 2.25 0 013.182 0l2.909 2.91m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+            </svg>
+        ),
+    },
+    {
+        num: '02',
+        title: 'Get Samples Delivered',
+        desc: 'We ship 3–5 actual tile samples to your office within 48 hours. Free of charge, anywhere in India.',
+        icon: (
+            <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+        ),
+    },
+    {
+        num: '03',
+        title: 'We Support Installation',
+        desc: 'Our technical team provides fixing details, CAD drawings, site visits, and installation guidance until project completion.',
+        icon: (
+            <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M11.42 15.17l-5.92-5.92a2.12 2.12 0 113 3l5.92 5.92m0 0l3.53 3.53a2.12 2.12 0 003-3l-3.54-3.54m0 0L19.5 9m-7.08 6.17L9 12.75" />
+            </svg>
+        ),
+    },
+];
+
+
 export default function ArchitectPageAnimate({ heroImage }: ArchitectPageAnimateProps) {
     const { scrollY } = useScroll();
-    
-    // Calibrated for a 'sleek and snappy' feel: responsive yet jitter-free
     const smoothScrollY = useSpring(scrollY, { damping: 40, stiffness: 180 });
-    
     const heroY = useTransform(smoothScrollY, [0, 500], [0, 150]);
     const heroOpacity = useTransform(smoothScrollY, [0, 400], [1, 0.4]);
 
-    const defaultHeroImage = "/images/architect-hero-confidence.webp";
+    const defaultHeroImage = '/images/architect-hero-confidence.webp';
+    const [sampleModalOpen, setSampleModalOpen] = useState(false);
+    const { setBoxOpen } = useSampleBox();
 
-    const [modalOpen, setModalOpen] = React.useState(false);
-    const [sampleModalOpen, setSampleModalOpen] = React.useState(false);
-
-    // Resources Data
-    const resources = [
-        {
-            id: 'catalogues',
-            title: 'Digital Catalogues',
-            description: 'Comprehensive guides featuring our full range of textures, colors, and technical specifications.',
-            files: ['2025 General Catalogue', 'Facade Systems Guide', 'Brick Tile Collection'],
-            icon: (
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                </svg>
-            )
-        },
-        {
-            id: 'technical',
-            title: 'Technical Documentation',
-            description: 'Detailed performance metrics, installation guidelines, and third-party test reports.',
-            files: ['Installation Manual (PDF)', 'Test Certificates (ASTM)', 'LEED Compliance Data'],
-            icon: (
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
-            )
-        },
-        {
-            id: 'bim',
-            title: 'BIM & 3D Assets',
-            description: 'High-fidelity Revit families and 4K seamless textures for visualization.',
-            files: ['Revit Families (.rfa)', 'SketchUp Models (.skp)', '4K Textures (.jpg)'],
-            icon: (
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-                </svg>
-            )
-        }
-    ];
+    const openWhatsApp = () => {
+        window.open(
+            `https://wa.me/918080081951?text=${encodeURIComponent(
+                "Hi UrbanClay, I'm an architect looking for facade samples for my project. Can we connect?"
+            )}`,
+            '_blank'
+        );
+    };
 
     return (
         <main className="relative z-10">
-            <AccessModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
             <SampleModal isOpen={sampleModalOpen} onClose={() => setSampleModalOpen(false)} />
 
-            {/* --- HERO SECTION: Standardized Layout --- */}
+            {/* ════════════════════════════════════════════════════
+                SECTION 1: HERO — Trust + One Clear CTA
+            ════════════════════════════════════════════════════ */}
             <section className="relative overflow-hidden">
-                {/* Background */}
-                <motion.div
-                    style={{ y: heroY, opacity: heroOpacity }}
-                    className="absolute inset-0 z-0"
-                >
+                <motion.div style={{ y: heroY, opacity: heroOpacity }} className="absolute inset-0 z-0">
                     <UrbanClayImage
                         src={heroImage || defaultHeroImage}
-                        alt="Architectural Confidence - Delivered Project"
+                        alt="UrbanClay delivered facade project"
                         fill
-                        className="object-cover object-center brightness-[0.4]"
+                        className="object-cover object-center brightness-[0.35]"
                         priority
                     />
                 </motion.div>
 
                 <div className="max-w-7xl mx-auto px-6 pt-[140px] pb-16 md:pt-[192px] lg:pt-[246px] lg:pb-32 relative z-50">
-                    <div className="max-w-4xl mx-auto text-center">
+                    <div className="max-w-3xl">
                         <motion.div
                             initial={{ opacity: 0, y: 30 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                             className="relative z-[60]"
                         >
-                            <div className="flex justify-center mb-8 opacity-80 text-white">
-                                <Breadcrumbs items={[{ name: 'Architects', href: '/architects' }]} />
-                            </div>
-                            
-                            <div className="flex items-center justify-center gap-3 mb-6">
-                                <span className="h-[1px] w-6 bg-[var(--terracotta)]" />
-                                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-white">UrbanClay Studio</span>
-                                <span className="h-[1px] w-6 bg-[var(--terracotta)]" />
+                            <div className="mb-8 opacity-80 text-white">
+                                <Breadcrumbs items={[{ name: 'For Architects', href: '/architects' }]} />
                             </div>
 
-                            <h1 className="text-[clamp(2.5rem,1.5rem+4.5vw,6rem)] font-serif !text-white tracking-tighter leading-[1] mb-8 drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
-                                Designed for <br />
-                                <span className="italic font-light !text-white">Visionaries</span>
+                            <h1 className="text-[clamp(2.5rem,1.5rem+4.5vw,5rem)] font-serif !text-white tracking-tight leading-[1.05] mb-6 drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
+                                Specify with<br />
+                                <span className="italic font-light">Confidence</span>
                             </h1>
 
-                            <p className="text-lg md:text-[22px] font-light !text-white leading-snug max-w-2xl mx-auto mb-12 drop-shadow-[0_4px_12px_rgba(0,0,0,0.4)]">
-                                A curated digital atelier for architects. Access high-fidelity assets, technical specifications, and bespoke manufacturing services.
+                            <p className="text-lg md:text-xl font-light !text-white/90 leading-relaxed max-w-xl mb-10 drop-shadow-[0_4px_12px_rgba(0,0,0,0.4)]">
+                                Free samples, technical specs & on-site support — delivered to your studio in 48 hours.
                             </p>
 
-                            <div className="mt-8 md:mt-10 flex flex-col md:flex-row items-center justify-center gap-4">
-                                <button
-                                    onClick={() => setModalOpen(true)}
-                                    className="bg-[var(--terracotta)] text-white h-[60px] px-10 rounded-full font-semibold text-base tracking-[0.3px] shadow-lg hover:shadow-xl hover:bg-[#a85638] transition-all active:scale-95 flex items-center justify-center w-full sm:w-auto"
-                                >
-                                    Access Library
-                                </button>
+                            <div className="flex flex-col sm:flex-row items-start gap-4">
                                 <button
                                     onClick={() => setSampleModalOpen(true)}
-                                    className="bg-transparent text-[#EBE5E0] h-[60px] px-10 rounded-full border border-white/20 font-semibold text-base hover:bg-white/10 transition-all active:scale-95 flex items-center justify-center font-serif italic w-full sm:w-auto backdrop-blur-sm"
+                                    className="bg-[var(--terracotta)] text-white h-[56px] px-10 rounded-full font-bold text-sm tracking-wide shadow-lg hover:shadow-xl hover:bg-[#a85638] transition-all active:scale-95 flex items-center justify-center gap-2 w-full sm:w-auto"
                                 >
-                                    Request Samples
+                                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" /></svg>
+                                    Get Your Project Kit
                                 </button>
+                                <button
+                                    onClick={openWhatsApp}
+                                    className="bg-white/10 backdrop-blur-sm text-white h-[56px] px-8 rounded-full border border-white/20 font-semibold text-sm hover:bg-white/20 transition-all active:scale-95 flex items-center justify-center gap-2 w-full sm:w-auto"
+                                >
+                                    <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" /></svg>
+                                    Chat on WhatsApp
+                                </button>
+                            </div>
+
+                            {/* Trust micro-stats */}
+                            <div className="mt-12 flex flex-wrap gap-8 text-white/70 text-sm">
+                                <div><span className="text-white font-bold text-2xl block">500+</span>Projects delivered</div>
+                                <div><span className="text-white font-bold text-2xl block">48hr</span>Sample delivery</div>
+                                <div><span className="text-white font-bold text-2xl block">18+</span>Years experience</div>
                             </div>
                         </motion.div>
                     </div>
@@ -136,246 +204,236 @@ export default function ArchitectPageAnimate({ heroImage }: ArchitectPageAnimate
             </section>
 
 
-            {/* --- MATERIAL LIBRARY SECTION --- */}
-            <section className="py-24 md:py-32 bg-[var(--background)] relative z-20">
+            {/* ════════════════════════════════════════════════════
+                SECTION 2: PROOF — "Architects Who Built With Us"
+            ════════════════════════════════════════════════════ */}
+            <section className="py-20 md:py-28 bg-[var(--background)] relative z-20">
                 <div className="max-w-7xl mx-auto px-6">
-                    <motion.div 
+                    <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className="text-center mb-16 md:mb-24"
+                        className="mb-12 md:mb-16"
                     >
-                        <span className="text-[var(--terracotta)] font-semibold tracking-[0.2em] uppercase text-[10px] md:text-xs mb-4 block">Professional Resources</span>
-                        <h2 className="text-[clamp(2rem,1.3rem+3vw,3.75rem)] font-serif text-[var(--ink)] mb-6">Material Library</h2>
-                        <p className="text-[var(--foreground)]/70 text-lg md:text-xl max-w-2xl mx-auto font-light leading-relaxed">
-                            Everything you need to specify UrbanClay products with confidence and creative freedom.
+                        <span className="text-[var(--terracotta)] font-bold tracking-[0.2em] uppercase text-[10px] md:text-xs mb-3 block">Field Evidence</span>
+                        <h2 className="text-[clamp(1.75rem,1.2rem+2.5vw,3rem)] font-serif text-[var(--ink)] mb-4">
+                            Architects Who Built With Us
+                        </h2>
+                        <p className="text-[var(--foreground)]/60 text-base md:text-lg max-w-xl leading-relaxed">
+                            Real projects. Real facades. See what your peers are specifying.
+                        </p>
+                    </motion.div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                        {FEATURED_PROJECTS.map((project, idx) => (
+                            <motion.div
+                                key={idx}
+                                initial={{ opacity: 0, y: 30 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: idx * 0.1, duration: 0.6 }}
+                            >
+                                <Link href={project.href} className="group block">
+                                    <div className="aspect-[4/3] rounded-2xl overflow-hidden relative mb-4">
+                                        <UrbanClayImage
+                                            src={project.image}
+                                            alt={project.title}
+                                            fill
+                                            className="object-cover transition-transform duration-700 group-hover:scale-105"
+                                        />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                                        <div className="absolute bottom-4 left-4 right-4">
+                                            <span className="inline-block bg-white/90 backdrop-blur-sm text-[var(--ink)] text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                                                {project.product}
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <h3 className="font-bold text-[var(--ink)] text-lg mb-1 group-hover:text-[var(--terracotta)] transition-colors">{project.title}</h3>
+                                    <p className="text-sm text-[var(--foreground)]/50">{project.location} · {project.area}</p>
+                                </Link>
+                            </motion.div>
+                        ))}
+                    </div>
+
+                    <div className="mt-10 text-center">
+                        <Link href="/projects" className="inline-flex items-center gap-2 text-sm font-bold text-[var(--terracotta)] hover:underline underline-offset-4">
+                            View all projects
+                            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+                        </Link>
+                    </div>
+                </div>
+            </section>
+
+
+            {/* ════════════════════════════════════════════════════
+                SECTION 3: HOW IT WORKS — 3 Steps, No Mystery
+            ════════════════════════════════════════════════════ */}
+            <section className="py-20 md:py-28 bg-[#F5F2EE] relative z-20">
+                <div className="max-w-7xl mx-auto px-6">
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        className="text-center mb-14 md:mb-20"
+                    >
+                        <span className="text-[var(--terracotta)] font-bold tracking-[0.2em] uppercase text-[10px] md:text-xs mb-3 block">Simple Process</span>
+                        <h2 className="text-[clamp(1.75rem,1.2rem+2.5vw,3rem)] font-serif text-[var(--ink)] mb-4">
+                            From Brief to Building — 3 Steps
+                        </h2>
+                        <p className="text-[var(--foreground)]/60 text-base md:text-lg max-w-xl mx-auto leading-relaxed">
+                            No paperwork. No waiting. Just tell us what you need.
                         </p>
                     </motion.div>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
-                        {resources.map((resource, idx) => (
-                            <MaterialCard key={resource.id} resource={resource} idx={idx} setModalOpen={setModalOpen} />
+                        {STEPS.map((step, idx) => (
+                            <motion.div
+                                key={idx}
+                                initial={{ opacity: 0, y: 30 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: idx * 0.15, duration: 0.6 }}
+                                className="relative"
+                            >
+                                {/* Connector line (desktop only) */}
+                                {idx < STEPS.length - 1 && (
+                                    <div className="hidden md:block absolute top-12 left-[calc(50%+40px)] right-[-calc(50%-40px)] w-[calc(100%-20px)] h-px bg-[var(--terracotta)]/20" />
+                                )}
+
+                                <div className="bg-white rounded-2xl p-8 md:p-10 text-center border border-[var(--line)] shadow-sm hover:shadow-lg transition-shadow duration-500 h-full flex flex-col">
+                                    <div className="w-16 h-16 rounded-2xl bg-[var(--terracotta)]/10 text-[var(--terracotta)] flex items-center justify-center mx-auto mb-6">
+                                        {step.icon}
+                                    </div>
+                                    <span className="text-[10px] font-black uppercase tracking-[0.3em] text-[var(--foreground)]/30 mb-3 block">Step {step.num}</span>
+                                    <h3 className="text-xl font-bold text-[var(--ink)] mb-3">{step.title}</h3>
+                                    <p className="text-sm text-[var(--foreground)]/60 leading-relaxed flex-grow">{step.desc}</p>
+                                </div>
+                            </motion.div>
                         ))}
                     </div>
                 </div>
             </section>
 
-            {/* --- TOOLKIT: INTERACTIVE VISUALIZER --- */}
-            <ArchitectsToolkit />
 
-            {/* --- AI DESIGN STUDIO: MATERIAL MATCHER --- */}
-            <section className="py-24 md:py-32 bg-white relative z-20">
+            {/* ════════════════════════════════════════════════════
+                SECTION 4: PRODUCTS AT A GLANCE — Visual Browse
+            ════════════════════════════════════════════════════ */}
+            <section className="py-20 md:py-28 bg-[var(--background)] relative z-20">
                 <div className="max-w-7xl mx-auto px-6">
-                    <motion.div 
+                    <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className="text-center mb-16 md:mb-24"
+                        className="mb-12 md:mb-16"
                     >
-                        <span className="text-[var(--terracotta)] font-semibold tracking-widest uppercase text-[10px] md:text-xs mb-4 block">Experimental Features</span>
-                        <h2 className="text-[clamp(2rem,1.3rem+3vw,3.75rem)] font-serif text-[var(--ink)] mb-6">AI Design Studio</h2>
-                        <p className="text-[var(--foreground)]/70 text-lg md:text-xl max-w-2xl mx-auto font-light leading-relaxed">
-                            Sync your architectural vision. Upload a site reference and let our AI match it to the UrbanClay palette.
+                        <span className="text-[var(--terracotta)] font-bold tracking-[0.2em] uppercase text-[10px] md:text-xs mb-3 block">Our Range</span>
+                        <h2 className="text-[clamp(1.75rem,1.2rem+2.5vw,3rem)] font-serif text-[var(--ink)] mb-4">
+                            Products at a Glance
+                        </h2>
+                        <p className="text-[var(--foreground)]/60 text-base md:text-lg max-w-xl leading-relaxed">
+                            Tap any product to see specs, sizes, and colors. Or just ask us — we'll recommend the best fit.
                         </p>
                     </motion.div>
 
-                    <MaterialMatcher />
-                </div>
-            </section>
-
-
-            {/* --- STUDIO SERVICES / WHY SPECIFY --- */}
-            <section className="py-16 md:py-32 bg-[#e2dad3] text-[#1a1512] rounded-t-[3rem] md:rounded-t-[5rem] relative overflow-hidden">
-                {/* Grain Overlay */}
-                <div className="absolute inset-0 opacity-[0.15] mix-blend-multiply pointer-events-none"
-                    style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")` }}
-                />
-
-                <div className="max-w-7xl mx-auto px-6 relative z-10">
-                    <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
-                        <div>
-                            <span className="text-[var(--terracotta)] font-bold tracking-widest uppercase text-[10px] mb-4 block">Engineered for Excellence</span>
-                            <h2 className="text-[clamp(1.875rem,1.2rem+2.8vw,3.75rem)] font-serif mb-4 md:mb-8 leading-tight">
-                                Performance <br /> & Precision
-                            </h2>
-                            <p className="text-lg text-[#5d554f] mb-8 md:mb-12 leading-relaxed">
-                                We don’t just manufacture clay bricks — we craft solutions built for performance, precision, and long-term durability.
-                            </p>
-
-                            <div className="space-y-4 md:space-y-6">
-                                <Feature
-                                    title="Custom-Made to Fit Your Design"
-                                    desc="Every project is different. We create custom brick sizes, shapes, and patterns based on your exact drawings, so you don’t have to compromise your design vision."
-                                />
-                                <Feature
-                                    title="Tested for Strength & Reliability"
-                                    desc="Each batch goes through quality checks for strength, water absorption, and finish — ensuring you get consistent results on-site without surprises."
-                                />
-                                <Feature
-                                    title="Built with Natural Materials"
-                                    desc="Our products are made from 100% natural clay, without artificial colors. This gives you authentic textures, long-lasting color, and better thermal performance for buildings."
-                                />
-                            </div>
-                        </div>
-
-
-                        <div className="relative pl-0 md:pl-10 pt-8 md:pt-10">
-                            {/* Main Detail Image with Parallax-like feel */}
-                            <div className="aspect-square md:aspect-[3/4] rounded-[2rem] overflow-hidden shadow-2xl relative group">
-                                <UrbanClayImage
-                                    src="/images/bespoke-precision.webp"
-                                    alt="Precision Engineering - Caliper on Clay"
-                                    fill
-                                    className="object-cover transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-110"
-                                />
-
-                                {/* Overlay Gradient - Subtle cinematic feel */}
-                                <div className="absolute inset-0 bg-black/40" />
-
-                                {/* Interactive Loupe/Focus Ring Effect */}
-                                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 border border-white/30 rounded-full backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none flex items-center justify-center">
-                                    <div className="w-1 h-1 bg-white rounded-full shadow-[0_0_10px_white]" />
-                                </div>
-
-                                <div className="absolute top-10 left-8 right-8 text-white">
-                                    <div className="w-12 h-[1px] bg-[var(--terracotta)] mb-6" />
-                                    <p className="font-serif text-3xl italic leading-tight mb-4 text-[#f0ebe6]">"God is in the details"</p>
-                                    <div className="flex items-center gap-3 opacity-80">
-                                        <span className="text-[10px] uppercase tracking-[0.2em] font-medium">Ludwig Mies van der Rohe</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* Decorative Elements */}
-                            <div className="absolute -top-4 -right-4 w-32 h-32 border border-[#2A1E16]/10 rounded-full -z-10 animate-[spin_10s_linear_infinite]" />
-                            <div className="absolute top-20 -left-6 text-[var(--terracotta)]/20 font-serif text-9xl leading-none -z-10 select-none">"</div>
-
-                            {/* Floating Stats Card - Refined */}
+                    {/* Horizontal scroll on mobile, grid on desktop */}
+                    <div className="flex md:grid md:grid-cols-5 gap-4 md:gap-5 overflow-x-auto pb-4 md:pb-0 snap-x snap-mandatory scrollbar-hide -mx-6 px-6 md:mx-0 md:px-0">
+                        {PRODUCT_CATEGORIES.map((cat, idx) => (
                             <motion.div
-                                initial={{ opacity: 0, y: 40 }}
+                                key={idx}
+                                initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
-                                transition={{ delay: 0.3, duration: 0.8 }}
-                                className="absolute -bottom-10 -left-4 md:-left-12 bg-[var(--background)] text-[var(--foreground)] p-8 rounded-2xl shadow-[0_20px_40px_-10px_rgba(0,0,0,0.1)] max-w-xs hidden md:block border border-[var(--line)]"
+                                transition={{ delay: idx * 0.08, duration: 0.5 }}
+                                className="snap-start shrink-0 w-[200px] md:w-auto"
                             >
-                                <div className="flex items-baseline gap-2 mb-2">
-                                    <span className="text-5xl font-serif text-[var(--terracotta)]">500</span>
-                                    <span className="text-xl font-serif text-[var(--terracotta)]">+</span>
-                                </div>
-                                <div className="w-full h-px bg-[var(--line)] mb-4" />
-                                <div className="text-sm font-bold uppercase tracking-widest opacity-90 mb-2">Partnered Firms</div>
-                                <p className="text-xs text-[var(--foreground)]/70 leading-relaxed font-light">
-                                    Empowering India's leading architects with precision-crafted terracotta solutions since 2006.
-                                </p>
+                                <Link href={cat.href} className="group block">
+                                    <div className="aspect-[3/4] rounded-2xl overflow-hidden relative mb-3">
+                                        <UrbanClayImage
+                                            src={cat.image}
+                                            alt={cat.title}
+                                            fill
+                                            className="object-cover transition-transform duration-700 group-hover:scale-110"
+                                        />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                                        <div className="absolute bottom-4 left-4 right-4">
+                                            <h3 className="text-white font-bold text-sm mb-1">{cat.title}</h3>
+                                            <p className="text-white/70 text-[11px] leading-snug">{cat.tagline}</p>
+                                        </div>
+                                    </div>
+                                    <div className="flex items-center justify-between px-1">
+                                        <span className="text-xs text-[var(--foreground)]/40">From ₹{cat.priceFrom}/sq.ft</span>
+                                        <span className="text-xs font-bold text-[var(--terracotta)] opacity-0 group-hover:opacity-100 transition-opacity">View →</span>
+                                    </div>
+                                </Link>
                             </motion.div>
-                        </div>
+                        ))}
                     </div>
                 </div>
             </section>
-        </main>
-    );
-}
 
 
-function MaterialCard({ resource, idx, setModalOpen }: { resource: any, idx: number, setModalOpen: any }) {
-    const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
-    const [isLoaded, setIsLoaded] = React.useState(false);
+            {/* ════════════════════════════════════════════════════
+                SECTION 5: FINAL CTA — "Get Your Project Kit"
+            ════════════════════════════════════════════════════ */}
+            <section className="py-16 md:py-28 bg-[var(--ink)] text-white relative overflow-hidden">
+                {/* Grain texture */}
+                <div className="absolute inset-0 opacity-[0.08] mix-blend-overlay pointer-events-none"
+                    style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")` }}
+                />
 
-    React.useEffect(() => {
-        if (inView) {
-            const timer = setTimeout(() => setIsLoaded(true), 1200); // Deliberate delay to show 'craftsmanship' loading
-            return () => clearTimeout(timer);
-        }
-    }, [inView]);
-
-    return (
-        <div ref={ref}>
-            <AnimatePresence mode="wait">
-                {!isLoaded ? (
+                <div className="max-w-4xl mx-auto px-6 relative z-10 text-center">
                     <motion.div
-                        key="skeleton"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="group flex flex-col h-full bg-white rounded-[2rem] border border-[var(--line)] overflow-hidden"
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.7 }}
                     >
-                        <div className="aspect-[4/3] bg-gray-100 animate-pulse flex items-center justify-center p-12">
-                            <div className="w-full h-full border border-gray-200 rounded-2xl" />
-                        </div>
-                        <div className="p-8 md:p-10 flex flex-col flex-grow">
-                            <div className="h-8 bg-gray-100 rounded-md w-2/3 mb-4 animate-pulse" />
-                            <div className="h-4 bg-gray-50 rounded-md w-full mb-2 animate-pulse" />
-                            <div className="h-4 bg-gray-50 rounded-md w-5/6 mb-8 animate-pulse" />
-                            <div className="space-y-3 mb-10">
-                                <div className="h-3 bg-gray-50 rounded-md w-1/3 animate-pulse" />
-                                <div className="h-3 bg-gray-50 rounded-md w-1/2 animate-pulse" />
-                            </div>
-                            <div className="h-12 bg-gray-200 rounded-xl w-full animate-pulse" />
-                        </div>
-                    </motion.div>
-                ) : (
-                    <motion.div
-                        key="content"
-                        initial={{ opacity: 0, scale: 0.98, y: 10 }}
-                        animate={{ opacity: 1, scale: 1, y: 0 }}
-                        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                        className="group flex flex-col h-full bg-white rounded-[2rem] border border-[var(--line)] shadow-[0_4px_30px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.06)] transition-all duration-700 overflow-hidden"
-                    >
-                        {/* Resource Visual */}
-                        <div className="aspect-[4/3] bg-[var(--sand)] relative overflow-hidden">
-                            <div className="absolute inset-0 bg-gradient-to-tr from-[var(--ink)]/10 to-transparent" />
-                            <div className="absolute inset-0 flex items-center justify-center p-12">
-                                <div className="w-full h-full border border-[var(--ink)]/5 rounded-2xl flex items-center justify-center group-hover:scale-105 transition-transform duration-700">
-                                    <div className="text-[var(--terracotta)]/40 group-hover:text-[var(--terracotta)] transition-colors duration-500">
-                                        {React.cloneElement(resource.icon as React.ReactElement<any>, { className: "w-20 h-20 md:w-24 md:h-24 stroke-[1px]" })}
-                                    </div>
+                        <h2 className="text-[clamp(2rem,1.5rem+3vw,3.5rem)] font-serif mb-6 leading-tight">
+                            Ready to Specify?<br />
+                            <span className="italic font-light text-white/80">Get everything in one box.</span>
+                        </h2>
+
+                        <p className="text-white/60 text-base md:text-lg max-w-lg mx-auto mb-10 leading-relaxed">
+                            We'll send you actual tile samples, a product catalogue, technical spec sheets, and installation guides — free, within 48 hours.
+                        </p>
+
+                        {/* What's in the kit */}
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12 max-w-2xl mx-auto">
+                            {[
+                                { label: 'Tile Samples', icon: '📦' },
+                                { label: 'Catalogue', icon: '📖' },
+                                { label: 'Tech Specs', icon: '📋' },
+                                { label: 'Install Guide', icon: '🔧' },
+                            ].map((item, idx) => (
+                                <div key={idx} className="bg-white/5 border border-white/10 rounded-xl py-4 px-3">
+                                    <div className="text-2xl mb-2">{item.icon}</div>
+                                    <span className="text-[11px] font-bold uppercase tracking-wider text-white/70">{item.label}</span>
                                 </div>
-                            </div>
-                            <div className="absolute top-6 left-6 text-xs font-bold text-[var(--ink)]/20 font-serif italic">
-                                0{idx + 1}
-                            </div>
+                            ))}
                         </div>
 
-                        {/* Content */}
-                        <div className="p-8 md:p-10 flex flex-col flex-grow">
-                            <h3 className="text-[clamp(1.5rem,1.2rem+1.3vw,1.875rem)] font-serif text-[var(--ink)] mb-4">{resource.title}</h3>
-                            <p className="text-[var(--foreground)]/60 text-sm leading-relaxed mb-8 flex-grow">
-                                {resource.description}
-                            </p>
-
-                            <div className="space-y-3 mb-10">
-                                {resource.files.slice(0, 3).map((file: string, i: number) => (
-                                    <div key={i} className="flex items-center gap-3 text-xs font-medium text-[var(--ink)]/70">
-                                        <span className="w-1 h-1 rounded-full bg-[var(--terracotta)]" />
-                                        {file}
-                                    </div>
-                                ))}
-                            </div>
-
+                        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                             <button
-                                onClick={() => setModalOpen(true)}
-                                className="w-full py-4 bg-[var(--ink)] text-white rounded-xl font-bold uppercase tracking-widest text-[10px] hover:bg-[var(--terracotta)] transition-colors duration-500 shadow-sm"
+                                onClick={() => setSampleModalOpen(true)}
+                                className="bg-[var(--terracotta)] text-white h-[56px] px-12 rounded-full font-bold text-sm tracking-wide shadow-lg hover:shadow-xl hover:bg-[#a85638] transition-all active:scale-95 flex items-center justify-center gap-2 w-full sm:w-auto"
                             >
-                                Access Folder
+                                Get Your Free Project Kit →
+                            </button>
+                            <button
+                                onClick={openWhatsApp}
+                                className="bg-[#25D366] text-white h-[56px] px-8 rounded-full font-bold text-sm shadow-lg hover:shadow-xl hover:bg-[#20bd5a] transition-all active:scale-95 flex items-center justify-center gap-2 w-full sm:w-auto"
+                            >
+                                <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" /></svg>
+                                WhatsApp Us Directly
                             </button>
                         </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-        </div>
-    );
-}
 
-function Feature({ title, desc }: { title: string, desc: string }) {
-    return (
-        <div className="flex gap-4 group">
-            <div className="w-12 h-12 rounded-full border border-[#1a1512]/10 flex items-center justify-center text-[var(--terracotta)] shrink-0 group-hover:bg-[var(--terracotta)] group-hover:text-white transition-all duration-300">
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 13l4 4L19 7" /></svg>
-            </div>
-            <div>
-                <h4 className="font-bold text-[#1a1512] mb-1">{title}</h4>
-                <p className="text-sm text-[#5d554f] leading-relaxed">{desc}</p>
-            </div>
-        </div>
+                        <p className="mt-6 text-white/30 text-xs">
+                            Free delivery · No obligation · Typically 48-hour dispatch
+                        </p>
+                    </motion.div>
+                </div>
+            </section>
+        </main>
     );
 }

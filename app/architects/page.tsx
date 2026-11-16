@@ -4,7 +4,6 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ArchitectPageAnimate from '@/components/ArchitectPageAnimate';
 import HybridSystemsPage from '@/components/hybrid/HybridSystemsPage';
-import { getArchitectsGuideData } from '@/lib/products';
 import JsonLd from '@/components/JsonLd';
 
 interface ArchitectsPageProps {
@@ -139,12 +138,12 @@ export default async function ArchitectsPage({ searchParams }: ArchitectsPagePro
         );
     }
 
-    const data = await getArchitectsGuideData();
+    const data = null; // Hero image from Sanity (optional)
     return (
         <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] selection:bg-[var(--terracotta)] selection:text-white">
             <JsonLd data={classicTechArticleSchema} />
             <Header />
-            <ArchitectPageAnimate heroImage={data?.heroImageUrl} />
+            <ArchitectPageAnimate heroImage={data} />
             <Footer />
         </div>
     );
