@@ -143,13 +143,13 @@ export default function MegaMenu({ onClose, onMouseEnter, onMouseLeave, currentR
                                     sizes="(max-width: 768px) 100vw, 300px"
                                     unoptimized={process.env.NODE_ENV === 'development'}
                                     priority
-                                    className="object-cover opacity-50 group-hover:scale-110 group-hover:opacity-60 transition-all duration-700 z-[1] transform-gpu"
+                                    className="object-cover opacity-40 group-hover:scale-110 group-hover:opacity-50 transition-all duration-700 z-[1] transform-gpu"
                                 />
 
                                 {/* Overlay Content */}
                                 <div className="absolute inset-0 p-5 flex flex-col justify-end z-10 pointer-events-none">
-                                    {/* Solid dark band to hide baked-in image text */}
-                                    <div className="absolute inset-0 bg-gradient-to-t from-black from-[35%] via-black/70 via-[55%] to-black/20 to-[85%]" />
+                                    {/* Fully opaque dark band at bottom to hide baked-in image text */}
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black from-[45%] via-black/80 via-[65%] to-black/30 to-[90%]" />
                                     <p className="text-[10px] font-black uppercase tracking-wider mb-1 opacity-90 text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] transform-gpu relative z-20">
                                         {cat.subtitle}
                                     </p>
