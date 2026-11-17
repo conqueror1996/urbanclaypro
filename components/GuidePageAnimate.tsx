@@ -129,7 +129,7 @@ export default function GuidePageAnimate({ heroImage }: GuidePageAnimateProps) {
 
                             <div className="flex items-center justify-center gap-3 mb-6">
                                 <span className="h-[1px] w-6 bg-[var(--terracotta)]" />
-                                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-white">Architect&apos;s Guide</span>
+                                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-white">Selection Guide</span>
                                 <span className="h-[1px] w-6 bg-[var(--terracotta)]" />
                             </div>
 

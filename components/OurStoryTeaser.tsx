@@ -67,19 +67,18 @@ export default function OurStoryTeaser({ data }: OurStoryTeaserProps) {
                         }}
                         className="py-10"
                     >
-                        <motion.span variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }} className="text-[var(--terracotta)] font-medium tracking-widest uppercase text-xs mb-4 block">Our Philosophy</motion.span>
+                        <motion.span variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }} className="text-[var(--terracotta)] font-medium tracking-widest uppercase text-xs mb-4 block">About UrbanClay</motion.span>
                         <motion.h2 variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }} className="mb-8 leading-tight">
-                            Crafting Earth into <br />
-                            <span className="italic text-[var(--terracotta)]">Timeless Legacies</span>
+                            18 Years of <br />
+                            <span className="italic text-[var(--terracotta)]">Building with Clay</span>
                         </motion.h2>
                         <motion.p variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }} className="text-lg text-[#5d554f] mb-8 leading-relaxed">
-                            UrbanClay wasn't just built to sell tiles; it was born from a reverence for the earth.
-                            For over 17 years, we have been partnering with visionary architects to transform humble clay into facades that breathe, age gracefully, and tell a story.
+                            Started in Mumbai in 2006 with one kiln. Today we manufacture terracotta tiles, exposed brick, and facade panels for 700+ projects across India — from luxury villas to commercial high-rises.
                         </motion.p>
 
                         <motion.div variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }} className="grid grid-cols-3 gap-8 mb-10 border-t border-[var(--line)] pt-8">
                             <div>
-                                <div className="text-[clamp(2rem,1.4rem+2.5vw,3rem)] font-serif font-bold text-[#2A1E16] mb-1">17+</div>
+                                <div className="text-[clamp(2rem,1.4rem+2.5vw,3rem)] font-serif font-bold text-[#2A1E16] mb-1">18+</div>
                                 <div className="text-xs font-bold text-[var(--terracotta)] uppercase tracking-widest">Years</div>
                             </div>
                             <div>

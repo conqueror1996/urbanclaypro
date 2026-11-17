@@ -120,13 +120,13 @@ export default async function FlexibleBrickTilesPillar({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
         <PillarPageTemplate
             title="Flexible Brick Tiles"
-            subtitle="The Future of Architectural Cladding"
+            subtitle="3mm Thin. Wraps Curves. 90% Lighter."
             heroTitleOverride={
                 <>
                     Bend the <br className="hidden md:block" /> <span className="text-[var(--terracotta)] italic">Rules</span> of Clay.
                 </>
             }
-            description="Our newest material innovation: Flexible Brick Tiles. At just 3mm thick, these ultra-lightweight, bendable clay tiles wrap effortlessly around curved walls, circular columns, and complex geometries. Real brick texture, zero structural overhead."
+            description="3mm thick flexible clay tiles that wrap around columns, curves, and irregular surfaces. 90% lighter than full brick — no structural reinforcement needed. Real clay texture, adhesive-fixed. From ₹85/sqft."
             heroImage={heroImage}
             specifierToolkitImage={specifierToolkitImage}
             keyword="Flexible Brick Tile"

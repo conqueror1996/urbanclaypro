@@ -136,13 +136,13 @@ export default async function HandmadeBrickTilesPillar({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
         <PillarPageTemplate
             title="Handmade Brick Tiles & Cladding"
-            subtitle="Artisanal Character In Every Piece"
+            subtitle="Artisan-Fired. Each Piece Unique. Heritage to Luxury."
             heroTitleOverride={
                 <>
-                    Enduring <span className="text-[var(--terracotta)] italic">Strength</span>. <br className="hidden md:block" /> Handmade <span className="text-[var(--ink)]">Cladding</span>.
+                    Handmade <br className="hidden md:block" /> <span className="text-[var(--terracotta)] italic">Clay</span> Cladding.
                 </>
             }
-            description="Embrace the imperfect beauty of traditional craftsmanship. Our handmade brick tiles and cladding are individually moulded by skilled artisans, meaning no two pieces are exactly identical. The result is a facade rich with natural shadow, texture, and soul."
+            description="Hand-moulded by artisans — no two tiles are identical. Natural texture, shadow, and depth that machines can't replicate. For luxury villas, heritage restoration, and premium interiors. From ₹120/sqft."
             heroImage={heroImage}
             specifierToolkitImage={specifierToolkitImage}
             keyword="Handmade Brick Tile"

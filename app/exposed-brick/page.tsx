@@ -122,13 +122,13 @@ export default async function ExposedBrickPillar({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
         <PillarPageTemplate
             title="Exposed Brick"
-            subtitle="The Architecture of Authenticity"
+            subtitle="Wirecut Precision. Zero Efflorescence. Structural Grade."
             heroTitleOverride={
                 <>
                     Built Once. <br className="hidden md:block" /> Built <span className="text-[var(--terracotta)] italic">Right</span>.
                 </>
             }
-            description="Nothing matches the warmth, character, and timeless appeal of an authentic exposed brick wall. Our structural wirecut and facing bricks are naturally resistant to fading, boasting near-zero efflorescence and unparalleled compressive strength."
+            description="High-fired wirecut clay bricks for structural walls and exposed facades. Near-zero efflorescence, high compressive strength, monsoon-proof. From ₹45/sqft."
             heroImage={heroImage}
             specifierToolkitImage={specifierToolkitImage}
             keyword="Exposed Brick"

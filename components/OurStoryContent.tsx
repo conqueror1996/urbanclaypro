@@ -25,8 +25,8 @@ export default function OurStoryContent({ data }: OurStoryContentProps) {
 
     // Defaults
     const estYear = data?.hero.estYear || 'Est. 2006';
-    const heroHeading = data?.hero.heading || 'A Legacy of Transformation';
-    const heroSubheading = data?.hero.subheading || 'From a modest initiative in Mumbai to a nationwide presence, we are redefining how the world builds with earth.';
+    const heroHeading = data?.hero.heading || 'From One Kiln to Pan-India';
+    const heroSubheading = data?.hero.subheading || 'Started in a Mumbai workshop in 2006. Now manufacturing clay facade systems for 700+ projects across India.';
 
     return (
         <div ref={containerRef} className="min-h-screen bg-[#f5f0eb] text-[#2A1E16]">
@@ -161,7 +161,7 @@ export default function OurStoryContent({ data }: OurStoryContentProps) {
                         viewport={{ once: true }}
                         transition={{ duration: 0.8 }}
                     >
-                        <h2 className="text-[clamp(2rem,1.4rem+2.5vw,3rem)] font-serif text-[#2A1E16] mb-8">{data?.vision.heading || 'Empowering Lives Through Design'}</h2>
+                        <h2 className="text-[clamp(2rem,1.4rem+2.5vw,3rem)] font-serif text-[#2A1E16] mb-8">{data?.vision.heading || 'What Drives Us'}</h2>
                         <p className="text-xl text-[#5d554f] leading-relaxed mb-12 font-light">
                             {data?.vision.text || 'UrbanClay is more than a company—it’s a legacy. We offer a diverse range of products, from terracotta cladding to hollow clay blocks, all crafted from 100% natural clay.'}
                         </p>
@@ -174,12 +174,12 @@ export default function OurStoryContent({ data }: OurStoryContentProps) {
 }
 
 const DEFAULT_TIMELINE = [
-    { year: '2006', title: 'The Beginning', description: 'Founded in a small workshop in Mumbai with a single kiln and a vision to revive terracotta.' },
-    { year: '2010', title: 'First Major Project', description: 'Commissioned for the landmark "Red Stone House" in Bangalore, putting UrbanClay on the map.' },
-    { year: '2015', title: 'Innovation Lab', description: 'Launched our dedicated R&D facility to develop weather-resistant and structural clay products.' },
-    { year: '2018', title: 'Pan-India Expansion', description: 'Established supply chains across 20+ cities, becoming a trusted partner for top architects.' },
-    { year: '2021', title: 'Sustainability Pledge', description: 'Committed to Carbon Neutrality by 2030. Planted our 10,000th tree.' },
-    { year: '2024', title: 'Global Reach', description: 'Started exporting premium facade panels to the Middle East and Southeast Asia.' },
+    { year: '2006', title: 'Founded in Mumbai', description: 'Started with a single kiln and 3 workers. First product: wirecut clay bricks for local builders.' },
+    { year: '2010', title: 'First Architect Project', description: 'Delivered 12,000 sqft of exposed brick for a residential project in Bangalore.' },
+    { year: '2015', title: 'R&D Facility Launched', description: 'Built a dedicated lab for testing weather resistance, compressive strength, and new clay formulations.' },
+    { year: '2018', title: 'Pan-India Supply Chain', description: 'Established delivery to 100+ cities. Became a go-to supplier for architects across India.' },
+    { year: '2021', title: 'Sustainability Commitment', description: 'Set Carbon Neutrality target by 2030. Planted 10,000+ trees near our manufacturing facility.' },
+    { year: '2024', title: 'Export Operations', description: 'Started supplying terracotta facade panels to projects in the Middle East and Southeast Asia.' },
 ];
 
 function HorizontalTimeline({ events }: { events?: { year: string, title: string, description: string }[] }) {

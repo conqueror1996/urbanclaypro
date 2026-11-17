@@ -28,15 +28,15 @@ export default function Hero({ data, injectedKeyword, range: propRange }: HeroPr
 
     const content = {
         clay: {
-            badge: "Premium Clay Wall Cladding",
+            badge: "Clay Wall Cladding — Since 2006",
             title: (
                 <>
-                    India&apos;s Most Trusted <br className="hidden md:block" />
-                    <span className="text-[var(--terracotta)] italic transition-colors duration-700">Clay</span> <br className="hidden md:block" />
-                    Facade Systems.
+                    <span className="text-[var(--terracotta)] italic transition-colors duration-700">Clay</span> Facade <br className="hidden md:block" />
+                    Systems. Built for <br className="hidden md:block" />
+                    Indian Weather.
                 </>
             ),
-            description: "Monsoon-proof. Zero maintenance. Looks like real heritage brick — lasts forever. Delivered across India in 3-5 days.",
+            description: "Terracotta panels, exposed brick, flexible tiles — monsoon-proof, zero maintenance. Delivered pan-India in 3–5 days.",
             primaryBtn: "Explore Collection",
             secondaryBtn: "Get Free Samples",
             primaryColor: "var(--terracotta)",
@@ -51,12 +51,12 @@ export default function Hero({ data, injectedKeyword, range: propRange }: HeroPr
             badge: "Engineered Stone Cladding",
             title: (
                 <>
-                    Premium Stone Look <br className="hidden md:block" />
-                    <span className="text-[#4A6B82] italic transition-colors duration-700">for Modern</span> <br className="hidden md:block" />
-                    Architecture.
+                    Engineered <br className="hidden md:block" />
+                    <span className="text-[#4A6B82] italic transition-colors duration-700">Stone.</span> Lightweight. <br className="hidden md:block" />
+                    Lasting.
                 </>
             ),
-            description: "Looks like natural stone, weighs 70% less. Cultured stone, concrete brick, flexible sheet — from ₹85/sqft. Free samples pan-India.",
+            description: "70% lighter than natural stone. Cultured stone, concrete brick, flexible sheet — from ₹85/sqft. Free samples pan-India.",
             primaryBtn: "Explore Collection",
             secondaryBtn: "Get Free Samples",
             primaryColor: "#1C1F24",
