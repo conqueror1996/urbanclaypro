@@ -347,23 +347,17 @@ export default function ArchitectPageAnimate({ heroImage }: ArchitectPageAnimate
                                 className="snap-start shrink-0 w-[200px] md:w-auto"
                             >
                                 <Link href={cat.href} className="group block">
-                                    <div className="aspect-[3/4] rounded-2xl overflow-hidden relative mb-3">
+                                    <div className="aspect-square rounded-2xl overflow-hidden relative mb-3">
                                         <UrbanClayImage
                                             src={cat.image}
                                             alt={cat.title}
                                             fill
-                                            className="object-cover transition-transform duration-700 group-hover:scale-110"
+                                            className="object-cover transition-transform duration-700 group-hover:scale-105"
                                         />
-                                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                                        <div className="absolute bottom-4 left-4 right-4">
-                                            <h3 className="text-white font-bold text-sm mb-1">{cat.title}</h3>
-                                            <p className="text-white/70 text-[11px] leading-snug">{cat.tagline}</p>
-                                        </div>
                                     </div>
-                                    <div className="flex items-center justify-between px-1">
-                                        <span className="text-xs text-[var(--foreground)]/40">From ₹{cat.priceFrom}/sq.ft</span>
-                                        <span className="text-xs font-bold text-[var(--terracotta)] opacity-0 group-hover:opacity-100 transition-opacity">View →</span>
-                                    </div>
+                                    <h3 className="font-bold text-[var(--ink)] text-[15px] mb-1 group-hover:text-[var(--terracotta)] transition-colors">{cat.title}</h3>
+                                    <p className="text-[var(--foreground)]/50 text-[12px] leading-snug mb-1.5">{cat.tagline}</p>
+                                    <span className="text-xs text-[var(--foreground)]/30">From ₹{cat.priceFrom}/sq.ft</span>
                                 </Link>
                             </motion.div>
                         ))}

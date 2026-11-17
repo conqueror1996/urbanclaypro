@@ -51,9 +51,9 @@ export default function UrbanClayImage({ className, ...props }: ImageProps) {
             
             <Image
                 {...props}
-                onLoadingComplete={(result) => {
+                onLoad={(e) => {
                     setIsLoaded(true);
-                    if (props.onLoadingComplete) props.onLoadingComplete(result);
+                    if (props.onLoad) props.onLoad(e);
                 }}
                 className={`${className || ''} transition-all duration-700 ${isLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-105'}`}
             />

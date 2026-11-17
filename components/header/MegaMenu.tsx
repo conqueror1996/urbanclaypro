@@ -147,11 +147,13 @@ export default function MegaMenu({ onClose, onMouseEnter, onMouseLeave, currentR
                                 />
 
                                 {/* Overlay Content */}
-                                <div className="absolute inset-0 p-5 flex flex-col justify-end bg-gradient-to-t from-black/90 via-black/20 to-transparent z-10 pointer-events-none">
-                                    <p className="text-[10px] font-black uppercase tracking-wider mb-1 opacity-90 !text-white transform-gpu">
+                                <div className="absolute inset-0 p-5 flex flex-col justify-end z-10 pointer-events-none">
+                                    {/* Solid dark band to hide baked-in image text */}
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black from-[35%] via-black/70 via-[55%] to-black/20 to-[85%]" />
+                                    <p className="text-[10px] font-black uppercase tracking-wider mb-1 opacity-90 text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] transform-gpu relative z-20">
                                         {cat.subtitle}
                                     </p>
-                                    <h4 className="font-serif text-lg leading-tight !text-white group-hover:underline decoration-1 underline-offset-4 transform-gpu">
+                                    <h4 className="font-serif text-lg leading-tight text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] group-hover:underline decoration-1 underline-offset-4 transform-gpu relative z-20">
                                         {cat.title}
                                     </h4>
                                 </div>

@@ -79,15 +79,15 @@ export default function Footer() {
                             <ul className="space-y-3 text-[13px] md:text-sm text-[var(--foreground)]/70">
                                 <li className="flex items-center gap-2">
                                     <FooterLink href="/flexible-brick-tiles">Flexible Brick Tiles</FooterLink>
-                                    <Link href="/knowledge/vitrification" className="text-[9px] text-[var(--terracotta)]/50 border border-[var(--terracotta)]/30 px-1 rounded hover:bg-[var(--terracotta)]/10 transition-colors">WIKI</Link>
+                                    <Link href="/wiki/vitrification" className="text-[9px] text-[var(--terracotta)]/50 border border-[var(--terracotta)]/30 px-1 rounded hover:bg-[var(--terracotta)]/10 transition-colors">WIKI</Link>
                                 </li>
                                 <li className="flex items-center gap-2">
                                     <FooterLink href="/terracotta-panels">Facade Systems</FooterLink>
-                                    <Link href="/knowledge/rainscreen-cladding" className="text-[9px] text-[var(--terracotta)]/50 border border-[var(--terracotta)]/30 px-1 rounded hover:bg-[var(--terracotta)]/10 transition-colors">WIKI</Link>
+                                    <Link href="/wiki/rainscreen-cladding" className="text-[9px] text-[var(--terracotta)]/50 border border-[var(--terracotta)]/30 px-1 rounded hover:bg-[var(--terracotta)]/10 transition-colors">WIKI</Link>
                                 </li>
                                 <li className="flex items-center gap-2">
                                     <FooterLink href="/exposed-brick">Wirecut Bricks</FooterLink>
-                                    <Link href="/knowledge/wirecut-process" className="text-[9px] text-[var(--terracotta)]/50 border border-[var(--terracotta)]/30 px-1 rounded hover:bg-[var(--terracotta)]/10 transition-colors">WIKI</Link>
+                                    <Link href="/wiki/wirecut-process" className="text-[9px] text-[var(--terracotta)]/50 border border-[var(--terracotta)]/30 px-1 rounded hover:bg-[var(--terracotta)]/10 transition-colors">WIKI</Link>
                                 </li>
                                 <li><FooterLink href="/terracotta-jali">Terracotta Jaali</FooterLink></li>
                                 <li><FooterLink href="/products">View All Catalog</FooterLink></li>
@@ -104,12 +104,12 @@ export default function Footer() {
                                 <>
                                     <li><FooterLink href="/guide?range=hybrid">Installation Guide</FooterLink></li>
                                     <li><FooterLink href="/contact?range=hybrid">Technical Support</FooterLink></li>
-                                    <li><FooterLink href="/sustainability?range=hybrid">Carbon Zero Story</FooterLink></li>
+                                    <li><FooterLink href="/our-story">Our Story</FooterLink></li>
                                 </>
                             ) : (
                                 <>
-                                    <li><FooterLink href="/knowledge/thermal-mass">Thermal Mass Guide</FooterLink></li>
-                                    <li><FooterLink href="/knowledge/efflorescence">Maintenance Guide</FooterLink></li>
+                                    <li><FooterLink href="/wiki/thermal-mass">Thermal Mass Guide</FooterLink></li>
+                                    <li><FooterLink href="/wiki/efflorescence">Maintenance Guide</FooterLink></li>
                                     <li><FooterLink href="/wiki">Technical Wiki</FooterLink></li>
                                 </>
                             )}
@@ -143,14 +143,12 @@ export default function Footer() {
                                 <div>
                                     <p className="font-bold text-[9px] uppercase tracking-widest text-[var(--foreground)]/40 mb-3 border-b border-[var(--line)] pb-2">South India</p>
                                     <ul className="flex flex-wrap gap-x-4 gap-y-2 text-[11px] text-[var(--foreground)]/60">
-                                        <li><FooterLink href="/bangalore">Bangalore</FooterLink></li>
+                                        <li><FooterLink href="/bengaluru">Bengaluru</FooterLink></li>
                                         <li><FooterLink href="/hyderabad">Hyderabad</FooterLink></li>
                                         <li><FooterLink href="/chennai">Chennai</FooterLink></li>
                                         <li><FooterLink href="/kochi">Kochi</FooterLink></li>
-                                        <li><FooterLink href="/karnataka">Karnataka</FooterLink></li>
-                                        <li><FooterLink href="/kerala">Kerala</FooterLink></li>
-                                        <li><FooterLink href="/tamil-nadu">Tamil Nadu</FooterLink></li>
-                                        <li><FooterLink href="/andhra-pradesh">Andhra Pradesh</FooterLink></li>
+                                        <li><FooterLink href="/coimbatore">Coimbatore</FooterLink></li>
+                                        <li><FooterLink href="/vizag">Vizag</FooterLink></li>
                                     </ul>
                                 </div>
                                 <div>
@@ -160,9 +158,8 @@ export default function Footer() {
                                         <li><FooterLink href="/pune">Pune</FooterLink></li>
                                         <li><FooterLink href="/goa">Goa</FooterLink></li>
                                         <li><FooterLink href="/ahmedabad">Ahmedabad</FooterLink></li>
-                                        <li><FooterLink href="/surat">Surat</FooterLink></li>
-                                        <li><FooterLink href="/maharashtra">Maharashtra</FooterLink></li>
-                                        <li><FooterLink href="/gujarat">Gujarat</FooterLink></li>
+                                        <li><FooterLink href="/nashik">Nashik</FooterLink></li>
+                                        <li><FooterLink href="/nagpur">Nagpur</FooterLink></li>
                                     </ul>
                                 </div>
                                 <div>
@@ -170,22 +167,14 @@ export default function Footer() {
                                     <ul className="flex flex-wrap gap-x-4 gap-y-2 text-[11px] text-[var(--foreground)]/60">
                                         <li><FooterLink href="/delhi">Delhi NCR</FooterLink></li>
                                         <li><FooterLink href="/jaipur">Jaipur</FooterLink></li>
-                                        <li><FooterLink href="/lucknow">Lucknow</FooterLink></li>
-                                        <li><FooterLink href="/punjab">Punjab</FooterLink></li>
-                                        <li><FooterLink href="/haryana">Haryana</FooterLink></li>
-                                        <li><FooterLink href="/rajasthan">Rajasthan</FooterLink></li>
-                                        <li><FooterLink href="/uttar-pradesh">Uttar Pradesh</FooterLink></li>
+                                        <li><FooterLink href="/chandigarh">Chandigarh</FooterLink></li>
                                     </ul>
                                 </div>
                                 <div>
                                     <p className="font-bold text-[9px] uppercase tracking-widest text-[var(--foreground)]/40 mb-3 border-b border-[var(--line)] pb-2">East & Central</p>
                                     <ul className="flex flex-wrap gap-x-4 gap-y-2 text-[11px] text-[var(--foreground)]/60">
                                         <li><FooterLink href="/kolkata">Kolkata</FooterLink></li>
-                                        <li><FooterLink href="/west-bengal">West Bengal</FooterLink></li>
-                                        <li><FooterLink href="/odisha">Odisha</FooterLink></li>
-                                        <li><FooterLink href="/bihar">Bihar</FooterLink></li>
-                                        <li><FooterLink href="/madhya-pradesh">Madhya Pradesh</FooterLink></li>
-                                        <li><FooterLink href="/raipur">Raipur</FooterLink></li>
+                                        <li><FooterLink href="/maharashtra">Maharashtra</FooterLink></li>
                                     </ul>
                                 </div>
                             </div>
