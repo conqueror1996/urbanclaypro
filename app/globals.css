@@ -215,6 +215,38 @@
   font-weight: 400;
 }
 
+/* ── Explicit white text overrides: Tailwind .text-white must win ──
+   Without this, the h4/p rules above override text-white on dark
+   cards (MegaMenu, architect cards, CTA sections). ── */
+[data-range="hybrid"] .text-white,
+[data-range="hybrid"] .\!text-white {
+  color: #ffffff !important;
+}
+
+[data-range="hybrid"] .text-white\/90 {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+[data-range="hybrid"] .text-white\/80 {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+[data-range="hybrid"] .text-white\/70 {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+[data-range="hybrid"] .text-white\/60 {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+[data-range="hybrid"] .text-white\/50 {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+[data-range="hybrid"] .text-white\/30 {
+  color: rgba(255, 255, 255, 0.3) !important;
+}
+
 /* ── Dark hero/banner sections: force off-white text ──
    These !important rules beat the light-section rule above.
    Covers concrete dark (#1C1F24), classic clay (#1a1512, #2A1E16). ── */
