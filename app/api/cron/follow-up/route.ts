@@ -6,10 +6,14 @@ import { sendSampleFollowUpEmail } from '@/lib/email';
 export const dynamic = 'force-dynamic'; // Ensure this doesn't get cached
 
 export async function GET(request: Request) {
-    // 1. Authorization (Optional: Check for a secret key)
+    // 1. Authorization (Fail closed if CRON_SECRET is unset)
     const authHeader = request.headers.get('authorization');
-    if (process.env.CRON_SECRET && authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
-        return new NextResponse('Unauthorized', { status: 401 });
+    const cronSecret = process.env.CRON_SECRET;
+    if (!cronSecret) {
+        return NextResponse.json({ error: 'CRON_SECRET not configured' }, { status: 500 });
+    }
+    if (authHeader !== `Bearer ${cronSecret}`) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
     try {

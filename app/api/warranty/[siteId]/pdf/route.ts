@@ -1,5 +1,7 @@
 
 import { NextRequest, NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
+import { isValidAdminToken } from '@/lib/auth-constants';
 import { createClient } from 'next-sanity';
 import jsPDF from 'jspdf';
 import path from 'path';
@@ -21,6 +23,12 @@ export async function GET(
     request: NextRequest,
     context: any
 ) {
+    const cookieStore = await cookies();
+    const token = cookieStore.get('uc_admin_token')?.value;
+    if (!isValidAdminToken(token)) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
     const { siteId } = await context.params;
     try {
         const searchParams = request.nextUrl.searchParams;
@@ -201,6 +209,6 @@ export async function GET(
 
     } catch (error: any) {
         console.error("Warranty PDF Generation Error:", error);
-        return NextResponse.json({ error: error.message }, { status: 500 });
+        return NextResponse.json({ error: 'Failed to generate Warranty PDF' }, { status: 500 });
     }
 }

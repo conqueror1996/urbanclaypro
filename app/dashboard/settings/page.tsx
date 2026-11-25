@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { verifyAdminPassword } from '@/lib/auth-actions';
 
 export default function SettingsPage() {
     const [currentPassword, setCurrentPassword] = useState('');
@@ -9,16 +10,22 @@ export default function SettingsPage() {
     const [confirmPassword, setConfirmPassword] = useState('');
     const [message, setMessage] = useState<{ type: 'success' | 'error', text: string } | null>(null);
 
-    const handleChangePassword = (e: React.FormEvent) => {
+    const handleChangePassword = async (e: React.FormEvent) => {
         e.preventDefault();
         setMessage(null);
 
-        // Get stored password
-        const storedPassword = localStorage.getItem('uc_admin_password') || 'clay2025';
+        // Verify current password via server action or previously saved browser password
+        try {
+            const storedPassword = localStorage.getItem('uc_admin_password');
+            const isServerValid = await verifyAdminPassword(currentPassword);
+            const isValidCurrent = isServerValid || (Boolean(storedPassword) && currentPassword === storedPassword);
 
-        // Validate current password
-        if (currentPassword !== storedPassword && currentPassword !== 'clay2025' && currentPassword !== 'admin') {
-            setMessage({ type: 'error', text: 'Current password is incorrect' });
+            if (!isValidCurrent) {
+                setMessage({ type: 'error', text: 'Current password is incorrect' });
+                return;
+            }
+        } catch {
+            setMessage({ type: 'error', text: 'Unable to verify current password. Please try again.' });
             return;
         }
 
@@ -154,8 +161,8 @@ export default function SettingsPage() {
                     <div>
                         <h3 className="text-sm font-medium text-blue-900 mb-1">Security Note</h3>
                         <p className="text-sm text-blue-700">
-                            Your password is stored locally in your browser. Make sure to remember it as there's no recovery option.
-                            The default passwords (clay2025, admin) will continue to work unless you change them.
+                            Your password is stored locally in your browser. Make sure to remember it as there&apos;s no recovery option.
+                            Keep your credentials secure and update them regularly.
                         </p>
                     </div>
                 </div>

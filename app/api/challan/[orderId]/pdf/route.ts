@@ -1,5 +1,7 @@
 
 import { NextRequest, NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
+import { isValidAdminToken } from '@/lib/auth-constants';
 import jsPDF from 'jspdf';
 import fs from 'fs';
 import path from 'path';
@@ -15,6 +17,12 @@ export async function GET(
     request: NextRequest,
     context: any
 ) {
+    const cookieStore = await cookies();
+    const token = cookieStore.get('uc_admin_token')?.value;
+    if (!isValidAdminToken(token)) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
     const { orderId } = await context.params;
 
     try {

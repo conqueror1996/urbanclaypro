@@ -1,7 +1,9 @@
 import { NextResponse } from 'next/server';
 import { createClient } from 'next-sanity';
+import { cookies } from 'next/headers';
 
 import { projectId, dataset, apiVersion } from '@/sanity/env';
+import { isValidAdminToken } from '@/lib/auth-constants';
 
 const client = createClient({
     projectId,
@@ -15,6 +17,12 @@ const client = createClient({
 export const runtime = 'nodejs';
 
 export async function POST(request: Request) {
+    const cookieStore = await cookies();
+    const token = cookieStore.get('uc_admin_token')?.value;
+    if (!isValidAdminToken(token)) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
     try {
         const body = await request.json();
         const { siteId, clientEmail, completionDate } = body;
@@ -82,7 +90,7 @@ export async function POST(request: Request) {
             }
         } catch (emailErr: any) {
             console.error('Email sending failed:', emailErr);
-            emailError = emailErr.message;
+            emailError = 'Failed to send email';
         }
 
         return NextResponse.json({
@@ -92,6 +100,7 @@ export async function POST(request: Request) {
             emailError
         });
     } catch (error: any) {
-        return NextResponse.json({ error: error.message }, { status: 500 });
+        console.error('Complete Site Error:', error);
+        return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
     }
 }

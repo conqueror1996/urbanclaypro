@@ -1,9 +1,17 @@
 
 import { NextRequest, NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
 import { writeClient } from '../../../../sanity/lib/write-client';
 import { generateSEOAttributes } from '../../../../lib/ai/seo-optimizer';
+import { isValidAdminToken } from '@/lib/auth-constants';
 
 export async function POST(req: NextRequest) {
+    const cookieStore = await cookies();
+    const token = cookieStore.get('uc_admin_token')?.value;
+    if (!isValidAdminToken(token)) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
     try {
         const body = await req.json();
         const { docId, issueId, keyword, currentMeta } = body;
@@ -71,6 +79,6 @@ export async function POST(req: NextRequest) {
 
     } catch (error: any) {
         console.error('SEO Fix Error:', error);
-        return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+        return NextResponse.json({ success: false, error: 'Internal server error' }, { status: 500 });
     }
 }

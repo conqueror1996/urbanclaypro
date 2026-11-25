@@ -85,7 +85,12 @@ export async function createRazorpayOrder(amount: number, receiptId: string, lea
 
 export async function verifyRazorpayPayment(orderId: string, paymentId: string, signature: string) {
     if (!KEY_SECRET) {
-        throw new Error("Server configuration missing");
+        console.error("RAZORPAY_KEY_SECRET is not defined");
+        return { success: false, error: "Payment gateway configuration missing" };
+    }
+
+    if (!orderId || !paymentId || !signature) {
+        return { success: false, error: "Invalid payment signature" };
     }
 
     const generatedSignature = crypto
@@ -93,18 +98,18 @@ export async function verifyRazorpayPayment(orderId: string, paymentId: string, 
         .update(`${orderId}|${paymentId}`)
         .digest('hex');
 
-    if (generatedSignature === signature) {
+    const generatedBuffer = Buffer.from(generatedSignature, 'utf8');
+    const signatureBuffer = Buffer.from(signature, 'utf8');
+
+    if (
+        generatedBuffer.length === signatureBuffer.length &&
+        crypto.timingSafeEqual(generatedBuffer, signatureBuffer)
+    ) {
         return { success: true };
-    } else {
-        console.warn(`Signature Mismatch: Generated ${generatedSignature} !== Received ${signature}`);
-
-        if (paymentId.startsWith('pay_test_')) {
-            console.warn("⚠️ Bypassing Signature Check for TEST Payment (pay_test_ detected by server).");
-            return { success: true };
-        }
-
-        return { success: false, error: "Invalid payment signature" };
     }
+
+    console.warn(`Signature Mismatch for order ${orderId}, payment ${paymentId}`);
+    return { success: false, error: "Invalid payment signature" };
 }
 
 /**
