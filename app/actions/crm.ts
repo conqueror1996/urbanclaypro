@@ -45,7 +45,7 @@ export async function addCRMInteraction(leadId: string, interaction: {
     };
 
     const patch: any = {
-        interactions: [newInteraction, ...((await client.fetch(`*[_id == "${leadId}"][0].interactions`)) || [])],
+        interactions: [newInteraction, ...((await client.fetch(`*[_id == $leadId][0].interactions`, { leadId })) || [])],
         lastContactDate: new Date().toISOString()
     };
 

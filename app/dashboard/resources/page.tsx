@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { getResources, Resource } from '@/lib/products';
+import type { Resource } from '@/lib/products';
+import { getResourcesAction } from '@/app/actions/dashboard-data';
 import { authenticatedFetch } from '@/lib/auth-utils';
 
 type ViewMode = 'list' | 'create' | 'edit';
@@ -16,11 +17,13 @@ export default function ResourcesDashboardPage() {
     const refresh = async () => {
         setIsLoading(true);
         try {
-            const data = await getResources();
-            setResources(data);
-            if (selectedResource) {
-                const updated = data.find(r => r._id === selectedResource._id);
-                if (updated) setSelectedResource(updated);
+            const res = await getResourcesAction();
+            if (res.success && res.data) {
+                setResources(res.data);
+                if (selectedResource) {
+                    const updated = res.data.find(r => r._id === selectedResource._id);
+                    if (updated) setSelectedResource(updated);
+                }
             }
         } catch (e) {
             console.error("Failed to load resources", e);

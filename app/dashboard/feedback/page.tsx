@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { client } from '@/sanity/lib/client';
+import { serverFetch } from '@/app/actions/dashboard-data';
 import { motion } from 'framer-motion';
 import PremiumImage from '@/components/PremiumImage';
 import { urlForImage } from '@/sanity/lib/image';
@@ -45,7 +45,8 @@ export default function FeedbackAnalytics() {
                     location
                 }
             }`;
-            const data = await client.fetch(query);
+            const res = await serverFetch(query);
+            const data = res.data || [];
             setFeedbacks(data);
         } catch (error) {
             console.error('Failed to fetch feedback', error);

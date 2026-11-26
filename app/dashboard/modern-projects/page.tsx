@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { getDashboardProjects, Project } from '@/lib/products';
+import type { Project } from '@/lib/products';
+import { getDashboardProjectsAction } from '@/app/actions/dashboard-data';
 import { authenticatedFetch } from '@/lib/auth-utils';
 
 // Blue color palette for Modern Look
@@ -22,11 +23,13 @@ export default function ModernProjectsDashboardPage() {
     const refresh = async () => {
         setIsLoading(true);
         try {
-            const data = await getDashboardProjects(RANGE);
-            setProjects(data);
-            if (selectedProject) {
-                const updated = data.find(p => p.slug === selectedProject.slug);
-                if (updated) setSelectedProject(updated);
+            const res = await getDashboardProjectsAction(RANGE);
+            if (res.success && res.data) {
+                setProjects(res.data);
+                if (selectedProject) {
+                    const updated = res.data.find(p => p.slug === selectedProject.slug);
+                    if (updated) setSelectedProject(updated);
+                }
             }
         } catch (e) {
             console.error('Failed to load modern projects', e);

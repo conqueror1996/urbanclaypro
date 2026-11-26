@@ -2,7 +2,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { client } from '@/sanity/lib/client';
+import { serverFetch } from '@/app/actions/dashboard-data';
 import { updateSampleStatus } from '@/app/actions/manage-samples';
 import { motion, AnimatePresence } from 'framer-motion';
 import { getTrackingLink, validateTrackingNumber } from '@/lib/utils';
@@ -53,7 +53,8 @@ export default function SamplesDashboard() {
                 submittedAt,
                 notes
             }`;
-            const data = await client.fetch(query);
+            const res = await serverFetch(query);
+            const data = res.data || [];
 
             // Normalize fulfillment status if missing (for legacy leads)
             const normalized = data.map((item: any) => ({

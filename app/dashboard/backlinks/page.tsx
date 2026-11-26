@@ -1,8 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { client } from '@/sanity/lib/client';
-import { writeClient } from '@/sanity/lib/write-client';
+import { serverFetch, createBacklink, updateBacklinkStatus } from '@/app/actions/dashboard-data';
 
 const TEMPLATES = {
     'architect': {
@@ -23,24 +22,28 @@ export default function BacklinkManager() {
 
     useEffect(() => {
         const fetchLinks = async () => {
-            const data = await client.fetch(`*[_type == "backlink"] | order(_createdAt desc)`);
-            setLinks(data);
+            const res = await serverFetch(`*[_type == "backlink"] | order(_createdAt desc)`);
+            if (res.success && Array.isArray(res.data)) {
+                setLinks(res.data);
+            }
         };
         fetchLinks();
     }, [isAdding]);
 
     const addLink = async () => {
         if (!newDomain) return;
-        await writeClient.create({ _type: 'backlink', domain: newDomain, notes: newNote });
-        setIsAdding(false);
-        setNewDomain('');
-        setNewNote('');
+        const res = await createBacklink(newDomain, newNote);
+        if (res.success) {
+            setIsAdding(false);
+            setNewDomain('');
+            setNewNote('');
+        }
     };
 
     const updateStatus = async (id: string, status: string) => {
         // Optimistic update
         setLinks(links.map(l => l._id === id ? { ...l, status } : l));
-        await writeClient.patch(id).set({ status }).commit();
+        await updateBacklinkStatus(id, status);
     };
 
     const copyTemplate = (type: 'architect' | 'directory') => {

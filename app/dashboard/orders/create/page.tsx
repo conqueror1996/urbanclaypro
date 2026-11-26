@@ -855,7 +855,7 @@ export default function CreateOrderPage() {
                                     </div>
                                     <div className="flex bg-white/5 rounded-lg border border-white/5 p-2 gap-2">
                                         <input readOnly value={generatedLink} className="bg-transparent border-none text-[10px] text-white/60 flex-1 outline-none" />
-                                        <button onClick={() => navigator.clipboard.writeText(generatedLink)} className="p-1 hover:text-[var(--terracotta)] transition-colors">📋</button>
+                                        <button type="button" onClick={() => navigator.clipboard.writeText(generatedLink)} className="p-1 hover:text-[var(--terracotta)] transition-colors">📋</button>
                                     </div>
                                     <a
                                         href={`https://wa.me/?text=${encodeURIComponent(`Hi, please find your UrbanClay Secure Invoice: ${generatedLink}`)}`}
@@ -920,7 +920,7 @@ export default function CreateOrderPage() {
                                             <div>
                                                 <p className="text-[10px] font-bold text-gray-600 uppercase tracking-widest mb-4">Billed To</p>
                                                 <h4 className="text-xl font-serif font-bold text-[#1a1c1e] mb-2">{formData.clientName || 'Valued Client'}</h4>
-                                                <p className="text-sm text-gray-600 leading-relaxed whitespace-pre-wrap max-w-sm font-medium">{formData.billingAddress || 'No address provided'}</p>
+                                                <p className="text-sm text-gray-600 leading-relaxed whitespace-pre-wrap max-w-sm font-medium">{[formData.billingStreet, formData.billingCity, formData.billingState, formData.billingZip].filter(Boolean).join(', ') || 'No address provided'}</p>
 
                                                 <div className="mt-6 space-y-1">
                                                     {(formData.clientEmail) && <p className="text-xs text-gray-500">Email: {formData.clientEmail}</p>}

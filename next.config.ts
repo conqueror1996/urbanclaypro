@@ -9,9 +9,6 @@ const nextConfig: NextConfig = {
   /* Performance Optimizations */
   output: 'standalone',
   reactCompiler: true,
-  turbopack: {
-    root: '/Users/urbanclay/.gemini/antigravity/scratch/urbanclaypro',
-  },
 
   // Compression
   compress: true,
@@ -79,11 +76,6 @@ const nextConfig: NextConfig = {
       {
         source: '/_next/static/:path*',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
-      },
-      {
-        // API routes — short cache with stale-while-revalidate
-        source: '/api/:path*',
-        headers: [{ key: 'Cache-Control', value: 'public, s-maxage=60, stale-while-revalidate=120' }],
       },
     ];
   },

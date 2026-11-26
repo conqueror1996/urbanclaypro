@@ -3,7 +3,7 @@
 import { writeClient } from '@/sanity/lib/write-client';
 import { getDashboardProducts, getDashboardCategories } from '@/lib/products';
 
-export async function serverFetch(query: string, params: any = {}) {
+export async function serverFetch(query: string, params: Record<string, unknown> = {}) {
     try {
         const data = await writeClient.fetch(query, params);
         return { success: true, data };
@@ -95,7 +95,7 @@ export async function getLeadsData() {
             "leads": *[_type == "lead"] | order(submittedAt desc) {
                 _id, role, firmName, product, city, quantity, timeline,
                 contact, email, address, notes, requirement,
-                isSerious, status, submittedAt,
+                isSerious, seriousness, status, submittedAt,
                 isSampleRequest, sampleItems, fulfillmentStatus, shippingInfo,
                 adminNotes, ip
             },
@@ -130,6 +130,87 @@ export async function getAdminProductsAndCategories(range: 'clay' | 'hybrid' = '
         return { success: true, products, categories };
     } catch (error: any) {
         console.error('Error fetching admin data:', error);
+        return { success: false, error: error.message };
+    }
+}
+
+export async function getHomePageDataAction() {
+    try {
+        const { getHomePageData } = await import('@/lib/products');
+        const data = await getHomePageData();
+        return { success: true as const, data };
+    } catch (error: any) {
+        console.error('Error fetching home page data:', error);
+        return { success: false as const, data: null, error: error?.message || 'Failed to load home page data' };
+    }
+}
+
+export async function getGuideDataAction() {
+    try {
+        const { getGuideData } = await import('@/lib/products');
+        const data = await getGuideData();
+        return { success: true as const, data };
+    } catch (error: any) {
+        console.error('Error fetching guide data:', error);
+        return { success: false as const, data: null, error: error?.message || 'Failed to load guide data' };
+    }
+}
+
+export async function getArchitectsGuideDataAction() {
+    try {
+        const { getArchitectsGuideData } = await import('@/lib/products');
+        const data = await getArchitectsGuideData();
+        return { success: true as const, data };
+    } catch (error: any) {
+        console.error('Error fetching architects guide data:', error);
+        return { success: false as const, data: null, error: error?.message || 'Failed to load architects guide data' };
+    }
+}
+
+export async function getResourcesAction(range?: 'clay' | 'hybrid') {
+    try {
+        const { getResources } = await import('@/lib/products');
+        const data = await getResources(range);
+        return { success: true as const, data };
+    } catch (error: any) {
+        console.error('Error fetching resources:', error);
+        return { success: false as const, data: [], error: error?.message || 'Failed to load resources' };
+    }
+}
+
+export async function getDashboardProjectsAction(range?: 'clay' | 'hybrid') {
+    try {
+        const { getDashboardProjects } = await import('@/lib/products');
+        const data = await getDashboardProjects(range);
+        return { success: true as const, data };
+    } catch (error: any) {
+        console.error('Error fetching dashboard projects:', error);
+        return { success: false as const, data: [], error: error?.message || 'Failed to load projects' };
+    }
+}
+
+export async function createBacklink(domain: string, notes: string) {
+    try {
+        const result = await writeClient.create({
+            _type: 'backlink',
+            domain,
+            notes,
+            status: 'pending',
+            createdAt: new Date().toISOString()
+        });
+        return { success: true, data: result };
+    } catch (error: any) {
+        console.error('Error creating backlink:', error);
+        return { success: false, error: error.message };
+    }
+}
+
+export async function updateBacklinkStatus(id: string, status: string) {
+    try {
+        await writeClient.patch(id).set({ status }).commit();
+        return { success: true };
+    } catch (error: any) {
+        console.error('Error updating backlink status:', error);
         return { success: false, error: error.message };
     }
 }

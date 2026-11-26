@@ -529,6 +529,7 @@ function ProductEditor({ product, existingProducts, onRefresh, currentRange }: {
                 method: 'POST',
                 body: JSON.stringify({
                     action: 'update_variant',
+                    range: currentRange,
                     data: {
                         productId: form._id,
                         variantKey: data.variantKey,
@@ -538,8 +539,7 @@ function ProductEditor({ product, existingProducts, onRefresh, currentRange }: {
                             badge: data.badge,
                             imageAssetId: data.imageAssetId,
                             galleryAssetIds: data.galleryAssetIds
-                        },
-                        range: currentRange
+                        }
                     }
                 })
             });

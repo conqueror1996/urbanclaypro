@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { client } from '@/sanity/lib/client';
+import { serverFetch } from '@/app/actions/dashboard-data';
 import { updateCollectionSeo } from '@/app/actions/seo';
 import { calculateSeoScore } from '@/lib/seo-utils';
 import Link from 'next/link';
@@ -31,7 +31,8 @@ export default function SeoManagerPage() {
                 description,
                 seo
             }`;
-            const docs = await client.fetch(query);
+            const res = await serverFetch(query);
+            const docs = res.data || [];
             setCollections(docs);
             setLoading(false);
         };

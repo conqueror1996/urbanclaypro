@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { client } from '@/sanity/lib/client';
+import { serverFetch } from '@/app/actions/dashboard-data';
 import { deleteJournalEntry, createJournalEntry, uploadImage, generateAIImage } from './actions';
 import Link from 'next/link';
 
@@ -41,7 +41,8 @@ export default function JournalManagerPage() {
                 excerpt, 
                 "imageUrl": mainImage.asset->url 
             }`;
-            const data = await client.fetch(query);
+            const res = await serverFetch(query);
+            const data = res.data || [];
             setEntries(data);
         } catch (error) {
             console.error('Failed to fetch journals:', error);

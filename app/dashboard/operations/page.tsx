@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { client } from '@/sanity/lib/client';
+import { serverFetch } from '@/app/actions/dashboard-data';
+import { authenticatedFetch } from '@/lib/auth-utils';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface Entity {
@@ -79,13 +80,18 @@ export default function OperationsHub() {
                     "feedback": *[_type == "feedback" && site._ref == ^._id][0] { workmanshipRating, materialRating, serviceRating, comments, siteImages }
                 }
             }`;
-            const data = await client.fetch(query);
+            const res = await serverFetch(query);
+            if (!res.success || !res.data) {
+                console.error('Error fetching data:', res.error);
+                return;
+            }
+            const data = res.data;
 
             const combined: Entity[] = [
-                ...data.manufacturers,
-                ...data.vendors,
-                ...data.labours,
-                ...data.sites
+                ...(data.manufacturers || []),
+                ...(data.vendors || []),
+                ...(data.labours || []),
+                ...(data.sites || [])
             ];
 
             setEntities(combined);
@@ -156,8 +162,10 @@ export default function OperationsHub() {
     useEffect(() => {
         fetchAll();
         const fetchGlobalProducts = async () => {
-            const prod = await client.fetch(`*[_type == "product"] { _id, title }`);
-            setGlobalProducts(prod);
+            const res = await serverFetch(`*[_type == "product"] { _id, title }`);
+            if (res.success && Array.isArray(res.data)) {
+                setGlobalProducts(res.data);
+            }
         };
         fetchGlobalProducts();
     }, []);
@@ -796,12 +804,20 @@ export default function OperationsHub() {
                                                             try {
                                                                 const uploadedAssets = [];
                                                                 for (let i = 0; i < files.length; i++) {
-                                                                    const asset = await client.assets.upload('image', files[i]);
-                                                                    uploadedAssets.push({
-                                                                        _key: Math.random().toString(36).substr(2, 9),
-                                                                        _type: 'image',
-                                                                        asset: { _type: 'reference', _ref: asset._id }
+                                                                    const uploadFormData = new FormData();
+                                                                    uploadFormData.append('file', files[i]);
+                                                                    const res = await authenticatedFetch('/api/upload', {
+                                                                        method: 'POST',
+                                                                        body: uploadFormData,
                                                                     });
+                                                                    const json = await res.json();
+                                                                    if (json.success && json.asset?._id) {
+                                                                        uploadedAssets.push({
+                                                                            _key: Math.random().toString(36).substr(2, 9),
+                                                                            _type: 'image',
+                                                                            asset: { _type: 'reference', _ref: json.asset._id }
+                                                                        });
+                                                                    }
                                                                 }
                                                                 setFormData({ ...formData, documents: uploadedAssets });
                                                             } catch (err) {

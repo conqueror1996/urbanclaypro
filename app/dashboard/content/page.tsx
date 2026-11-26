@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { createBlogDraft } from '@/app/actions/generate-blog';
 import { publishBlog } from '@/app/actions/publish-blog';
-import { getHomePageData, getGuideData, getArchitectsGuideData } from '@/lib/products';
+import { getHomePageDataAction, getGuideDataAction, getArchitectsGuideDataAction } from '@/app/actions/dashboard-data';
 import { updateHomePageFirms, updateTechnicalEdgeImage, updateSpecifierToolkitImage, updateGuideHeroImage, updateArchitectsHeroImage } from '@/app/actions/manage-home';
 import { authenticatedFetch } from '@/lib/auth-utils';
 import { Plus, Trash2, Save, Sparkles, Home, Box } from 'lucide-react';
@@ -50,7 +50,8 @@ export default function ContentEnginePage() {
     // Load Data
     useEffect(() => {
         const loadHomeData = async () => {
-            const data = await getHomePageData();
+            const res = await getHomePageDataAction();
+            const data = res.success ? res.data : null;
             if (data?.trustedFirms) {
                 setFirms(data.trustedFirms);
             }
@@ -62,13 +63,15 @@ export default function ContentEnginePage() {
             }
         };
         const loadGuideData = async () => {
-            const data = await getGuideData();
+            const res = await getGuideDataAction();
+            const data = res.success ? res.data : null;
             if (data?.heroImageUrl) {
                 setGuideHeroImage(data.heroImageUrl);
             }
         };
         const loadArchitectsData = async () => {
-            const data = await getArchitectsGuideData();
+            const res = await getArchitectsGuideDataAction();
+            const data = res.success ? res.data : null;
             if (data?.heroImageUrl) {
                 setArchitectsHeroImage(data.heroImageUrl);
             }
