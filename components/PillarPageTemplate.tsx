@@ -446,8 +446,8 @@ export default function PillarPageTemplate({
                             exit={{ y: 100, opacity: 0 }}
                             className="bg-white/90 backdrop-blur-2xl border border-[var(--line)] rounded-full p-1.5 md:p-2 flex items-center gap-1.5 md:gap-3 shadow-2xl ring-1 ring-black/5"
                         >
-                            <div className="hidden md:flex px-4 py-2 flex-col leading-none border-r border-[var(--line)]">
-                                <span className="text-[9px] font-black uppercase text-[var(--foreground)]/70 mb-1">{title} Inquiry</span>
+                            <div className="hidden md:flex px-4 py-2 flex-col leading-none border-r border-[var(--line)] max-w-[200px]">
+                                <span className="text-[9px] font-black uppercase text-[var(--foreground)]/70 mb-1 truncate">Expert Inquiry</span>
                                 <span className="text-[11px] font-serif font-bold text-[var(--ink)]">Technical Support Ready</span>
                             </div>
 
