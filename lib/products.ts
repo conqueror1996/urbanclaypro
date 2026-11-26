@@ -25,7 +25,7 @@ const productsQuery = groq`*[_type == "product"] {
   description,
   distinctiveCharacter,
   faq,
-  "imageUrl": images[0].asset->url,
+  "imageUrl": coalesce(images[0].asset->url, variants[0].image.asset->url),
   "variants": variants[]{ _key, name, family, color, "slug": slug.current, "imageUrl": image.asset->url, "imageRef": image.asset._ref, "altText": image.alt, "gallery": gallery[].asset->url, "galleryRefs": gallery[].asset._ref, badge, variantSpecs, "seo": { "metaTitle": seo.metaTitle, "metaDescription": seo.metaDescription, "keywords": seo.keywords, "openGraphImage": seo.openGraphImage.asset->url } },
 
   "resources": {
@@ -306,7 +306,7 @@ const projectsQuery = groq`*[_type == "project"] {
   "productsUsed": productsUsed[]->{
     title,
     "slug": slug.current,
-    "imageUrl": images[0].asset->url, 
+    "imageUrl": coalesce(images[0].asset->url, variants[0].image.asset->url), 
     "category": category->slug.current
   }
 }`;
@@ -320,7 +320,7 @@ const projectBySlugQuery = groq`*[_type == "project" && slug.current == $slug] |
   "productsUsed": productsUsed[]->{
     title,
     "slug": slug.current,
-    "imageUrl": images[0].asset->url,
+    "imageUrl": coalesce(images[0].asset->url, variants[0].image.asset->url),
     "category": category->slug.current
   }
 }`;
