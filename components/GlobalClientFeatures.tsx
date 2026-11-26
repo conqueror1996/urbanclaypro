@@ -11,7 +11,7 @@ const SmartExitPopup = dynamic(() => import("@/components/SmartExitPopup"), { ss
 const GlobalSampleModal = dynamic(() => import("@/components/GlobalSampleModal"), { ssr: false });
 const WebVitalsReporter = dynamic(() => import("../components/WebVitalsReporter"), { ssr: false });
 const SmoothScroll = dynamic(() => import("@/components/SmoothScroll"), { ssr: false });
-const SplashLoader = dynamic(() => import("@/components/SplashLoader"), { ssr: false });
+// SplashLoader removed — 100ms flash adds JS weight for no UX value
 
 export default function GlobalClientFeatures() {
     const pathname = usePathname();
@@ -26,7 +26,7 @@ export default function GlobalClientFeatures() {
         <>
             {/* SmoothScroll (Lenis) — only on public pages, NOT dashboard */}
             {!isDashboard && <SmoothScroll />}
-            <SplashLoader />
+            {/* SplashLoader removed for performance */}
             <FootprintTracker />
             <WebVitalsReporter />
             <GlobalSampleModal />

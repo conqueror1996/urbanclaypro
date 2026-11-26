@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { use, useState, useEffect } from 'react';
 import { client } from '@/sanity/lib/client';
 import { motion } from 'framer-motion';
 
-export default function FeedbackPage({ params }: { params: { siteId: string } }) {
+export default function FeedbackPage({ params }: { params: Promise<{ siteId: string }> }) {
+    const { siteId } = use(params);
     const [siteData, setSiteData] = useState<any>(null);
     const [loading, setLoading] = useState(true);
     const [submitted, setSubmitted] = useState(false);
@@ -20,13 +21,13 @@ export default function FeedbackPage({ params }: { params: { siteId: string } })
 
     useEffect(() => {
         const fetchSite = async () => {
-            const query = `*[_type == "site" && _id == "${params.siteId}"][0]{ name, client, location }`;
+            const query = `*[_type == "site" && _id == "${siteId}"][0]{ name, client, location }`;
             const data = await client.fetch(query);
             setSiteData(data);
             setLoading(false);
         };
         fetchSite();
-    }, [params.siteId]);
+    }, [siteId]);
 
     const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
         const files = e.target.files;
@@ -56,7 +57,7 @@ export default function FeedbackPage({ params }: { params: { siteId: string } })
             await fetch('/api/feedback/submit', {
                 method: 'POST',
                 body: JSON.stringify({
-                    siteId: params.siteId,
+                    siteId: siteId,
                     ...form
                 })
             });

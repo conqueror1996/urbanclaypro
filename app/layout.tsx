@@ -5,8 +5,8 @@ import React from "react";
 import dynamic from "next/dynamic";
 import { SampleProvider } from '@/context/SampleContext';
 import { MaterialRangeProvider } from '@/context/MaterialRangeContext';
-import SecurityProvider from "@/components/SecurityProvider";
-import PageTransition from "@/components/PageTransition";
+// SecurityProvider removed — was a no-op wrapper
+// PageTransition replaced with CSS-only animation (no framer-motion in layout)
 import RangeTransition from "@/components/RangeTransition";
 import ResourceHints from "@/components/ResourceHints";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -142,15 +142,13 @@ export default function RootLayout({
     <html lang="en-IN" suppressHydrationWarning>
       <head>
         <ResourceHints />
-        {/* Cabinet Grotesk — PP Neue Montreal alternative for Modern Look headings */}
-        <link
-          rel="preload"
-          as="style"
-          href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,700,600,500,400&display=swap"
-        />
+        {/* Cabinet Grotesk — non-blocking lazy load (only needed for Modern Look) */}
         <link
           rel="stylesheet"
           href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,700,600,500,400&display=swap"
+          media="print"
+          // @ts-expect-error — onLoad swaps media to 'all' after download
+          onLoad="this.media='all'"
         />
         <noscript>
           <link
@@ -208,18 +206,18 @@ export default function RootLayout({
         />
       </head>
       <body className={`${manrope.variable} ${spaceGrotesk.variable} ${inter.variable} font-sans antialiased`} suppressHydrationWarning>
-        <SecurityProvider>
-          <MaterialRangeProvider>
-            <ThemeManager />
-            <SampleProvider>
-              <GlobalClientFeatures />
-              <RangeTransition />
-              <JsonLd data={[...generateGlobalSchema(), generateServiceSchema()]} />
-              <PageTransition>{children}</PageTransition>
-              <Toaster position="top-right" richColors />
-            </SampleProvider>
-          </MaterialRangeProvider>
-        </SecurityProvider>
+        <MaterialRangeProvider>
+          <ThemeManager />
+          <SampleProvider>
+            <GlobalClientFeatures />
+            <RangeTransition />
+            <JsonLd data={[...generateGlobalSchema(), generateServiceSchema()]} />
+            <main className="min-h-screen bg-[var(--sand)] relative overflow-x-hidden animate-fade-in">
+              {children}
+            </main>
+            <Toaster position="top-right" richColors />
+          </SampleProvider>
+        </MaterialRangeProvider>
         <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID || ''} />
         <SpeedInsights />
       </body>

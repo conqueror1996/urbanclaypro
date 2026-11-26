@@ -9,21 +9,23 @@ import { getProducts, getProjects, getHomePageData } from '@/lib/products';
 import { extractSearchTerm, generateDynamicTitle } from '@/lib/search-injection';
 import { Metadata } from 'next';
 
-const SignatureCollection = nextDynamic(() => import('@/components/SignatureCollection'));
-const Architects = nextDynamic(() => import('@/components/Architects'));
-const Projects = nextDynamic(() => import('@/components/Projects'));
+const SectionSkeleton = () => <div className="w-full py-20 animate-pulse bg-[var(--sand)]"><div className="max-w-6xl mx-auto px-4"><div className="h-8 bg-[var(--line)] rounded w-1/3 mb-6" /><div className="h-4 bg-[var(--line)] rounded w-2/3 mb-3" /><div className="h-4 bg-[var(--line)] rounded w-1/2" /></div></div>;
+
+const SignatureCollection = nextDynamic(() => import('@/components/SignatureCollection'), { loading: SectionSkeleton });
+const Architects = nextDynamic(() => import('@/components/Architects'), { loading: SectionSkeleton });
+const Projects = nextDynamic(() => import('@/components/Projects'), { loading: SectionSkeleton });
 
 const Footer = nextDynamic(() => import('@/components/Footer'));
-const OurStoryTeaser = nextDynamic(() => import('@/components/OurStoryTeaser'));
+const OurStoryTeaser = nextDynamic(() => import('@/components/OurStoryTeaser'), { loading: SectionSkeleton });
 const FAQSchema = nextDynamic(() => import('@/components/FAQSchema'));
 const HomeSEOContent = nextDynamic(() => import('@/components/HomeSEOContent'));
 
 // New UX Strategy Components
 const TrustBar = nextDynamic(() => import('@/components/TrustBar'));
-const TechnicalEdge = nextDynamic(() => import('@/components/TechnicalEdge'));
+const TechnicalEdge = nextDynamic(() => import('@/components/TechnicalEdge'), { loading: SectionSkeleton });
 
 const TechnicalFAQ = nextDynamic(() => import('@/components/TechnicalFAQ'));
-const HybridLab = nextDynamic(() => import('@/components/HybridLab'));
+const HybridLab = nextDynamic(() => import('@/components/HybridLab'), { loading: SectionSkeleton });
 
 
 
