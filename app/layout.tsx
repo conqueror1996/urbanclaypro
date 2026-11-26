@@ -147,9 +147,9 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,700,600,500,400&display=swap"
           media="print"
-          // @ts-expect-error — onLoad swaps media to 'all' after download
-          onLoad="this.media='all'"
+          id="cabinet-grotesk-font"
         />
+        <script dangerouslySetInnerHTML={{ __html: `document.getElementById('cabinet-grotesk-font').addEventListener('load',function(){this.media='all'})` }} />
         <noscript>
           <link
             rel="stylesheet"
