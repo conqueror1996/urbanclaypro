@@ -253,22 +253,22 @@ export default function ProductPageAnimate({ product, relatedProducts, quoteUrl,
                             </div>
 
                             {/* Trust & Technical Edge Badges - Better spacing on mobile */}
-                            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-4 w-full mb-10 pb-10 border-b border-[var(--line)]">
+                            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6 lg:gap-6 w-full mb-10 pb-10 border-b border-[var(--line)]">
                                 {([
                                     { label: 'A1 Fire Rated', icon: '🔥' },
                                     { label: product.range === 'hybrid' ? 'Ultra Lightweight' : 'Zero Efflorescence', icon: product.range === 'hybrid' ? '🪶' : '✨' },
                                     { label: 'Weather Proof', icon: '⛈️' },
                                     { label: product.range === 'hybrid' ? 'Eco Engineered' : 'Natural Clay', icon: product.range === 'hybrid' ? '🧪' : '🏺' }
                                 ]).map((badge, i) => (
-                                    <div key={i} className="flex flex-col items-center lg:items-start text-center lg:text-left gap-2">
+                                    <div key={i} className="flex flex-col items-center lg:items-start text-center lg:text-left gap-2 min-w-0">
                                         <span className="text-2xl mb-1">{badge.icon}</span>
-                                        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--foreground)]/70 leading-none">{badge.label}</span>
+                                        <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-[var(--foreground)]/70 leading-tight break-words">{badge.label}</span>
                                     </div>
                                 ))}
                             </div>
 
                             {/* Social Share & Quick WhatsApp CTA */}
-                            <div className="flex items-center gap-4 mt-4 lg:mt-0">
+                            <div className="flex flex-wrap items-center gap-4 mt-4 lg:mt-0">
                                 <SocialShare
                                     url={`https://claytile.in${pathname}${selectedVariant ? `?variant=${encodeURIComponent(selectedVariant.name)}` : ''}`}
                                     title={`Check out ${selectedVariant?.name || product.title} by UrbanClay`}
