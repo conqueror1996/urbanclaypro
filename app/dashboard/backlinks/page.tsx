@@ -16,15 +16,28 @@ const TEMPLATES = {
 
 export default function BacklinkManager() {
     const [links, setLinks] = useState<any[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
     const [isAdding, setIsAdding] = useState(false);
     const [newDomain, setNewDomain] = useState('');
     const [newNote, setNewNote] = useState('');
 
     useEffect(() => {
         const fetchLinks = async () => {
-            const res = await serverFetch(`*[_type == "backlink"] | order(_createdAt desc)`);
-            if (res.success && Array.isArray(res.data)) {
-                setLinks(res.data);
+            setLoading(true);
+            setError(null);
+            try {
+                const res = await serverFetch(`*[_type == "backlink"] | order(_createdAt desc)`);
+                if (res.success && Array.isArray(res.data)) {
+                    setLinks(res.data);
+                } else {
+                    setError(res.error || 'Failed to load backlinks.');
+                }
+            } catch (err: any) {
+                console.error('Error fetching backlinks:', err);
+                setError(err?.message || 'Failed to load backlinks.');
+            } finally {
+                setLoading(false);
             }
         };
         fetchLinks();
@@ -32,18 +45,38 @@ export default function BacklinkManager() {
 
     const addLink = async () => {
         if (!newDomain) return;
-        const res = await createBacklink(newDomain, newNote);
-        if (res.success) {
-            setIsAdding(false);
-            setNewDomain('');
-            setNewNote('');
+        setError(null);
+        try {
+            const res = await createBacklink(newDomain, newNote);
+            if (res.success) {
+                setIsAdding(false);
+                setNewDomain('');
+                setNewNote('');
+            } else {
+                setError(res.error || 'Failed to create backlink target.');
+            }
+        } catch (err: any) {
+            console.error('Error creating backlink:', err);
+            setError(err?.message || 'Failed to create backlink target.');
         }
     };
 
     const updateStatus = async (id: string, status: string) => {
+        const previousLinks = links;
+        setError(null);
         // Optimistic update
         setLinks(links.map(l => l._id === id ? { ...l, status } : l));
-        await updateBacklinkStatus(id, status);
+        try {
+            const res = await updateBacklinkStatus(id, status);
+            if (!res.success) {
+                setLinks(previousLinks);
+                setError(res.error || 'Failed to update backlink status.');
+            }
+        } catch (err: any) {
+            console.error('Error updating backlink status:', err);
+            setLinks(previousLinks);
+            setError(err?.message || 'Failed to update backlink status.');
+        }
     };
 
     const copyTemplate = (type: 'architect' | 'directory') => {
@@ -66,6 +99,16 @@ export default function BacklinkManager() {
                     + Add Opportunity
                 </button>
             </div>
+
+            {error && (
+                <div className="bg-red-50 border border-red-200 rounded-xl p-4 mb-6 flex items-center justify-between">
+                    <div className="flex items-center gap-2 text-red-800">
+                        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <span className="text-sm font-medium">{error}</span>
+                    </div>
+                    <button onClick={() => setError(null)} className="text-red-600 hover:text-red-800">✕</button>
+                </div>
+            )}
 
             {/* Quick Templates */}
             <div className="grid md:grid-cols-2 gap-4">
@@ -106,47 +149,53 @@ export default function BacklinkManager() {
 
             {/* Pipeline Board */}
             <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                <table className="w-full text-left">
-                    <thead className="bg-gray-50 border-b border-gray-100 text-xs uppercase tracking-wider text-gray-600">
-                        <tr>
-                            <th className="px-6 py-4">Target Website</th>
-                            <th className="px-6 py-4">Status</th>
-                            <th className="px-6 py-4">Notes</th>
-                            <th className="px-6 py-4 text-right">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody className="divide-y divide-gray-50">
-                        {links.length > 0 ? links.map(link => (
-                            <tr key={link._id} className="hover:bg-gray-50/50">
-                                <td className="px-6 py-4 font-medium text-[var(--ink)]">{link.domain}</td>
-                                <td className="px-6 py-4">
-                                    <select
-                                        value={link.status || 'pending'}
-                                        onChange={(e) => updateStatus(link._id, e.target.value)}
-                                        className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border-none focus:ring-0 cursor-pointer
-                                            ${link.status === 'published' ? 'bg-green-100 text-green-700' :
-                                                link.status === 'contacted' ? 'bg-blue-100 text-blue-700' :
-                                                    link.status === 'rejected' ? 'bg-red-50 text-red-500' :
-                                                        'bg-gray-100 text-gray-500'}`}
-                                    >
-                                        <option value="pending">To Contact</option>
-                                        <option value="contacted">Contacted</option>
-                                        <option value="published">Link Live</option>
-                                        <option value="rejected">Rejected</option>
-                                    </select>
-                                </td>
-                                <td className="px-6 py-4 text-sm text-gray-500">{link.notes || '-'}</td>
-                                <td className="px-6 py-4 text-right">
-                                    <a href={`https://${link.domain}`} target="_blank" className="text-[var(--terracotta)] hover:underline text-sm font-bold">Visit Site →</a>
-                                </td>
-                            </tr>
-                        )) : (
+                {loading ? (
+                    <div className="flex items-center justify-center p-16">
+                        <div className="w-8 h-8 border-4 border-gray-100 border-t-[var(--terracotta)] rounded-full animate-spin"></div>
+                    </div>
+                ) : (
+                    <table className="w-full text-left">
+                        <thead className="bg-gray-50 border-b border-gray-100 text-xs uppercase tracking-wider text-gray-600">
                             <tr>
-                                <td colSpan={4} className="text-center py-12 text-gray-600">No outreach targets yet. Add competitors or magazines!</td>
+                                <th className="px-6 py-4">Target Website</th>
+                                <th className="px-6 py-4">Status</th>
+                                <th className="px-6 py-4">Notes</th>
+                                <th className="px-6 py-4 text-right">Actions</th>
                             </tr>
-                        )}
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody className="divide-y divide-gray-50">
+                            {links.length > 0 ? links.map(link => (
+                                <tr key={link._id} className="hover:bg-gray-50/50">
+                                    <td className="px-6 py-4 font-medium text-[var(--ink)]">{link.domain}</td>
+                                    <td className="px-6 py-4">
+                                        <select
+                                            value={link.status || 'pending'}
+                                            onChange={(e) => updateStatus(link._id, e.target.value)}
+                                            className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border-none focus:ring-0 cursor-pointer
+                                                ${link.status === 'published' ? 'bg-green-100 text-green-700' :
+                                                    link.status === 'contacted' ? 'bg-blue-100 text-blue-700' :
+                                                        link.status === 'rejected' ? 'bg-red-50 text-red-500' :
+                                                            'bg-gray-100 text-gray-500'}`}
+                                        >
+                                            <option value="pending">To Contact</option>
+                                            <option value="contacted">Contacted</option>
+                                            <option value="published">Link Live</option>
+                                            <option value="rejected">Rejected</option>
+                                        </select>
+                                    </td>
+                                    <td className="px-6 py-4 text-sm text-gray-500">{link.notes || '-'}</td>
+                                    <td className="px-6 py-4 text-right">
+                                        <a href={`https://${link.domain}`} target="_blank" className="text-[var(--terracotta)] hover:underline text-sm font-bold">Visit Site →</a>
+                                    </td>
+                                </tr>
+                            )) : (
+                                <tr>
+                                    <td colSpan={4} className="text-center py-12 text-gray-600">No outreach targets yet. Add competitors or magazines!</td>
+                                </tr>
+                            )}
+                        </tbody>
+                    </table>
+                )}
             </div>
         </div>
     );

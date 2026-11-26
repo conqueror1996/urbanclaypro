@@ -148,11 +148,14 @@ export default function ProjectLab() {
                 // Trigger 3D Plan automatically if prompt exists
                 if (response.data.visualPlanPrompt) {
                     setIsGeneratingPlan(true);
-                    const planRes = await Generate3DConcept(response.data.visualPlanPrompt);
-                    if (planRes.success && planRes.url) {
-                        setThreeDPlanUrl(planRes.url);
+                    try {
+                        const planRes = await Generate3DConcept(response.data.visualPlanPrompt);
+                        if (planRes.success && planRes.url) {
+                            setThreeDPlanUrl(planRes.url);
+                        }
+                    } finally {
+                        setIsGeneratingPlan(false);
                     }
-                    setIsGeneratingPlan(false);
                 }
             } else {
                 alert('Analysis failed. Please try again.');
@@ -161,6 +164,7 @@ export default function ProjectLab() {
             console.error(e);
         } finally {
             setIsProcessing(false);
+            setIsGeneratingPlan(false);
         }
     };
     const handleSaveStrategy = async () => {
@@ -200,135 +204,142 @@ export default function ProjectLab() {
     const generatePDF = async () => {
         if (!result) return;
 
-        const doc = new jsPDF();
-        const terracotta = '#C15E34';
-        const ink = '#1A1A1A';
+        try {
+            const doc = new jsPDF();
+            const terracotta = '#C15E34';
+            const ink = '#1A1A1A';
 
-        // Page 1: Vision Header
-        doc.setFillColor(ink);
-        doc.rect(0, 0, 210, 60, 'F');
-        doc.setTextColor('#FFFFFF');
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(28);
-        doc.text('URBAN CLAY', 20, 30);
-        doc.setFontSize(12);
-        doc.text('PROJECT LAB | OFFICIAL MASTER DIRECTIVE', 20, 40);
-        doc.setDrawColor(terracotta);
-        doc.setLineWidth(1);
-        doc.line(20, 45, 100, 45);
-
-        // Project Intro
-        doc.setTextColor(ink);
-        doc.setFontSize(10);
-        doc.text(`CLIENT: ${clientName || 'Valued Partner'}`, 20, 75);
-        doc.text(`FACILITY: ${location || 'N/A'}`, 120, 75);
-        doc.text(`COVERAGE: ${area} SQFT`, 20, 82);
-        doc.text(`DIRECTIVE ID: UC-${Math.floor(Math.random() * 10000)}`, 120, 82);
-
-        // 3D Concept Title
-        doc.setFontSize(14);
-        doc.text('3D CONCEPTUAL IMPLEMENTATION PLAN', 20, 105);
-        doc.setDrawColor(terracotta);
-        doc.line(20, 107, 60, 107);
-
-        // Include 3D Plan Image if available
-        if (threeDPlanUrl) {
-            try {
-                // Fetch and convert image to base64 for PDF
-                const img = new Image();
-                img.crossOrigin = "Anonymous";
-                img.src = threeDPlanUrl;
-                await new Promise((resolve) => {
-                    img.onload = resolve;
-                });
-                const canvas = document.createElement("canvas");
-                canvas.width = img.width;
-                canvas.height = img.height;
-                const ctx = canvas.getContext("2d");
-                ctx?.drawImage(img, 0, 0);
-                const base64Img = canvas.toDataURL("image/jpeg");
-                doc.addImage(base64Img, 'JPEG', 20, 115, 170, 100);
-            } catch (e) {
-                doc.setFillColor('#F9FAFB');
-                doc.rect(20, 115, 170, 100, 'F');
-                doc.text('3D Plan synchronization in progress...', 70, 160);
-            }
-        }
-
-        // Strategic Vision Box
-        doc.setFillColor('#F9FAFB');
-        doc.rect(20, 225, 170, 35, 'F');
-        doc.setTextColor(terracotta);
-        doc.setFont('helvetica', 'italic');
-        doc.setFontSize(12);
-        const visionLines = doc.splitTextToSize(`"${result.strategicVision}"`, 160);
-        doc.text(visionLines, 25, 240);
-
-        // Footer Page 1
-        doc.setFontSize(8);
-        doc.setTextColor('#999999');
-        doc.text('Page 1 of 2 | Technical Directive', 20, 285);
-
-        // Page 2: Technical Specs & Roadmap
-        doc.addPage();
-        doc.setFillColor(ink);
-        doc.rect(0, 0, 210, 15, 'F');
-        
-        doc.setTextColor(ink);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(14);
-        doc.text('TECHNICAL SPECIFICATION & EXECUTION', 20, 35);
-        
-        doc.setFontSize(10);
-        doc.text('PRIMARY SYSTEM:', 20, 50);
-        doc.setTextColor(terracotta);
-        doc.text(`${result.primarySolution.product} | ${result.primarySolution.method}`, 60, 50);
-        
-        doc.setTextColor('#666666');
-        doc.setFontSize(9);
-        doc.setFont('helvetica', 'normal');
-        const reasoningLines = doc.splitTextToSize(result.primarySolution.reasoning, 170);
-        doc.text(reasoningLines, 20, 60);
-
-        // Implementation Roadmap
-        if (result.implementationPlan) {
-            doc.setTextColor(ink);
-            doc.setFontSize(12);
+            // Page 1: Vision Header
+            doc.setFillColor(ink);
+            doc.rect(0, 0, 210, 60, 'F');
+            doc.setTextColor('#FFFFFF');
             doc.setFont('helvetica', 'bold');
-            doc.text('IMPLEMENTATION ROADMAP', 20, 90);
+            doc.setFontSize(28);
+            doc.text('URBAN CLAY', 20, 30);
+            doc.setFontSize(12);
+            doc.text('PROJECT LAB | OFFICIAL MASTER DIRECTIVE', 20, 40);
+            doc.setDrawColor(terracotta);
+            doc.setLineWidth(1);
+            doc.line(20, 45, 100, 45);
+
+            // Project Intro
+            doc.setTextColor(ink);
+            doc.setFontSize(10);
+            doc.text(`CLIENT: ${clientName || 'Valued Partner'}`, 20, 75);
+            doc.text(`FACILITY: ${location || 'N/A'}`, 120, 75);
+            doc.text(`COVERAGE: ${area} SQFT`, 20, 82);
+            doc.text(`DIRECTIVE ID: UC-${Math.floor(Math.random() * 10000)}`, 120, 82);
+
+            // 3D Concept Title
+            doc.setFontSize(14);
+            doc.text('3D CONCEPTUAL IMPLEMENTATION PLAN', 20, 105);
+            doc.setDrawColor(terracotta);
+            doc.line(20, 107, 60, 107);
+
+            // Include 3D Plan Image if available
+            if (threeDPlanUrl) {
+                try {
+                    // Fetch and convert image to base64 for PDF
+                    const img = new Image();
+                    img.crossOrigin = "Anonymous";
+                    await new Promise((resolve, reject) => {
+                        img.onload = resolve;
+                        img.onerror = () => reject(new Error('Failed to load image'));
+                        img.src = threeDPlanUrl;
+                    });
+                    const canvas = document.createElement("canvas");
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    const ctx = canvas.getContext("2d");
+                    ctx?.drawImage(img, 0, 0);
+                    const base64Img = canvas.toDataURL("image/jpeg");
+                    doc.addImage(base64Img, 'JPEG', 20, 115, 170, 100);
+                } catch (e) {
+                    console.error('Failed to load 3D plan image for PDF:', e);
+                    doc.setFillColor('#F9FAFB');
+                    doc.rect(20, 115, 170, 100, 'F');
+                    doc.text('3D Plan synchronization in progress...', 70, 160);
+                }
+            }
+
+            // Strategic Vision Box
+            doc.setFillColor('#F9FAFB');
+            doc.rect(20, 225, 170, 35, 'F');
+            doc.setTextColor(terracotta);
+            doc.setFont('helvetica', 'italic');
+            doc.setFontSize(12);
+            const visionLines = doc.splitTextToSize(`"${result.strategicVision}"`, 160);
+            doc.text(visionLines, 25, 240);
+
+            // Footer Page 1
+            doc.setFontSize(8);
+            doc.setTextColor('#999999');
+            doc.text('Page 1 of 2 | Technical Directive', 20, 285);
+
+            // Page 2: Technical Specs & Roadmap
+            doc.addPage();
+            doc.setFillColor(ink);
+            doc.rect(0, 0, 210, 15, 'F');
             
-            let y = 105;
-            result.implementationPlan.forEach((plan, i) => {
-                doc.setFillColor('#F9FAFB');
-                doc.rect(20, y, 170, 45, 'F');
-                doc.setTextColor(terracotta);
-                doc.setFontSize(10);
-                doc.text(plan.phase.toUpperCase(), 30, y + 10);
-                
+            doc.setTextColor(ink);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(14);
+            doc.text('TECHNICAL SPECIFICATION & EXECUTION', 20, 35);
+            
+            doc.setFontSize(10);
+            doc.text('PRIMARY SYSTEM:', 20, 50);
+            doc.setTextColor(terracotta);
+            doc.text(`${result.primarySolution.product} | ${result.primarySolution.method}`, 60, 50);
+            
+            doc.setTextColor('#666666');
+            doc.setFontSize(9);
+            doc.setFont('helvetica', 'normal');
+            const reasoningLines = doc.splitTextToSize(result.primarySolution.reasoning, 170);
+            doc.text(reasoningLines, 20, 60);
+
+            // Implementation Roadmap
+            if (result.implementationPlan) {
                 doc.setTextColor(ink);
-                doc.setFontSize(8);
-                plan.tasks.forEach((task, j) => {
-                    doc.text(`- ${task}`, 35, y + 20 + (j * 5));
-                });
+                doc.setFontSize(12);
+                doc.setFont('helvetica', 'bold');
+                doc.text('IMPLEMENTATION ROADMAP', 20, 90);
                 
-                doc.setTextColor('#999999');
-                doc.text(`TOOLS: ${plan.tools.join(', ')}`, 35, y + 40);
-                y += 55;
-            });
+                let y = 105;
+                result.implementationPlan.forEach((plan, i) => {
+                    doc.setFillColor('#F9FAFB');
+                    doc.rect(20, y, 170, 45, 'F');
+                    doc.setTextColor(terracotta);
+                    doc.setFontSize(10);
+                    doc.text(plan.phase.toUpperCase(), 30, y + 10);
+                    
+                    doc.setTextColor(ink);
+                    doc.setFontSize(8);
+                    plan.tasks.forEach((task, j) => {
+                        doc.text(`- ${task}`, 35, y + 20 + (j * 5));
+                    });
+                    
+                    doc.setTextColor('#999999');
+                    doc.text(`TOOLS: ${plan.tools.join(', ')}`, 35, y + 40);
+                    y += 55;
+                });
+            }
+
+            // Financial Security
+            const finalY = doc.internal.pageSize.getHeight() - 60;
+            doc.setFillColor(ink);
+            doc.rect(20, finalY, 170, 35, 'F');
+            doc.setTextColor('#FFFFFF');
+            doc.setFontSize(10);
+            doc.text('PRELIMINARY INVESTMENT CAPITAL', 30, finalY + 12);
+            doc.setFontSize(18);
+            const total = result.financialForecasting.materialInvestment + result.financialForecasting.ancillaryCosts + result.financialForecasting.wastageBuffer;
+            doc.text(`INR ${total.toLocaleString()}`, 30, finalY + 25);
+
+            doc.save(`UrbanClay_Directive_${clientName.replace(/\s/g, '_') || 'Project'}.pdf`);
+        } catch (error) {
+            console.error('Failed to generate PDF:', error);
+            alert('Failed to generate PDF. Please try again.');
         }
-
-        // Financial Security
-        const finalY = doc.internal.pageSize.getHeight() - 60;
-        doc.setFillColor(ink);
-        doc.rect(20, finalY, 170, 35, 'F');
-        doc.setTextColor('#FFFFFF');
-        doc.setFontSize(10);
-        doc.text('PRELIMINARY INVESTMENT CAPITAL', 30, finalY + 12);
-        doc.setFontSize(18);
-        const total = result.financialForecasting.materialInvestment + result.financialForecasting.ancillaryCosts + result.financialForecasting.wastageBuffer;
-        doc.text(`INR ${total.toLocaleString()}`, 30, finalY + 25);
-
-        doc.save(`UrbanClay_Directive_${clientName.replace(/\s/g, '_') || 'Project'}.pdf`);
     };
 
     return (

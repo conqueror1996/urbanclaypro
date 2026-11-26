@@ -16,6 +16,7 @@ interface JournalEntry {
 export default function JournalManagerPage() {
     const [entries, setEntries] = useState<JournalEntry[]>([]);
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
     const [isCreating, setIsCreating] = useState(false);
 
     // New Entry Form State
@@ -33,6 +34,7 @@ export default function JournalManagerPage() {
 
     const fetchJournals = async () => {
         setLoading(true);
+        setError(null);
         try {
             const query = `*[_type == "journal"] | order(publishedAt desc) { 
                 _id, 
@@ -42,10 +44,14 @@ export default function JournalManagerPage() {
                 "imageUrl": mainImage.asset->url 
             }`;
             const res = await serverFetch(query);
-            const data = res.data || [];
-            setEntries(data);
-        } catch (error) {
-            console.error('Failed to fetch journals:', error);
+            if (res.success) {
+                setEntries(res.data || []);
+            } else {
+                setError(res.error || 'Failed to fetch journals.');
+            }
+        } catch (err: any) {
+            console.error('Failed to fetch journals:', err);
+            setError(err?.message || 'Failed to fetch journals.');
         } finally {
             setLoading(false);
         }
@@ -58,37 +64,52 @@ export default function JournalManagerPage() {
     const handleDelete = async (id: string, title: string) => {
         if (!confirm(`Are you sure you want to delete "${title}"? This cannot be undone.`)) return;
 
-        const res = await deleteJournalEntry(id);
-        if (res.success) {
-            // Optimistic update or refetch
-            setEntries(prev => prev.filter(e => e._id !== id));
-            alert('Entry deleted.');
-        } else {
-            alert('Failed to delete: ' + res.error);
+        setError(null);
+        try {
+            const res = await deleteJournalEntry(id);
+            if (res.success) {
+                // Optimistic update or refetch
+                setEntries(prev => prev.filter(e => e._id !== id));
+                alert('Entry deleted.');
+            } else {
+                setError(res.error || 'Failed to delete entry.');
+            }
+        } catch (err: any) {
+            console.error('Failed to delete entry:', err);
+            setError(err?.message || 'Failed to delete entry.');
         }
     };
 
     const handleCreate = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (!newTitle) return alert('Title is required');
+        if (!newTitle) {
+            setError('Title is required.');
+            return;
+        }
 
-        const res = await createJournalEntry({
-            title: newTitle,
-            excerpt: newExcerpt,
-            date: newDate,
-            imageId: imageId || undefined
-        });
+        setError(null);
+        try {
+            const res = await createJournalEntry({
+                title: newTitle,
+                excerpt: newExcerpt,
+                date: newDate,
+                imageId: imageId || undefined
+            });
 
-        if (res.success) {
-            alert('Journal Entry Created! You can now edit the full content in the Content Studio.');
-            setIsCreating(false);
-            setNewTitle('');
-            setNewExcerpt('');
-            setImageId(null);
-            setPreviewUrl(null);
-            fetchJournals(); // Refetch to show new entry
-        } else {
-            alert('Failed to create: ' + res.error);
+            if (res.success) {
+                alert('Journal Entry Created! You can now edit the full content in the Content Studio.');
+                setIsCreating(false);
+                setNewTitle('');
+                setNewExcerpt('');
+                setImageId(null);
+                setPreviewUrl(null);
+                fetchJournals(); // Refetch to show new entry
+            } else {
+                setError(res.error || 'Failed to create entry.');
+            }
+        } catch (err: any) {
+            console.error('Failed to create entry:', err);
+            setError(err?.message || 'Failed to create entry.');
         }
     };
 
@@ -97,33 +118,50 @@ export default function JournalManagerPage() {
         if (!file) return;
 
         setIsUploading(true);
-        const formData = new FormData();
-        formData.append('file', file);
+        setError(null);
+        try {
+            const formData = new FormData();
+            formData.append('file', file);
 
-        const res = await uploadImage(formData);
-        if (res.success) {
-            setImageId(res.assetId!);
-            setPreviewUrl(res.imageUrl!);
-        } else {
-            alert('Upload failed');
+            const res = await uploadImage(formData);
+            if (res.success) {
+                setImageId(res.assetId!);
+                setPreviewUrl(res.imageUrl!);
+            } else {
+                setError(res.error || 'Image upload failed.');
+            }
+        } catch (err: any) {
+            console.error('Upload failed:', err);
+            setError(err?.message || 'Image upload failed.');
+        } finally {
+            setIsUploading(false);
         }
-        setIsUploading(false);
     };
 
     const handleAiGenerate = async () => {
-        if (!aiPrompt) return alert("Please enter a prompt");
-        setIsGenerating(true);
-        const res = await generateAIImage(aiPrompt);
-        if (res.success) {
-            setImageId(res.assetId!);
-            setPreviewUrl(res.imageUrl!);
-            if ((res as any).isFallback) {
-                alert("⚠️ Note: AI Generation Limit Reached (Billing). Using a high-quality fallback image instead.");
-            }
-        } else {
-            alert('AI Generation failed: ' + res.error);
+        if (!aiPrompt) {
+            setError('Please enter a prompt.');
+            return;
         }
-        setIsGenerating(false);
+        setIsGenerating(true);
+        setError(null);
+        try {
+            const res = await generateAIImage(aiPrompt);
+            if (res.success) {
+                setImageId(res.assetId!);
+                setPreviewUrl(res.imageUrl!);
+                if ((res as any).isFallback) {
+                    alert("⚠️ Note: AI Generation Limit Reached (Billing). Using a high-quality fallback image instead.");
+                }
+            } else {
+                setError(res.error || 'AI generation failed.');
+            }
+        } catch (err: any) {
+            console.error('AI generation failed:', err);
+            setError(err?.message || 'AI generation failed.');
+        } finally {
+            setIsGenerating(false);
+        }
     };
 
     if (loading) {
@@ -158,6 +196,16 @@ export default function JournalManagerPage() {
                     </button>
                 </div>
             </div>
+
+            {error && (
+                <div className="bg-red-50 border border-red-200 rounded-xl p-4 mb-6 flex items-center justify-between">
+                    <div className="flex items-center gap-2 text-red-800">
+                        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <span className="text-sm font-medium">{error}</span>
+                    </div>
+                    <button onClick={() => setError(null)} className="text-red-600 hover:text-red-800">✕</button>
+                </div>
+            )}
 
             {/* CREATE FORM (CONDITIONAL) */}
             {isCreating && (

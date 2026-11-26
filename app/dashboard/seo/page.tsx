@@ -12,6 +12,7 @@ export default function SeoManagerPage() {
     const [selectedDoc, setSelectedDoc] = useState<any | null>(null);
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
+    const [error, setError] = useState<string | null>(null);
 
     // Form State (Only valid when selectedDoc is present)
     const [formData, setFormData] = useState({
@@ -24,17 +25,28 @@ export default function SeoManagerPage() {
 
     useEffect(() => {
         const fetchCollections = async () => {
-            const query = `*[_type == "collection"] | order(title asc) {
+            setLoading(true);
+            setError(null);
+            try {
+                const query = `*[_type == "collection"] | order(title asc) {
                 _id,
                 title,
                 slug,
                 description,
                 seo
             }`;
-            const res = await serverFetch(query);
-            const docs = res.data || [];
-            setCollections(docs);
-            setLoading(false);
+                const res = await serverFetch(query);
+                if (res.success) {
+                    setCollections(res.data || []);
+                } else {
+                    setError(res.error || 'Failed to fetch collections.');
+                }
+            } catch (err: any) {
+                console.error('Error fetching collections:', err);
+                setError(err?.message || 'Failed to fetch collections.');
+            } finally {
+                setLoading(false);
+            }
         };
         fetchCollections();
     }, []);
@@ -53,31 +65,38 @@ export default function SeoManagerPage() {
     const handleSave = async () => {
         if (!selectedDoc) return;
         setSaving(true);
+        setError(null);
 
-        const payload = {
-            ...formData,
-            keywords: formData.keywords.split(',').map(k => k.trim()).filter(Boolean)
-        };
+        try {
+            const payload = {
+                ...formData,
+                keywords: formData.keywords.split(',').map(k => k.trim()).filter(Boolean)
+            };
 
-        const result = await updateCollectionSeo(selectedDoc._id, payload);
+            const result = await updateCollectionSeo(selectedDoc._id, payload);
 
-        if (result.success) {
-            // Update local grid immediately
-            setCollections(prev => prev.map(c => c._id === selectedDoc._id ? {
-                ...c,
-                title: formData.title,
-                description: formData.description,
-                seo: {
-                    metaTitle: formData.metaTitle,
-                    metaDescription: formData.metaDescription,
-                    keywords: payload.keywords
-                }
-            } : c));
-            setSelectedDoc(null); // Close editor on success
-        } else {
-            alert('Failed to save: ' + result.error);
+            if (result.success) {
+                // Update local grid immediately
+                setCollections(prev => prev.map(c => c._id === selectedDoc._id ? {
+                    ...c,
+                    title: formData.title,
+                    description: formData.description,
+                    seo: {
+                        metaTitle: formData.metaTitle,
+                        metaDescription: formData.metaDescription,
+                        keywords: payload.keywords
+                    }
+                } : c));
+                setSelectedDoc(null); // Close editor on success
+            } else {
+                setError(result.error || 'Failed to save SEO updates.');
+            }
+        } catch (err: any) {
+            console.error('Error saving SEO updates:', err);
+            setError(err?.message || 'Failed to save SEO updates.');
+        } finally {
+            setSaving(false);
         }
-        setSaving(false);
     };
 
     if (loading) return (
@@ -106,6 +125,16 @@ export default function SeoManagerPage() {
                     <p className="text-gray-500 mt-1">Manage search appearance for your {collections.length} key collections.</p>
                 </div>
             </header>
+
+            {error && (
+                <div className="bg-red-50 border border-red-200 rounded-xl p-4 mb-6 flex items-center justify-between">
+                    <div className="flex items-center gap-2 text-red-800">
+                        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <span className="text-sm font-medium">{error}</span>
+                    </div>
+                    <button onClick={() => setError(null)} className="text-red-600 hover:text-red-800">✕</button>
+                </div>
+            )}
 
             {/* View Switching: Grid vs Editor */}
             <AnimatePresence mode="wait">

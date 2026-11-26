@@ -24,6 +24,7 @@ export default function StockDashboard() {
     const [stocks, setStocks] = useState<Stock[]>([]);
     const [filteredStocks, setFilteredStocks] = useState<Stock[]>([]);
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
     const [filter, setFilter] = useState<'all' | 'low'>('all');
     const [search, setSearch] = useState('');
     const [updatingId, setUpdatingId] = useState<string | null>(null);
@@ -34,6 +35,8 @@ export default function StockDashboard() {
     const [editReason, setEditReason] = useState('');
 
     const fetchStocks = async () => {
+        setLoading(true);
+        setError(null);
         try {
             const res = await getStocksData();
             if (res.success && res.data) {
@@ -41,9 +44,11 @@ export default function StockDashboard() {
                 setFilteredStocks(res.data);
             } else {
                 console.error('Failed to fetch stocks:', res.error);
+                setError(res.error || 'Failed to load stock data.');
             }
-        } catch (error) {
-            console.error('Error fetching stocks:', error);
+        } catch (err) {
+            console.error('Error fetching stocks:', err);
+            setError(err instanceof Error ? err.message : 'Failed to load stock data.');
         } finally {
             setLoading(false);
         }
@@ -66,15 +71,21 @@ export default function StockDashboard() {
 
     const handleQuickUpdate = async (stock: Stock, change: number) => {
         setUpdatingId(stock._id);
+        setError(null);
         const newQty = Math.max(0, stock.quantity + change);
         const type = change > 0 ? 'Add' : 'Subtract';
 
         try {
-            await updateStockQuantity(stock._id, newQty, 'Quick Update', type);
-            // Optimistic update
-            setStocks(prev => prev.map(s => s._id === stock._id ? { ...s, quantity: newQty } : s));
+            const result = await updateStockQuantity(stock._id, newQty, 'Quick Update', type);
+            if (result.success) {
+                // Optimistic update
+                setStocks(prev => prev.map(s => s._id === stock._id ? { ...s, quantity: newQty } : s));
+            } else {
+                setError(result.error || 'Failed to update stock quantity.');
+            }
         } catch (e) {
-            alert('Update failed');
+            console.error('Update failed:', e);
+            setError(e instanceof Error ? e.message : 'Update failed.');
         } finally {
             setUpdatingId(null);
         }
@@ -83,6 +94,7 @@ export default function StockDashboard() {
     const handleSaveEdit = async () => {
         if (!editingStock) return;
         setUpdatingId(editingStock._id);
+        setError(null);
 
         // Determine type based on comparison
         let type: 'Add' | 'Subtract' | 'Correction' = 'Correction';
@@ -90,11 +102,16 @@ export default function StockDashboard() {
         if (editQty < editingStock.quantity) type = 'Subtract';
 
         try {
-            await updateStockQuantity(editingStock._id, editQty, editReason || 'Manual Adjustment', type);
-            setStocks(prev => prev.map(s => s._id === editingStock._id ? { ...s, quantity: editQty, lastUpdated: new Date().toISOString() } : s));
-            setEditingStock(null);
+            const result = await updateStockQuantity(editingStock._id, editQty, editReason || 'Manual Adjustment', type);
+            if (result.success) {
+                setStocks(prev => prev.map(s => s._id === editingStock._id ? { ...s, quantity: editQty, lastUpdated: new Date().toISOString() } : s));
+                setEditingStock(null);
+            } else {
+                setError(result.error || 'Failed to update stock.');
+            }
         } catch (e) {
-            alert('Failed to update');
+            console.error('Failed to update:', e);
+            setError(e instanceof Error ? e.message : 'Failed to update stock.');
         } finally {
             setUpdatingId(null);
         }
@@ -115,13 +132,27 @@ export default function StockDashboard() {
                     <p className="text-gray-500 mt-2">Manage warehouse stock, track movement, and foresee shortages.</p>
                 </div>
                 <div className="flex gap-3">
-                    <button className="flex items-center gap-2 px-6 py-3 bg-[var(--ink)] text-white rounded-xl shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all text-sm font-bold uppercase tracking-widest">
+                    <button
+                        onClick={() => alert('Coming soon')}
+                        aria-disabled="true"
+                        title="Coming soon"
+                        className="flex items-center gap-2 px-6 py-3 bg-[var(--ink)] text-white rounded-xl shadow-lg transition-all text-sm font-bold uppercase tracking-widest cursor-not-allowed opacity-50"
+                    >
                         <Plus className="w-4 h-4" /> Add Product
                     </button>
                 </div>
             </div>
 
             {/* KPI CARDS */}
+            {error && (
+                <div className="bg-red-50 border border-red-200 rounded-xl p-4 mb-6 flex items-center justify-between">
+                    <div className="flex items-center gap-2 text-red-800">
+                        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <span className="text-sm font-medium">{error}</span>
+                    </div>
+                    <button onClick={() => setError(null)} className="text-red-600 hover:text-red-800">✕</button>
+                </div>
+            )}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex items-center justify-between">
                     <div>

@@ -26,20 +26,33 @@ export default function DashboardPage() {
     const [recentLeads, setRecentLeads] = useState<any[]>([]);
     const [topPartners, setTopPartners] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
     const [isRefreshing, setIsRefreshing] = useState(false);
     const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
+    const [calcVol, setCalcVol] = useState('');
+    const [calcResult, setCalcResult] = useState('₹0');
+    const [calcRate, setCalcRate] = useState('@ Base Rate');
 
     const loadData = useCallback(async (showLoading = false) => {
         if (showLoading) setIsRefreshing(true);
-        const res = await getDashboardData();
-        if (res.success && res.stats) {
-            setStats(res.stats);
-            setRecentLeads(res.recentLeads);
-            if (res.topPartners) setTopPartners(res.topPartners);
-            setLastUpdated(new Date());
+        setError(null);
+        try {
+            const res = await getDashboardData();
+            if (res.success && res.stats) {
+                setStats(res.stats);
+                setRecentLeads(res.recentLeads);
+                if (res.topPartners) setTopPartners(res.topPartners);
+                setLastUpdated(new Date());
+            } else {
+                setError(res.error || 'Failed to load dashboard data.');
+            }
+        } catch (err) {
+            console.error('Failed to load dashboard data:', err);
+            setError(err instanceof Error ? err.message : 'Failed to load dashboard data.');
+        } finally {
+            setLoading(false);
+            setIsRefreshing(false);
         }
-        setLoading(false);
-        setIsRefreshing(false);
     }, []);
 
     useEffect(() => {
@@ -110,6 +123,15 @@ export default function DashboardPage() {
             </div>
 
             {/* TRAFFIC FOOTPRINT SECTION */}
+            {error && (
+                <div className="bg-red-50 border border-red-200 rounded-xl p-4 mb-6 flex items-center justify-between">
+                    <div className="flex items-center gap-2 text-red-800">
+                        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <span className="text-sm font-medium">{error}</span>
+                    </div>
+                    <button onClick={() => setError(null)} className="text-red-600 hover:text-red-800">✕</button>
+                </div>
+            )}
             <div className="mb-8">
                 <TrafficPulse />
             </div>
@@ -343,20 +365,27 @@ export default function DashboardPage() {
                         <div className="bg-gray-50/50 rounded-xl p-4 space-y-4 border border-gray-100">
                             <div className="flex justify-between items-center">
                                 <span className="text-xs font-bold text-gray-500 uppercase">Volume (Sq.ft)</span>
-                                <input type="number" placeholder="2500" className="w-24 text-right bg-white border border-gray-200 rounded p-1 text-sm font-bold text-[var(--ink)] focus:ring-1 focus:ring-[var(--terracotta)] outline-none" id="quick-calc-vol" onChange={(e) => {
-                                    const val = parseInt(e.target.value) || 0;
-                                    const rate = val > 5000 ? 85 : (val > 1000 ? 95 : 110);
-                                    const el = document.getElementById('calc-res');
-                                    if (el) el.innerText = `₹${(val * rate).toLocaleString('en-IN')}`;
-                                    const rateEl = document.getElementById('calc-rate');
-                                    if (rateEl) rateEl.innerText = `@ ₹${rate}/sqft`;
-                                }} />
+                                <input
+                                    type="number"
+                                    placeholder="2500"
+                                    value={calcVol}
+                                    className="w-24 text-right bg-white border border-gray-200 rounded p-1 text-sm font-bold text-[var(--ink)] focus:ring-1 focus:ring-[var(--terracotta)] outline-none"
+                                    id="quick-calc-vol"
+                                    onChange={(e) => {
+                                        const raw = e.target.value;
+                                        setCalcVol(raw);
+                                        const val = parseInt(raw, 10) || 0;
+                                        const rate = val > 5000 ? 85 : (val > 1000 ? 95 : 110);
+                                        setCalcResult(`₹${(val * rate).toLocaleString('en-IN')}`);
+                                        setCalcRate(raw ? `@ ₹${rate}/sqft` : '@ Base Rate');
+                                    }}
+                                />
                             </div>
                             <div className="flex justify-between items-center pt-4 border-t border-gray-100">
                                 <span className="text-sm font-bold text-[var(--terracotta)]">Estimate</span>
                                 <div className="text-right">
-                                    <div className="text-xl font-serif text-[var(--ink)]" id="calc-res">₹0</div>
-                                    <div className="text-[10px] text-gray-600" id="calc-rate">@ Base Rate</div>
+                                    <div className="text-xl font-serif text-[var(--ink)]" id="calc-res">{calcResult}</div>
+                                    <div className="text-[10px] text-gray-600" id="calc-rate">{calcRate}</div>
                                 </div>
                             </div>
                         </div>

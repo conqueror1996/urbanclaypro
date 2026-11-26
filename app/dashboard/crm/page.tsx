@@ -46,6 +46,7 @@ function CRMContent() {
 
     // UI State
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
     const [viewMode, setViewMode] = useState<'pipeline' | 'kanban' | 'contacts' | 'dormant' | 'priority'>('kanban');
     const [activeTab, setActiveTab] = useState('all');
     const [searchTerm, setSearchTerm] = useState('');
@@ -58,6 +59,7 @@ function CRMContent() {
     const [isLoggingInteraction, setIsLoggingInteraction] = useState(false);
     const [isCreatingSite, setIsCreatingSite] = useState(false);
     const [isSubmittingFeedback, setIsSubmittingFeedback] = useState(false);
+    const [isSyncing, setIsSyncing] = useState(false);
 
     // Form States
     const [interactionForm, setInteractionForm] = useState({ type: 'call', summary: '', nextAction: '', nextFollowUpDate: '' });
@@ -87,17 +89,24 @@ function CRMContent() {
 
     const fetchInitialData = async () => {
         setLoading(true);
-        const [leadsData, contactsData, labsData, sitesData] = await Promise.all([
-            getCRMLeads(),
-            getCRMContacts(),
-            getLabours(),
-            getSites()
-        ]);
-        setLeads(leadsData);
-        setContacts(contactsData);
-        setLabours(labsData);
-        setSites(sitesData);
-        setLoading(false);
+        setError(null);
+        try {
+            const [leadsData, contactsData, labsData, sitesData] = await Promise.all([
+                getCRMLeads(),
+                getCRMContacts(),
+                getLabours(),
+                getSites()
+            ]);
+            setLeads(leadsData);
+            setContacts(contactsData);
+            setLabours(labsData);
+            setSites(sitesData);
+        } catch (err) {
+            console.error('Error fetching CRM data:', err);
+            setError(err instanceof Error ? err.message : 'Failed to load CRM data.');
+        } finally {
+            setLoading(false);
+        }
     };
 
     // Logic Helpers
@@ -123,15 +132,28 @@ function CRMContent() {
         const updatedLeads = leads.map(l => l._id === leadId ? { ...l, stage: newStage } : l);
         setLeads(updatedLeads);
         if (selectedLead?._id === leadId) setSelectedLead({ ...selectedLead, stage: newStage });
-        await updateCRMLeadStage(leadId, newStage);
+        try {
+            await updateCRMLeadStage(leadId, newStage);
+        } catch (err) {
+            console.error('Failed to update CRM lead stage:', err);
+            setError(err instanceof Error ? err.message : 'Failed to update lead stage.');
+            fetchInitialData();
+        }
     };
 
     const handleGenerateAI = async () => {
         if (!selectedLead) return;
         setIsGeneratingAI(true);
-        const reply = await generateCRMSmartReply(selectedLead, selectedLead.interactions || []);
-        setAiDraft(reply);
-        setIsGeneratingAI(false);
+        setError(null);
+        try {
+            const reply = await generateCRMSmartReply(selectedLead, selectedLead.interactions || []);
+            setAiDraft(reply);
+        } catch (err) {
+            console.error('Error generating AI reply:', err);
+            setError(err instanceof Error ? err.message : 'Failed to generate AI smart reply.');
+        } finally {
+            setIsGeneratingAI(false);
+        }
     };
 
     const handleCalculateQuote = () => {
@@ -203,8 +225,14 @@ function CRMContent() {
         }
         setLeads(prev => prev.map(l => l._id === id ? { ...l, ...data } : l));
 
-        await updateCRMLead(id, data);
-        await fetchInitialData(); // Full sync
+        try {
+            await updateCRMLead(id, data);
+            await fetchInitialData(); // Full sync
+        } catch (err) {
+            console.error('Failed to update CRM lead:', err);
+            setError(err instanceof Error ? err.message : 'Failed to update lead.');
+            fetchInitialData();
+        }
     };
 
     const handleDeleteLead = async (id: string) => {
@@ -214,8 +242,14 @@ function CRMContent() {
         setLeads(prev => prev.filter(l => l._id !== id));
         if (selectedLead?._id === id) setSelectedLead(null);
 
-        await deleteCRMLead(id);
-        await fetchInitialData();
+        try {
+            await deleteCRMLead(id);
+            await fetchInitialData();
+        } catch (err) {
+            console.error('Failed to delete CRM lead:', err);
+            setError(err instanceof Error ? err.message : 'Failed to delete lead.');
+            fetchInitialData();
+        }
     };
 
     const handleSubmitFeedback = async () => {
@@ -252,7 +286,13 @@ function CRMContent() {
         const updatedLeads = leads.map(l => l._id === draggableId ? { ...l, stage: newStage } : l);
         setLeads(updatedLeads);
 
-        await updateCRMLeadStage(draggableId, newStage);
+        try {
+            await updateCRMLeadStage(draggableId, newStage);
+        } catch (err) {
+            console.error('Failed to update stage on drag:', err);
+            setError(err instanceof Error ? err.message : 'Failed to update lead stage.');
+            fetchInitialData();
+        }
     };
 
     const overdueCount = leads.filter(l => isOverdue(l.nextFollowUp) && !['won', 'lost'].includes(l.stage)).length;
@@ -270,8 +310,8 @@ function CRMContent() {
                     <div className="flex items-center gap-3">
                         <button
                             onClick={async () => {
-                                const btn = document.getElementById('sync-indiamart-btn');
-                                if (btn) btn.innerHTML = '<span class="animate-spin text-lg">↻</span> Syncing...';
+                                if (isSyncing) return;
+                                setIsSyncing(true);
                                 try {
                                     // Hit our internal Next.js/Vercel API endpoint
                                     const res = await fetch('/api/leads/indiamart', { method: 'POST' });
@@ -285,13 +325,23 @@ function CRMContent() {
                                     }
                                 } catch (e) {
                                     alert('Failed to reach server');
+                                } finally {
+                                    setIsSyncing(false);
                                 }
-                                if (btn) btn.innerHTML = '<svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.59-9.21l5.67-1.99"/></svg> Sync IndiaMART';
                             }}
+                            disabled={isSyncing}
                             id="sync-indiamart-btn"
-                            className="bg-white text-[#2a1e16] border border-[#2a1e16]/20 px-6 py-3 rounded-xl flex items-center gap-2 hover:bg-[#FAF9F6] transition-all font-bold text-xs uppercase tracking-wider"
+                            className="bg-white text-[#2a1e16] border border-[#2a1e16]/20 px-6 py-3 rounded-xl flex items-center gap-2 hover:bg-[#FAF9F6] transition-all font-bold text-xs uppercase tracking-wider disabled:opacity-50 disabled:cursor-not-allowed"
                         >
-                            <svg className="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.59-9.21l5.67-1.99" /></svg> Sync IndiaMART
+                            {isSyncing ? (
+                                <>
+                                    <Loader2 className="w-4 h-4 animate-spin" /> Syncing...
+                                </>
+                            ) : (
+                                <>
+                                    <svg className="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.59-9.21l5.67-1.99" /></svg> Sync IndiaMART
+                                </>
+                            )}
                         </button>
                         <button
                             onClick={() => setShowNewDealModal(true)}
@@ -303,6 +353,15 @@ function CRMContent() {
                 </div>
 
                 {/* Overdue Alert Bar */}
+                {error && (
+                    <div className="bg-red-50 border border-red-200 rounded-xl p-4 mb-6 flex items-center justify-between">
+                        <div className="flex items-center gap-2 text-red-800">
+                            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            <span className="text-sm font-medium">{error}</span>
+                        </div>
+                        <button onClick={() => setError(null)} className="text-red-600 hover:text-red-800">✕</button>
+                    </div>
+                )}
                 {overdueCount > 0 && (
                     <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="bg-rose-50 border-l-4 border-rose-500 p-4 rounded-xl flex items-center justify-between">
                         <div className="flex items-center gap-3">

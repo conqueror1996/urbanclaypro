@@ -85,7 +85,12 @@ export default function SitesDashboard() {
                                 </div>
                             </div>
                             <div className="flex items-center justify-center md:border-l md:pl-6">
-                                <button className="px-6 py-2 bg-[var(--terracotta)] text-white rounded-xl text-sm font-bold shadow-lg shadow-orange-900/10 hover:shadow-orange-900/20 transition-all active:scale-95">
+                                <button
+                                    onClick={() => alert('Coming soon')}
+                                    aria-disabled="true"
+                                    title="Coming soon"
+                                    className="px-6 py-2 bg-[var(--terracotta)] text-white rounded-xl text-sm font-bold shadow-lg shadow-orange-900/10 transition-all cursor-not-allowed opacity-50"
+                                >
                                     Site Audit
                                 </button>
                             </div>

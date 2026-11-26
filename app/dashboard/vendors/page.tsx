@@ -20,19 +20,24 @@ interface Vendor {
 export default function VendorsDashboard() {
     const [vendors, setVendors] = useState<Vendor[]>([]);
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedVendor, setSelectedVendor] = useState<Vendor | null>(null);
 
     const fetchVendors = async () => {
         setLoading(true);
+        setError(null);
         try {
             const query = `*[_type == "vendor"] | order(name asc)`;
             const res = await serverFetch(query);
             if (res.success) {
-                setVendors(res.data);
+                setVendors(res.data || []);
+            } else {
+                setError(res.error || 'Failed to fetch vendors.');
             }
-        } catch (error) {
-            console.error('Error fetching vendors:', error);
+        } catch (err: any) {
+            console.error('Error fetching vendors:', err);
+            setError(err?.message || 'Failed to fetch vendors.');
         } finally {
             setLoading(false);
         }
@@ -68,6 +73,16 @@ export default function VendorsDashboard() {
                     </div>
                 </div>
             </div>
+
+            {error && (
+                <div className="bg-red-50 border border-red-200 rounded-xl p-4 mb-6 flex items-center justify-between">
+                    <div className="flex items-center gap-2 text-red-800">
+                        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <span className="text-sm font-medium">{error}</span>
+                    </div>
+                    <button onClick={() => setError(null)} className="text-red-600 hover:text-red-800">✕</button>
+                </div>
+            )}
 
             {loading ? (
                 <div className="flex items-center justify-center p-20">

@@ -33,12 +33,15 @@ const COLUMNS = [
 export default function SamplesDashboard() {
     const [orders, setOrders] = useState<SampleOrder[]>([]);
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
     const [shippingModalOrder, setShippingModalOrder] = useState<SampleOrder | null>(null);
     const [shippingForm, setShippingForm] = useState({ courier: '', trackingNumber: '' });
     const [isUpdating, setIsUpdating] = useState(false);
+    const [movingOrderId, setMovingOrderId] = useState<string | null>(null);
 
     const fetchOrders = async () => {
         setLoading(true);
+        setError(null);
         try {
             // Fetch leads marked as sample request OR with 'Sample' in product name (legacy support)
             const query = `*[_type == "lead" && (isSampleRequest == true || product match "Sample*")] | order(submittedAt desc) {
@@ -54,6 +57,10 @@ export default function SamplesDashboard() {
                 notes
             }`;
             const res = await serverFetch(query);
+            if (!res.success) {
+                setError(res.error || 'Failed to fetch sample orders.');
+                return;
+            }
             const data = res.data || [];
 
             // Normalize fulfillment status if missing (for legacy leads)
@@ -63,8 +70,9 @@ export default function SamplesDashboard() {
             }));
 
             setOrders(normalized);
-        } catch (error) {
-            console.error('Error fetching sample orders:', error);
+        } catch (err: any) {
+            console.error('Error fetching sample orders:', err);
+            setError(err?.message || 'Failed to fetch sample orders.');
         } finally {
             setLoading(false);
         }
@@ -75,6 +83,9 @@ export default function SamplesDashboard() {
     }, []);
 
     const moveOrder = async (orderId: string, asStatus: string) => {
+        if (movingOrderId === orderId) return;
+        setMovingOrderId(orderId);
+        setError(null);
         // Optimistic update
         setOrders(prev => prev.map(o => o._id === orderId ? { ...o, fulfillmentStatus: asStatus as any } : o));
 
@@ -84,9 +95,12 @@ export default function SamplesDashboard() {
                 console.warn("Email warning:", res.emailError);
                 // Optionally notify UI
             }
-        } catch (error) {
-            console.error("Failed to update status", error);
+        } catch (err: any) {
+            console.error("Failed to update status", err);
+            setError(err?.message || 'Failed to update sample order status.');
             fetchOrders(); // Revert on error
+        } finally {
+            setMovingOrderId(null);
         }
     };
 
@@ -102,6 +116,7 @@ export default function SamplesDashboard() {
         }
 
         setIsUpdating(true);
+        setError(null);
         try {
             // Optimistic update
             setOrders(prev => prev.map(o => o._id === shippingModalOrder._id ? {
@@ -120,8 +135,9 @@ export default function SamplesDashboard() {
             }
             setShippingModalOrder(null);
             setShippingForm({ courier: '', trackingNumber: '' });
-        } catch (error) {
-            console.error(error);
+        } catch (err: any) {
+            console.error(err);
+            setError(err?.message || 'Failed to ship sample order.');
             fetchOrders();
         } finally {
             setIsUpdating(false);
@@ -144,46 +160,21 @@ export default function SamplesDashboard() {
                     <p className="text-gray-500 mt-2">Track and manage physical sample shipments.</p>
                 </div>
                 <div className="flex gap-4 items-center">
-                    <button
-                        onClick={async () => {
-                            const email = prompt("Enter email for test notifications:");
-                            if (email) {
-                                if (!confirm(`Create test order for ${email}? This will send a real confirmation email.`)) return;
-
-                                try {
-                                    setLoading(true);
-                                    const result = await import('@/app/actions/simulate-lead').then(m => m.createTestLead(email));
-                                    await fetchOrders();
-
-                                    if (result.success) {
-                                        let msg = "✅ Test Order Created!";
-                                        const resAny = result as any;
-                                        if (resAny.emailStatus) {
-                                            const adminStatus = resAny.emailStatus.admin.success ? "✅ Sent" : `❌ Failed (${JSON.stringify(resAny.emailStatus.admin.error)})`;
-                                            const userStatus = resAny.emailStatus.user.success ? "✅ Sent" : `❌ Failed (${JSON.stringify(resAny.emailStatus.user.error)})`;
-                                            msg += `\n\nAdmin Alert: ${adminStatus}\nUser Email: ${userStatus}`;
-                                        }
-                                        alert(msg);
-                                    } else {
-                                        alert(`❌ Failed to create order: ${result.error}`);
-                                    }
-                                } catch (e) {
-                                    alert("Failed to create test order");
-                                    console.error(e);
-                                } finally {
-                                    setLoading(false);
-                                }
-                            }
-                        }}
-                        className="text-xs font-bold text-gray-600 hover:text-[var(--terracotta)] border border-gray-200 hover:border-[var(--terracotta)] px-3 py-1.5 rounded-lg transition-colors"
-                    >
-                        + Test Order
-                    </button>
                     <button onClick={fetchOrders} className="text-sm text-[var(--terracotta)] hover:underline font-bold">
                         Refresh Data
                     </button>
                 </div>
             </div>
+
+            {error && (
+                <div className="bg-red-50 border border-red-200 rounded-xl p-4 mb-6 flex items-center justify-between">
+                    <div className="flex items-center gap-2 text-red-800">
+                        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <span className="text-sm font-medium">{error}</span>
+                    </div>
+                    <button onClick={() => setError(null)} className="text-red-600 hover:text-red-800">✕</button>
+                </div>
+            )}
 
             <div className="flex-1 overflow-x-auto pb-4">
                 <div className="flex gap-6 min-w-[1000px] h-full">
@@ -237,9 +228,10 @@ export default function SamplesDashboard() {
                                             {col.id === 'pending' && (
                                                 <button
                                                     onClick={() => moveOrder(order._id, 'processing')}
-                                                    className="w-full py-1.5 bg-[var(--terracotta)] text-white rounded text-xs font-bold uppercase tracking-wide hover:bg-[#a85638]"
+                                                    disabled={movingOrderId === order._id}
+                                                    className="w-full py-1.5 bg-[var(--terracotta)] text-white rounded text-xs font-bold uppercase tracking-wide hover:bg-[#a85638] disabled:opacity-50 disabled:cursor-not-allowed"
                                                 >
-                                                    Start Packing
+                                                    {movingOrderId === order._id ? 'Updating...' : 'Start Packing'}
                                                 </button>
                                             )}
                                             {col.id === 'processing' && (
@@ -248,7 +240,8 @@ export default function SamplesDashboard() {
                                                         setShippingModalOrder(order);
                                                         setShippingForm({ courier: 'BlueDart', trackingNumber: '' });
                                                     }}
-                                                    className="w-full py-1.5 bg-purple-600 text-white rounded text-xs font-bold uppercase tracking-wide hover:bg-purple-700"
+                                                    disabled={movingOrderId === order._id}
+                                                    className="w-full py-1.5 bg-purple-600 text-white rounded text-xs font-bold uppercase tracking-wide hover:bg-purple-700 disabled:opacity-50 disabled:cursor-not-allowed"
                                                 >
                                                     Ship Order
                                                 </button>
@@ -274,9 +267,10 @@ export default function SamplesDashboard() {
                                                     </div>
                                                     <button
                                                         onClick={() => moveOrder(order._id, 'delivered')}
-                                                        className="w-full py-1.5 bg-green-600 text-white rounded text-xs font-bold uppercase tracking-wide hover:bg-green-700"
+                                                        disabled={movingOrderId === order._id}
+                                                        className="w-full py-1.5 bg-green-600 text-white rounded text-xs font-bold uppercase tracking-wide hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed"
                                                     >
-                                                        Mark Delivered
+                                                        {movingOrderId === order._id ? 'Updating...' : 'Mark Delivered'}
                                                     </button>
                                                 </div>
                                             )}

@@ -8,13 +8,28 @@ import Link from 'next/link';
 export default function OrdersHistoryPage() {
     const [links, setLinks] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
     const [searchTerm, setSearchTerm] = useState('');
 
     useEffect(() => {
-        getAllPaymentLinks().then((res) => {
-            if (res.success) setLinks(res.links);
-            setLoading(false);
-        });
+        const fetchLinks = async () => {
+            setLoading(true);
+            setError(null);
+            try {
+                const res = await getAllPaymentLinks();
+                if (res.success) {
+                    setLinks(res.links);
+                } else {
+                    setError('Failed to load payment links.');
+                }
+            } catch (err) {
+                console.error('Error fetching payment links:', err);
+                setError(err instanceof Error ? err.message : 'Failed to load payment links.');
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchLinks();
     }, []);
 
     const filteredLinks = links.filter(link =>
@@ -49,6 +64,15 @@ export default function OrdersHistoryPage() {
                 </div>
 
                 {/* Search & Stats */}
+                {error && (
+                    <div className="bg-red-50 border border-red-200 rounded-xl p-4 mb-6 flex items-center justify-between">
+                        <div className="flex items-center gap-2 text-red-800">
+                            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            <span className="text-sm font-medium">{error}</span>
+                        </div>
+                        <button onClick={() => setError(null)} className="text-red-600 hover:text-red-800">✕</button>
+                    </div>
+                )}
                 <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 mb-6 flex flex-col md:flex-row gap-4 items-center">
                     <div className="relative flex-1 w-full">
                         <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-600">🔍</span>

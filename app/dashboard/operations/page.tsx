@@ -49,6 +49,7 @@ export default function OperationsHub() {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [modalType, setModalType] = useState<'manufacturer' | 'vendor' | 'labour' | 'site' | null>(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [deletingId, setDeletingId] = useState<string | null>(null);
     const [formData, setFormData] = useState<any>({});
     const [uploadingFiles, setUploadingFiles] = useState(false);
 
@@ -103,17 +104,21 @@ export default function OperationsHub() {
     };
 
     const handleDelete = async (id: string) => {
+        if (deletingId === id) return;
         if (!confirm('Are you sure you want to delete this resource?')) return;
+        setDeletingId(id);
         try {
             const res = await fetch('/api/operations/delete', {
                 method: 'POST',
                 body: JSON.stringify({ id }),
             });
             if (res.ok) {
-                setEntities(entities.filter(e => e._id !== id));
+                setEntities(prev => prev.filter(e => e._id !== id));
             }
         } catch (error) {
             console.error('Delete failed:', error);
+        } finally {
+            setDeletingId(null);
         }
     };
 
@@ -437,9 +442,15 @@ export default function OperationsHub() {
                                         <div className="flex gap-2">
                                             <button
                                                 onClick={() => handleDelete(entity._id)}
-                                                className="p-2 bg-red-50 text-red-400 rounded-xl opacity-0 group-hover:opacity-100 transition-all hover:bg-red-500 hover:text-white"
+                                                disabled={deletingId === entity._id}
+                                                title={deletingId === entity._id ? 'Deleting...' : 'Delete resource'}
+                                                className={`p-2 bg-red-50 text-red-400 rounded-xl transition-all hover:bg-red-500 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed ${deletingId === entity._id ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}
                                             >
-                                                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                                                {deletingId === entity._id ? (
+                                                    <div className="w-4 h-4 border-2 border-red-400 border-t-transparent rounded-full animate-spin" />
+                                                ) : (
+                                                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                                                )}
                                             </button>
                                             <span className={`text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border ${getTypeColor(entity._type)}`}>
                                                 {entity._type}

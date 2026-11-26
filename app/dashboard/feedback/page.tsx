@@ -26,8 +26,11 @@ interface Feedback {
 export default function FeedbackAnalytics() {
     const [feedbacks, setFeedbacks] = useState<Feedback[]>([]);
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
 
     const fetchFeedbacks = async () => {
+        setLoading(true);
+        setError(null);
         try {
             const query = `*[_type == "feedback"] | order(_createdAt desc) {
                 _id,
@@ -46,10 +49,14 @@ export default function FeedbackAnalytics() {
                 }
             }`;
             const res = await serverFetch(query);
-            const data = res.data || [];
-            setFeedbacks(data);
-        } catch (error) {
-            console.error('Failed to fetch feedback', error);
+            if (res.success) {
+                setFeedbacks(res.data || []);
+            } else {
+                setError(res.error || 'Failed to fetch feedback.');
+            }
+        } catch (err: any) {
+            console.error('Failed to fetch feedback', err);
+            setError(err?.message || 'Failed to fetch feedback.');
         } finally {
             setLoading(false);
         }
@@ -95,18 +102,25 @@ export default function FeedbackAnalytics() {
     const handleSendReply = async () => {
         if (!selectedFeedback?.site.clientEmail) return;
         setSendingReply(true);
+        setError(null);
 
-        // Dynamic helper import to avoid server-client boundary issues if any, keeping it clean
-        const { SendReplyEmail } = await import('@/app/actions/reply');
+        try {
+            // Dynamic helper import to avoid server-client boundary issues if any, keeping it clean
+            const { SendReplyEmail } = await import('@/app/actions/reply');
 
-        const res = await SendReplyEmail(selectedFeedback.site.clientEmail, replySubject, replyMessage);
+            const res = await SendReplyEmail(selectedFeedback.site.clientEmail, replySubject, replyMessage);
 
-        setSendingReply(false);
-        if (res.success) {
-            alert("Reply sent successfully!");
-            setReplyModalOpen(false);
-        } else {
-            alert("Failed to send reply: " + res.error);
+            if (res.success) {
+                alert("Reply sent successfully!");
+                setReplyModalOpen(false);
+            } else {
+                setError(res.error || 'Failed to send reply.');
+            }
+        } catch (err: any) {
+            console.error('Failed to send reply:', err);
+            setError(err?.message || 'Failed to send reply.');
+        } finally {
+            setSendingReply(false);
         }
     };
 
@@ -122,6 +136,16 @@ export default function FeedbackAnalytics() {
                     <span className="text-2xl font-bold text-[var(--terracotta)]">⭐ {overallRating}/5</span>
                 </div>
             </div>
+
+            {error && (
+                <div className="bg-red-50 border border-red-200 rounded-xl p-4 mb-6 flex items-center justify-between">
+                    <div className="flex items-center gap-2 text-red-800">
+                        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <span className="text-sm font-medium">{error}</span>
+                    </div>
+                    <button onClick={() => setError(null)} className="text-red-600 hover:text-red-800">✕</button>
+                </div>
+            )}
 
             {/* Key Metrics Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

@@ -372,6 +372,10 @@ function ProjectEditor({ project, onRefresh }: { project: Project, onRefresh: ()
         }
     };
 
+    const projectSlug = typeof project.slug === 'string'
+        ? project.slug
+        : (project.slug as { current?: string } | undefined)?.current;
+
     return (
         <motion.div
             // ... (keep props)
@@ -399,7 +403,14 @@ function ProjectEditor({ project, onRefresh }: { project: Project, onRefresh: ()
                     >
                         <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
                     </button>
-                    <button className="px-4 py-2 rounded-lg border border-gray-200 text-xs font-bold uppercase hover:bg-white hover:shadow-sm transition-all text-gray-500">View on Site</button>
+                    <button
+                        onClick={() => projectSlug && window.open(`/projects/${projectSlug}`, '_blank', 'noopener,noreferrer')}
+                        disabled={!projectSlug}
+                        title={projectSlug ? 'View project on site' : 'Project slug unavailable'}
+                        className="px-4 py-2 rounded-lg border border-gray-200 text-xs font-bold uppercase hover:bg-white hover:shadow-sm transition-all text-gray-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                        View on Site
+                    </button>
                     <button
                         onClick={handleSave}
                         disabled={isSaving}
