@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { updateStockQuantity, getStocksData } from '@/app/actions/manage-stock';
 import { motion, AnimatePresence } from 'framer-motion';
-import { AlertTriangle, Package, TrendingUp, Search, History, Edit2, Plus, ArrowUpRight, ArrowDownRight } from 'lucide-react';
+import { AlertTriangle, Package, TrendingUp, Search, Edit2, Plus, ArrowUpRight, ArrowDownRight } from 'lucide-react';
 
 interface Stock {
     _id: string;
@@ -64,7 +64,7 @@ export default function StockDashboard() {
             res = res.filter(s => s.quantity <= (s.minStockLevel || 100));
         }
         if (search) {
-            res = res.filter(s => s.product.title.toLowerCase().includes(search.toLowerCase()));
+            res = res.filter(s => s.product?.title?.toLowerCase().includes(search.toLowerCase()));
         }
         setFilteredStocks(res);
     }, [filter, search, stocks]);
@@ -243,14 +243,14 @@ export default function StockDashboard() {
                                         <td className="px-6 py-4">
                                             <div className="flex items-center gap-4">
                                                 <div className="w-12 h-12 bg-gray-100 rounded-xl overflow-hidden flex-shrink-0 border border-gray-200">
-                                                    {stock.product.imageUrl ? (
-                                                        <img src={stock.product.imageUrl} alt="" className="w-full h-full object-cover" />
+                                                    {stock.product?.imageUrl ? (
+                                                        <img src={stock.product?.imageUrl} alt="" className="w-full h-full object-cover" />
                                                     ) : (
                                                         <div className="w-full h-full flex items-center justify-center text-gray-300">📦</div>
                                                     )}
                                                 </div>
                                                 <div>
-                                                    <span className="font-bold text-[var(--ink)] block">{stock.product.title}</span>
+                                                    <span className="font-bold text-[var(--ink)] block">{stock.product?.title || 'Deleted Product'}</span>
                                                     <span className="text-[10px] text-gray-600 uppercase tracking-wider">{stock._id.slice(0, 8)}</span>
                                                 </div>
                                             </div>
@@ -334,7 +334,7 @@ export default function StockDashboard() {
                             <div className="p-6 border-b border-gray-100 bg-gray-50/50 flex justify-between items-center">
                                 <div>
                                     <h3 className="font-serif text-xl text-[var(--ink)]">Adjust Stock</h3>
-                                    <p className="text-xs text-gray-600 font-bold uppercase tracking-wider">{editingStock.product.title}</p>
+                                    <p className="text-xs text-gray-600 font-bold uppercase tracking-wider">{editingStock.product?.title || 'Deleted Product'}</p>
                                 </div>
                                 <div className="text-right">
                                     <p className="text-[10px] text-gray-600 uppercase">Current</p>

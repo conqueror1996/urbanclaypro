@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from 'react';
 import { serverFetch } from '@/app/actions/dashboard-data';
-import { motion } from 'framer-motion';
 
 interface Site {
     _id: string;
@@ -64,7 +63,7 @@ export default function SitesDashboard() {
                                 <div className="flex items-center gap-3">
                                     <h3 className="text-xl font-bold text-[var(--ink)]">{site.name}</h3>
                                     <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border ${getStatusStyles(site.status)}`}>
-                                        {site.status.replace('_', ' ')}
+                                        {site.status?.replace('_', ' ')}
                                     </span>
                                 </div>
                                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">

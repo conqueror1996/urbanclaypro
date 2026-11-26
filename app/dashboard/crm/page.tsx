@@ -5,10 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { getCRMLeads, updateCRMLeadStage, addCRMInteraction, createCRMLead, getCRMContacts, getLabours, getSites, createSiteFromLead, addFeedback, updateCRMLead, deleteCRMLead } from '@/app/actions/crm';
 import { generateCRMSmartReply } from '@/app/actions/crm-ai';
 import { useSearchParams, useRouter } from 'next/navigation';
-import {
-    Plus, TrendingUp, UserPlus, Search, Clock,
-    ArrowRight, Loader2, AlertCircle, Sparkles
-} from 'lucide-react';
+import { Plus, Loader2, AlertCircle } from 'lucide-react';
 
 // Components
 import { CRMStats } from '@/components/dashboard/crm/CRMStats';
@@ -396,7 +393,7 @@ function CRMContent() {
                 />
 
                 {/* Opportunity Ledger */}
-                <div className="space-y-4 min-min-h-[400px]">
+                <div className="space-y-4 min-h-[400px]">
                     {loading ? (
                         <div className="flex flex-col items-center justify-center py-40 gap-4">
                             <Loader2 className="w-10 h-10 animate-spin text-[#b45a3c]" />

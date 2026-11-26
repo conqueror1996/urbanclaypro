@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Generate3DConcept, AnalyzeProject, IdentifyAndAsk } from '@/app/actions/project-lab-ai';
 import { createCRMLead } from '@/app/actions/crm';
-import { Download, FileText, Settings, Shield, Clock, Plus, User, MapPin, Layers, CheckCircle2 } from 'lucide-react';
+import { Download, FileText, Settings, Shield, Plus, Layers, CheckCircle2 } from 'lucide-react';
 import { jsPDF } from 'jspdf';
 
 interface AIResponse {

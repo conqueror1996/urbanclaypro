@@ -2,13 +2,10 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
     Plus, Search, RefreshCw, ExternalLink, Edit2, Trash2,
-    Layers, Filter, Box, SlidersHorizontal, CheckCircle2,
-    ArrowUpRight, Sparkles, Image as ImageIcon, ShieldAlert,
-    ChevronDown, Eye, Info, Database
+    Layers, Box, Sparkles, Image as ImageIcon, Info, Database
 } from 'lucide-react';
 import { getAdminProductsAndCategories } from '@/app/actions/dashboard-data';
 import type { Product } from '@/lib/products';

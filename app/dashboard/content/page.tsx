@@ -7,7 +7,7 @@ import { publishBlog } from '@/app/actions/publish-blog';
 import { getHomePageDataAction, getGuideDataAction, getArchitectsGuideDataAction } from '@/app/actions/dashboard-data';
 import { updateHomePageFirms, updateTechnicalEdgeImage, updateSpecifierToolkitImage, updateGuideHeroImage, updateArchitectsHeroImage } from '@/app/actions/manage-home';
 import { authenticatedFetch } from '@/lib/auth-utils';
-import { Plus, Trash2, Save, Sparkles, Home, Box } from 'lucide-react';
+import { Plus, Trash2, Save, Sparkles, Home } from 'lucide-react';
 
 export default function ContentEnginePage() {
     const [activeTab, setActiveTab] = useState<'blog' | 'home'>('blog');

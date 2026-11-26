@@ -4,7 +4,6 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Settings, Plus } from 'lucide-react';
-import { getDashboardProducts, getDashboardCategories } from '@/lib/products';
 import type { Product } from '@/lib/products';
 import { getAdminProductsAndCategories } from '@/app/actions/dashboard-data';
 import VariantCreator from '@/components/admin/VariantCreator';

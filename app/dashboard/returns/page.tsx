@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from 'react';
 import { serverFetch } from '@/app/actions/dashboard-data';
-import { motion } from 'framer-motion';
 
 interface Return {
     _id: string;

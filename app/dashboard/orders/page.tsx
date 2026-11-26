@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from 'react';
 import { getAllPaymentLinks } from '@/app/actions/payment-link';
-import { motion } from 'framer-motion';
 import Link from 'next/link';
 
 export default function OrdersHistoryPage() {

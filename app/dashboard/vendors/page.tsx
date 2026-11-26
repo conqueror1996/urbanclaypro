@@ -48,7 +48,7 @@ export default function VendorsDashboard() {
     }, []);
 
     const filteredVendors = vendors.filter(vendor =>
-        vendor.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        vendor.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
         (vendor.companyName?.toLowerCase() || '').includes(searchTerm.toLowerCase()) ||
         (vendor.category?.toLowerCase() || '').includes(searchTerm.toLowerCase())
     );
@@ -100,7 +100,7 @@ export default function VendorsDashboard() {
                         >
                             <div className="flex justify-between items-start mb-4">
                                 <div className="w-12 h-12 bg-[var(--sand)] rounded-xl flex items-center justify-center text-[var(--terracotta)] font-bold text-xl group-hover:bg-[var(--terracotta)] group-hover:text-white transition-colors">
-                                    {vendor.name[0]}
+                                    {vendor.name?.[0] || '?'}
                                 </div>
                                 <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${vendor.status === 'active' ? 'bg-emerald-50 text-emerald-600' : 'bg-gray-100 text-gray-500'
                                     }`}>

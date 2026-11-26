@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { serverFetch } from '@/app/actions/dashboard-data';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 
 interface Labour {
     _id: string;
@@ -44,8 +44,8 @@ export default function LabourDashboard() {
     }, []);
 
     const filteredLabours = labours.filter(labour =>
-        labour.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        labour.trade.toLowerCase().includes(searchTerm.toLowerCase())
+        labour.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        labour.trade?.toLowerCase().includes(searchTerm.toLowerCase())
     );
 
     return (
@@ -104,7 +104,7 @@ export default function LabourDashboard() {
                                 <div className="flex justify-between text-sm">
                                     <span className="text-gray-600">Status:</span>
                                     <span className={`capitalize font-medium ${labour.status === 'available' ? 'text-emerald-600' : 'text-orange-600'
-                                        }`}>{labour.status.replace('_', ' ')}</span>
+                                        }`}>{labour.status?.replace('_', ' ')}</span>
                                 </div>
                                 {labour.currentSite && (
                                     <div className="mt-4 p-2 bg-[var(--sand)]/50 rounded-lg text-xs text-[var(--ink)] flex items-center gap-2">
