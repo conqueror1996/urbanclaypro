@@ -142,14 +142,11 @@ export default function RootLayout({
     <html lang="en-IN" suppressHydrationWarning>
       <head>
         <ResourceHints />
-        {/* Cabinet Grotesk — non-blocking lazy load (only needed for Modern Look) */}
+        {/* Cabinet Grotesk — for Modern Look headings (display=swap prevents render blocking) */}
         <link
           rel="stylesheet"
           href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,700,600,500,400&display=swap"
-          media="print"
-          id="cabinet-grotesk-font"
         />
-        <script dangerouslySetInnerHTML={{ __html: `document.getElementById('cabinet-grotesk-font').addEventListener('load',function(){this.media='all'})` }} />
         <noscript>
           <link
             rel="stylesheet"
