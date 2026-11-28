@@ -161,6 +161,63 @@ export default defineType({
       readOnly: true,
       hidden: true,
     }),
+    defineField({
+      name: 'geoLocation',
+      title: 'Client Location (Auto-detected)',
+      type: 'geopoint',
+      description: 'Auto-captured from browser GPS or IP-based geolocation',
+    }),
+    defineField({
+      name: 'locationSource',
+      title: 'Location Source',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'Browser GPS', value: 'gps' },
+          { title: 'IP Geolocation', value: 'ip' },
+          { title: 'Manual Entry', value: 'manual' },
+          { title: 'City Database', value: 'database' },
+        ],
+      },
+      hidden: true,
+    }),
+    defineField({
+      name: 'matchedManufacturers',
+      title: 'Matched Manufacturers',
+      type: 'array',
+      description: 'Auto-populated by the matching engine',
+      of: [
+        {
+          type: 'object',
+          fields: [
+            { name: 'manufacturerId', type: 'string', title: 'Manufacturer ID' },
+            { name: 'name', type: 'string', title: 'Manufacturer Name' },
+            { name: 'city', type: 'string', title: 'City' },
+            { name: 'distanceKm', type: 'number', title: 'Distance (km)' },
+            { name: 'costPerSqft', type: 'number', title: 'Cost (₹/sqft)' },
+            { name: 'landedCost', type: 'number', title: 'Landed Cost (₹/sqft)' },
+            { name: 'matchScore', type: 'number', title: 'Match Score' },
+            { name: 'marginPercent', type: 'number', title: 'Margin %' },
+          ],
+          preview: {
+            select: { title: 'name', subtitle: 'costPerSqft', distance: 'distanceKm' },
+            prepare({ title, subtitle, distance }: { title?: string; subtitle?: number; distance?: number }) {
+              return {
+                title: title || 'Unknown',
+                subtitle: `₹${subtitle || '?'}/sqft · ${distance || '?'}km away`,
+              }
+            },
+          },
+        },
+      ],
+    }),
+    defineField({
+      name: 'assignedManufacturer',
+      title: 'Assigned Manufacturer',
+      type: 'reference',
+      to: [{ type: 'manufacturer' }],
+      description: 'The manufacturer approved to fulfill this order',
+    }),
   ],
   preview: {
     select: {

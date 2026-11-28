@@ -253,16 +253,16 @@ export default function ProductPageAnimate({ product, relatedProducts, quoteUrl,
                             </div>
 
                             {/* Trust & Technical Edge Badges - Better spacing on mobile */}
-                            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6 lg:gap-6 w-full mb-10 pb-10 border-b border-[var(--line)]">
+                            <div className="grid grid-cols-4 gap-x-3 gap-y-6 sm:gap-x-6 lg:gap-6 w-full mb-10 pb-10 border-b border-[var(--line)]">
                                 {([
                                     { label: 'A1 Fire Rated', icon: '🔥' },
                                     { label: product.range === 'hybrid' ? 'Ultra Lightweight' : 'Zero Efflorescence', icon: product.range === 'hybrid' ? '🪶' : '✨' },
                                     { label: 'Weather Proof', icon: '⛈️' },
                                     { label: product.range === 'hybrid' ? 'Eco Engineered' : 'Natural Clay', icon: product.range === 'hybrid' ? '🧪' : '🏺' }
                                 ]).map((badge, i) => (
-                                    <div key={i} className="flex flex-col items-center lg:items-start text-center lg:text-left gap-2 min-w-0">
-                                        <span className="text-2xl mb-1">{badge.icon}</span>
-                                        <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-[var(--foreground)]/70 leading-tight break-words">{badge.label}</span>
+                                    <div key={i} className="flex flex-col items-center lg:items-start text-center lg:text-left gap-1.5 min-w-0">
+                                        <span className="text-xl sm:text-2xl mb-0.5">{badge.icon}</span>
+                                        <span className="text-[8px] sm:text-[10px] font-bold uppercase tracking-[0.05em] sm:tracking-[0.1em] text-[var(--foreground)]/70 leading-tight break-words">{badge.label}</span>
                                     </div>
                                 ))}
                             </div>

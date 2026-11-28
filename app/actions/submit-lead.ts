@@ -5,6 +5,8 @@ import { sendLeadAlertEmail, sendLeadConfirmationEmail } from '@/lib/email'
 import { createZohoLead } from '@/lib/zoho'
 import { headers } from 'next/headers'
 import { LeadSchema, LeadInput } from '@/lib/validations/lead'
+import { rankManufacturers, type GeoPoint } from '@/lib/geo-utils'
+import { sendBulkProcurementInquiries } from '@/lib/procurement-agent'
 
 export async function submitLead(rawFormData: any) {
     try {
@@ -45,9 +47,31 @@ export async function submitLead(rawFormData: any) {
             isSerious = true
         }
 
+        // 2b. Resolve geo-location (from form data or IP fallback)
+        let geoLocation: { _type: 'geopoint'; lat: number; lng: number } | undefined;
+        let locationSource: string = 'manual';
+
+        if (rawFormData.lat && rawFormData.lng) {
+            geoLocation = { _type: 'geopoint', lat: rawFormData.lat, lng: rawFormData.lng };
+            locationSource = rawFormData.locationSource || 'gps';
+        } else if (formData.city) {
+            // Try to look up city from our location database
+            try {
+                const { CITIES } = await import('@/lib/locations');
+                const citySlug = formData.city.toLowerCase().replace(/\s+/g, '-');
+                const knownCity = CITIES[citySlug];
+                if (knownCity?.coordinates) {
+                    geoLocation = { _type: 'geopoint', lat: knownCity.coordinates.lat, lng: knownCity.coordinates.lng };
+                    locationSource = 'database';
+                }
+            } catch {
+                // Location lookup failed — not critical
+            }
+        }
+
         // 3. Save to Sanity
         const doc = {
-            _type: 'lead',
+            _type: 'lead' as const,
             name: formData.name,
             role: formData.role,
             product: formData.product,
@@ -70,31 +94,39 @@ export async function submitLead(rawFormData: any) {
             fulfillmentStatus: formData.isSampleRequest ? 'pending' : undefined,
             shippingInfo: formData.shippingInfo,
             ip,
+            ...(geoLocation ? { geoLocation, locationSource } : {}),
         }
 
         const result = await writeClient.create(doc)
 
-        // 3. Email Automation
-        // 3. Email Automation
-        // 3. Email Automation
-        // A. Admin Alert (Send for ALL leads now)
         console.log('🚀 New Lead Saved:', result._id);
 
-        // A. Admin Alert & User Confirmation (Run in background to avoid blocking UI)
+        // 4. Email Automation — Admin Alert & User Confirmation (non-blocking)
         sendLeadAlertEmail({ ...doc, _id: result._id }).catch(err => console.error('Admin Alert Failed', err));
         
-        if (doc.email && doc.email.includes('@')) {
+        if (formData.email && formData.email.includes('@')) {
             sendLeadConfirmationEmail({ ...doc, _id: result._id }).catch(err => console.error('Auto-Reply Failed', err));
         }
 
-
-        // 4. Send to Zoho CRM
-        // We do this asynchronously so we don't block the UI response too much (emails are fast enough)
+        // 5. Zoho CRM sync (non-blocking)
         createZohoLead({
             ...formData,
-            // Ensure simple defaults if missing
             name: formData.name || formData.firmName?.split(' ')[0] || 'Unknown',
         }).catch(err => console.error('Zoho Sync Failed:', err));
+
+        // 6. 🧠 Smart Manufacturer Matching & Auto-Procurement (non-blocking)
+        // Only triggers for serious leads or bulk quantities to avoid spamming manufacturers
+        if ((isSerious || quantityNum > 200) && formData.product && formData.city) {
+            matchAndContactManufacturers(
+                result._id,
+                formData.product,
+                formData.quantity || 'To be confirmed',
+                formData.city,
+                geoLocation ? { lat: geoLocation.lat, lng: geoLocation.lng } : undefined,
+                formData.timeline,
+                formData.notes
+            ).catch(err => console.error('Manufacturer Matching Failed (non-critical):', err));
+        }
 
         return {
             success: true,
@@ -104,5 +136,117 @@ export async function submitLead(rawFormData: any) {
     } catch (error) {
         console.error('Error submitting lead:', error)
         return { success: false, error: 'Failed to save lead' }
+    }
+}
+
+/**
+ * Background: Match manufacturers and optionally auto-contact top 3.
+ * Runs async after lead is saved — doesn't block the UI response.
+ */
+async function matchAndContactManufacturers(
+    leadId: string,
+    productName: string,
+    quantity: string,
+    city: string,
+    clientGeo?: GeoPoint,
+    timeline?: string,
+    notes?: string
+) {
+    try {
+        // Resolve client location
+        let clientLocation: GeoPoint;
+        if (clientGeo) {
+            clientLocation = clientGeo;
+        } else {
+            const { CITIES } = await import('@/lib/locations');
+            const citySlug = city.toLowerCase().replace(/\s+/g, '-');
+            const knownCity = CITIES[citySlug];
+            clientLocation = knownCity?.coordinates || { lat: 19.076, lng: 72.8777 }; // Default Mumbai
+        }
+
+        // Fetch all active manufacturers
+        const manufacturers = await writeClient.fetch(`
+            *[_type == "manufacturer" && isActive != false] {
+                _id,
+                name,
+                city,
+                geoLocation,
+                rating,
+                qualityScore,
+                onTimeDeliveryRate,
+                leadTimeDays,
+                capacity,
+                deliveryRadiusKm,
+                isActive,
+                phone,
+                email,
+                products[] {
+                    "product": product-> { _id, title },
+                    manualProductName,
+                    purchaseCost,
+                    sizesAvailable,
+                    colorsAvailable
+                }
+            }
+        `);
+
+        if (!manufacturers || manufacturers.length === 0) {
+            console.log('ℹ️ No manufacturers in database — skipping matching');
+            return;
+        }
+
+        // Run matching engine
+        const matches = rankManufacturers(manufacturers, clientLocation, productName);
+        
+        if (matches.length === 0) {
+            console.log(`ℹ️ No manufacturer matches for "${productName}" near ${city}`);
+            return;
+        }
+
+        const topMatches = matches.slice(0, 3);
+        console.log(`🎯 Found ${matches.length} manufacturers, top ${topMatches.length} matched for "${productName}" near ${city}`);
+
+        // Update the lead with matched manufacturers
+        await writeClient.patch(leadId).set({
+            matchedManufacturers: topMatches.map(m => ({
+                _key: m.manufacturerId.replace(/[^a-zA-Z0-9]/g, '').slice(0, 12),
+                manufacturerId: m.manufacturerId,
+                name: m.manufacturerName,
+                city: m.city,
+                distanceKm: m.distanceKm,
+                costPerSqft: m.purchaseCostPerSqft,
+                landedCost: m.landedCostPerSqft,
+                matchScore: m.matchScore,
+                marginPercent: m.estimatedMarginPercent,
+            })),
+        }).commit();
+
+        // Auto-contact top manufacturers via email
+        const hasEmailableMatches = topMatches.some(m => m.email);
+        if (hasEmailableMatches) {
+            const procResult = await sendBulkProcurementInquiries(
+                topMatches,
+                {
+                    leadId,
+                    productName,
+                    quantity,
+                    deliveryCity: city,
+                    timeline,
+                    specificRequirements: notes,
+                },
+                3
+            );
+            console.log(`📧 Procurement: ${procResult.sent} emails sent, ${procResult.failed} failed`);
+        }
+
+        // Send enhanced admin alert with manufacturer matches
+        const adminEmail = process.env.ADMIN_EMAIL || process.env.SMTP_USER;
+        if (adminEmail) {
+            const { sendManufacturerMatchAlert } = await import('@/lib/email');
+            sendManufacturerMatchAlert(leadId, productName, quantity, city, topMatches)
+                .catch(err => console.error('Match alert email failed:', err));
+        }
+    } catch (error) {
+        console.error('❌ matchAndContactManufacturers error:', error);
     }
 }

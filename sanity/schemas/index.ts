@@ -37,6 +37,7 @@ import crmContact from './crm-contact'
 import logisticsHub from './logistics-hub'
 import architectsGuide from './architectsGuide'
 import projectLabSubmission from './projectLabSubmission'
+import procurementInquiry from './procurement-inquiry'
 
 export const schema: { types: SchemaTypeDefinition[] } = {
     types: [
@@ -70,6 +71,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
         crmInteraction,
         crmContact,
         logisticsHub,
-        projectLabSubmission
+        projectLabSubmission,
+        procurementInquiry
     ],
 }

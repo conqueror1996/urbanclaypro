@@ -118,6 +118,109 @@ export async function sendLeadAlertEmail(lead: any) {
     }
 }
 
+/**
+ * Send admin alert with manufacturer match results.
+ * Shows top matched manufacturers with cost/margin/distance.
+ * ADMIN ONLY — never sent to clients.
+ */
+export async function sendManufacturerMatchAlert(
+    leadId: string,
+    productName: string,
+    quantity: string,
+    city: string,
+    matches: Array<{
+        manufacturerName: string;
+        city: string;
+        distanceKm: number;
+        purchaseCostPerSqft: number;
+        freightPerSqft: number;
+        landedCostPerSqft: number;
+        estimatedMarginPercent: number;
+        matchScore: number;
+        rating: number;
+        leadTimeDays: number;
+    }>
+) {
+    const smtpUser = cleanEnvVar(process.env.SMTP_USER);
+    if (!smtpUser) return { success: false, error: 'No SMTP credentials' };
+
+    try {
+        const medals = ['🥇', '🥈', '🥉'];
+        const matchRows = matches.map((m, i) => `
+            <tr style="border-bottom: 1px solid #f0ebe6;">
+                <td style="padding: 16px 12px; font-size: 14px;">
+                    <strong>${medals[i] || '🏭'} ${m.manufacturerName}</strong><br/>
+                    <span style="color: #888; font-size: 12px;">${m.city} · ${m.distanceKm}km away</span>
+                </td>
+                <td style="padding: 16px 12px; text-align: center; font-weight: 700; color: #2A1E16;">₹${m.purchaseCostPerSqft}/sqft</td>
+                <td style="padding: 16px 12px; text-align: center; font-size: 13px;">₹${m.freightPerSqft}/sqft</td>
+                <td style="padding: 16px 12px; text-align: center; font-weight: 700; color: #b45a3c;">₹${m.landedCostPerSqft}/sqft</td>
+                <td style="padding: 16px 12px; text-align: center;"><span style="background: ${m.estimatedMarginPercent > 20 ? '#dcfce7' : '#fef9c3'}; padding: 4px 10px; border-radius: 20px; font-weight: 700; font-size: 12px;">${m.estimatedMarginPercent}%</span></td>
+                <td style="padding: 16px 12px; text-align: center; font-size: 13px;">${m.leadTimeDays}d</td>
+                <td style="padding: 16px 12px; text-align: center;">${'★'.repeat(Math.round(m.rating))}</td>
+            </tr>
+        `).join('');
+
+        const best = matches[0];
+        const content = `
+            <h2 style="color: #2A1E16; margin: 0 0 8px; font-family: 'Playfair Display', serif; font-size: 22px;">🧠 Manufacturer Matched</h2>
+            <p style="color: #888; font-size: 13px; margin: 0 0 24px;">Smart Supply Chain auto-matched manufacturers for a new lead.</p>
+
+            <div style="background: #f8f7f5; border-radius: 12px; padding: 20px; margin-bottom: 24px; border-left: 4px solid #b45a3c;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <tr><td style="padding: 6px 0; color: #888; font-size: 11px; text-transform: uppercase; font-weight: 600;">Product</td><td style="padding: 6px 0; font-weight: 600; text-align: right;">${productName}</td></tr>
+                    <tr><td style="padding: 6px 0; color: #888; font-size: 11px; text-transform: uppercase; font-weight: 600;">Quantity</td><td style="padding: 6px 0; font-weight: 600; text-align: right;">${quantity}</td></tr>
+                    <tr><td style="padding: 6px 0; color: #888; font-size: 11px; text-transform: uppercase; font-weight: 600;">Client City</td><td style="padding: 6px 0; font-weight: 600; text-align: right;">${city}</td></tr>
+                </table>
+            </div>
+
+            <h3 style="font-size: 14px; text-transform: uppercase; letter-spacing: 2px; color: #888; margin: 32px 0 16px;">Top Manufacturer Matches</h3>
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                    <thead>
+                        <tr style="background: #f8f7f5; border-bottom: 2px solid #e9e2da;">
+                            <th style="padding: 10px 12px; text-align: left; font-size: 10px; text-transform: uppercase; color: #888;">Manufacturer</th>
+                            <th style="padding: 10px 12px; text-align: center; font-size: 10px; text-transform: uppercase; color: #888;">Cost</th>
+                            <th style="padding: 10px 12px; text-align: center; font-size: 10px; text-transform: uppercase; color: #888;">Freight</th>
+                            <th style="padding: 10px 12px; text-align: center; font-size: 10px; text-transform: uppercase; color: #888;">Landed</th>
+                            <th style="padding: 10px 12px; text-align: center; font-size: 10px; text-transform: uppercase; color: #888;">Margin</th>
+                            <th style="padding: 10px 12px; text-align: center; font-size: 10px; text-transform: uppercase; color: #888;">Lead</th>
+                            <th style="padding: 10px 12px; text-align: center; font-size: 10px; text-transform: uppercase; color: #888;">Rating</th>
+                        </tr>
+                    </thead>
+                    <tbody>${matchRows}</tbody>
+                </table>
+            </div>
+
+            ${best ? `
+                <div style="background: #fef3c7; border-radius: 12px; padding: 16px; margin-top: 24px; border: 1px solid #fbbf24;">
+                    <p style="margin: 0; font-weight: 700; font-size: 14px;">💡 Recommendation: Source from ${best.manufacturerName}</p>
+                    <p style="margin: 8px 0 0; font-size: 13px; color: #666;">Landed cost ₹${best.landedCostPerSqft}/sqft → Sell at ₹120/sqft = <strong>${best.estimatedMarginPercent}% margin</strong></p>
+                </div>
+            ` : ''}
+
+            <p style="margin: 24px 0 0; font-size: 12px; color: #aaa;">📧 Procurement emails have been auto-sent to these manufacturers. Check dashboard for responses.</p>
+
+            <div style="margin-top: 24px; text-align: center;">
+                <a href="https://claytile.in/dashboard/leads" style="display: inline-block; padding: 14px 32px; background-color: #2A1E16; color: white; text-decoration: none; border-radius: 12px; font-weight: bold; font-size: 14px; letter-spacing: 1px;">VIEW IN DASHBOARD</a>
+            </div>
+        `;
+
+        await transporter.sendMail({
+            from: `"UrbanClay Supply Chain" <${smtpUser}>`,
+            to: cleanEnvVar(process.env.ADMIN_EMAIL) || smtpUser || 'urbanclay@claytile.in',
+            subject: `🧠 Manufacturer Matched: ${productName} → ${best?.manufacturerName || 'Multiple'} | ${city}`,
+            html: wrapEmailTemplate(content),
+        });
+
+        console.log(`✅ Manufacturer match alert sent for ${productName} in ${city}`);
+        return { success: true };
+    } catch (error) {
+        console.error('❌ Manufacturer match alert failed:', error);
+        return { success: false, error };
+    }
+}
+
 export async function sendLeadConfirmationEmail(lead: any) {
     const smtpUser = cleanEnvVar(process.env.SMTP_USER);
     const smtpPass = cleanEnvVar(process.env.SMTP_PASS);

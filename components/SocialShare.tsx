@@ -37,8 +37,8 @@ export default function SocialShare({ url, title, image }: SocialShareProps) {
     ];
 
     return (
-        <div className="flex items-center gap-3">
-            <span className="text-[10px] font-bold uppercase tracking-widest text-[var(--foreground)]/40 shrink-0">Share:</span>
+        <div className="flex items-center gap-3 shrink-0">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-[var(--foreground)]/40 shrink-0 mr-0.5">Share</span>
             {shareLinks.map((link) => (
                 <button
                     key={link.name}

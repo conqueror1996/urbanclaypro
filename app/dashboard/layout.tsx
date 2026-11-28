@@ -8,7 +8,7 @@ import {
     ChevronLeft, ChevronRight, LayoutDashboard, Target, Users,
     Receipt, Package, ShoppingBag, RotateCcw, Activity,
     Truck, Cpu, PenTool, Globe, BookOpen, MessageSquare,
-    LayoutTemplate, LogOut, Search, Briefcase, Layers
+    LayoutTemplate, LogOut, Search, Briefcase, Layers, Factory, Zap
 } from 'lucide-react';
 import CommandPalette from '@/components/dashboard/CommandPalette';
 import { verifyAdminPassword } from '@/lib/auth-actions';
@@ -127,6 +127,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             items: [
                 { label: 'Operations Hub', href: '/dashboard/operations', icon: Activity },
                 { label: 'Sample Logistics', href: '/dashboard/samples', icon: Truck },
+                { label: 'Manufacturers', href: '/dashboard/manufacturers', icon: Factory },
+                { label: 'Procurement AI', href: '/dashboard/procurement', icon: Zap },
                 { label: 'Project Lab AI', href: '/dashboard/project-lab', icon: Cpu },
             ]
         },
