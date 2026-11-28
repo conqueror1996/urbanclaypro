@@ -150,7 +150,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
 
     return (
-        <div className="min-h-screen bg-[var(--sand)] flex flex-col md:flex-row font-sans">
+        <div className="min-h-screen bg-[var(--sand)] flex flex-col md:flex-row font-sans md:h-screen md:overflow-hidden">
 
             {/* Mobile Header */}
             <div className="md:hidden bg-[var(--ink)] text-white p-4 flex items-center justify-between sticky top-0 z-40 shadow-md">
@@ -310,7 +310,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             </aside>
 
             {/* Main Content */}
-            <main className={`flex-1 transition-all duration-300 ease-in-out p-4 md:p-10 overflow-y-auto min-h-[calc(100vh-64px)] md:min-h-screen
+            <main className={`flex-1 transition-all duration-300 ease-in-out p-4 md:p-10 md:overflow-y-auto min-h-0
                 ${isCollapsed ? 'md:ml-20' : 'md:ml-72'} 
                 ml-0
             `}>
