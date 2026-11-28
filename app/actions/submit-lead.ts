@@ -7,6 +7,7 @@ import { headers } from 'next/headers'
 import { LeadSchema, LeadInput } from '@/lib/validations/lead'
 import { rankManufacturers, type GeoPoint } from '@/lib/geo-utils'
 import { sendBulkProcurementInquiries } from '@/lib/procurement-agent'
+import { discoverSuppliers } from '@/lib/indiamart-discovery'
 
 export async function submitLead(rawFormData: any) {
     try {
@@ -140,7 +141,7 @@ export async function submitLead(rawFormData: any) {
 }
 
 /**
- * Background: Match manufacturers and optionally auto-contact top 3.
+ * Background: Auto-discover suppliers from IndiaMART, match, and contact top 3-4.
  * Runs async after lead is saved — doesn't block the UI response.
  */
 async function matchAndContactManufacturers(
@@ -153,7 +154,12 @@ async function matchAndContactManufacturers(
     notes?: string
 ) {
     try {
-        // Resolve client location
+        // ── Step 1: Auto-discover suppliers from IndiaMART ──
+        console.log(`🔍 Auto-discovering suppliers for "${productName}" near ${city}...`);
+        const discovery = await discoverSuppliers(productName, city, 4, leadId);
+        console.log(`✅ IndiaMART discovery: ${discovery.suppliers.length} found, ${discovery.savedManufacturerIds.length} saved`);
+
+        // ── Step 2: Resolve client location ──
         let clientLocation: GeoPoint;
         if (clientGeo) {
             clientLocation = clientGeo;
@@ -161,10 +167,10 @@ async function matchAndContactManufacturers(
             const { CITIES } = await import('@/lib/locations');
             const citySlug = city.toLowerCase().replace(/\s+/g, '-');
             const knownCity = CITIES[citySlug];
-            clientLocation = knownCity?.coordinates || { lat: 19.076, lng: 72.8777 }; // Default Mumbai
+            clientLocation = knownCity?.coordinates || { lat: 19.076, lng: 72.8777 };
         }
 
-        // Fetch all active manufacturers
+        // ── Step 3: Fetch ALL manufacturers (existing + newly discovered) ──
         const manufacturers = await writeClient.fetch(`
             *[_type == "manufacturer" && isActive != false] {
                 _id,
@@ -195,7 +201,7 @@ async function matchAndContactManufacturers(
             return;
         }
 
-        // Run matching engine
+        // ── Step 4: Run matching engine ──
         const matches = rankManufacturers(manufacturers, clientLocation, productName);
         
         if (matches.length === 0) {
@@ -203,10 +209,10 @@ async function matchAndContactManufacturers(
             return;
         }
 
-        const topMatches = matches.slice(0, 3);
-        console.log(`🎯 Found ${matches.length} manufacturers, top ${topMatches.length} matched for "${productName}" near ${city}`);
+        const topMatches = matches.slice(0, 4);
+        console.log(`🎯 Matched ${topMatches.length} manufacturers for "${productName}" near ${city}`);
 
-        // Update the lead with matched manufacturers
+        // ── Step 5: Update lead with matched manufacturers ──
         await writeClient.patch(leadId).set({
             matchedManufacturers: topMatches.map(m => ({
                 _key: m.manufacturerId.replace(/[^a-zA-Z0-9]/g, '').slice(0, 12),
@@ -221,7 +227,7 @@ async function matchAndContactManufacturers(
             })),
         }).commit();
 
-        // Auto-contact top manufacturers via email
+        // ── Step 6: Auto-contact top manufacturers via email ──
         const hasEmailableMatches = topMatches.some(m => m.email);
         if (hasEmailableMatches) {
             const procResult = await sendBulkProcurementInquiries(
@@ -234,12 +240,12 @@ async function matchAndContactManufacturers(
                     timeline,
                     specificRequirements: notes,
                 },
-                3
+                4
             );
             console.log(`📧 Procurement: ${procResult.sent} emails sent, ${procResult.failed} failed`);
         }
 
-        // Send enhanced admin alert with manufacturer matches
+        // ── Step 7: Send enhanced admin alert ──
         const adminEmail = process.env.ADMIN_EMAIL || process.env.SMTP_USER;
         if (adminEmail) {
             const { sendManufacturerMatchAlert } = await import('@/lib/email');
