@@ -182,10 +182,10 @@ function InspirationCard({ item, index }: { item: InspirationItem; index: number
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
         >
-            <Link href={`/products/${item.productSlug}`}>
-                <div className="relative overflow-hidden rounded-2xl md:rounded-3xl bg-[var(--ink)]/5">
+            <Link href={`/products/${item.productSlug}`} className="block h-full">
+                <div className="relative overflow-hidden rounded-2xl md:rounded-3xl bg-[var(--ink)]/5 h-full">
                     {/* Image with parallax */}
-                    <div className="relative aspect-[4/5] md:aspect-auto md:h-full overflow-hidden">
+                    <div className="relative aspect-[4/5] md:aspect-auto md:h-full min-h-[280px] overflow-hidden">
                         <motion.div style={{ y: imgY }} className="absolute inset-[-10%]">
                             <Image
                                 src={item.image}
