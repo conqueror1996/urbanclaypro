@@ -73,12 +73,13 @@ export default function WhatsAppFloat() {
 
     return (
         <AnimatePresence>
-            <motion.div
-                initial={{ opacity: 0, y: 50, scale: 0.8 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.8 }}
-                className="fixed bottom-8 right-8 z-[9999] flex flex-col items-end gap-2"
-            >
+            <div className="fixed bottom-8 right-8 z-[9999] flex flex-col items-end gap-2" style={{ position: 'fixed', bottom: '2rem', right: '2rem' }}>
+                <motion.div
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.8 }}
+                    className="flex flex-col items-end gap-2"
+                >
                 {/* Chat Bubble */}
                 <div className="bg-white px-4 py-3 rounded-2xl rounded-br-none shadow-xl border border-gray-100 relative mb-1">
                     <p className="text-xs font-bold text-gray-800">
@@ -110,7 +111,8 @@ export default function WhatsAppFloat() {
                 >
                     dismiss
                 </button>
-            </motion.div>
+                </motion.div>
+            </div>
         </AnimatePresence>
     );
 }
