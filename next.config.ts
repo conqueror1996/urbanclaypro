@@ -45,6 +45,7 @@ const nextConfig: NextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256],
     minimumCacheTTL: 60 * 60 * 24 * 30, // 30 days
     dangerouslyAllowSVG: false,
+    dangerouslyAllowLocalIP: true, // Required: Sanity CDN resolves to NAT64 private IPs on some networks
   },
 
   // Headers for caching and security
