@@ -26,6 +26,7 @@ const TechnicalEdge = nextDynamic(() => import('@/components/TechnicalEdge'), { 
 
 const TechnicalFAQ = nextDynamic(() => import('@/components/TechnicalFAQ'));
 const HybridLab = nextDynamic(() => import('@/components/HybridLab'), { loading: SectionSkeleton });
+const InspirationWall = nextDynamic(() => import('@/components/InspirationWall'), { loading: SectionSkeleton });
 
 
 
@@ -435,6 +436,11 @@ export default async function Home({ searchParams }: Props) {
                         <HybridLab />
                     </ScrollReveal>
                 )}
+
+                {/* 3.75 INSPIRATION WALL — Design Ideas Gallery */}
+                <ScrollReveal>
+                    <InspirationWall range={range} />
+                </ScrollReveal>
 
                 {/* 4. PROJECTS — visual proof */}
                 <ScrollReveal>
