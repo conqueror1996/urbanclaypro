@@ -31,7 +31,7 @@ const CLAY_NAV_LINKS: NavLink[] = [
 const HYBRID_NAV_LINKS: NavLink[] = [
     { href: '/products', label: 'Collection', hasDropdown: true },
     { href: '/projects', label: 'Cases' },
-    { href: '/guide', label: 'Hybrid Guide' },
+    { href: '/guide', label: 'Stone Guide' },
     { href: '/architects', label: 'Systems' },
     { href: '/contact', label: 'Contact' }
 ];
@@ -48,8 +48,8 @@ export default function Header({ hideAnnouncement = false, range: propRange }: {
     const { range: contextRange, setRange } = useMaterialRange();
     const [isMounted, setIsMounted] = useState(false);
     
-    // Range from context is the primary reactive source
-    const range = contextRange || 'clay';
+    // Server prop or context (initialized server-side) ensures 100% SSR fidelity
+    const range = propRange || contextRange || 'clay';
     const navLinks = range === 'clay' ? CLAY_NAV_LINKS : HYBRID_NAV_LINKS;
     
     const closeTimeoutRef = React.useRef<NodeJS.Timeout | null>(null);
@@ -136,14 +136,14 @@ export default function Header({ hideAnnouncement = false, range: propRange }: {
             )}
 
             <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 lg:gap-8 relative pt-1 md:pt-2">
-                <Link href={isMounted && range === 'hybrid' ? '/?range=hybrid' : '/'} className="flex items-center group relative z-50 shrink-0">
+                <Link href={range === 'hybrid' ? '/?range=hybrid' : '/'} className="flex items-center group relative z-50 shrink-0">
                     <Image
-                        src={isMounted && range === 'hybrid' ? "/urbanclay-hybrid-logo.png" : "/urbanclay-logo.png"}
-                        alt="UrbanClay Logo"
-                        width={isMounted && range === 'hybrid' ? 501 : 200}
-                        height={isMounted && range === 'hybrid' ? 353 : 100}
+                        src={range === 'hybrid' ? "/urbanclay-hybrid-logo.png" : "/urbanclay-logo.png"}
+                        alt={range === 'hybrid' ? "UrbanClay Modern Look Logo" : "UrbanClay Logo"}
+                        width={range === 'hybrid' ? 501 : 200}
+                        height={range === 'hybrid' ? 353 : 100}
                         className={`h-10 sm:h-12 md:h-14 lg:h-16 w-auto group-hover:opacity-80 transition-opacity duration-300`}
-                        style={isMounted && range === 'hybrid' ? {
+                        style={range === 'hybrid' ? {
                             filter: 'brightness(0) saturate(0) opacity(0.83)'
                         } : undefined}
                         priority
@@ -156,8 +156,7 @@ export default function Header({ hideAnnouncement = false, range: propRange }: {
                         const isSpecial = link.isSpecial;
                         const isActive = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href));
                         
-                        // Dynamically append range to href if in hybrid mode (only after mount)
-                        const rangeAwareHref = (isMounted && range === 'hybrid')
+                        const rangeAwareHref = range === 'hybrid'
                             ? `${link.href}${link.href.includes('?') ? '&' : '?'}range=hybrid`
                             : link.href;
 
@@ -210,7 +209,7 @@ export default function Header({ hideAnnouncement = false, range: propRange }: {
                                 onClick={() => setRange('clay')}
                                 className={`
                                     flex-1 px-4 py-1.5 text-[9px] uppercase tracking-[0.15em] font-black rounded-full transition-colors duration-500 relative z-10 whitespace-nowrap
-                                    ${(!isMounted || range === 'clay') ? 'text-white' : 'text-slate-400 hover:text-slate-900'}
+                                    ${range === 'clay' ? 'text-white' : 'text-slate-400 hover:text-slate-900'}
                                 `}
                             >
                                 Classic Look
@@ -219,7 +218,7 @@ export default function Header({ hideAnnouncement = false, range: propRange }: {
                                 onClick={() => setRange('hybrid')}
                                 className={`
                                     flex-1 px-4 py-1.5 text-[9px] uppercase tracking-[0.15em] font-black rounded-full transition-colors duration-500 relative z-10 whitespace-nowrap
-                                    ${(isMounted && range === 'hybrid') ? 'text-white' : 'text-slate-400 hover:text-slate-900'}
+                                    ${range === 'hybrid' ? 'text-white' : 'text-slate-400 hover:text-slate-900'}
                                 `}
                             >
                                 Modern Look

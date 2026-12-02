@@ -1,89 +1,23 @@
 import React from 'react';
 import { getProducts } from '@/lib/products';
 import ProductsPageAnimate from '@/components/ProductsPageAnimate';
-// import Products from '@/components/Products';
-// import Breadcrumbs from '@/components/Breadcrumbs';
-// import Header from '@/components/Header';
-// import Footer from '@/components/Footer';
 import { Metadata } from 'next';
-
 import { getCategoryMetadata, HYBRID_CATEGORY_METADATA, resolveHybridCategoryKey } from '@/lib/seo-metadata';
-import { capitalizeWords } from '@/lib/utils'; // Helper or inline
+import { resolveRequestRange, MODERN_DOMAIN, CLASSIC_DOMAIN } from '@/lib/range-resolver';
+import FAQSchema from '@/components/FAQSchema';
+import JsonLd from '@/components/JsonLd';
+import SpeakableSchema from '@/components/SpeakableSchema';
 
 interface ProductsPageProps {
     searchParams: Promise<{ category?: string; search?: string; range?: string }>;
 }
 
 export async function generateMetadata({ searchParams }: ProductsPageProps): Promise<Metadata> {
-    const { category, search, range } = await searchParams;
+    const { category, search, range: rawRange } = await searchParams;
+    const range = await resolveRequestRange(rawRange);
 
-    // 0. Modern Look (hybrid) — always return hybrid-specific metadata
     if (range === 'hybrid') {
-        return {
-            title: 'Engineered Stone Cladding Collection | For Architects & Developers | UrbanClay',
-            description: "Architect-grade engineered stone panels from ₹85/sqft. Cultured Stone, EarthCast Brick, Flexible Sheet — bulk pricing for developers, IT campuses & commercial projects. Factory-direct, pan-India.",
-            keywords: [
-                'engineered concrete stone panels india',
-                'modern cladding systems',
-                'concrete facade panels',
-                'architectural stone veneer india',
-                'cultured stone panels',
-                'urbanclay modern look',
-                'hybrid concrete stone',
-                'modern facade materials',
-                // Competitor capture
-                'manufactured stone veneer india',
-                'artificial stone cladding price',
-                'veneer stone panels india',
-                'cultured stone manufacturer india',
-                'flexible cladding panels india',
-                // Whale client targeting
-                'architect specification cladding',
-                'developer facade panels',
-                'commercial building stone cladding',
-                'high rise cladding panels india',
-                'hotel exterior wall cladding',
-                'IT campus facade cladding',
-            ],
-            openGraph: {
-                title: 'Engineered Stone Collection | UrbanClay for Architects & Developers',
-                description: "Architect-specified engineered stone cladding. Bulk developer pricing from ₹85/sqft. IT parks, hotels, villas & commercial projects.",
-                url: 'https://urbanclay.in/products',
-                siteName: 'UrbanClay',
-                type: 'website',
-                locale: 'en_IN',
-                images: [{ url: 'https://urbanclay.in/images/modern-concrete-hero.webp', width: 1200, height: 630, alt: 'UrbanClay Modern Look Collection' }],
-            },
-            alternates: { canonical: 'https://urbanclay.in/products' },
-        };
-    }
-
-    // 1. Dynamic Search Handling (Highest Priority for Long-Tail SEO)
-    if (search) {
-        // Beautify the search term for the title
-        const cleanTerm = search.replace(/[-_]/g, ' ').replace(/\+/g, ' ');
-        const titleTerm = cleanTerm.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
-
-        return {
-            title: `${titleTerm} | Premium Quality - UrbanClay India`,
-            description: `Looking for ${titleTerm}? Explore UrbanClay's premium range of terracotta and clay products. Sustainable, durable, and delivered pan-India. Get a quote today.`,
-            keywords: [cleanTerm, `${cleanTerm} price`, `${cleanTerm} suppliers`, 'urbanclay', 'terracotta tiles'],
-            openGraph: {
-                title: `Premium ${titleTerm} from UrbanClay`,
-                description: `India's trusted manufacturer for ${cleanTerm}. High-quality, low-efflorescence clay products.`,
-                url: `https://claytile.in/products?search=${encodeURIComponent(search)}`,
-                images: [{ url: 'https://claytile.in/images/products/wirecut-texture.jpg' }]
-            },
-            alternates: {
-                canonical: `https://claytile.in/products?search=${encodeURIComponent(search)}`
-            }
-        };
-    }
-
-    // 2. Category Handling — Hybrid or Classic
-    if (category) {
-        // 2a. Hybrid category metadata (urbanclay.in)
-        if (range === 'hybrid') {
+        if (category) {
             const hybridKey = resolveHybridCategoryKey(category);
             const hybridData = hybridKey ? HYBRID_CATEGORY_METADATA[hybridKey] : null;
             if (hybridData) {
@@ -94,94 +28,140 @@ export async function generateMetadata({ searchParams }: ProductsPageProps): Pro
                     openGraph: {
                         title: hybridData.metaTitle,
                         description: hybridData.metaDescription,
-                        url: `https://urbanclay.in/products?category=${category}&range=hybrid`,
-                        siteName: 'UrbanClay',
+                        url: `${MODERN_DOMAIN}/products/${hybridKey}`,
+                        siteName: 'UrbanClay Modern Look',
                         type: 'website',
                         locale: 'en_IN',
-                        images: [{ url: 'https://urbanclay.in/og-image-modern.png', width: 1200, height: 630, alt: `${hybridData.displayTitle} — UrbanClay Modern Look` }],
+                        images: [{ url: `${MODERN_DOMAIN}/og-image-modern.png`, width: 1200, height: 630, alt: `${hybridData.displayTitle} — UrbanClay Modern Look` }],
                     },
                     twitter: {
                         card: 'summary_large_image',
                         title: hybridData.metaTitle,
                         description: hybridData.metaDescription,
-                        images: ['https://urbanclay.in/og-image-modern.png'],
+                        images: [`${MODERN_DOMAIN}/og-image-modern.png`],
                     },
-                    alternates: {
-                        canonical: `https://urbanclay.in/products?category=${category}&range=hybrid`
-                    }
+                    alternates: { canonical: `${MODERN_DOMAIN}/products/${hybridKey}` },
                 };
             }
         }
 
-        // 2b. Classic category metadata (claytile.in)
+        return {
+            title: 'Engineered Stone Cladding Collection | For Architects & Developers | UrbanClay',
+            description: "Architect-grade engineered stone panels from ₹85/sqft. Cultured Stone, EarthCast Brick, Flexible Sheet & Rope Weave — pan-India delivery for villas, IT campuses & commercial facades.",
+            keywords: [
+                'engineered concrete stone panels india',
+                'modern cladding systems',
+                'concrete facade panels',
+                'architectural stone veneer india',
+                'cultured stone panels',
+                'urbanclay modern look',
+                'earthcast concrete brick',
+                'flexible sheet stone',
+                'rope weave cladding',
+                'manufactured stone veneer india',
+                'artificial stone cladding price',
+                'cultured stone manufacturer india',
+            ],
+            openGraph: {
+                title: 'Engineered Stone Collection | UrbanClay Modern Look',
+                description: "Architect-specified engineered stone cladding from ₹85/sqft. Cultured Stone, EarthCast, Flexible Sheet & Rope Weave.",
+                url: `${MODERN_DOMAIN}/products`,
+                siteName: 'UrbanClay Modern Look',
+                type: 'website',
+                locale: 'en_IN',
+                images: [{ url: `${MODERN_DOMAIN}/og-image-modern.png`, width: 1200, height: 630, alt: 'UrbanClay Modern Look Collection' }],
+            },
+            twitter: {
+                card: 'summary_large_image',
+                title: 'Engineered Stone Collection | UrbanClay Modern Look',
+                description: "Cultured Stone, EarthCast Brick, Flexible Sheet Stone & Rope Weave Panels from ₹85/sqft.",
+                images: [`${MODERN_DOMAIN}/og-image-modern.png`],
+            },
+            alternates: { canonical: `${MODERN_DOMAIN}/products` },
+        };
+    }
+
+    if (search) {
+        const cleanTerm = search.replace(/[-_]/g, ' ').replace(/\+/g, ' ');
+        const titleTerm = cleanTerm.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+
+        return {
+            title: `${titleTerm} | Terracotta & Clay Cladding - UrbanClay India`,
+            description: `Explore UrbanClay's architectural range for ${titleTerm}. Low-efflorescence clay tiles & exposed bricks delivered pan-India.`,
+            keywords: [cleanTerm, `${cleanTerm} price`, `${cleanTerm} suppliers`, 'urbanclay', 'terracotta tiles'],
+            openGraph: {
+                title: `Premium ${titleTerm} | UrbanClay`,
+                description: `India's trusted architectural supplier for ${titleTerm}.`,
+                url: `${CLASSIC_DOMAIN}/products?search=${encodeURIComponent(search)}`,
+                images: [{ url: `${CLASSIC_DOMAIN}/images/products/wirecut-texture.jpg`, width: 1200, height: 630 }]
+            },
+            alternates: {
+                canonical: `${CLASSIC_DOMAIN}/products?search=${encodeURIComponent(search)}`
+            }
+        };
+    }
+
+    if (category) {
         const categoryMetadata = await getCategoryMetadata(category);
         if (categoryMetadata) {
             return {
                 ...categoryMetadata,
                 alternates: {
-                    canonical: `https://claytile.in/products?category=${category}`
+                    canonical: `${CLASSIC_DOMAIN}/products?category=${category}`
                 }
             };
         }
     }
 
-    // 3. Default Metadata
     return {
         title: 'Terracotta Tiles & Clay Bricks Collection | UrbanClay India',
-        description: 'Browse India\'s widest range of low-efflorescence terracotta tiles, exposed wirecut bricks, jaali panels, and facade cladding systems.',
+        description: "Browse India's widest range of low-efflorescence terracotta tiles, 3mm flexible brick tiles, exposed wirecut bricks, jaali screens, and facade cladding systems.",
         keywords: [
             'clay products',
             'clay building materials',
             'architectural clay products',
-            'terracotta tiles',
+            'terracotta tiles india',
             'clay brick tile suppliers',
             'terracotta jaali price',
             'exposed brick wall cost',
             'facade cladding materials',
-            'roof tiles manufacturers',
             'floor tiles india',
             'urbanclay catalog',
-            'sustainable construction materials'
         ],
         openGraph: {
             title: 'Clay Products & Terracotta Collection | UrbanClay',
-            description: 'Explore India\'s premium range of clay products: Facade panels, wirecut bricks, roof tiles, and floor pavers. Sustainable & durable.',
-            url: 'https://claytile.in/products',
+            description: "Explore India's premier range of clay products: facade panels, flexible tiles, wirecut bricks & pavers.",
+            url: `${CLASSIC_DOMAIN}/products`,
             siteName: 'UrbanClay',
             type: 'website',
             locale: 'en_IN',
-            images: [
-                {
-                    url: 'https://claytile.in/images/products/wirecut-texture.jpg',
-                    width: 1200,
-                    height: 630,
-                    alt: 'UrbanClay Premium Clay Products Collection'
-                }
-            ]
+            images: [{ url: `${CLASSIC_DOMAIN}/images/products/wirecut-texture.jpg`, width: 1200, height: 630, alt: 'UrbanClay Clay Collection' }]
+        },
+        twitter: {
+            card: 'summary_large_image',
+            title: 'Clay Products & Terracotta Collection | UrbanClay',
+            images: [`${CLASSIC_DOMAIN}/images/products/wirecut-texture.jpg`],
         },
         alternates: {
-            canonical: 'https://claytile.in/products'
+            canonical: `${CLASSIC_DOMAIN}/products`
         }
     };
 }
 
 export const revalidate = 60;
 
-import FAQSchema from '@/components/FAQSchema';
-import JsonLd from '@/components/JsonLd';
-
 export default async function ProductsPage({ searchParams }: ProductsPageProps) {
     const resolvedParams = await searchParams;
-    const range = (resolvedParams.range as 'clay' | 'hybrid') || 'clay';
+    const range = await resolveRequestRange(resolvedParams.range);
     const isHybrid = range === 'hybrid';
     const products = await getProducts(range);
 
-    const baseUrl = isHybrid ? 'https://urbanclay.in' : 'https://claytile.in';
+    const baseUrl = isHybrid ? MODERN_DOMAIN : CLASSIC_DOMAIN;
 
     const collectionSchema = {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
-        '@id': `${baseUrl}/products`,
+        '@id': `${baseUrl}/products#collection`,
         name: isHybrid ? 'UrbanClay Modern Look — Engineered Stone Collection' : 'UrbanClay Classic Look — Terracotta & Clay Products',
         description: isHybrid
             ? "India's premier engineered concrete stone panels, cultured stone cladding, and modern facade systems."
@@ -190,23 +170,38 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
         publisher: { '@id': `${baseUrl}/#organization` },
         numberOfItems: products?.length || 0,
         ...(products?.length > 0 && {
-            itemListElement: products.slice(0, 10).map((p, i) => ({
-                '@type': 'ListItem',
-                position: i + 1,
-                name: p.title,
-                url: `${baseUrl}/products/${p.category?.slug || 'collection'}/${p.slug}${isHybrid ? '?range=hybrid' : ''}`
-            }))
+            mainEntity: {
+                '@type': 'ItemList',
+                numberOfItems: products.length,
+                itemListElement: products.slice(0, 16).map((p, i) => ({
+                    '@type': 'ListItem',
+                    position: i + 1,
+                    name: p.title,
+                    url: `${baseUrl}/products/${p.category?.slug || 'collection'}/${p.slug}`
+                }))
+            }
         })
+    };
+
+    const breadcrumbSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+            { '@type': 'ListItem', position: 1, name: isHybrid ? 'UrbanClay Modern Look' : 'UrbanClay', item: baseUrl },
+            { '@type': 'ListItem', position: 2, name: isHybrid ? 'Modern Stone Catalog' : 'Products', item: `${baseUrl}/products` },
+        ],
     };
 
     return (
         <>
-            <JsonLd data={collectionSchema} />
-            <FAQSchema />
+            <JsonLd data={[collectionSchema, breadcrumbSchema]} />
+            <FAQSchema range={range} />
+            <SpeakableSchema url={`${baseUrl}/products`} cssSelectors={['h1', 'p']} />
             <ProductsPageAnimate
                 products={products}
                 initialCategory={resolvedParams.category}
                 initialSearch={resolvedParams.search}
+                range={range}
             />
         </>
     );

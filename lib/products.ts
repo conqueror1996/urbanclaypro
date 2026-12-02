@@ -2,6 +2,13 @@ import { groq } from 'next-sanity';
 import { Product, Project } from './types';
 import { enhanceProducts, enhanceProduct } from './seo-content';
 import { getSanityClient } from '@/sanity/lib/client';
+import {
+    HYBRID_PRODUCTS,
+    HYBRID_PROJECTS,
+    findHybridCollection,
+    findHybridProduct,
+    findHybridProject,
+} from './hybrid-catalog';
 
 export type { Product, Project };
 
@@ -84,6 +91,9 @@ export async function getProducts(range: 'clay' | 'hybrid' = 'clay'): Promise<Pr
         });
 
         if (!products || products.length === 0) {
+            if (range === 'hybrid') {
+                return HYBRID_PRODUCTS;
+            }
             console.warn('No products found in Sanity.');
             return [];
         }
@@ -93,7 +103,7 @@ export async function getProducts(range: 'clay' | 'hybrid' = 'clay'): Promise<Pr
         return enhanceProducts(products);
     } catch (error) {
         console.error('Error fetching products:', error);
-        return [];
+        return range === 'hybrid' ? HYBRID_PRODUCTS : [];
     }
 }
 
@@ -156,13 +166,16 @@ export async function getProduct(slug: string, range: 'clay' | 'hybrid' = 'clay'
         
         console.log(`Product found: ${product ? 'yes' : 'no'}`);
         if (!product) {
+            if (range === 'hybrid') {
+                return findHybridProduct(slug);
+            }
             return undefined;
         }
         // Enhanced via SEO Content Module
         return enhanceProduct(product);
     } catch (error) {
         console.error('Error fetching product:', error);
-        return undefined;
+        return range === 'hybrid' ? findHybridProduct(slug) : undefined;
     }
 }
 
@@ -200,10 +213,14 @@ export async function getCollectionBySlug(collectionSlug: string, range: 'clay' 
 
         const client = getSanityClient(range); // Use the requested range
         const collection = await client.fetch(query, { slug: collectionSlug }, { next: { revalidate: 60 } });
-        return collection || undefined;
+        if (collection) return collection;
+        if (range === 'hybrid') {
+            return findHybridCollection(collectionSlug);
+        }
+        return undefined;
     } catch (error) {
         console.error('Error fetching collection:', error);
-        return undefined;
+        return range === 'hybrid' ? findHybridCollection(collectionSlug) : undefined;
     }
 }
 
@@ -329,7 +346,9 @@ export async function getProjects(range?: 'clay' | 'hybrid'): Promise<Project[]>
     try {
         const client = getSanityClient(range);
         const rawProjects = await client.fetch(projectsQuery, {}, { next: { revalidate: 60 } });
-        if (!rawProjects) return [];
+        if (!rawProjects || rawProjects.length === 0) {
+            return range === 'hybrid' ? HYBRID_PROJECTS : [];
+        }
 
         // Deduplicate globally to prevent any duplicate slug issues 
         const uniqueProjectsMap = new Map();
@@ -401,12 +420,12 @@ export async function getProject(slug: string, range?: 'clay' | 'hybrid'): Promi
         const client = getSanityClient(range);
         const project = await client.fetch(projectBySlugQuery, { slug }, { next: { revalidate: 3600 } });
         if (!project) {
-            return undefined;
+            return range === 'hybrid' ? findHybridProject(slug) : undefined;
         }
         return project;
     } catch (error) {
         console.error('Error fetching project:', error);
-        return undefined;
+        return range === 'hybrid' ? findHybridProject(slug) : undefined;
     }
 }
 

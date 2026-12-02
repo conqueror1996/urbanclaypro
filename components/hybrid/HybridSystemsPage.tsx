@@ -318,7 +318,51 @@ export default function HybridSystemsPage() {
                 </div>
             </section>
 
-            <Footer />
+            {/* ARCHITECT TECHNICAL FAQs (Matches FAQPage Schema) */}
+            <section className="py-16 px-6 bg-gray-50/50 border-t border-gray-100">
+                <div className="max-w-4xl mx-auto">
+                    <div className="flex items-baseline gap-4 mb-10">
+                        <span className="text-[10px] font-bold tracking-[0.2em] text-blue-500 uppercase">Architect Q&amp;A</span>
+                        <h2 className="font-serif text-3xl text-gray-900">Specification &amp; Installation FAQs</h2>
+                    </div>
+                    <div className="space-y-3">
+                        {[
+                            {
+                                q: 'What installation system is best for engineered stone cladding?',
+                                a: 'For most exterior applications, the Mortar Bed System works best on brick, block, concrete, and cement render substrates. For interior or lightweight applications, Adhesive Bond (C2TE) is fastest. For curved surfaces, columns, and soffits, use Direct Fix with Flexible Sheet Stone.',
+                            },
+                            {
+                                q: 'What are the technical specs of UrbanClay cultured stone panels?',
+                                a: 'Cultured Stone: compressive strength ≥17 MPa, water absorption <10%, 50+ freeze-thaw cycles, non-combustible, 25–35mm thickness, 45–55 kg/m². EarthCast Brick Tile: ≥20 MPa, <8% absorption, 20–28mm, 38–48 kg/m². Flexible Sheet: ≥15 MPa, 8–12mm, 12–18 kg/m². All use UV-stable mineral oxide pigments.',
+                            },
+                            {
+                                q: 'Is engineered stone cladding suitable for high-rise buildings?',
+                                a: 'Yes, with supplementary mechanical anchors above G+4 alongside the mortar bed system. Contact our specification desk for project-specific installation method statements and wind-load guidance.',
+                            },
+                            {
+                                q: 'Can you provide CAD details and specification clauses?',
+                                a: 'Yes. We supply CAD/DXF installation sections, method statement PDFs, and tender specification clauses pan-India upon request.',
+                            },
+                            {
+                                q: 'What substrate preparation is required before installing engineered stone?',
+                                a: 'Substrates must be structurally sound, clean, and plumb within 5mm per meter. Apply bonding primer on porous walls, and cure scratch coats 24 hours prior to mortar-bed cladding.',
+                            },
+                        ].map((item, i) => (
+                            <details key={i} open={i === 0} className="bg-white rounded-2xl border border-gray-200 p-5">
+                                <summary className="cursor-pointer font-semibold text-gray-900 list-none flex justify-between items-center gap-4">
+                                    <span>{item.q}</span>
+                                    <span className="text-[#4A6B82] text-xl">+</span>
+                                </summary>
+                                <p className="faq-answer mt-3 pt-3 border-t border-gray-100 text-sm text-gray-600 leading-relaxed">
+                                    {item.a}
+                                </p>
+                            </details>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            <Footer range="hybrid" />
         </div>
     );
 }

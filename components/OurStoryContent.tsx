@@ -11,9 +11,10 @@ import { motion, useScroll, useTransform, useSpring, useInView } from 'framer-mo
 
 interface OurStoryContentProps {
     data: AboutPageData | null;
+    range?: 'clay' | 'hybrid';
 }
 
-export default function OurStoryContent({ data }: OurStoryContentProps) {
+export default function OurStoryContent({ data, range = 'clay' }: OurStoryContentProps) {
     const containerRef = useRef(null);
     const { scrollYProgress } = useScroll({
         target: containerRef,
@@ -31,7 +32,7 @@ export default function OurStoryContent({ data }: OurStoryContentProps) {
     return (
         <div ref={containerRef} className="min-h-screen bg-[#f5f0eb] text-[#2A1E16]">
 
-            <Header />
+            <Header range={range} />
 
             {/* --- FILM GRAIN OVERLAY (Consistent with Kiln) --- */}
             <div
@@ -168,7 +169,7 @@ export default function OurStoryContent({ data }: OurStoryContentProps) {
                     </motion.div>
                 </section>
             </div>
-            <Footer />
+            <Footer range={range} />
         </div>
     );
 }

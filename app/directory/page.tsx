@@ -1,4 +1,5 @@
 import React from 'react';
+import { resolveRequestRange, getRequestHost, isHybridHost } from '@/lib/range-resolver';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { SEO_CITIES, SEO_PRODUCTS, SEO_ADJECTIVES, SEO_APPLICATIONS } from '@/lib/constants';
@@ -11,7 +12,8 @@ export default async function DirectoryPage({
     searchParams: Promise<{ range?: string }>;
 }) {
     const params = await searchParams;
-    if (params.range === 'hybrid') redirect('/products?range=hybrid');
+    const resolvedRange = await resolveRequestRange(params.range);
+    if (resolvedRange === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/products?range=hybrid');
     return (
         <main className="min-h-screen bg-[#1a1512] text-[#F5F0EB] pt-32 pb-20 px-4 sm:px-6 lg:px-8">
             <div className="max-w-7xl mx-auto space-y-16">

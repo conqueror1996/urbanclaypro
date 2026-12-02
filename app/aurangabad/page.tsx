@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { resolveRequestRange } from '@/lib/range-resolver';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -16,7 +17,7 @@ const classicLocalBusinessSchema = {
     name: 'UrbanClay — Terracotta Tiles Aurangabad',
     description: 'Premium terracotta tiles, exposed brick, flexible clay tiles and architectural facade panels supplier serving Aurangabad (Chhatrapati Sambhajinagar) and all of Marathwada.',
     url: 'https://claytile.in/aurangabad',
-    telephone: '+91-9876543210',
+    telephone: '+91-8080081951',
     email: 'info@urbanclay.in',
     areaServed: [
         { '@type': 'City', name: 'Aurangabad', containedInPlace: { '@type': 'State', name: 'Maharashtra', containedInPlace: { '@type': 'Country', name: 'India' } } },
@@ -73,7 +74,7 @@ const modernLocalBusinessSchema = {
     name: 'UrbanClay Modern Look — Cultured Stone Cladding Aurangabad',
     description: 'Cultured stone cladding, EarthCast brick tiles, flexible stone panels and engineered stone facade systems for Aurangabad architects, hotel developers and builders. Serving the Ajanta-Ellora heritage tourism zone, DMIC premium corridor and Waluj MIDC commercial market.',
     url: 'https://urbanclay.in/aurangabad',
-    telephone: '+91-9876543210',
+    telephone: '+91-8080081951',
     email: 'info@urbanclay.in',
     areaServed: [
         { '@type': 'City', name: 'Aurangabad', containedInPlace: { '@type': 'State', name: 'Maharashtra', containedInPlace: { '@type': 'Country', name: 'India' } } },
@@ -145,7 +146,8 @@ const MODERN_USE_CASES = [
 export async function generateMetadata(
     { searchParams }: { searchParams: Promise<{ range?: string }> }
 ): Promise<Metadata> {
-    const { range } = await searchParams;
+    const { range: rawRange } = await searchParams;
+    const range = await resolveRequestRange(rawRange);
     if (range === 'hybrid') {
         return {
             title: 'Cultured Stone Cladding Aurangabad | Engineered Stone Panels | UrbanClay Modern Look',
@@ -233,7 +235,8 @@ export async function generateMetadata(
 export default async function AurangabadPage(
     { searchParams }: { searchParams: Promise<{ range?: string }> }
 ) {
-    const { range } = await searchParams;
+    const { range: rawRange } = await searchParams;
+    const range = await resolveRequestRange(rawRange);
 
     if (range === 'hybrid') {
         return (
@@ -399,7 +402,7 @@ export default async function AurangabadPage(
                     </section>
                 </main>
 
-                <Footer />
+                <Footer range="hybrid" />
             </>
         );
     }

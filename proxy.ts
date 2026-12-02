@@ -1,21 +1,20 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { isValidAdminToken } from '@/lib/auth-constants';
+import { isHybridHost } from '@/lib/range-resolver';
 
-// List of aggressive bots to block from SERVER access entirely
-// We permit Google, Bing, DuckDuckGo, Twitter, etc.
+// Aggressive SEO/scraper bots to block from consuming server bandwidth.
+// Verified search engines and AI citation crawlers (Googlebot, Bingbot, GPTBot,
+// OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot, Google-Extended, Applebot)
+// are explicitly PERMITTED for full SEO and GEO visibility.
 const BAD_BOTS = [
     'bytespider',       // Aggressive TikTok scraper
-    'gptbot',           // OpenAI scraper (optional, saves bandwidth)
-    'dotbot',           // Mozilla crawler that can be spammy
-    'semrushbot',       // SEO tools (heavy load)
-    'ahrefsbot',        // SEO tools (heavy load)
+    'dotbot',           // Moz crawler
+    'semrushbot',       // Heavy scraper
+    'ahrefsbot',        // Heavy scraper
     'mj12bot',          // Majestic SEO
     'petalbot',         // Huawei search
-    'seznambot',        // Czech search engine (often irrelevant for India)
-    'python',           // Generic scripts
-    'curl',             // CLI tools
-    'wget'              // CLI tools
+    'seznambot',        // Czech search engine
 ];
 
 const ADMIN_API_PREFIXES = [
@@ -43,21 +42,21 @@ function matchesRoute(pathname: string, routes: string[]): boolean {
 }
 
 /**
- * Proxy function (formerly Middleware)
- * Next.js 16+ convention for request interception.
+ * Proxy function (Next.js 16+ convention for request interception).
+ * Handles:
+ *  - Bad scraper bot filtering (while allowing Google/Bing/AI GEO crawlers)
+ *  - Cron & Admin API route auth
+ *  - Domain/query range detection forwarded via `x-uc-range` header
  */
 export function proxy(request: NextRequest) {
     const userAgent = request.headers.get('user-agent')?.toLowerCase() || '';
 
-    // Check if the user agent matches any bad bot
     const isBadBot = BAD_BOTS.some(bot => userAgent.includes(bot));
-
     if (isBadBot) {
-        // Return 403 Forbidden without processing the page (Saves CPU/Memory)
         return new NextResponse('Access Denied: Automated access is restricted.', { status: 403 });
     }
 
-    const { pathname } = request.nextUrl;
+    const { pathname, searchParams } = request.nextUrl;
 
     // Cron routes require Bearer token matching CRON_SECRET
     if (pathname === '/api/cron' || pathname.startsWith('/api/cron/')) {
@@ -75,8 +74,6 @@ export function proxy(request: NextRequest) {
     }
 
     // Admin API routes require valid uc_admin_token cookie
-    // Public APIs (/api/feedback/submit, /api/feeds/google, /api/track, /api/leads/indiamart, /api/static/*),
-    // /dashboard/* (handled by client layout), and public pages are skipped.
     const isAdminApiRoute =
         matchesRoute(pathname, ADMIN_API_PREFIXES) ||
         matchesRoute(pathname, ADMIN_API_ROUTES);
@@ -88,10 +85,28 @@ export function proxy(request: NextRequest) {
         }
     }
 
-    return NextResponse.next();
+    // Resolve active range cleanly from query override or hostname and forward to RSC
+    const rangeParam = searchParams.get('range');
+    const host = request.headers.get('x-forwarded-host') || request.headers.get('host') || '';
+    const resolvedRange =
+        rangeParam === 'hybrid'
+            ? 'hybrid'
+            : rangeParam === 'clay'
+                ? 'clay'
+                : isHybridHost(host)
+                    ? 'hybrid'
+                    : 'clay';
+
+    const requestHeaders = new Headers(request.headers);
+    requestHeaders.set('x-uc-range', resolvedRange);
+
+    return NextResponse.next({
+        request: {
+            headers: requestHeaders,
+        },
+    });
 }
 
-// Run on all routes
 export const config = {
     matcher: '/:path*',
 };

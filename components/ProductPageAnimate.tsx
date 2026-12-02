@@ -29,6 +29,7 @@ interface ProductPageAnimateProps {
     quoteUrl: string;
     variantName?: string;
     journalPosts?: RelatedArticle[];
+    faqs?: { question: string; answer: string }[];
 }
 
 const CuratedProductCard = ({ product }: { product: Product }) => {
@@ -97,7 +98,7 @@ const CuratedProductCard = ({ product }: { product: Product }) => {
 
 
 
-export default function ProductPageAnimate({ product, relatedProducts, quoteUrl, variantName, journalPosts }: ProductPageAnimateProps) {
+export default function ProductPageAnimate({ product, relatedProducts, quoteUrl, variantName, journalPosts, faqs }: ProductPageAnimateProps) {
     const router = useRouter();
     const pathname = usePathname();
     const searchParams = useSearchParams();
@@ -650,30 +651,28 @@ export default function ProductPageAnimate({ product, relatedProducts, quoteUrl,
                             {/* FAQ Column */}
                             <div className="space-y-4">
                                 <h3 className="text-2xl font-serif text-[var(--foreground)] mb-6">Common Questions</h3>
-                                {(product.faq && product.faq.length > 0 ? product.faq : [
+                                {(faqs && faqs.length > 0 ? faqs : (product.faq && product.faq.length > 0 ? product.faq : [
                                     {
                                         question: `Is ${product.title} suitable for exterior facades?`,
-                                        answer: `${product.title} is high-fired terracotta, engineered to withstand extreme weather, UV radiation, and heavy rain, making it an ideal choice for durable India-centric facades.`
+                                        answer: product.range === 'hybrid'
+                                            ? `${product.title} is an engineered stone cladding system rated for UV stability, 500-hour coastal salt spray, and Indian monsoon durability.`
+                                            : `${product.title} is high-fired terracotta, engineered to withstand extreme weather, UV radiation, and heavy rain, making it ideal for Indian facades.`
                                     },
                                     {
                                         question: `What is the thickness and size of ${product.title}?`,
-                                        answer: `This collection features a standard thickness of ${product.specs?.thickness || 'approx. 15-20mm'}, making it lightweight for easy installation while retaining the rugged look of full-sized bricks.`
-                                    },
-                                    {
-                                        question: "How do I maintain the natural look?",
-                                        answer: "We recommend a simple water-based sealer after installation to protect against dust. The natural clay color is permanent and will not fade over time."
+                                        answer: `This collection features a standard thickness of ${product.specs?.thickness || 'approx. 15-25mm'}, calibrated for fast installation and minimal structural load.`
                                     },
                                     {
                                         question: "How can I order a sample?",
-                                        answer: "You can order a sample box directly from this page. We'll ship it to your location so you can evaluate the texture and color in your actual project site lighting."
+                                        answer: "Add samples directly to your tray from this page for pan-India courier dispatch within 24-48 hours."
                                     }
-                                ]).map((faq, i) => (
-                                    <details key={i} className="group/faq bg-[var(--background)] border border-[var(--line)] rounded-xl overflow-hidden open:bg-[var(--line)]/20 transition-all duration-300">
+                                ])).map((faq, i) => (
+                                    <details key={i} open={i === 0} className="group/faq bg-[var(--background)] border border-[var(--line)] rounded-xl overflow-hidden open:bg-[var(--line)]/20 transition-all duration-300">
                                         <summary className="p-4 cursor-pointer font-medium text-[var(--foreground)] flex justify-between items-center select-none marker:content-none hover:bg-[var(--line)]/10 transition-colors">
                                             <span className="pr-8">{faq.question}</span>
                                             <span className="text-[var(--terracotta)] text-xl group-open/faq:rotate-45 transition-transform shrink-0">+</span>
                                         </summary>
-                                        <div className="px-4 pb-4 text-[var(--foreground)]/70 text-sm leading-relaxed border-t border-[var(--line)]/10 pt-4">
+                                        <div className="faq-answer px-4 pb-4 text-[var(--foreground)]/70 text-sm leading-relaxed border-t border-[var(--line)]/10 pt-4">
                                             {faq.answer}
                                         </div>
                                     </details>

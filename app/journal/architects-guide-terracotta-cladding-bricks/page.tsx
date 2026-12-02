@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     openGraph: {
         title: "The Architect's Guide to Terracotta Cladding & Wirecut Bricks",
         description: "The definitive guide to specifying modern clay products for sustainable facades.",
-        images: ['https://claytile.in/og-guide.jpg'],
+        images: ['https://claytile.in/images/guide-hero-clay.jpg'],
         type: 'article',
         authors: ['UrbanClay'],
         publishedTime: '2024-01-15T00:00:00.000Z',
@@ -36,7 +36,7 @@ const guideJsonLd = {
     headline: "The Architect's Guide to Terracotta Cladding & Wirecut Bricks",
     image: [
         "https://claytile.in/images/architect-guide-hero.webp",
-        "https://claytile.in/og-guide.jpg"
+        "https://claytile.in/images/guide-hero-clay.jpg"
     ],
     author: {
         '@type': 'Organization',
@@ -120,7 +120,7 @@ export default function PillarPage() {
                             <SocialShare
                                 url="https://claytile.in/journal/architects-guide-terracotta-cladding-bricks"
                                 title="The Architect's Guide to Architectural Clay"
-                                image="https://claytile.in/og-guide.jpg"
+                                image="https://claytile.in/images/guide-hero-clay.jpg"
                             />
                         </div>
                     </div>

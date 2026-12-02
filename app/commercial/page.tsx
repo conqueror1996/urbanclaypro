@@ -1,4 +1,5 @@
 import React from 'react';
+import { resolveRequestRange, getRequestHost, isHybridHost } from '@/lib/range-resolver';
 import { redirect } from 'next/navigation';
 import { Metadata } from 'next';
 import Link from 'next/link';
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     openGraph: {
         title: 'Commercial & Institutional Supply | UrbanClay B2B',
         description: 'Volume pricing and technical support for large-scale developments.',
-        images: ['/images/commercial-hero.jpg'], // Placeholder
+        images: ['/images/commercial-facade-cladding.webp'], // Placeholder
     }
 };
 
@@ -30,7 +31,8 @@ export default async function CommercialPage({
     searchParams: Promise<{ range?: string }>;
 }) {
     const params = await searchParams;
-    if (params.range === 'hybrid') redirect('/products?range=hybrid');
+    const resolvedRange = await resolveRequestRange(params.range);
+    if (resolvedRange === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/products?range=hybrid');
     return (
         <div className="bg-white min-h-screen text-[#2A1E16]">
             <Header />

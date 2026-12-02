@@ -8,9 +8,10 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 
 interface GuidePageAnimateProps {
     heroImage?: string | null;
+    productImages?: Record<string, string>;
 }
 
-export default function GuidePageAnimate({ heroImage }: GuidePageAnimateProps) {
+export default function GuidePageAnimate({ heroImage, productImages = {} }: GuidePageAnimateProps) {
     const { scrollY } = useScroll();
     const heroY = useTransform(scrollY, [0, 500], [0, 150]);
     const heroOpacity = useTransform(scrollY, [0, 400], [1, 0.4]);
@@ -27,7 +28,7 @@ export default function GuidePageAnimate({ heroImage }: GuidePageAnimateProps) {
             thickness: '20–25mm',
             description: 'Precision wirecut clay bricks for load-bearing walls and clean modern facades. Sharp edges, uniform size, zero efflorescence.',
             bestFor: ['Modern facades', 'Load-bearing walls', 'Industrial interiors', 'Budget projects'],
-            image: '/images/products/wirecut-texture.jpg',
+            image: productImages['exposed-brick'] || '/images/products/wirecut-texture.jpg',
             link: '/products?category=Exposed%20Brick',
             accent: '#b45a3c',
         },
@@ -40,7 +41,7 @@ export default function GuidePageAnimate({ heroImage }: GuidePageAnimateProps) {
             thickness: '3mm',
             description: 'Bendable clay tiles that wrap columns, curves and irregular surfaces. 90% lighter than full brick — zero structural load.',
             bestFor: ['Curved walls & columns', 'Renovation over existing tile', 'High-rise where weight matters', 'Restaurant & hotel interiors'],
-            image: '/images/terracotta-texture.webp',
+            image: productImages['flexible-brick'] || '/images/terracotta-texture.webp',
             link: '/flexible-brick-tiles',
             accent: '#a85638',
         },
@@ -53,7 +54,7 @@ export default function GuidePageAnimate({ heroImage }: GuidePageAnimateProps) {
             thickness: '12–18mm',
             description: 'Hand-moulded by artisans — each piece unique. Natural variations create depth and character impossible to replicate with machines.',
             bestFor: ['Luxury villas & resorts', 'Heritage restoration', 'Statement feature walls', 'Premium F&B spaces'],
-            image: '/images/products/pressed-texture.jpg',
+            image: productImages['handmade'] || '/images/products/pressed-texture.jpg',
             link: '/handmade-brick-tiles',
             accent: '#8B4513',
         },
@@ -66,7 +67,7 @@ export default function GuidePageAnimate({ heroImage }: GuidePageAnimateProps) {
             thickness: '18–30mm',
             description: 'Large-format precision panels for architect-grade rainscreen facades. Ventilated cavity system for thermal performance and weather protection.',
             bestFor: ['High-rise facades', 'Commercial buildings', 'Green building (LEED/IGBC)', 'Premium residential towers'],
-            image: '/images/guide-hero-dark.png',
+            image: productImages['terracotta-panels'] || '/images/guide-hero-dark.png',
             link: '/terracotta-panels',
             accent: '#c45a3c',
         },
@@ -79,7 +80,7 @@ export default function GuidePageAnimate({ heroImage }: GuidePageAnimateProps) {
             thickness: '40–100mm',
             description: 'Perforated terracotta screens for privacy, ventilation and dappled light. Custom patterns available for signature facade identity.',
             bestFor: ['Boundary walls & privacy screens', 'Staircase ventilation', 'Temple & institutional facades', 'Parking ventilation'],
-            image: '/images/terracotta-texture.webp',
+            image: productImages['terracotta-jali'] || '/images/terracotta-texture.webp',
             link: '/terracotta-jali',
             accent: '#a0522d',
         },
@@ -320,6 +321,39 @@ export default function GuidePageAnimate({ heroImage }: GuidePageAnimateProps) {
                                     ))}
                                 </tbody>
                             </table>
+                        </div>
+                    </div>
+
+                    {/* Visible FAQs matching Guide FAQPage Schema */}
+                    <div className="mt-20 pt-14 border-t border-white/10 max-w-4xl mx-auto">
+                        <h3 className="text-2xl md:text-3xl font-serif text-white mb-8 text-center">
+                            Selection &amp; Specification Questions
+                        </h3>
+                        <div className="space-y-4">
+                            {[
+                                {
+                                    q: 'Which UrbanClay terracotta system is lightest for existing walls and curves?',
+                                    a: '3mm Flexible Brick Tiles weigh just 6–8 kg/m² (90% lighter than full clay brick) and wrap around circular columns down to 30cm radius using polymer tile adhesive.',
+                                },
+                                {
+                                    q: 'What is the price range across all 5 UrbanClay clay facade systems?',
+                                    a: 'Wirecut Exposed Bricks start at ₹45–₹95/sqft, Flexible Brick Tiles ₹85–₹150/sqft, Handmade Brick Tiles ₹120–₹220/sqft, Terracotta Jali ₹180–₹450/sqft, and Terracotta Rainscreen Panels ₹350–₹800/sqft.',
+                                },
+                                {
+                                    q: 'Which clay facade system qualifies for high-rise commercial towers and LEED/IGBC credits?',
+                                    a: 'Ventilated Terracotta Facade Panels use dry mechanical aluminium clipping with a ventilated thermal cavity, carrying Class A1 fire safety and contributing to IGBC/LEED energy and regional material credits.',
+                                },
+                            ].map((item, idx) => (
+                                <details key={idx} open={idx === 0} className="bg-white/[0.04] border border-white/10 rounded-2xl p-5">
+                                    <summary className="cursor-pointer font-serif text-lg text-white list-none flex justify-between items-center gap-4">
+                                        <span>{item.q}</span>
+                                        <span className="text-[var(--terracotta)] text-xl">+</span>
+                                    </summary>
+                                    <p className="faq-answer mt-3 pt-3 border-t border-white/10 text-sm text-white/75 leading-relaxed">
+                                        {item.a}
+                                    </p>
+                                </details>
+                            ))}
                         </div>
                     </div>
 

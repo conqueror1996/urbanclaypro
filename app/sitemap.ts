@@ -2,19 +2,114 @@ import { MetadataRoute } from 'next';
 import { getProducts, getProjects } from '@/lib/products';
 import { getJournalPosts } from '@/lib/journal';
 import { client } from '@/sanity/lib/client';
-import { hybridClient } from '@/sanity/lib/hybridClient';
+import { CATEGORY_METADATA } from '@/lib/seo-metadata';
+import { KNOWLEDGE_BASE } from '@/lib/knowledge-base';
+import { HYBRID_COLLECTIONS } from '@/lib/hybrid-catalog';
+import {
+    CLASSIC_DOMAIN,
+    MODERN_DOMAIN,
+    getRequestHost,
+    isHybridHost,
+} from '@/lib/range-resolver';
+
+function deduplicateEntries(entries: MetadataRoute.Sitemap): MetadataRoute.Sitemap {
+    const seen = new Set<string>();
+    const result: MetadataRoute.Sitemap = [];
+    for (const entry of entries) {
+        if (!seen.has(entry.url)) {
+            seen.add(entry.url);
+            result.push(entry);
+        }
+    }
+    return result;
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-    const classicUrl = 'https://claytile.in';
-    const modernUrl = 'https://urbanclay.in';
+    const host = await getRequestHost();
+    const isModern = isHybridHost(host);
+    const now = new Date().toISOString();
+
+    // ── MODERN LOOK (urbanclay.in) ─────────────────────────────────────────────
+    if (isModern) {
+        const [modernProducts, modernProjects] = await Promise.all([
+            getProducts('hybrid'),
+            getProjects('hybrid'),
+        ]);
+
+        const modernCoreRoutes: MetadataRoute.Sitemap = [
+            { route: '', priority: 1.0, freq: 'weekly' as const },
+            { route: '/products', priority: 0.95, freq: 'weekly' as const },
+            { route: '/guide', priority: 0.9, freq: 'weekly' as const },
+            { route: '/architects', priority: 0.9, freq: 'weekly' as const },
+            { route: '/comparison', priority: 0.9, freq: 'weekly' as const },
+            { route: '/projects', priority: 0.85, freq: 'weekly' as const },
+            { route: '/contact', priority: 0.85, freq: 'monthly' as const },
+            { route: '/about', priority: 0.8, freq: 'monthly' as const },
+            { route: '/our-story', priority: 0.75, freq: 'monthly' as const },
+        ].map(({ route, priority, freq }) => ({
+            url: `${MODERN_DOMAIN}${route}`,
+            lastModified: now,
+            changeFrequency: freq,
+            priority,
+        }));
+
+        const modernCategoryRoutes: MetadataRoute.Sitemap = HYBRID_COLLECTIONS.map((col) => ({
+            url: `${MODERN_DOMAIN}/products/${col.slug}`,
+            lastModified: now,
+            changeFrequency: 'weekly' as const,
+            priority: 0.88,
+        }));
+
+        const modernProductRoutes: MetadataRoute.Sitemap = modernProducts.map((p) => ({
+            url: `${MODERN_DOMAIN}/products/${p.category?.slug || 'cultured-stone'}/${p.slug}`,
+            lastModified: now,
+            changeFrequency: 'monthly' as const,
+            priority: 0.85,
+        }));
+
+        const modernProjectRoutes: MetadataRoute.Sitemap = modernProjects.map((p) => ({
+            url: `${MODERN_DOMAIN}/projects/${p.slug}`,
+            lastModified: now,
+            changeFrequency: 'monthly' as const,
+            priority: 0.7,
+        }));
+
+        const modernCityRoutes: MetadataRoute.Sitemap = [
+            'mumbai',
+            'delhi',
+            'bengaluru',
+            'hyderabad',
+            'chennai',
+            'pune',
+            'ahmedabad',
+            'kolkata',
+            'goa',
+            'nagpur',
+            'nashik',
+            'aurangabad',
+        ].map((city) => ({
+            url: `${MODERN_DOMAIN}/${city}`,
+            lastModified: now,
+            changeFrequency: 'weekly' as const,
+            priority: 0.9,
+        }));
+
+        return deduplicateEntries([
+            ...modernCoreRoutes,
+            ...modernCategoryRoutes,
+            ...modernCityRoutes,
+            ...modernProductRoutes,
+            ...modernProjectRoutes,
+        ]);
+    }
 
     // ── CLASSIC LOOK (claytile.in) ─────────────────────────────────────────────
-
-    const classicRoutes = [
+    const classicRoutes: MetadataRoute.Sitemap = [
         '',
         '/products',
         '/projects',
         '/our-story',
+        '/about',
         '/flexible-brick-tiles',
         '/terracotta-panels',
         '/exposed-brick',
@@ -24,26 +119,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         '/guide',
         '/resources',
         '/journal',
+        '/journal/architects-guide-terracotta-cladding-bricks',
+        '/journal/extruded-vs-wirecut-bricks',
+        '/journal/why-bricks-fail-indian-monsoon',
         '/contact',
         '/architects',
         '/comparison',
         '/commercial',
         '/export',
-        '/sustainability',
         '/wiki',
-        // Priority City Pages (static, always indexed)
         '/mumbai',
         '/delhi',
         '/hyderabad',
         '/bengaluru',
         '/chennai',
         '/maharashtra',
-        // Maharashtra hubs
         '/pune',
         '/nagpur',
         '/nashik',
         '/aurangabad',
-        // Phase A — New cities (Classic Look)
         '/ahmedabad',
         '/kolkata',
         '/jaipur',
@@ -53,130 +147,86 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         '/vizag',
         '/coimbatore',
     ].map((route) => ({
-        url: `${classicUrl}${route}`,
-        lastModified: new Date().toISOString(),
+        url: `${CLASSIC_DOMAIN}${route}`,
+        lastModified: now,
         changeFrequency: 'weekly' as const,
         priority: route === '' ? 1.0
-            : route === '/products' ? 0.9
+            : route === '/products' ? 0.95
+            : ['/flexible-brick-tiles', '/terracotta-panels', '/exposed-brick', '/handmade-brick-tiles', '/terracotta-jali', '/terracotta-tiles-india'].includes(route) ? 0.92
             : ['/hyderabad', '/bengaluru', '/chennai', '/maharashtra', '/mumbai'].includes(route) ? 0.95
             : ['/pune', '/nagpur', '/nashik', '/aurangabad', '/delhi', '/ahmedabad', '/kolkata'].includes(route) ? 0.90
+            : ['/guide', '/comparison', '/architects'].includes(route) ? 0.88
             : ['/jaipur', '/goa', '/kochi', '/chandigarh', '/vizag', '/coimbatore'].includes(route) ? 0.85
-            : 0.8,
+            : 0.78,
     }));
 
-    // Classic Dynamic Products
-    const classicProducts = await getProducts();
-    const classicProductRoutes = classicProducts.map((product) => ({
-        url: `${classicUrl}/products/${product.category?.slug || 'collection'}/${product.slug}`,
-        lastModified: new Date().toISOString(),
+    const classicCategoryRoutes: MetadataRoute.Sitemap = Object.keys(CATEGORY_METADATA).map((slug) => ({
+        url: `${CLASSIC_DOMAIN}/products/${slug}`,
+        lastModified: now,
+        changeFrequency: 'weekly' as const,
+        priority: 0.85,
+    }));
+
+    const [classicProducts, classicProjects, journals] = await Promise.all([
+        getProducts('clay'),
+        getProjects('clay'),
+        getJournalPosts(),
+    ]);
+
+    const classicProductRoutes: MetadataRoute.Sitemap = classicProducts.map((product) => ({
+        url: `${CLASSIC_DOMAIN}/products/${product.category?.slug || 'collection'}/${product.slug}`,
+        lastModified: now,
         changeFrequency: 'monthly' as const,
-        priority: 0.7,
+        priority: 0.8,
     }));
 
-    // Classic Dynamic Projects
-    const classicProjects = await getProjects();
-    const classicProjectRoutes = classicProjects.map((project) => ({
-        url: `${classicUrl}/projects/${project.slug}`,
-        lastModified: new Date().toISOString(),
+    const classicProjectRoutes: MetadataRoute.Sitemap = classicProjects.map((project) => ({
+        url: `${CLASSIC_DOMAIN}/projects/${project.slug}`,
+        lastModified: now,
         changeFrequency: 'monthly' as const,
-        priority: 0.6,
+        priority: 0.65,
     }));
 
-    // Dynamic Journals
-    const journals = await getJournalPosts();
-    const journalRoutes = journals.map((post) => ({
-        url: `${classicUrl}/journal/${post.slug}`,
-        lastModified: post.publishedAt || new Date().toISOString(),
+    const journalRoutes: MetadataRoute.Sitemap = journals.map((post) => ({
+        url: `${CLASSIC_DOMAIN}/journal/${post.slug}`,
+        lastModified: post.publishedAt || now,
         changeFrequency: 'monthly' as const,
-        priority: 0.7,
+        priority: 0.72,
     }));
 
-    // Dynamic City Pages (Local SEO Hubs)
+    // Wiki knowledge routes (KNOWLEDGE_BASE + Sanity wikiArticle)
+    const wikiSlugs = new Set<string>(Object.keys(KNOWLEDGE_BASE));
     let cityRoutes: MetadataRoute.Sitemap = [];
     try {
-        const cities = await client.fetch(`*[_type == "cityPage"]{ "slug": slug.current, "_updatedAt": _updatedAt }`);
-        cityRoutes = cities.map((city: any) => ({
-            url: `${classicUrl}/${city.slug}`,
-            lastModified: city._updatedAt || new Date().toISOString(),
+        const [cities, wikiDocs] = await Promise.all([
+            client.fetch(`*[_type == "cityPage"]{ "slug": slug.current, "_updatedAt": _updatedAt }`),
+            client.fetch(`*[_type == "wikiArticle" && defined(slug.current)]{ "slug": slug.current }`),
+        ]);
+        cityRoutes = (cities || []).map((city: any) => ({
+            url: `${CLASSIC_DOMAIN}/${city.slug}`,
+            lastModified: city._updatedAt || now,
             changeFrequency: 'monthly' as const,
-            priority: 0.9,
+            priority: 0.85,
         }));
-    } catch {}
+        for (const doc of wikiDocs || []) {
+            if (doc.slug) wikiSlugs.add(doc.slug);
+        }
+    } catch { /* ignore Sanity hiccup */ }
 
-    // ── MODERN LOOK (urbanclay.in) ─────────────────────────────────────────────
-
-    const modernRoutes = [
-        '',
-        '/products',
-        '/projects',
-        '/guide',
-        '/architects',
-        '/systems',
-        '/contact',
-        '/our-story',
-        '/about',
-        '/sustainability',
-    ].map((route) => ({
-        url: `${modernUrl}${route}${route === '' ? '' : ''}`,
-        lastModified: new Date().toISOString(),
-        changeFrequency: 'weekly' as const,
-        priority: route === '' ? 1.0 : route === '/products' ? 0.9 : 0.8,
+    const wikiRoutes: MetadataRoute.Sitemap = Array.from(wikiSlugs).map((slug) => ({
+        url: `${CLASSIC_DOMAIN}/wiki/${slug}`,
+        lastModified: now,
+        changeFrequency: 'monthly' as const,
+        priority: 0.72,
     }));
 
-    // Modern Dynamic Products
-    let modernProductRoutes: MetadataRoute.Sitemap = [];
-    try {
-        const hybridProducts = await hybridClient.fetch(
-            `*[_type == "product" && defined(slug.current)]{ "slug": slug.current, "catSlug": category->slug.current, "_updatedAt": _updatedAt }[0...200]`
-        );
-        modernProductRoutes = hybridProducts.map((p: any) => ({
-            url: `${modernUrl}/products/${p.catSlug || 'collection'}/${p.slug}?range=hybrid`,
-            lastModified: p._updatedAt || new Date().toISOString(),
-            changeFrequency: 'monthly' as const,
-            priority: 0.7,
-        }));
-    } catch {}
-
-    // Modern Dynamic Projects
-    let modernProjectRoutes: MetadataRoute.Sitemap = [];
-    try {
-        const hybridProjects = await hybridClient.fetch(
-            `*[_type == "project" && defined(slug.current)]{ "slug": slug.current, "_updatedAt": _updatedAt }[0...100]`
-        );
-        modernProjectRoutes = hybridProjects.map((p: any) => ({
-            url: `${modernUrl}/projects/${p.slug}?range=hybrid`,
-            lastModified: p._updatedAt || new Date().toISOString(),
-            changeFrequency: 'monthly' as const,
-            priority: 0.6,
-        }));
-    } catch {}
-
-    // Modern Look — City Pages (urbanclay.in)
-    const modernCityRoutes: MetadataRoute.Sitemap = [
-        // Phase 1 (complete)
-        'mumbai', 'delhi', 'bengaluru', 'hyderabad', 'chennai', 'pune',
-        // Phase A (new)
-        'ahmedabad', 'kolkata', 'goa',
-        // Tier-2 Maharashtra (now hybrid-aware)
-        'nagpur', 'nashik', 'aurangabad',
-    ].map((city) => ({
-        url: `${modernUrl}/${city}`,
-        lastModified: new Date().toISOString(),
-        changeFrequency: 'weekly' as const,
-        priority: 0.9,
-    }));
-
-    return [
-        // Classic Look — claytile.in
+    return deduplicateEntries([
         ...classicRoutes,
+        ...classicCategoryRoutes,
         ...classicProductRoutes,
         ...classicProjectRoutes,
         ...journalRoutes,
+        ...wikiRoutes,
         ...cityRoutes,
-        // Modern Look — urbanclay.in
-        ...modernRoutes,
-        ...modernCityRoutes,
-        ...modernProductRoutes,
-        ...modernProjectRoutes,
-    ];
+    ]);
 }

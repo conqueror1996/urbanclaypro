@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { resolveRequestRange } from '@/lib/range-resolver';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -239,7 +240,8 @@ const MODERN_USE_CASES = [
 export async function generateMetadata(
     { searchParams }: { searchParams: Promise<{ range?: string }> }
 ): Promise<Metadata> {
-    const { range } = await searchParams;
+    const { range: rawRange } = await searchParams;
+    const range = await resolveRequestRange(rawRange);
     const isHybrid = range === 'hybrid';
 
     if (isHybrid) {
@@ -334,7 +336,8 @@ export async function generateMetadata(
 export default async function AhmedabadPage(
     { searchParams }: { searchParams: Promise<{ range?: string }> }
 ) {
-    const { range } = await searchParams;
+    const { range: rawRange } = await searchParams;
+    const range = await resolveRequestRange(rawRange);
     const isHybrid = range === 'hybrid';
 
     if (isHybrid) {
@@ -562,7 +565,7 @@ export default async function AhmedabadPage(
                     </section>
                 </main>
 
-                <Footer />
+                <Footer range="hybrid" />
             </>
         );
     }

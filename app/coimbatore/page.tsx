@@ -1,3 +1,5 @@
+import { redirect } from 'next/navigation';
+import { resolveRequestRange, getRequestHost, isHybridHost } from '@/lib/range-resolver';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/Header';
@@ -55,7 +57,7 @@ const localBusinessSchema = {
     name: 'UrbanClay — Terracotta Tiles Coimbatore',
     description: 'Premium terracotta tiles, wirecut exposed bricks, flexible clay tiles, terracotta jali and architectural facade panels supplier serving Coimbatore and Tamil Nadu.',
     url: 'https://claytile.in/coimbatore',
-    telephone: '+91-9876543210',
+    telephone: '+91-8080081951',
     email: 'info@urbanclay.in',
     areaServed: [
         { '@type': 'City', name: 'Coimbatore', containedInPlace: { '@type': 'State', name: 'Tamil Nadu', containedInPlace: { '@type': 'Country', name: 'India' } } },
@@ -217,7 +219,8 @@ const USE_CASES = [
     },
 ];
 
-export default function CoimbatorePage() {
+export default async function CoimbatorePage() {
+    if ((await resolveRequestRange()) === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/products?range=hybrid');
     return (
         <>
             <JsonLd data={localBusinessSchema} />

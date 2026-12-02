@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { resolveRequestRange, getRequestHost, isHybridHost } from '@/lib/range-resolver';
 import { redirect } from 'next/navigation';
 import { getProducts, getPillarHeroImage, getPillarToolkitImage, getProjectsByCategory } from '@/lib/products';
 import PillarPageTemplate from '@/components/PillarPageTemplate';
@@ -25,13 +26,13 @@ export const metadata: Metadata = {
         siteName: 'UrbanClay',
         locale: 'en_IN',
         type: 'website',
-        images: [{ url: 'https://claytile.in/images/products/flexible-brick.jpg', width: 1200, height: 630, alt: 'UrbanClay Flexible Brick Tiles — 3mm Lightweight Cladding India' }]
+        images: [{ url: 'https://claytile.in/images/flexible-brick-showcase.webp', width: 1200, height: 630, alt: 'UrbanClay Flexible Brick Tiles — 3mm Lightweight Cladding India' }]
     },
     twitter: {
         card: 'summary_large_image',
         title: 'Flexible Brick Tiles | 3mm Lightweight India | UrbanClay',
         description: 'Ultra-lightweight 3mm flexible brick tiles for curved facades. Pan-India delivery.',
-        images: ['https://claytile.in/images/products/flexible-brick.jpg']
+        images: ['https://claytile.in/images/flexible-brick-showcase.webp']
     },
     alternates: { canonical: 'https://claytile.in/flexible-brick-tiles' }
 };
@@ -44,7 +45,8 @@ export default async function FlexibleBrickTilesPillar({
     searchParams: Promise<{ range?: string }>;
 }) {
     const params = await searchParams;
-    if (params.range === 'hybrid') redirect('/products?range=hybrid');
+    const resolvedRange = await resolveRequestRange(params.range);
+    if (resolvedRange === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/products?range=hybrid');
     const [products, heroImage, specifierToolkitImage, projects, allJournals] = await Promise.all([
         getProducts(),
         getPillarHeroImage('flexible-brick-tiles', 'flexible-brick-tile').then(img => img || "/images/premium-terracotta-facade.webp"),

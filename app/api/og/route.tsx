@@ -13,6 +13,8 @@ export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
     const type = searchParams.get('type') || 'product';
     const slugParam = searchParams.get('slug');
+    const rangeParam = searchParams.get('range') === 'hybrid' ? 'hybrid' : 'clay';
+    const isHybrid = rangeParam === 'hybrid';
 
     // Wait for fonts
     const [interData, playfairData] = await Promise.all([fontInter, fontPlayfair]);
@@ -42,21 +44,21 @@ export async function GET(request: Request) {
 
     // 1. PROJECT
     if (type === 'project') {
-        const project = await getProject(productSlug);
+        const project = await getProject(productSlug, rangeParam);
         if (project) {
             item = project;
             label = 'Project Spotlight';
             subLabel = project.location || 'India';
-            categoryTitle = 'Architecture';
+            categoryTitle = isHybrid ? 'Modern Stone Architecture' : 'Architecture';
         }
     }
     // 2. CATEGORY
     else if (type === 'category') {
-        const categoryData = await getCategoryHero(productSlug);
+        const categoryData = await getCategoryHero(productSlug, rangeParam);
         if (categoryData) {
             item = categoryData;
-            label = 'Curated Collection';
-            categoryTitle = 'UrbanClay Series';
+            label = isHybrid ? 'Modern Look Collection' : 'Curated Collection';
+            categoryTitle = isHybrid ? 'UrbanClay Modern' : 'UrbanClay Series';
         }
     }
     // 3. CITY
@@ -64,12 +66,14 @@ export async function GET(request: Request) {
         const cityData = CITIES[productSlug];
         if (cityData) {
             item = {
-                title: `Terracotta in ${cityData.name}`,
-                imageUrl: 'https://claytile.in/images/architect-hero-confidence.webp', // Fallback or city specific
+                title: isHybrid ? `Cultured Stone in ${cityData.name}` : `Terracotta in ${cityData.name}`,
+                imageUrl: isHybrid
+                    ? 'https://urbanclay.in/images/hybrid-facade-hero.jpg'
+                    : 'https://claytile.in/images/architect-hero-confidence.webp',
                 priceRange: null
             };
             label = `Serving ${cityData.region} India`;
-            categoryTitle = 'Local Experience';
+            categoryTitle = isHybrid ? 'Modern Look Stone' : 'Local Experience';
         }
     }
     // 4. JOURNAL
@@ -79,8 +83,8 @@ export async function GET(request: Request) {
             if (post) {
                 item = {
                     title: post.title,
-                    imageUrl: post.mainImage || 'https://claytile.in/images/kiln-firing-process.jpg',
-                    priceRange: post.readTime // Using price slot for read time
+                    imageUrl: post.mainImage || 'https://claytile.in/images/raw-brick.jpg',
+                    priceRange: post.readTime
                 };
                 label = 'The Clay Journal';
                 categoryTitle = 'Editorial';
@@ -89,11 +93,11 @@ export async function GET(request: Request) {
     }
     // 5. PRODUCT (Default)
     else {
-        const product = await getProduct(productSlug);
+        const product = await getProduct(productSlug, rangeParam);
         if (product) {
             item = product;
             label = product.category?.title || 'Signature Series';
-            categoryTitle = product.tag || 'Terracotta';
+            categoryTitle = product.tag || (isHybrid ? 'Engineered Stone' : 'Terracotta');
         }
     }
 
@@ -125,7 +129,7 @@ export async function GET(request: Request) {
             }}>
                 {/* 1. Background Image */}
                 <img
-                    src={item.imageUrl || 'https://claytile.in/og-fallback.jpg'}
+                    src={item.imageUrl || (isHybrid ? 'https://urbanclay.in/og-image-modern.png' : 'https://claytile.in/og-image.png')}
                     alt={item.title}
                     style={{
                         position: 'absolute',
@@ -223,9 +227,11 @@ export async function GET(request: Request) {
                             paddingTop: '24px',
                             width: '100%'
                         }}>
-                            <span style={{ fontSize: 20, fontFamily: 'Inter', color: '#ea580c', fontWeight: 600, marginRight: '16px' }}>claytile.in</span>
+                            <span style={{ fontSize: 20, fontFamily: 'Inter', color: isHybrid ? '#8FB3CC' : '#ea580c', fontWeight: 600, marginRight: '16px' }}>
+                                {isHybrid ? 'urbanclay.in' : 'claytile.in'}
+                            </span>
                             <span style={{ fontSize: 20, fontFamily: 'Inter', color: '#a3a3a3' }}>
-                                {categoryTitle} • Handcrafted in India
+                                {categoryTitle} • Architectural India
                             </span>
                         </div>
                     </div>

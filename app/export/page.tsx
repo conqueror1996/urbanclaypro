@@ -1,4 +1,5 @@
 import React from 'react';
+import { resolveRequestRange, getRequestHost, isHybridHost } from '@/lib/range-resolver';
 import { redirect } from 'next/navigation';
 import { Metadata } from 'next';
 import Image from 'next/image';
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     openGraph: {
         title: 'Terracotta Tiles & Facade Exporter | UrbanClay Global',
         description: 'Premium Indian clay products, engineered for the world. ASTM & EN certified. Global shipping available.',
-        images: ['/images/export-hero.jpg'],
+        images: ['/images/engineered-facade-masterpiece.webp'],
     }
 };
 
@@ -33,7 +34,8 @@ export default async function ExportPage({
     searchParams: Promise<{ range?: string }>;
 }) {
     const params = await searchParams;
-    if (params.range === 'hybrid') redirect('/products?range=hybrid');
+    const resolvedRange = await resolveRequestRange(params.range);
+    if (resolvedRange === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/products?range=hybrid');
     return (
         <div className="bg-white min-h-screen text-[#2A1E16]">
             <Header />

@@ -1,20 +1,16 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
 
 import { usePathname } from 'next/navigation';
 import { useMaterialRange } from '@/context/MaterialRangeContext';
 
-export default function Footer() {
+export default function Footer({ range: propRange }: { range?: 'clay' | 'hybrid' } = {}) {
     const pathname = usePathname();
     const { range: contextRange } = useMaterialRange();
-    // Use 'clay' until mounted to match SSR — prevents hydration mismatch
-    const [mounted, setMounted] = useState(false);
-    useEffect(() => { setMounted(true); }, []);
-    const range = mounted ? contextRange : 'clay';
+    const range = propRange || contextRange || 'clay';
 
     const handleQuoteClick = (e: React.MouseEvent) => {
         const element = document.getElementById('specify');
@@ -102,12 +98,15 @@ export default function Footer() {
                             <li><FooterLink href={range === 'hybrid' ? '/projects?range=hybrid' : '/projects'}>Project Showcase</FooterLink></li>
                             {range === 'hybrid' ? (
                                 <>
-                                    <li><FooterLink href="/guide?range=hybrid">Installation Guide</FooterLink></li>
+                                    <li><FooterLink href="/guide?range=hybrid">Stone Selection Guide</FooterLink></li>
+                                    <li><FooterLink href="/comparison?range=hybrid">10-Year Cost Comparison</FooterLink></li>
                                     <li><FooterLink href="/contact?range=hybrid">Technical Support</FooterLink></li>
-                                    <li><FooterLink href="/our-story">Our Story</FooterLink></li>
+                                    <li><FooterLink href="/about?range=hybrid">About Modern Look</FooterLink></li>
                                 </>
                             ) : (
                                 <>
+                                    <li><FooterLink href="/guide">Selection Guide</FooterLink></li>
+                                    <li><FooterLink href="/comparison">Technical Comparison</FooterLink></li>
                                     <li><FooterLink href="/wiki/thermal-mass">Thermal Mass Guide</FooterLink></li>
                                     <li><FooterLink href="/wiki/efflorescence">Maintenance Guide</FooterLink></li>
                                     <li><FooterLink href="/wiki">Technical Wiki</FooterLink></li>
@@ -126,7 +125,12 @@ export default function Footer() {
                             <li className="pt-6 border-t border-[var(--line)] mt-6 space-y-3">
                                 <p className="text-[9px] uppercase tracking-widest text-[var(--foreground)]/50 font-black">Sales & Logistics</p>
                                 <a href="tel:+918080081951" className="block text-[var(--foreground)] text-sm hover:text-[var(--terracotta)] transition-colors font-medium">+91 80800 81951</a>
-                                <a href="mailto:urbanclay@claytile.in" className="block text-[var(--foreground)] text-xs hover:text-[var(--terracotta)] transition-colors font-light">urbanclay@claytile.in</a>
+                                <a
+                                    href={range === 'hybrid' ? 'mailto:info@urbanclay.in' : 'mailto:urbanclay@claytile.in'}
+                                    className="block text-[var(--foreground)] text-xs hover:text-[var(--terracotta)] transition-colors font-light"
+                                >
+                                    {range === 'hybrid' ? 'info@urbanclay.in' : 'urbanclay@claytile.in'}
+                                </a>
                             </li>
                         </ul>
                     </FooterSection>
@@ -146,9 +150,13 @@ export default function Footer() {
                                         <li><FooterLink href="/bengaluru">Bengaluru</FooterLink></li>
                                         <li><FooterLink href="/hyderabad">Hyderabad</FooterLink></li>
                                         <li><FooterLink href="/chennai">Chennai</FooterLink></li>
-                                        <li><FooterLink href="/kochi">Kochi</FooterLink></li>
-                                        <li><FooterLink href="/coimbatore">Coimbatore</FooterLink></li>
-                                        <li><FooterLink href="/vizag">Vizag</FooterLink></li>
+                                        {range !== 'hybrid' && (
+                                            <>
+                                                <li><FooterLink href="/kochi">Kochi</FooterLink></li>
+                                                <li><FooterLink href="/coimbatore">Coimbatore</FooterLink></li>
+                                                <li><FooterLink href="/vizag">Vizag</FooterLink></li>
+                                            </>
+                                        )}
                                     </ul>
                                 </div>
                                 <div>
@@ -160,21 +168,28 @@ export default function Footer() {
                                         <li><FooterLink href="/ahmedabad">Ahmedabad</FooterLink></li>
                                         <li><FooterLink href="/nashik">Nashik</FooterLink></li>
                                         <li><FooterLink href="/nagpur">Nagpur</FooterLink></li>
+                                        <li><FooterLink href="/aurangabad">Aurangabad</FooterLink></li>
                                     </ul>
                                 </div>
                                 <div>
                                     <p className="font-bold text-[9px] uppercase tracking-widest text-[var(--foreground)]/40 mb-3 border-b border-[var(--line)] pb-2">North India</p>
                                     <ul className="flex flex-wrap gap-x-4 gap-y-2 text-[11px] text-[var(--foreground)]/60">
                                         <li><FooterLink href="/delhi">Delhi NCR</FooterLink></li>
-                                        <li><FooterLink href="/jaipur">Jaipur</FooterLink></li>
-                                        <li><FooterLink href="/chandigarh">Chandigarh</FooterLink></li>
+                                        {range !== 'hybrid' && (
+                                            <>
+                                                <li><FooterLink href="/jaipur">Jaipur</FooterLink></li>
+                                                <li><FooterLink href="/chandigarh">Chandigarh</FooterLink></li>
+                                            </>
+                                        )}
                                     </ul>
                                 </div>
                                 <div>
-                                    <p className="font-bold text-[9px] uppercase tracking-widest text-[var(--foreground)]/40 mb-3 border-b border-[var(--line)] pb-2">East & Central</p>
+                                    <p className="font-bold text-[9px] uppercase tracking-widest text-[var(--foreground)]/40 mb-3 border-b border-[var(--line)] pb-2">East &amp; Central</p>
                                     <ul className="flex flex-wrap gap-x-4 gap-y-2 text-[11px] text-[var(--foreground)]/60">
                                         <li><FooterLink href="/kolkata">Kolkata</FooterLink></li>
-                                        <li><FooterLink href="/maharashtra">Maharashtra</FooterLink></li>
+                                        {range !== 'hybrid' && (
+                                            <li><FooterLink href="/maharashtra">Maharashtra</FooterLink></li>
+                                        )}
                                     </ul>
                                 </div>
                             </div>
@@ -253,7 +268,7 @@ function FooterSection({ title, children }: { title: string, children: React.Rea
 
 function FooterLink({ href, children, onClick }: { href: string; children: React.ReactNode; onClick?: (e: React.MouseEvent) => void }) {
     const { range } = useMaterialRange();
-    const rangeAwareHref = range === 'hybrid' && !href.startsWith('http')
+    const rangeAwareHref = range === 'hybrid' && !href.startsWith('http') && !href.includes('range=')
         ? `${href}${href.includes('?') ? '&' : '?'}range=hybrid`
         : href;
         

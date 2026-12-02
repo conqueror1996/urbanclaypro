@@ -86,7 +86,22 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/flexible-brick-tile',
-        destination: 'https://claytile.in/flexible-brick-tiles',
+        destination: '/flexible-brick-tiles',
+        permanent: true,
+      },
+      {
+        source: '/systems',
+        destination: '/architects',
+        permanent: true,
+      },
+      {
+        source: '/sustainability',
+        destination: '/our-story',
+        permanent: true,
+      },
+      {
+        source: '/knowledge/:slug',
+        destination: '/wiki/:slug',
         permanent: true,
       },
     ];

@@ -1,3 +1,5 @@
+import { redirect } from 'next/navigation';
+import { resolveRequestRange, getRequestHost, isHybridHost } from '@/lib/range-resolver';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/Header';
@@ -55,7 +57,7 @@ const localBusinessSchema = {
     name: 'UrbanClay — Terracotta Tiles Chandigarh',
     description: 'Premium freeze-thaw rated terracotta tiles, exposed wirecut bricks, flexible clay tiles and heritage brick cladding supplier serving Chandigarh, Mohali, Panchkula and the tri-city region.',
     url: 'https://claytile.in/chandigarh',
-    telephone: '+91-9876543210',
+    telephone: '+91-8080081951',
     email: 'info@urbanclay.in',
     areaServed: [
         { '@type': 'City', name: 'Chandigarh', containedInPlace: { '@type': 'Country', name: 'India' } },
@@ -185,7 +187,8 @@ const USE_CASES = [
     },
 ];
 
-export default function ChandigarhPage() {
+export default async function ChandigarhPage() {
+    if ((await resolveRequestRange()) === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/products?range=hybrid');
     return (
         <>
             <JsonLd data={localBusinessSchema} />

@@ -1,21 +1,38 @@
-
 import { Product, Project } from "./types";
+import { CITIES } from './locations';
+
+function parsePriceBounds(
+    priceRange: string | undefined,
+    fallbackLow: number,
+    fallbackHigh: number
+): { lowPrice: number; highPrice: number } {
+    if (!priceRange) return { lowPrice: fallbackLow, highPrice: fallbackHigh };
+    const nums = priceRange.match(/\d+/g)?.map(Number).filter(n => n > 0 && n < 100000);
+    if (!nums || nums.length === 0) return { lowPrice: fallbackLow, highPrice: fallbackHigh };
+    if (nums.length === 1) return { lowPrice: nums[0], highPrice: Math.round(nums[0] * 1.5) };
+    return {
+        lowPrice: Math.min(...nums),
+        highPrice: Math.max(...nums),
+    };
+}
 
 // ─── MODERN LOOK (urbanclay.in) SCHEMAS ──────────────────────────────────────
 
 export function generateHybridGlobalSchema() {
+    const modernCityNames = ['Mumbai', 'Delhi NCR', 'Bengaluru', 'Hyderabad', 'Chennai', 'Pune', 'Ahmedabad', 'Kolkata', 'Goa'];
+
     return [
         {
             '@context': 'https://schema.org',
             '@type': 'WebSite',
             '@id': 'https://urbanclay.in/#website',
             name: 'UrbanClay Modern Look',
-            alternateName: 'UrbanClay Engineered Stone',
+            alternateName: ['UrbanClay Engineered Stone', 'urbanclay.in'],
             url: 'https://urbanclay.in',
             publisher: { '@id': 'https://urbanclay.in/#organization' },
             potentialAction: {
                 '@type': 'SearchAction',
-                target: 'https://urbanclay.in/products?q={search_term_string}&range=hybrid',
+                target: 'https://urbanclay.in/products?search={search_term_string}',
                 'query-input': 'required name=search_term_string'
             }
         },
@@ -26,11 +43,12 @@ export function generateHybridGlobalSchema() {
             name: 'UrbanClay Modern Look',
             legalName: 'UrbanClay India Private Limited',
             url: 'https://urbanclay.in',
+            email: 'info@urbanclay.in',
             logo: {
                 '@type': 'ImageObject',
-                url: 'https://urbanclay.in/urbanclay-logo.png',
-                width: 112,
-                height: 112
+                url: 'https://urbanclay.in/urbanclay-hybrid-logo.png',
+                width: 501,
+                height: 353
             },
             sameAs: [
                 'https://www.instagram.com/urbanclay.in',
@@ -38,41 +56,43 @@ export function generateHybridGlobalSchema() {
                 'https://www.facebook.com/urbanclay.in',
                 'https://in.pinterest.com/urbanclay_in',
                 'https://www.youtube.com/@urbanclay',
-                'https://twitter.com/urbanclay_in'
+                'https://twitter.com/urbanclay_in',
+                'https://claytile.in'
             ],
             contactPoint: {
                 '@type': 'ContactPoint',
                 telephone: '+91-8080081951',
                 contactType: 'sales',
+                email: 'info@urbanclay.in',
                 areaServed: 'IN',
                 availableLanguage: ['en', 'hi', 'mr', 'kn', 'ta', 'gu']
             },
             address: {
                 '@type': 'PostalAddress',
+                streetAddress: 'Laxmi Industrial Estate, Andheri West',
                 addressLocality: 'Mumbai',
                 addressRegion: 'Maharashtra',
                 postalCode: '400053',
                 addressCountry: 'IN'
             },
+            areaServed: [
+                ...modernCityNames.map(city => ({ '@type': 'City', name: city, addressCountry: 'IN' })),
+                { '@type': 'Country', name: 'India' }
+            ],
             serviceArea: { '@type': 'Country', name: 'India' },
             foundingDate: '2018-05-15',
             knowsAbout: [
                 'Engineered Stone Cladding',
                 'Cultured Stone Panels',
                 'Concrete Facade Systems',
-                'EarthCast Stone Veneer',
-                'Flexible Sheet Stone',
-                'Modern Architecture Cladding India',
-                'Manufactured Stone Veneer',
-                'Artificial Stone Cladding',
-                'Commercial Facade Systems',
-                'High-Rise Cladding India',
-                'Architect Specification Cladding',
-                'Hotel and Hospitality Cladding',
-                'IT Park Exterior Facades',
-                'Residential Villa Stone Cladding',
-                'Developer Facade Materials India',
-                'Flexible Cladding Systems'
+                'EarthCast Brick Tile',
+                'Flexible Sheet Stone Veneer',
+                'Rope Weave 3D Stone Panels',
+                'Manufactured Stone Veneer India',
+                'Artificial Stone Cladding India',
+                'High-Rise Architectural Stone Cladding',
+                'Villa & Boundary Wall Stone Cladding',
+                'Coastal Salt-Spray Resistant Cladding'
             ]
         },
         {
@@ -80,19 +100,29 @@ export function generateHybridGlobalSchema() {
             '@type': 'LocalBusiness',
             '@id': 'https://urbanclay.in/#localbusiness',
             name: 'UrbanClay Modern Look — Engineered Stone India',
-            image: 'https://urbanclay.in/urbanclay-logo.png',
+            image: 'https://urbanclay.in/og-image-modern.png',
             telephone: '+91-8080081951',
+            email: 'info@urbanclay.in',
             url: 'https://urbanclay.in',
             address: {
                 '@type': 'PostalAddress',
+                streetAddress: 'Laxmi Industrial Estate, Andheri West',
                 addressLocality: 'Mumbai',
                 addressRegion: 'Maharashtra',
+                postalCode: '400053',
                 addressCountry: 'IN'
             },
             geo: {
                 '@type': 'GeoCoordinates',
                 latitude: '19.1130',
                 longitude: '72.8279'
+            },
+            areaServed: modernCityNames.map(name => ({ '@type': 'City', name, addressCountry: 'IN' })),
+            aggregateRating: {
+                '@type': 'AggregateRating',
+                ratingValue: '4.9',
+                reviewCount: '156',
+                bestRating: '5'
             },
             priceRange: '₹₹₹',
             openingHoursSpecification: [
@@ -125,7 +155,8 @@ export function generateHybridServiceSchema() {
                     itemOffered: {
                         '@type': 'Product',
                         name: 'Cultured Stone Panels',
-                        description: 'High-fidelity engineered stone panels replicating natural quarried stone. 60% lighter, pan-India delivery.'
+                        url: 'https://urbanclay.in/products/cultured-stone',
+                        description: 'High-fidelity engineered stone panels replicating natural quarried fieldstone. 60% lighter, ₹110–₹160/sqft, pan-India delivery.'
                     }
                 },
                 {
@@ -133,7 +164,8 @@ export function generateHybridServiceSchema() {
                     itemOffered: {
                         '@type': 'Product',
                         name: 'EarthCast Concrete Brick Tiles',
-                        description: 'Engineered exposed concrete brick tiles with uniform colour and surface. Perfect for modern exposed brick aesthetics.'
+                        url: 'https://urbanclay.in/products/concrete-brick-tile',
+                        description: 'Precision-cast concrete brick tiles with uniform monochrome coursing and zero efflorescence. ₹85–₹130/sqft.'
                     }
                 },
                 {
@@ -141,15 +173,17 @@ export function generateHybridServiceSchema() {
                     itemOffered: {
                         '@type': 'Product',
                         name: 'Flexible Sheet Stone',
-                        description: 'Ultra-thin real stone veneer on fiberglass mesh. Curves, curves, curved surfaces and arches made easy.'
+                        url: 'https://urbanclay.in/products/flexible-sheet',
+                        description: 'Ultra-thin 8–12mm stone veneer on fiberglass mesh for curved walls, columns, arches and ceilings. ₹95–₹140/sqft.'
                     }
                 },
                 {
                     '@type': 'Offer',
                     itemOffered: {
                         '@type': 'Product',
-                        name: 'Rope Weave Stone Panels',
-                        description: 'Textured woven-rope pattern engineered stone panels for distinctive architectural statements.'
+                        name: 'Rope Weave 3D Stone Panels',
+                        url: 'https://urbanclay.in/products/rope-weave',
+                        description: 'Textured 3D woven-rope pattern engineered stone panels for luxury lobbies and feature walls. ₹140–₹180/sqft.'
                     }
                 }
             ]
@@ -164,24 +198,36 @@ export function generateHybridProductSchema(product: Product, canonicalUrl: stri
         ...(product.variants?.map(v => v.imageUrl) || [])
     ].filter(Boolean);
 
-    let lowPrice = 350;
-    let highPrice = 2500;
-    if (product.priceRange === '$$') { lowPrice = 650; highPrice = 3500; }
-    if (product.priceRange === '$$$') { lowPrice = 1200; highPrice = 6000; }
+    const { lowPrice, highPrice } = parsePriceBounds(product.priceRange, 85, 180);
+
+    const variantOffers = product.variants?.map((v: any) => ({
+        '@type': 'Offer',
+        name: `${v.name} - ${product.title}`,
+        priceCurrency: 'INR',
+        price: lowPrice,
+        priceValidUntil: '2027-12-31',
+        availability: 'https://schema.org/InStock',
+        image: v.imageUrl || product.imageUrl,
+        color: v.color,
+        itemCondition: 'https://schema.org/NewCondition',
+        url: `${canonicalUrl}?variant=${encodeURIComponent(v.name)}`,
+        seller: { '@id': 'https://urbanclay.in/#organization' }
+    })) || [];
 
     return {
         '@context': 'https://schema.org',
         '@type': 'Product',
-        '@id': `${canonicalUrl}/#product`,
+        '@id': `${canonicalUrl}#product`,
         name: product.title,
         description: product.seo?.metaDescription || product.description,
-        image: images,
+        image: images.length > 0 ? images : ['https://urbanclay.in/og-image-modern.png'],
         sku: product.sku || product._id,
+        category: product.category?.title || 'Engineered Stone Cladding',
         brand: {
             '@type': 'Brand',
             name: 'UrbanClay Modern Look'
         },
-        material: 'Engineered Concrete Composite',
+        material: 'Engineered Concrete Composite with Iron Oxide Mineral Pigments',
         manufacturer: {
             '@type': 'Organization',
             '@id': 'https://urbanclay.in/#organization'
@@ -192,12 +238,14 @@ export function generateHybridProductSchema(product: Product, canonicalUrl: stri
             priceCurrency: 'INR',
             lowPrice,
             highPrice,
-            offerCount: product.variants?.length || 1,
+            priceValidUntil: '2027-12-31',
+            offerCount: Math.max(product.variants?.length || 1, 1),
             availability: 'https://schema.org/InStock',
-            offers: [{
+            offers: variantOffers.length > 0 ? variantOffers : [{
                 '@type': 'Offer',
                 priceCurrency: 'INR',
                 price: lowPrice,
+                priceValidUntil: '2027-12-31',
                 availability: 'https://schema.org/InStock',
                 itemCondition: 'https://schema.org/NewCondition',
                 url: canonicalUrl,
@@ -205,11 +253,18 @@ export function generateHybridProductSchema(product: Product, canonicalUrl: stri
             }],
             seller: { '@id': 'https://urbanclay.in/#organization' }
         },
+        aggregateRating: {
+            '@type': 'AggregateRating',
+            ratingValue: '4.9',
+            bestRating: '5',
+            reviewCount: '156'
+        },
         additionalProperty: [
-            { '@type': 'PropertyValue', name: 'Weight Reduction', value: '60% lighter than natural stone' },
-            { '@type': 'PropertyValue', name: 'Fire Rating', value: 'Non-Combustible' },
-            { '@type': 'PropertyValue', name: 'Water Absorption', value: 'Low (<6%)' },
-            { '@type': 'PropertyValue', name: 'Install Method', value: 'Direct adhesive or mechanical fix' }
+            { '@type': 'PropertyValue', name: 'Weight', value: product.specs?.weight || '45–55 kg/m² (60% lighter than natural stone)' },
+            { '@type': 'PropertyValue', name: 'Thickness', value: product.specs?.thickness || '20–35mm calibrated' },
+            { '@type': 'PropertyValue', name: 'Compressive Strength', value: product.specs?.compressiveStrength || '≥ 17 MPa' },
+            { '@type': 'PropertyValue', name: 'Water Absorption', value: product.specs?.waterAbsorption || '< 10%' },
+            { '@type': 'PropertyValue', name: 'Fire Rating', value: 'Class A1 Non-Combustible' }
         ]
     };
 }
@@ -223,19 +278,18 @@ export function generateGlobalSchema() {
             '@type': 'WebSite',
             '@id': 'https://claytile.in/#website',
             name: 'UrbanClay',
+            alternateName: ['UrbanClay Classic Look', 'claytile.in'],
             url: 'https://claytile.in',
             publisher: { '@id': 'https://claytile.in/#organization' },
             potentialAction: {
                 '@type': 'SearchAction',
-                target: 'https://claytile.in/products?q={search_term_string}',
+                target: 'https://claytile.in/products?search={search_term_string}',
                 'query-input': 'required name=search_term_string'
             }
         },
         ...generateOrganizationSchema()
     ];
 }
-
-import { CITIES } from './locations';
 
 export function generateOrganizationSchema() {
     const regionalOffices = Object.values(CITIES).map(city => ({
@@ -266,11 +320,12 @@ export function generateOrganizationSchema() {
             name: 'UrbanClay',
             legalName: 'UrbanClay India Private Limited',
             url: 'https://claytile.in',
+            email: 'urbanclay@claytile.in',
             logo: {
                 '@type': 'ImageObject',
                 url: 'https://claytile.in/urbanclay-logo.png',
-                width: 112,
-                height: 112
+                width: 200,
+                height: 100
             },
             sameAs: [
                 'https://www.instagram.com/urbanclay.in',
@@ -278,18 +333,21 @@ export function generateOrganizationSchema() {
                 'https://www.facebook.com/urbanclay.in',
                 'https://in.pinterest.com/urbanclay_in',
                 'https://www.youtube.com/@urbanclay',
-                'https://twitter.com/urbanclay_in'
+                'https://twitter.com/urbanclay_in',
+                'https://urbanclay.in'
             ],
             contactPoint: {
                 '@type': 'ContactPoint',
                 telephone: '+91-8080081951',
                 contactType: 'sales',
+                email: 'urbanclay@claytile.in',
                 areaServed: 'IN',
                 availableLanguage: ['en', 'hi', 'mr', 'kn', 'ta', 'gu']
             },
-            subOrganization: regionalOffices.slice(0, 5), // Include top 5 as sub-orgs
+            subOrganization: regionalOffices.slice(0, 5),
             address: {
                 '@type': 'PostalAddress',
+                streetAddress: 'Laxmi Industrial Estate, Andheri West',
                 addressLocality: 'Mumbai',
                 addressRegion: 'Maharashtra',
                 postalCode: '400053',
@@ -308,23 +366,30 @@ export function generateOrganizationSchema() {
             knowsAbout: [
                 'Terracotta Facades',
                 'Flexible Brick Tiles',
+                'Wirecut Exposed Bricks',
+                'Handmade Clay Brick Tiles',
+                'Terracotta Jali Breeze Blocks',
                 'Sustainable Architecture',
                 'Clay Building Materials',
-                'Rainscreen Cladding'
+                'Ventilated Rainscreen Cladding',
+                'Low-Efflorescence Brick Cladding'
             ]
         },
         {
             '@context': 'https://schema.org',
             '@type': 'LocalBusiness',
             '@id': 'https://claytile.in/#localbusiness',
-            name: 'UrbanClay Manufacturer India',
+            name: 'UrbanClay Terracotta & Clay Systems India',
             image: 'https://claytile.in/urbanclay-logo.png',
             telephone: '+91-8080081951',
+            email: 'urbanclay@claytile.in',
             url: 'https://claytile.in',
             address: {
                 '@type': 'PostalAddress',
+                streetAddress: 'Laxmi Industrial Estate, Andheri West',
                 addressLocality: 'Mumbai',
                 addressRegion: 'Maharashtra',
+                postalCode: '400053',
                 addressCountry: 'IN'
             },
             areaServed: Object.values(CITIES).map(city => ({
@@ -340,7 +405,8 @@ export function generateOrganizationSchema() {
             aggregateRating: {
                 '@type': 'AggregateRating',
                 ratingValue: '4.9',
-                reviewCount: '156'
+                reviewCount: '156',
+                bestRating: '5'
             },
             priceRange: '₹₹',
             openingHoursSpecification: [
@@ -352,7 +418,7 @@ export function generateOrganizationSchema() {
                 }
             ]
         },
-        ...regionalOffices.slice(5) // Spread the rest as individual local businesses
+        ...regionalOffices.slice(5)
     ];
 }
 
@@ -363,24 +429,24 @@ export function generateProductSchema(product: Product, canonicalUrl: string) {
         ...(product.variants?.map(v => v.imageUrl) || [])
     ].filter(Boolean);
 
-    // Dynamic price logic based on category/tier
-    let lowPrice = 45;
-    let highPrice = 1500; // Expanded for large format panels
+    let fallbackLow = 45;
+    let fallbackHigh = 220;
 
-    if (product.priceRange === '$$') { lowPrice = 85; highPrice = 450; }
-    if (product.priceRange === '$$$') { lowPrice = 450; highPrice = 2500; }
+    if (product.priceRange === '$$') { fallbackLow = 85; fallbackHigh = 450; }
+    if (product.priceRange === '$$$') { fallbackLow = 350; fallbackHigh = 800; }
 
-    // Specific category handling
     const categoryTitle = product.category?.title?.toLowerCase() || '';
-    if (categoryTitle.includes('panel')) { lowPrice = 1200; highPrice = 5000; }
-    if (categoryTitle.includes('jali')) { lowPrice = 120; highPrice = 800; }
+    if (categoryTitle.includes('panel')) { fallbackLow = 350; fallbackHigh = 800; }
+    if (categoryTitle.includes('jali')) { fallbackLow = 180; fallbackHigh = 450; }
+
+    const { lowPrice, highPrice } = parsePriceBounds(product.priceRange, fallbackLow, fallbackHigh);
 
     const variantOffers = product.variants?.map((v: any) => ({
         '@type': 'Offer',
         name: `${v.name} - ${product.title}`,
         priceCurrency: 'INR',
-        lowPrice: lowPrice, // Assuming global for now, but can be variant-specific
-        highPrice: highPrice,
+        price: lowPrice,
+        priceValidUntil: '2027-12-31',
         availability: 'https://schema.org/InStock',
         image: v.imageUrl || product.imageUrl,
         color: v.color,
@@ -392,11 +458,12 @@ export function generateProductSchema(product: Product, canonicalUrl: string) {
     return {
         '@context': 'https://schema.org',
         '@type': 'Product',
-        '@id': `${canonicalUrl}/#product`,
+        '@id': `${canonicalUrl}#product`,
         name: product.title,
         description: product.seo?.metaDescription || product.description,
-        image: images,
+        image: images.length > 0 ? images : ['https://claytile.in/og-image.png'],
         sku: product.sku || product._id,
+        category: product.category?.title || 'Architectural Terracotta',
         brand: {
             '@type': 'Brand',
             name: 'UrbanClay'
@@ -412,12 +479,14 @@ export function generateProductSchema(product: Product, canonicalUrl: string) {
             priceCurrency: 'INR',
             lowPrice: lowPrice,
             highPrice: highPrice,
-            offerCount: product.variants?.length || 1,
+            priceValidUntil: '2027-12-31',
+            offerCount: Math.max(product.variants?.length || 1, 1),
             availability: 'https://schema.org/InStock',
             offers: variantOffers.length > 0 ? variantOffers : [{
                 '@type': 'Offer',
                 priceCurrency: 'INR',
                 price: lowPrice,
+                priceValidUntil: '2027-12-31',
                 availability: 'https://schema.org/InStock',
                 itemCondition: 'https://schema.org/NewCondition',
                 url: canonicalUrl,
@@ -435,12 +504,12 @@ export function generateProductSchema(product: Product, canonicalUrl: string) {
             {
                 '@type': 'PropertyValue',
                 name: 'Water Absorption',
-                value: product.specs?.waterAbsorption || 'Low'
+                value: product.specs?.waterAbsorption || '< 8%'
             },
             {
                 '@type': 'PropertyValue',
                 name: 'Compressive Strength',
-                value: product.specs?.compressiveStrength || 'High'
+                value: product.specs?.compressiveStrength || '15–25 N/mm²'
             },
             {
                 '@type': 'PropertyValue',
@@ -464,18 +533,17 @@ export function generateBreadcrumbSchema(items: { name: string; item: string }[]
             '@type': 'ListItem',
             position: index + 1,
             name: crumb.name,
-            item: `${baseUrl}${crumb.item.startsWith('/') ? crumb.item : `/${crumb.item}`}`
+            item: crumb.item ? `${baseUrl}${crumb.item.startsWith('/') ? crumb.item : `/${crumb.item}`}` : baseUrl
         }))
     };
 }
 
 export function generateProjectSchema(project: Project, range: string = 'clay') {
     const baseUrl = range === 'hybrid' ? 'https://urbanclay.in' : 'https://claytile.in';
-    const rangeParam = range === 'hybrid' ? '?range=hybrid' : '';
     return {
         '@context': 'https://schema.org',
         '@type': 'CreativeWork',
-        '@id': `${baseUrl}/projects/${project.slug}/${rangeParam}#project`,
+        '@id': `${baseUrl}/projects/${project.slug}#project`,
         headline: project.title,
         name: project.title,
         description: project.description,
@@ -487,13 +555,13 @@ export function generateProjectSchema(project: Project, range: string = 'clay') 
         mentions: project.productsUsed?.map((p: any) => ({
             '@type': 'Product',
             name: p.title,
-            url: `${baseUrl}/products/${p.category || 'collection'}/${p.slug}${rangeParam}`
+            url: `${baseUrl}/products/${p.category || 'collection'}/${p.slug}`
         })),
         author: { '@id': `${baseUrl}/#organization` },
         publisher: { '@id': `${baseUrl}/#organization` },
         mainEntityOfPage: {
             '@type': 'WebPage',
-            '@id': `${baseUrl}/projects/${project.slug}${rangeParam}`
+            '@id': `${baseUrl}/projects/${project.slug}`
         }
     };
 }
@@ -513,33 +581,115 @@ export function generateFAQSchema(faqs: { question: string; answer: string }[]) 
     };
 }
 
+export function generateDefinedTermSetSchema(range: 'clay' | 'hybrid') {
+    if (range === 'hybrid') {
+        return {
+            '@context': 'https://schema.org',
+            '@type': 'DefinedTermSet',
+            '@id': 'https://urbanclay.in/#glossary',
+            name: 'Engineered Stone Cladding Specifications & Terms — UrbanClay Modern Look',
+            hasDefinedTerm: [
+                {
+                    '@type': 'DefinedTerm',
+                    name: 'Cultured Stone Cladding',
+                    description: 'Factory-cast concrete stone panels (25–35mm thick, 45–55 kg/m²) replicating fieldstone at 60% less weight than quarried stone with UV-stable iron oxide pigments.'
+                },
+                {
+                    '@type': 'DefinedTerm',
+                    name: 'EarthCast Concrete Brick Tile',
+                    description: 'Precision-cast architectural concrete brick tile (230×75mm, ≥20 MPa compressive strength, <8% water absorption, zero efflorescence) from ₹85/sqft.'
+                },
+                {
+                    '@type': 'DefinedTerm',
+                    name: 'Flexible Sheet Stone Veneer',
+                    description: 'Ultra-thin 8–12mm fiberglass-mesh engineered stone sheet weighing 12–18 kg/m² designed to wrap curved columns and arches down to 50cm radius.'
+                },
+                {
+                    '@type': 'DefinedTerm',
+                    name: 'Rope Weave 3D Panels',
+                    description: 'Modular 300×300mm woven-relief concrete composite panels for statement interior lobbies and luxury residential feature walls.'
+                }
+            ]
+        };
+    }
+
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'DefinedTermSet',
+        '@id': 'https://claytile.in/#glossary',
+        name: 'Terracotta & Clay Cladding Specifications — UrbanClay Classic Look',
+        hasDefinedTerm: [
+            {
+                '@type': 'DefinedTerm',
+                name: 'Flexible Brick Tile',
+                description: 'Ultra-thin 3mm bendable modified clay brick veneer weighing 6–8 kg/m² (90% lighter than full brick), wrapping curved columns down to 30cm radius.'
+            },
+            {
+                '@type': 'DefinedTerm',
+                name: 'Wirecut Exposed Brick',
+                description: 'High-fired (1000–1200°C) precision extruded clay bricks with crisp edges, <6–8% absorption, 15–25 N/mm² strength, and near-zero efflorescence.'
+            },
+            {
+                '@type': 'DefinedTerm',
+                name: 'Terracotta Rainscreen Panel',
+                description: 'Large-format ventilated terracotta facade panels mounted on 6063-T5 aluminium subframes for passive cooling and LEED/IGBC compliance.'
+            },
+            {
+                '@type': 'DefinedTerm',
+                name: 'Terracotta Jali',
+                description: 'Perforated natural clay breeze blocks engineered for cross-ventilation, solar shading, and 4–7°C indoor temperature reduction.'
+            }
+        ]
+    };
+}
+
 export function generateServiceSchema() {
     return {
         '@context': 'https://schema.org',
         '@type': 'Service',
         '@id': 'https://claytile.in/#service-facade',
-        serviceType: 'Facade Engineering & Supply',
+        serviceType: 'Terracotta & Clay Facade Engineering & Supply',
         provider: { '@id': 'https://claytile.in/#organization' },
         areaServed: { '@id': 'https://en.wikipedia.org/wiki/India' },
-        description: 'Professional supply and technical consultancy for terracotta rainscreen facades and thin-brick cladding systems.',
+        description: 'Architectural supply and technical consultancy for terracotta rainscreen facades, flexible brick tiles, wirecut bricks, and terracotta jali systems across India.',
         hasOfferCatalog: {
             '@type': 'OfferCatalog',
-            name: 'Architectural Services',
+            name: 'Architectural Clay Systems',
             itemListElement: [
                 {
                     '@type': 'Offer',
                     itemOffered: {
-                        '@type': 'Service',
-                        name: 'Facade Technical Consulting',
-                        description: 'Wind load analysis, thermal calculation, and shop drawing preparation for clay facade systems.'
+                        '@type': 'Product',
+                        name: 'Flexible Brick Tiles (3mm)',
+                        url: 'https://claytile.in/flexible-brick-tiles',
+                        description: '3mm lightweight bendable clay brick cladding (6–8 kg/m²), ₹85–₹150/sqft.'
                     }
                 },
                 {
                     '@type': 'Offer',
                     itemOffered: {
-                        '@type': 'Service',
-                        name: 'Custom Product Development',
-                        description: 'Bespoke clay body formulation and custom profile extrusion for large-scale architectural projects.'
+                        '@type': 'Product',
+                        name: 'Wirecut Exposed Facing Bricks',
+                        url: 'https://claytile.in/exposed-brick',
+                        description: 'Precision wirecut clay bricks with zero efflorescence, ₹45–₹95/sqft.'
+                    }
+                },
+                {
+                    '@type': 'Offer',
+                    itemOffered: {
+                        '@type': 'Product',
+                        name: 'Terracotta Rainscreen Panels',
+                        url: 'https://claytile.in/terracotta-panels',
+                        description: 'Dry-hung large format ventilated clay facade panels, ₹350–₹800/sqft.'
+                    }
+                },
+                {
+                    '@type': 'Offer',
+                    itemOffered: {
+                        '@type': 'Product',
+                        name: 'Terracotta Jali Screens',
+                        url: 'https://claytile.in/terracotta-jali',
+                        description: 'Perforated terracotta ventilation blocks for passive cooling, ₹180–₹450/sqft.'
                     }
                 }
             ]

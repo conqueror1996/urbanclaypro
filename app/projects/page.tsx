@@ -6,6 +6,8 @@ import ProjectsPageAnimate from '@/components/ProjectsPageAnimate';
 import { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import JsonLd from '@/components/JsonLd';
+import SpeakableSchema from '@/components/SpeakableSchema';
+import { resolveRequestRange, MODERN_DOMAIN, CLASSIC_DOMAIN, getCanonicalUrl } from '@/lib/range-resolver';
 
 const ProjectAtlas = dynamic(() => import('@/components/ProjectAtlas'), {
     loading: () => <div className="h-[600px] bg-[#2A1E16] animate-pulse" />
@@ -16,33 +18,43 @@ interface ProjectsPageProps {
 }
 
 export async function generateMetadata({ searchParams }: ProjectsPageProps): Promise<Metadata> {
-    const { range } = await searchParams;
+    const { range: rawRange } = await searchParams;
+    const range = await resolveRequestRange(rawRange);
+
     if (range === 'hybrid') {
+        const canonical = getCanonicalUrl('/projects', 'hybrid');
         return {
-            title: 'Modern Look Projects & Case Studies | UrbanClay',
-            description: 'Explore our portfolio of engineered concrete stone and modern cladding projects across India. See how architects use UrbanClay Modern Look.',
+            title: 'Modern Look Projects & Engineered Stone Case Studies | UrbanClay',
+            description: 'Explore our portfolio of cultured stone, EarthCast concrete brick & flexible stone sheet facade projects across Mumbai, Goa, Bengaluru & pan-India.',
             keywords: [
                 'modern concrete facade projects india',
                 'engineered stone cladding case studies',
-                'modern architecture india',
-                'concrete panel facade',
+                'cultured stone villa mumbai goa',
+                'concrete panel facade india',
                 'urbanclay modern look portfolio',
             ],
             openGraph: {
                 title: 'Modern Look Projects | UrbanClay Portfolio',
-                description: 'Showcasing the best engineered concrete and modern cladding architecture in India.',
-                url: 'https://urbanclay.in/projects',
-                siteName: 'UrbanClay',
+                description: 'Architectural engineered concrete stone cladding projects across India.',
+                url: canonical,
+                siteName: 'UrbanClay Modern Look',
                 type: 'website',
                 locale: 'en_IN',
-                images: ['https://urbanclay.in/images/modern-concrete-hero.webp'],
+                images: [{ url: `${MODERN_DOMAIN}/og-image-modern.png`, width: 1200, height: 630, alt: 'UrbanClay Modern Look Portfolio' }],
             },
-            alternates: { canonical: 'https://urbanclay.in/projects' },
+            twitter: {
+                card: 'summary_large_image',
+                title: 'Modern Look Projects | UrbanClay Portfolio',
+                images: [`${MODERN_DOMAIN}/og-image-modern.png`],
+            },
+            alternates: { canonical },
         };
     }
+
+    const canonical = getCanonicalUrl('/projects', 'clay');
     return {
         title: 'Architectural Projects & Case Studies | UrbanClay India',
-        description: 'Explore our portfolio of terracotta facades, exposed brick houses, and commercial projects across India. See how architects use UrbanClay.',
+        description: 'Explore our portfolio of terracotta facades, exposed brick houses, flexible brick tiles, and commercial clay projects across India.',
         keywords: [
             'architectural projects india',
             'terracotta facade case studies',
@@ -54,14 +66,19 @@ export async function generateMetadata({ searchParams }: ProjectsPageProps): Pro
         ],
         openGraph: {
             title: 'Architectural Projects | UrbanClay Portfolio',
-            description: 'Showcasing the best terracotta and clay architecture in India.',
-            url: 'https://claytile.in/projects',
+            description: 'Showcasing terracotta facade, exposed brick, and clay architecture across India.',
+            url: canonical,
             siteName: 'UrbanClay',
             type: 'website',
             locale: 'en_IN',
-            images: ['https://claytile.in/images/premium-terracotta-facade.webp'],
+            images: [{ url: `${CLASSIC_DOMAIN}/images/premium-terracotta-facade.webp`, width: 1200, height: 630, alt: 'UrbanClay Architectural Projects' }],
         },
-        alternates: { canonical: 'https://claytile.in/projects' },
+        twitter: {
+            card: 'summary_large_image',
+            title: 'Architectural Projects | UrbanClay Portfolio',
+            images: [`${CLASSIC_DOMAIN}/images/premium-terracotta-facade.webp`],
+        },
+        alternates: { canonical },
     };
 }
 
@@ -69,10 +86,9 @@ export const revalidate = 60;
 
 export default async function ProjectsPage({ searchParams }: ProjectsPageProps) {
     const { range: rawRange } = await searchParams;
-    const range = rawRange === 'hybrid' ? 'hybrid' : 'clay';
+    const range = await resolveRequestRange(rawRange);
     const rawProjects = await getProjects(range);
 
-    // Deduplicate by slug, prioritizing the entry with an image if there are duplicates
     const uniqueProjectsMap = new Map();
     for (const p of rawProjects) {
         if (uniqueProjectsMap.has(p.slug)) {
@@ -85,44 +101,59 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
         }
     }
 
-    // Type Safety Fix: ensure imageUrl is string
     const projects = Array.from(uniqueProjectsMap.values()).map(p => ({
         ...p,
-        imageUrl: p.imageUrl || '' // Fallback to empty string if undefined
+        imageUrl: p.imageUrl || ''
     }));
 
-    const baseUrl = range === 'hybrid' ? 'https://urbanclay.in' : 'https://claytile.in';
+    const baseUrl = range === 'hybrid' ? MODERN_DOMAIN : CLASSIC_DOMAIN;
+    const canonicalUrl = getCanonicalUrl('/projects', range);
 
     const projectsCollectionSchema = {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
-        '@id': `${baseUrl}/projects`,
+        '@id': `${canonicalUrl}#collection`,
         name: range === 'hybrid' ? 'UrbanClay Modern Look — Project Portfolio' : 'UrbanClay Classic Look — Architectural Projects',
         description: range === 'hybrid'
             ? 'Portfolio of engineered concrete stone and modern cladding projects across India.'
             : 'Portfolio of terracotta facade, exposed brick, and clay cladding projects across India.',
-        url: `${baseUrl}/projects`,
+        url: canonicalUrl,
         publisher: { '@id': `${baseUrl}/#organization` },
         numberOfItems: projects.length,
         ...(projects.length > 0 && {
-            itemListElement: projects.slice(0, 10).map((p, i) => ({
-                '@type': 'ListItem',
-                position: i + 1,
-                name: p.title,
-                url: `${baseUrl}/projects/${p.slug}${range === 'hybrid' ? '?range=hybrid' : ''}`
-            }))
+            mainEntity: {
+                '@type': 'ItemList',
+                numberOfItems: projects.length,
+                itemListElement: projects.slice(0, 12).map((p, i) => ({
+                    '@type': 'ListItem',
+                    position: i + 1,
+                    name: p.title,
+                    url: `${baseUrl}/projects/${p.slug}`
+                }))
+            }
         })
+    };
+
+    const breadcrumbSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+            { '@type': 'ListItem', position: 1, name: range === 'hybrid' ? 'UrbanClay Modern Look' : 'UrbanClay', item: baseUrl },
+            { '@type': 'ListItem', position: 2, name: 'Projects', item: canonicalUrl },
+        ]
     };
 
     return (
         <div className="bg-[var(--background)] text-[var(--foreground)] min-h-screen">
-            <JsonLd data={projectsCollectionSchema} />
+            <JsonLd data={[projectsCollectionSchema, breadcrumbSchema]} />
+            <SpeakableSchema url={canonicalUrl} cssSelectors={['h1', 'p']} />
             <Header range={range} />
             <ProjectsPageAnimate
                 projects={projects}
                 AtlasComponent={<ProjectAtlas projects={projects} />}
+                range={range}
             />
-            <Footer />
+            <Footer range={range} />
         </div>
     );
 }

@@ -4,19 +4,24 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import HybridGuidePage from '@/components/hybrid/HybridGuidePage';
 import JsonLd from '@/components/JsonLd';
-
+import SpeakableSchema from '@/components/SpeakableSchema';
+import { getProducts } from '@/lib/products';
 import GuidePageAnimate from '@/components/GuidePageAnimate';
+import { resolveRequestRange, MODERN_DOMAIN, CLASSIC_DOMAIN, getCanonicalUrl } from '@/lib/range-resolver';
 
 interface GuidePageProps {
     searchParams: Promise<{ range?: string }>;
 }
 
 export async function generateMetadata({ searchParams }: GuidePageProps): Promise<Metadata> {
-    const { range } = await searchParams;
+    const { range: rawRange } = await searchParams;
+    const range = await resolveRequestRange(rawRange);
+
     if (range === 'hybrid') {
+        const canonical = getCanonicalUrl('/guide', 'hybrid');
         return {
             title: 'How to Choose Engineered Stone Cladding India | UrbanClay Modern Look Guide',
-            description: 'Complete guide to selecting, specifying & installing UrbanClay engineered concrete stone panels. Cultured Stone, EarthCast, Flexible Sheet — product comparison, installation systems, substrate guide. Free samples pan-India.',
+            description: 'Complete guide to selecting, specifying & installing UrbanClay engineered concrete stone panels. Cultured Stone, EarthCast, Flexible Sheet & Rope Weave comparison, substrate matrix & pricing pan-India.',
             keywords: [
                 'engineered stone cladding india',
                 'cultured stone panels india',
@@ -34,81 +39,107 @@ export async function generateMetadata({ searchParams }: GuidePageProps): Promis
             openGraph: {
                 title: 'Engineered Stone Selection Guide | UrbanClay Modern Look',
                 description: 'Product comparison, installation guide, substrate compatibility and pricing for engineered concrete stone panels pan-India.',
-                url: 'https://urbanclay.in/guide',
+                url: canonical,
                 siteName: 'UrbanClay Modern Look',
                 locale: 'en_IN',
                 type: 'article',
-                images: [{ url: 'https://urbanclay.in/og-image-modern.png', width: 1200, height: 630, alt: 'UrbanClay Modern Look — Engineered Stone Selection Guide' }],
+                images: [{ url: `${MODERN_DOMAIN}/og-image-modern.png`, width: 1200, height: 630, alt: 'UrbanClay Modern Look — Engineered Stone Selection Guide' }],
             },
             twitter: {
                 card: 'summary_large_image',
                 title: 'Engineered Stone Selection Guide | UrbanClay',
                 description: 'How to choose cultured stone & concrete panels for modern Indian architecture.',
-                images: ['https://urbanclay.in/og-image-modern.png'],
+                images: [`${MODERN_DOMAIN}/og-image-modern.png`],
             },
-            alternates: { canonical: 'https://urbanclay.in/guide' },
+            alternates: { canonical },
         };
     }
+
+    const canonical = getCanonicalUrl('/guide', 'clay');
     return {
-        title: 'Selection Guide & Maintenance | UrbanClay',
-        description: 'Expert guide on choosing the right terracotta tiles, brick patterns, and maintenance tips for architectural projects.',
+        title: 'Terracotta & Clay Cladding Selection Guide | 5 Systems Compared | UrbanClay',
+        description: 'Expert architectural guide on choosing between Exposed Wirecut Brick, 3mm Flexible Brick Tiles, Handmade Bricks, Terracotta Facade Panels & Terracotta Jali in India.',
         keywords: [
             'terracotta selection guide',
             'brick laying patterns',
             'terracotta maintenance',
             'clay tile installation tips',
             'efflorescence prevention',
-            'facade weatherproofing'
+            'facade weatherproofing',
+            'flexible brick tile vs wirecut brick',
         ],
         openGraph: {
-            title: 'Terracotta Selection & Maintenance Guide',
-            description: 'Complete guide to choosing and caring for your clay surfaces.',
-            url: 'https://claytile.in/guide',
+            title: 'Terracotta Selection & Specification Guide | UrbanClay',
+            description: 'Complete architectural guide comparing 5 clay & terracotta facade systems by price, weight, thickness & use case.',
+            url: canonical,
             siteName: 'UrbanClay',
             locale: 'en_IN',
             type: 'article',
-            images: [{ url: 'https://claytile.in/images/guide-cover.jpg', width: 1200, height: 630, alt: 'UrbanClay Selection Guide' }]
+            images: [{ url: `${CLASSIC_DOMAIN}/images/guide-hero-clay.jpg`, width: 1200, height: 630, alt: 'UrbanClay Selection Guide' }]
         },
-        alternates: { canonical: 'https://claytile.in/guide' },
+        twitter: {
+            card: 'summary_large_image',
+            title: 'Terracotta Selection Guide | UrbanClay India',
+            images: [`${CLASSIC_DOMAIN}/images/guide-hero-clay.jpg`],
+        },
+        alternates: { canonical },
     };
 }
 
 export const revalidate = 60;
 
 export default async function SelectionGuide({ searchParams }: GuidePageProps) {
-    const { range } = await searchParams;
+    const { range: rawRange } = await searchParams;
+    const range = await resolveRequestRange(rawRange);
 
-    // JSON-LD: HowTo schema for Classic (terracotta selection)
     const classicHowToSchema = {
         '@context': 'https://schema.org',
         '@type': 'HowTo',
         name: 'How to Choose & Maintain Terracotta Tiles and Brick Cladding',
-        description: 'A complete guide to selecting the right terracotta tile, brick pattern, and maintenance routine for your architectural project.',
-        url: 'https://claytile.in/guide',
-        publisher: { '@id': 'https://claytile.in/#organization' },
+        description: 'A complete guide to selecting the right terracotta tile, brick pattern, and maintenance routine for architectural projects in India.',
+        url: `${CLASSIC_DOMAIN}/guide`,
+        publisher: { '@id': `${CLASSIC_DOMAIN}/#organization` },
         step: [
-            { '@type': 'HowToStep', name: 'Identify Application', text: 'Determine if the surface is interior, exterior, facade, floor, or roof. This determines product category.' },
-            { '@type': 'HowToStep', name: 'Choose Finish & Colour', text: 'Select from natural red, chocolate, grey, or buff tones. Consider whether you want a fired matt, wire-cut texture, or smooth finish.' },
-            { '@type': 'HowToStep', name: 'Calculate Coverage', text: 'Measure wall area in sq ft. Add 10% wastage for cuts. Use our coverage calculator for exact quantities.' },
-            { '@type': 'HowToStep', name: 'Specify the System', text: 'For facades: choose between dry-hung rainscreen or adhesive-fixed. For walls: standard tile adhesive. For floors: heavy-duty tile adhesive.' },
-            { '@type': 'HowToStep', name: 'Order Samples', text: 'Request free samples to check colour and texture against your project lighting conditions before bulk ordering.' },
+            { '@type': 'HowToStep', position: 1, name: 'Identify Application', text: 'Determine if the surface is interior feature wall, exterior facade, curved column, floor, or ventilation screen.' },
+            { '@type': 'HowToStep', position: 2, name: 'Choose System & Weight', text: 'Select 3mm Flexible Brick Tiles (6–8 kg/m²) for curves and retrofits, Wirecut Bricks for crisp masonry, or Rainscreen Panels for high-rises.' },
+            { '@type': 'HowToStep', position: 3, name: 'Calculate Coverage', text: 'Measure wall area in sq ft and add 10% wastage allowance for edge cuts.' },
+            { '@type': 'HowToStep', position: 4, name: 'Specify Fixing System', text: 'Use C2TE polymer adhesive for thin/flexible cladding or aluminium 6063-T5 dry clips for rainscreen facades.' },
+            { '@type': 'HowToStep', position: 5, name: 'Order Free Samples', text: 'Test physical samples under actual project lighting before confirming bulk production.' },
         ]
     };
 
-    // JSON-LD: HowTo schema for Modern Look (engineered stone selection)
+    const classicFaqSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: [
+            { '@type': 'Question', name: 'Which UrbanClay terracotta system is lightest for existing walls and curves?', acceptedAnswer: { '@type': 'Answer', text: '3mm Flexible Brick Tiles weigh just 6–8 kg/m² (90% lighter than full clay brick) and wrap around circular columns down to 30cm radius using polymer tile adhesive.' } },
+            { '@type': 'Question', name: 'What is the price range across all 5 UrbanClay clay facade systems?', acceptedAnswer: { '@type': 'Answer', text: 'Wirecut Exposed Bricks start at ₹45–₹95/sqft, Flexible Brick Tiles ₹85–₹150/sqft, Handmade Brick Tiles ₹120–₹220/sqft, Terracotta Jali ₹180–₹450/sqft, and Terracotta Rainscreen Panels ₹350–₹800/sqft.' } },
+            { '@type': 'Question', name: 'Which clay facade system qualifies for high-rise commercial towers and LEED/IGBC credits?', acceptedAnswer: { '@type': 'Answer', text: 'Ventilated Terracotta Facade Panels use dry mechanical aluminium clipping with a ventilated thermal cavity, carrying Class A1 fire safety and contributing to IGBC/LEED energy and regional material credits.' } },
+        ]
+    };
+
+    const classicBreadcrumbSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'UrbanClay', item: CLASSIC_DOMAIN },
+            { '@type': 'ListItem', position: 2, name: 'Selection Guide', item: `${CLASSIC_DOMAIN}/guide` },
+        ]
+    };
+
     const hybridHowToSchema = {
         '@context': 'https://schema.org',
         '@type': 'HowTo',
         name: 'How to Choose & Install Engineered Stone Panels — UrbanClay Modern Look',
         description: 'Complete guide to selecting and installing UrbanClay engineered concrete stone cladding panels for modern architecture.',
-        url: 'https://urbanclay.in/guide',
-        publisher: { '@id': 'https://urbanclay.in/#organization' },
+        url: `${MODERN_DOMAIN}/guide`,
+        publisher: { '@id': `${MODERN_DOMAIN}/#organization` },
         step: [
-            { '@type': 'HowToStep', name: 'Choose Panel Type', text: 'Select Cultured Stone for natural fieldstone look, EarthCast for modern brick aesthetic, Flexible Sheet for curved surfaces, or Rope Weave for unique texture.' },
-            { '@type': 'HowToStep', name: 'Confirm Substrate', text: 'Check substrate type: brick, block, concrete, or steel stud. Ensure surface is flat, clean, and structurally sound.' },
-            { '@type': 'HowToStep', name: 'Calculate Quantity', text: 'Measure wall area. Add 8% for wastage. EarthCast covers 0.5 sqm per pack; Cultured Stone 0.4 sqm per box.' },
-            { '@type': 'HowToStep', name: 'Choose Install Method', text: 'Direct adhesive bond for most applications. Mechanical anchor for high-rise or wet areas. Flexible Sheet needs flexible adhesive only.' },
-            { '@type': 'HowToStep', name: 'Request Sample Pack', text: 'Order a free sample pack to verify colour and texture match under your project lighting before committing to full order.' },
+            { '@type': 'HowToStep', position: 1, name: 'Choose Panel Type', text: 'Select Cultured Stone for natural fieldstone look, EarthCast for modern brick aesthetic, Flexible Sheet for curved surfaces, or Rope Weave for 3D relief texture.' },
+            { '@type': 'HowToStep', position: 2, name: 'Confirm Substrate', text: 'Check substrate type: brick, block, concrete, or cement board. Ensure surface is flat, clean, and structurally sound.' },
+            { '@type': 'HowToStep', position: 3, name: 'Calculate Quantity', text: 'Measure wall area in sq ft and add 8–10% wastage for corner returns and openings.' },
+            { '@type': 'HowToStep', position: 4, name: 'Choose Install Method', text: 'Use Mortar Bed for full stone panels outdoors, C2TE polymer adhesive for EarthCast/Flexible Sheet, and mechanical anchors above G+4.' },
+            { '@type': 'HowToStep', position: 5, name: 'Request Sample Pack', text: 'Order a free sample pack to verify stone relief and mineral pigment tone under project lighting.' },
         ]
     };
 
@@ -117,61 +148,75 @@ export default async function SelectionGuide({ searchParams }: GuidePageProps) {
             '@context': 'https://schema.org',
             '@type': 'FAQPage',
             mainEntity: [
-                { '@type': 'Question', name: 'What is engineered stone cladding?', acceptedAnswer: { '@type': 'Answer', text: 'Engineered stone cladding (also called cultured stone or manufactured stone) is a factory-made concrete composite product that replicates the look of natural stone, brick, or fieldstone. It is lighter, more consistent, and more affordable than natural stone. UrbanClay Modern Look panels are engineered in India for Indian climate conditions — UV-stable pigments, low water absorption, and 50+ year lifespan.' } },
-                { '@type': 'Question', name: 'What is the price of cultured stone cladding in India?', acceptedAnswer: { '@type': 'Answer', text: 'Cultured stone cladding prices in India range from ₹85–₹220/sqft depending on the product type. EarthCast Brick Tile starts at ₹85/sqft, Flexible Sheet Stone at ₹95/sqft, and Cultured Stone fieldstone at ₹120–₹180/sqft. Rope Weave Cladding is ₹150–₹220/sqft. All prices include GST. Pan-India delivery in 3–5 days.' } },
-                { '@type': 'Question', name: 'What is the difference between cultured stone and natural stone?', acceptedAnswer: { '@type': 'Answer', text: 'Natural stone is quarried, heavy (60–80 kg/m²), irregular, and expensive. Cultured stone is factory-manufactured, lighter (12–55 kg/m²), consistent in size and colour, and 40–60% cheaper. Engineered stone also performs better in Indian monsoon conditions with lower water absorption and zero efflorescence.' } },
-                { '@type': 'Question', name: 'Can engineered stone be used on boundary walls and compound walls?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — compound and boundary wall cladding is one of the most popular applications for UrbanClay Modern Look panels. Cultured Stone and EarthCast Brick Tile are specifically designed for exterior use, with mineral oxide pigments for UV stability and compressive strength ≥17 MPa. Delivery pan-India within 3–5 days.' } },
-                { '@type': 'Question', name: 'How long does engineered stone cladding last in India?', acceptedAnswer: { '@type': 'Answer', text: 'UrbanClay Modern Look panels are rated for 50+ years lifespan under Indian conditions. Mineral oxide pigments are UV-stable and do not fade. The panels pass 50+ freeze-thaw cycles and BIS standards for water absorption. No painting, oiling, or polishing required — truly zero maintenance.' } },
+                { '@type': 'Question', name: 'What is engineered stone cladding?', acceptedAnswer: { '@type': 'Answer', text: 'Engineered stone cladding (also called cultured stone or manufactured stone) is a factory-cast concrete composite product replicating natural fieldstone, brick, or ledgestone at 60% less weight with UV-stable iron oxide pigments and zero maintenance.' } },
+                { '@type': 'Question', name: 'What is the price of cultured stone cladding in India?', acceptedAnswer: { '@type': 'Answer', text: 'UrbanClay Modern Look panels range ₹85–₹180/sqft: EarthCast Brick Tile ₹85–₹130/sqft, Flexible Sheet Stone ₹95–₹140/sqft, Cultured Stone ₹110–₹160/sqft, and Rope Weave ₹140–₹180/sqft with 2–5 day pan-India dispatch.' } },
+                { '@type': 'Question', name: 'What is the difference between cultured stone and natural stone?', acceptedAnswer: { '@type': 'Answer', text: 'Natural stone is quarried, heavy (60–110 kg/m²), irregular, and requires periodic sealing. Cultured stone weighs 12–55 kg/m², has calibrated ±1mm thickness, costs 40–60% less, and requires zero maintenance.' } },
+                { '@type': 'Question', name: 'Can engineered stone be used on boundary walls and compound walls?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — boundary wall and exterior villa facade cladding are signature applications for Cultured Stone and EarthCast panels, offering ≥17–20 MPa strength and 500-hour coastal salt-spray durability.' } },
+                { '@type': 'Question', name: 'How long does engineered stone cladding last in India?', acceptedAnswer: { '@type': 'Answer', text: 'Panels carry UV-stable integral iron oxide colour rated for 25+ years without fading and 50+ years structural lifespan with 50+ freeze-thaw cycles.' } },
             ]
         };
         const hybridBreadcrumbSchema = {
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
             itemListElement: [
-                { '@type': 'ListItem', position: 1, name: 'UrbanClay Modern Look', item: 'https://urbanclay.in' },
-                { '@type': 'ListItem', position: 2, name: 'Selection Guide', item: 'https://urbanclay.in/guide' },
+                { '@type': 'ListItem', position: 1, name: 'UrbanClay Modern Look', item: MODERN_DOMAIN },
+                { '@type': 'ListItem', position: 2, name: 'Selection Guide', item: `${MODERN_DOMAIN}/guide` },
             ]
-        };
-
-        // GEO: Speakable schema — tells voice AI (Google Assistant, Siri, Gemini)
-        // which sections are authoritative answer content to read aloud
-        const speakableSchema = {
-            '@context': 'https://schema.org',
-            '@type': 'WebPage',
-            name: 'How to Choose Engineered Stone Cladding India | UrbanClay Modern Look Guide',
-            url: 'https://urbanclay.in/guide',
-            speakable: {
-                '@type': 'SpeakableSpecification',
-                cssSelector: ['h1', 'h2', '.speakable-answer'],
-                xpath: [
-                    '/html/head/title',
-                    '/html/head/meta[@name=\'description\']/@content',
-                ],
-            },
-            significantLink: [
-                'https://urbanclay.in/products',
-                'https://urbanclay.in/contact',
-                'https://urbanclay.in/architects',
-            ],
         };
 
         return (
             <>
-                <JsonLd data={hybridHowToSchema} />
-                <JsonLd data={hybridFaqSchema} />
-                <JsonLd data={hybridBreadcrumbSchema} />
-                <JsonLd data={speakableSchema} />
+                <JsonLd data={[hybridHowToSchema, hybridFaqSchema, hybridBreadcrumbSchema]} />
+                <SpeakableSchema url={`${MODERN_DOMAIN}/guide`} cssSelectors={['h1', 'h2', '.speakable-answer', '.faq-answer']} />
                 <HybridGuidePage />
             </>
         );
     }
 
+    const productImages = await getClayProductImages();
+
     return (
         <div className="bg-[var(--background)] text-[var(--foreground)]">
-            <JsonLd data={classicHowToSchema} />
-            <Header />
-            <GuidePageAnimate heroImage="/images/guide-hero-clay.jpg" />
-            <Footer />
+            <JsonLd data={[classicHowToSchema, classicFaqSchema, classicBreadcrumbSchema]} />
+            <SpeakableSchema url={`${CLASSIC_DOMAIN}/guide`} cssSelectors={['h1', 'h2', '.speakable-answer', '.faq-answer']} />
+            <Header range={range} />
+            <GuidePageAnimate heroImage="/images/guide-hero-clay.jpg" productImages={productImages} />
+            <Footer range={range} />
         </div>
     );
+}
+
+/** Fetch real product images from Sanity for each guide system card */
+async function getClayProductImages(): Promise<Record<string, string>> {
+    try {
+        const products = await getProducts('clay');
+        const imageMap: Record<string, string> = {};
+
+        const slugMapping: Record<string, string[]> = {
+            'exposed-brick': ['wirecut-brick-tile-kilnedge', 'elevation-bricks', 'capusule-brick'],
+            'flexible-brick': ['flexible-brick-tile'],
+            'handmade': ['handmade-series-single-tone', 'handmade-series', 'handmade-linear-series'],
+            'terracotta-panels': ['facade-panel'],
+            'terracotta-jali': ['clay-breeze-blocks', 'concrete-breeze-block'],
+            'wirecut': ['wirecut-brick-tile-kilnedge', 'elevation-bricks'],
+            'pressed': ['pressed-series', 'pressed-floor-tile', 'precision-press-smooth-series'],
+        };
+
+        for (const [systemId, slugs] of Object.entries(slugMapping)) {
+            for (const slug of slugs) {
+                const product = products.find(p => p.slug === slug);
+                if (product) {
+                    const img = product.imageUrl || product.variants?.[0]?.imageUrl;
+                    if (img) {
+                        imageMap[systemId] = img;
+                        break;
+                    }
+                }
+            }
+        }
+
+        return imageMap;
+    } catch {
+        return {};
+    }
 }

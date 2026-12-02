@@ -5,32 +5,38 @@ import QuoteForm from '@/components/QuoteForm';
 import { MapPin, Phone, Mail, Clock } from 'lucide-react';
 import { Metadata } from 'next';
 import JsonLd from '@/components/JsonLd';
+import SpeakableSchema from '@/components/SpeakableSchema';
+import { resolveRequestRange, MODERN_DOMAIN, CLASSIC_DOMAIN, getCanonicalUrl } from '@/lib/range-resolver';
 
 interface ContactPageProps {
     searchParams: Promise<{ range?: string }>;
 }
 
 export async function generateMetadata({ searchParams }: ContactPageProps): Promise<Metadata> {
-    const { range } = await searchParams;
+    const { range: rawRange } = await searchParams;
+    const range = await resolveRequestRange(rawRange);
     if (range === 'hybrid') {
+        const canonical = getCanonicalUrl('/contact', 'hybrid');
         return {
             title: 'Contact Us | UrbanClay Modern Look',
-            description: 'Get in touch for engineered concrete stone panel inquiries. UrbanClay Modern Look — pan-India delivery. Phone: +91 80800 81951.',
-            keywords: ['contact urbanclay modern look', 'concrete stone panels inquiry', 'engineered facade india', 'modern cladding inquiry'],
+            description: 'Get in touch for engineered concrete stone panel inquiries, Cultured Stone pricing & free architect sample kits. UrbanClay Modern Look — pan-India delivery. Phone: +91 80800 81951.',
+            keywords: ['contact urbanclay modern look', 'cultured stone panels inquiry', 'engineered facade india', 'modern cladding sample kit'],
             openGraph: {
                 title: 'Contact UrbanClay Modern Look',
-                description: 'Engineered concrete stone panel inquiries and project consultations.',
-                url: 'https://urbanclay.in/contact',
-                siteName: 'UrbanClay',
+                description: 'Engineered concrete stone panel inquiries, free sample kits & architect consultations.',
+                url: canonical,
+                siteName: 'UrbanClay Modern Look',
                 locale: 'en_IN',
                 type: 'website',
+                images: [{ url: `${MODERN_DOMAIN}/og-image-modern.png`, width: 1200, height: 630, alt: 'Contact UrbanClay Modern Look' }]
             },
-            alternates: { canonical: 'https://urbanclay.in/contact' },
+            alternates: { canonical },
         };
     }
+    const canonical = getCanonicalUrl('/contact', 'clay');
     return {
         title: 'Contact Us | UrbanClay Experience Center',
-        description: 'Visit our Mumbai studio or contact us for pan-India delivery of premium terracotta tiles and facades. Phone: +91 80800 81951.',
+        description: 'Visit our Mumbai studio or contact us for pan-India delivery of terracotta tiles, flexible brick tiles, and facade panels. Phone: +91 80800 81951.',
         keywords: [
             'contact urbanclay',
             'terracotta tiles mumbai',
@@ -41,30 +47,32 @@ export async function generateMetadata({ searchParams }: ContactPageProps): Prom
         ],
         openGraph: {
             title: 'Contact UrbanClay | Experience Center & Studio',
-            description: 'Visit our studio in Mumbai or get in touch for projects nationwide.',
-            url: 'https://claytile.in/contact',
+            description: 'Visit our studio in Mumbai or get in touch for terracotta & exposed brick projects nationwide.',
+            url: canonical,
             siteName: 'UrbanClay',
             locale: 'en_IN',
             type: 'website',
-            images: [{ url: 'https://claytile.in/images/studio-entrance.jpg', width: 1200, height: 630, alt: 'UrbanClay Studio Entrance' }]
+            images: [{ url: `${CLASSIC_DOMAIN}/og-image.png`, width: 1200, height: 630, alt: 'UrbanClay Studio Mumbai' }]
         },
-        alternates: { canonical: 'https://claytile.in/contact' },
+        alternates: { canonical },
     };
 }
 
 export default async function ContactPage({ searchParams }: ContactPageProps) {
-    const { range } = await searchParams;
+    const { range: rawRange } = await searchParams;
+    const range = await resolveRequestRange(rawRange);
     const isHybrid = range === 'hybrid';
 
-    const baseUrl = isHybrid ? 'https://urbanclay.in' : 'https://claytile.in';
-    const orgId = `${baseUrl}/#organization`;
+    const baseUrl = isHybrid ? MODERN_DOMAIN : CLASSIC_DOMAIN;
+    const canonicalUrl = getCanonicalUrl('/contact', range);
+    const contactEmail = isHybrid ? 'info@urbanclay.in' : 'urbanclay@claytile.in';
 
     const contactPageSchema = {
         '@context': 'https://schema.org',
         '@type': 'ContactPage',
-        '@id': `${baseUrl}/contact`,
+        '@id': `${canonicalUrl}#contact`,
         name: isHybrid ? 'Contact UrbanClay Modern Look' : 'Contact UrbanClay',
-        url: `${baseUrl}/contact`,
+        url: canonicalUrl,
         description: isHybrid
             ? 'Get in touch for engineered concrete stone panel inquiries. UrbanClay Modern Look — pan-India delivery.'
             : 'Visit our Mumbai studio or contact us for pan-India delivery of terracotta tiles and facades.',
@@ -72,9 +80,9 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
             '@type': 'LocalBusiness',
             '@id': `${baseUrl}/#localbusiness`,
             name: isHybrid ? 'UrbanClay Modern Look' : 'UrbanClay Experience Center',
-            image: `${baseUrl}/urbanclay-logo.png`,
+            image: isHybrid ? `${MODERN_DOMAIN}/og-image-modern.png` : `${CLASSIC_DOMAIN}/og-image.png`,
             telephone: '+91-8080081951',
-            email: 'urbanclay@claytile.in',
+            email: contactEmail,
             url: baseUrl,
             address: {
                 '@type': 'PostalAddress',
@@ -109,12 +117,11 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
     return (
         <div className="min-h-screen bg-[#FAF9F6] selection:bg-[var(--terracotta)] selection:text-white">
             <JsonLd data={contactPageSchema} />
-            <Header hideAnnouncement={true} range={isHybrid ? 'hybrid' : 'clay'} />
+            <SpeakableSchema url={canonicalUrl} cssSelectors={['h1', 'p']} />
+            <Header hideAnnouncement={true} range={range} />
 
             <main>
-                {/* HERO SECTION */}
                 <section className="relative pt-32 pb-40 md:pt-48 md:pb-48 px-6 overflow-hidden" style={{ backgroundColor: isHybrid ? '#1C1F24' : '#1a1512' }}>
-                    {/* Background Texture & Gradient */}
                     <div className="absolute inset-0 opacity-30 mix-blend-overlay bg-[url('/images/clay-texture.webp')] bg-cover bg-center"></div>
                     <div className="absolute inset-0 opacity-80" style={{ background: isHybrid ? 'linear-gradient(to bottom, #1C1F24, transparent, #1C1F24)' : 'linear-gradient(to bottom, #1a1512, transparent, #1a1512)' }}></div>
                     <div className="absolute right-0 top-0 w-[800px] h-[800px] rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2" style={{ backgroundColor: isHybrid ? 'rgba(74,107,130,0.20)' : 'rgba(var(--terracotta-rgb),0.20)' }}></div>
@@ -132,24 +139,20 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                         </h1>
                         <p className="text-[#C8C3BC] max-w-2xl mx-auto text-lg md:text-xl leading-relaxed font-light drop-shadow-sm">
                             {isHybrid
-                                ? 'We deliver engineered concrete stone panels pan-India. Whether you are an architect designing a modern facade or a developer looking for premium cladding systems, we are here.'
-                                : 'We ship nationwide. Whether you are an architect working on a large facade or a homeowner looking for statement tiles, we are here to help.'
+                                ? 'We deliver engineered concrete stone panels pan-India. Whether you are an architect specifying a modern facade or a developer pricing bulk stone cladding, we are ready.'
+                                : 'We ship nationwide. Whether you are an architect working on a large terracotta facade or a homeowner looking for statement brick tiles, we are here to help.'
                             }
                         </p>
                     </div>
                 </section>
 
-                {/* CONTACT INFO & MAP (Overlapping Hero) */}
                 <section className="max-w-7xl mx-auto px-6 relative z-20 -mt-24 md:-mt-32 mb-24">
                     <div className="grid lg:grid-cols-5 bg-white rounded-[2rem] shadow-2xl overflow-hidden border border-black/5">
-
-                        {/* Info Column */}
                         <div className="lg:col-span-2 p-10 md:p-16 bg-[#FAF9F6] flex flex-col justify-between relative overflow-hidden">
-                            {/* Decorative background circle */}
                             <div className="absolute top-0 right-0 w-64 h-64 bg-[var(--terracotta)]/5 rounded-full blur-[60px] -translate-y-1/2 translate-x-1/3"></div>
 
                             <div className="relative z-10">
-                                <h3 className="font-serif text-3xl text-[var(--ink)] mb-10">Mumbai HQ</h3>
+                                <h2 className="font-serif text-3xl text-[var(--ink)] mb-10">Mumbai HQ</h2>
 
                                 <div className="space-y-10">
                                     <div className="flex gap-5 group">
@@ -185,8 +188,8 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                                         </div>
                                         <div>
                                             <p className="text-[#9C8C74] text-[10px] font-bold uppercase tracking-[0.2em] mb-2">Email</p>
-                                            <a href="mailto:urbanclay@claytile.in" className="text-base text-[var(--ink)]/80 hover:text-[var(--terracotta)] transition-colors block">
-                                                urbanclay@claytile.in
+                                            <a href={`mailto:${contactEmail}`} className="text-base text-[var(--ink)]/80 hover:text-[var(--terracotta)] transition-colors block">
+                                                {contactEmail}
                                             </a>
                                         </div>
                                     </div>
@@ -213,7 +216,6 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                             </div>
                         </div>
 
-                        {/* Map Column */}
                         <div className="lg:col-span-3 relative min-h-[400px] lg:min-h-full w-full bg-[#EBE5E0]">
                             <iframe
                                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3769.877026779347!2d72.8279453752066!3d19.11299998209935!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c9e5ce3a6773%3A0x4e61626b1424269e!2sLaxmi%20Industrial%20Estate!5e0!3m2!1sen!2sin!4v1703062363784!5m2!1sen!2sin"
@@ -224,11 +226,10 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                                 loading="lazy"
                                 referrerPolicy="no-referrer-when-downgrade"
                                 className="absolute inset-0 w-full h-full"
+                                title="UrbanClay Experience Center Mumbai Map"
                             />
-                            {/* Overlay shadow for border blending */}
                             <div className="absolute inset-0 pointer-events-none border-l border-black/5 shadow-[inset_10px_0_20px_-10px_rgba(0,0,0,0.1)]"></div>
                         </div>
-
                     </div>
                 </section>
 
@@ -240,14 +241,14 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                         <p className="text-gray-500">
                             {isHybrid
                                 ? 'Share your project requirements for engineered concrete stone panels.'
-                                : 'Submit your BOQ or Requirements.'
+                                : 'Submit your BOQ or requirements for clay cladding.'
                             }
                         </p>
                     </div>
                     <QuoteForm isEmbedded={true} />
                 </section>
             </main>
-            <Footer />
+            <Footer range={range} />
         </div>
     );
 }

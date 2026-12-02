@@ -1,4 +1,3 @@
-
 interface FAQ {
     question: string;
     answer: string;
@@ -10,61 +9,85 @@ export function getCategoryFaqs(category: string, productName?: string, range: '
 
     const generalFaqs: FAQ[] = isHybrid ? [
         {
-            question: `Is the Hybrid ${name} range made of real clay?`,
-            answer: `The Hybrid collection is a high-performance engineered system. While it maintains the authentic texture of masonry, it is composed of advanced fiber-reinforced composites and mineral binders to provide superior strength and lower weight compared to traditional heavy clay.`
+            question: `What material is UrbanClay ${name} made from?`,
+            answer: `UrbanClay Modern Look ${name} panels are factory-cast from Portland cement composite, graded mineral aggregates, and integral iron oxide pigments. Designed specifically for contemporary facades, they replicate natural stone or architectural brick at 60% less weight with zero efflorescence.`
         },
         {
-            question: `What are the benefits of choosing Hybrid ${category}?`,
-            answer: `Choosing the Hybrid range offers significant technical advantages: 60% lighter than traditional bricks, zero water absorption issues, rapid adhesive-based installation, and absolute color consistency across large-scale architectural projects.`
+            question: `What is the price and weight of ${name} in India?`,
+            answer: `UrbanClay Modern Look stone panels range from ₹85 to ₹180/sqft depending on texture and relief depth (Cultured Stone ₹110–₹160, EarthCast Brick ₹85–₹130, Flexible Sheet ₹95–₹140, Rope Weave ₹140–₹180). Weight ranges from 12–18 kg/m² for Flexible Sheets up to 45–60 kg/m² for relief panels.`
         },
         {
-            question: `Does UrbanClay provide installation support for Hybrid products?`,
-            answer: `Yes, we provide comprehensive technical drawings, adhesive specifications, and site supervision for all Hybrid ${category} installations across India, ensuring your facade remains pristine for decades.`
+            question: `Is ${name} weatherproof for coastal and monsoon climates in India?`,
+            answer: `Yes. Panels pass 500-hour ASTM B117 coastal salt-spray testing, 50+ freeze-thaw cycles, and <10% water absorption (<8% on EarthCast). Integral mineral oxide pigments provide 25+ years of UV-stable colour permanence across Mumbai, Goa, Chennai, Bengaluru, Hyderabad, and Delhi NCR.`
+        },
+        {
+            question: `Can I order free samples of ${name} before bulk ordering?`,
+            answer: `Yes. Architects, developers, and builders can request free physical sample kits shipped pan-India within 24–48 hours along with CAD details and substrate installation specs.`
         }
     ] : [
         {
             question: `Do you deliver ${category} across India?`,
-            answer: `Yes, UrbanClay is a leading manufacturer and exporter providing pan-India delivery for all our ${category} products. We serve major construction hubs including Mumbai, Delhi, Bangalore, Pune, Hyderabad, and Chennai with secure logistics.`
+            answer: `Yes, UrbanClay provides pan-India delivery for all our ${category} products, serving Mumbai, Pune, Delhi NCR, Bengaluru, Hyderabad, Chennai, Ahmedabad, Kolkata, Goa, and Tier-2 hubs within 1–5 working days.`
         },
         {
-            question: `Can I get a sample of ${name}?`,
-            answer: `Absolutely! We offer sample kits for our premium ${category} range, including Facing Bricks, Cladding Tiles, and Clay Pavers. Order directly through the website to check the texture and color consistency before placing a bulk order.`
+            question: `Can I order free physical samples of ${name}?`,
+            answer: `Yes! You can order up to 5 free samples from our architectural collection to verify clay firing tone, texture, and bond in your site lighting before placing a project order.`
         },
         {
-            question: `Why choose UrbanClay for ${category}?`,
-            answer: `UrbanClay is India's trusted brand for sustainable, low-efflorescence architectural terracotta. Our ${category} products are precision wire-cut or hand-molded, complying with international quality standards, and are the first choice for eco-conscious architects.`
+            question: `Why specify UrbanClay for ${category}?`,
+            answer: `UrbanClay supplies low-efflorescence architectural clay fired at 1000–1200°C for permanent UV colour, <6–8% water absorption, Class A1 fire safety, and zero exterior repainting for 50+ years.`
         }
     ];
 
     const categorySpecific: Record<string, FAQ[]> = {
+        'cultured-stone': [
+            {
+                question: 'How is Cultured Stone different from quarried natural stone?',
+                answer: 'Cultured Stone weighs 45–55 kg/m² (60% lighter than quarried stone), has calibrated ±1mm flat backs for fast mortar-bed laying, costs 40–60% less installed, and never needs chemical sealing.'
+            }
+        ],
+        'concrete-brick-tile': [
+            {
+                question: 'Does EarthCast Concrete Brick Tile suffer from white salt efflorescence?',
+                answer: 'No. EarthCast is precision-cast from dense cementitious mineral composite with <8% absorption and ≥20 MPa compressive strength, eliminating soluble clay salt efflorescence completely.'
+            }
+        ],
+        'flexible-sheet': [
+            {
+                question: 'Can Flexible Sheet Stone wrap circular columns and arches?',
+                answer: 'Yes. Backed by high-tensile fiberglass mesh at just 8–12mm thickness (12–18 kg/m²), Flexible Sheet wraps curved walls and columns down to a 50cm radius using flexible C2TE polymer adhesive.'
+            }
+        ],
+        'rope-weave': [
+            {
+                question: 'Where are Rope Weave 3D panels used?',
+                answer: 'Rope Weave 300×300mm modular relief panels (30–40mm deep) are engineered for hotel lobbies, executive boardrooms, retail flagships, and architectural feature walls with grazing LED illumination.'
+            }
+        ],
         'terracotta-jaali': [
             {
-                question: isHybrid ? "Are Hybrid jaalis weather resistant?" : "Are terracotta jaalis durable for exterior use?",
-                answer: isHybrid 
-                    ? "Our Hybrid Jaali systems are ultra-stabilized against UV and monsoon cycles, making them the most durable screen option for high-rise facades in India."
-                    : "Yes, our terracotta jaalis are high-fired at 1000°C+, making them weather-resistant and ideal for exterior facades, partition walls, and passive cooling screens in tropical Indian climates."
+                question: 'Are terracotta jaalis durable for exterior facades?',
+                answer: 'Yes, our terracotta jaalis are kiln-fired at 1000°C+, making them weather-resistant and ideal for exterior facades, boundary privacy screens, and passive cooling (lowering indoor heat by 4–7°C).'
             },
             {
-                question: "How do I install jaali blocks?",
-                answer: "Jaali blocks are installed using high-grade adhesive or cement mortar. For heights above 8 feet, we recommend internal reinforcement using SS rods. We provide detailed installation specifications for architects and architects."
+                question: 'How do I install terracotta jaali blocks?',
+                answer: 'Jaali blocks are installed within an RCC or MS angle frame using polymer-modified cement mortar, with internal SS threaded rod reinforcement recommended for spans above 8 feet.'
             }
         ],
         'exposed-bricks': [
             {
-                question: isHybrid ? "How is Hybrid brick different from traditional wirecut?" : "What is the benefit of wirecut bricks over normal bricks?",
-                answer: isHybrid 
-                    ? "Hybrid bricks are engineered for weight-sensitive applications. They offer the exact visual profile of wirecut bricks but at a fraction of the weight, eliminating the need for heavy structural support."
-                    : "Wirecut bricks offer superior compressive strength, sharp edges for modern aesthetics, and significantly lower efflorescence (white salt deposits) compared to traditional table-molded bricks."
+                question: 'What is the benefit of wirecut bricks over local country bricks?',
+                answer: 'Wirecut exposed bricks offer 15–25 N/mm² compressive strength, ±1mm crisp edges, low water absorption (<6–8%), and washed low-alkali clay to eliminate patchy white efflorescence.'
             }
         ],
         'flexible-brick-tiles': [
-             {
-                question: "Can Hybrid flexible tiles be used on curved surfaces?",
-                answer: "Yes, the defining feature of our Hybrid Flexible series is its elasticity. It can easily wrap around pillars, curved balconies, and organic architectural shapes without cracking."
+            {
+                question: 'Can 3mm flexible clay brick tiles wrap curved columns?',
+                answer: 'Yes. At 3mm thickness and 6–8 kg/m² weight, Flexible Brick Tiles conform cleanly around cylindrical columns (down to 30cm radius), curved facades, and soffits over plastered concrete or drywall.'
             }
         ]
     };
 
-    const slug = category.toLowerCase().replace(/ /g, '-');
+    const slug = category.toLowerCase().replace(/\s+/g, '-');
     return [...(categorySpecific[slug] || []), ...generalFaqs];
 }

@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { resolveRequestRange, getRequestHost, isHybridHost } from '@/lib/range-resolver';
 import { redirect } from 'next/navigation';
 import { getProducts, getPillarHeroImage, getPillarToolkitImage, getProjectsByCategory } from '@/lib/products';
 import PillarPageTemplate from '@/components/PillarPageTemplate';
@@ -44,8 +45,8 @@ export default async function ExposedBrickPillar({
     const params = await searchParams;
 
     // This is a Classic Look (clay) only page — redirect Modern Look users
-    if (params.range === 'hybrid') {
-        redirect('/products?range=hybrid');
+    if ((await resolveRequestRange(params.range)) === 'hybrid') {
+        redirect(isHybridHost(await getRequestHost()) ? '/products' : '/products?range=hybrid');
     }
 
     const [products, heroImage, specifierToolkitImage, projects] = await Promise.all([

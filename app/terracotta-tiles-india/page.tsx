@@ -1,4 +1,5 @@
 import React from 'react';
+import { resolveRequestRange, getRequestHost, isHybridHost } from '@/lib/range-resolver';
 import { redirect } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -58,7 +59,8 @@ export default async function TerracottaTilesIndia({
     searchParams: Promise<{ range?: string }>;
 }) {
     const params = await searchParams;
-    if (params.range === 'hybrid') redirect('/products?range=hybrid');
+    const resolvedRange = await resolveRequestRange(params.range);
+    if (resolvedRange === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/products?range=hybrid');
     const jsonLd = {
         "@context": "https://schema.org",
         "@type": "Organization",

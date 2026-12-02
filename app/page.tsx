@@ -7,6 +7,8 @@ import JsonLd from '@/components/JsonLd';
 import SpeakableSchema from '@/components/SpeakableSchema';
 import { getProducts, getProjects, getHomePageData } from '@/lib/products';
 import { extractSearchTerm, generateDynamicTitle } from '@/lib/search-injection';
+import { resolveRequestRange, getCanonicalUrl, MODERN_DOMAIN, CLASSIC_DOMAIN } from '@/lib/range-resolver';
+import { generateDefinedTermSetSchema } from '@/lib/schema';
 import { Metadata } from 'next';
 
 const SectionSkeleton = () => <div className="w-full py-20 animate-pulse bg-[var(--sand)]"><div className="max-w-6xl mx-auto px-4"><div className="h-8 bg-[var(--line)] rounded w-1/3 mb-6" /><div className="h-4 bg-[var(--line)] rounded w-2/3 mb-3" /><div className="h-4 bg-[var(--line)] rounded w-1/2" /></div></div>;
@@ -41,22 +43,23 @@ type Props = {
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
     const resolvedParams = await searchParams;
     const term = extractSearchTerm(resolvedParams);
-    const rawRange = resolvedParams.range;
-    const range = (Array.isArray(rawRange) ? rawRange[0] : rawRange) === 'hybrid' ? 'hybrid' : 'clay';
-    
-    // Only override if a term exists
+    const range = await resolveRequestRange(resolvedParams?.range);
+    const canonicalHome = getCanonicalUrl('/', range);
+
     if (term) {
         return {
             title: generateDynamicTitle(range === 'hybrid' ? 'Concrete Stone Panels' : 'Terracotta Tiles', term),
-            description: range === 'hybrid' 
-                ? "High-performance engineered concrete stone panels for modern architectural cladding. Factory-manufactured for precision and durability."
-                : "High-performance large format terracotta panels for architectural rainscreen cladding. Engineered for zero-failure thermal insulation and weather resistance in Indian climates. Get a free sample today.",
+            description: range === 'hybrid'
+                ? "High-performance engineered concrete stone panels for modern architectural cladding. Factory-cast for precision, UV colour permanence, and 60% weight savings."
+                : "High-performance large format terracotta panels and clay brick tiles for architectural rainscreen cladding. Engineered for thermal insulation and Indian monsoon resilience.",
             openGraph: {
                 title: `Premium ${term} - UrbanClay India`,
-                description: `India's trusted source for ${term}. Serving 100+ cities nationwide with premium quality.`,
+                description: `India's trusted source for ${term}. Serving architects and builders pan-India with free sample delivery.`,
+                url: canonicalHome,
+                images: [{ url: range === 'hybrid' ? `${MODERN_DOMAIN}/og-image-modern.png` : `${CLASSIC_DOMAIN}/og-image.png`, width: 1200, height: 630 }],
             },
             alternates: {
-                canonical: range === 'hybrid' ? 'https://urbanclay.in' : 'https://claytile.in',
+                canonical: canonicalHome,
             }
         };
     }
@@ -78,16 +81,13 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
                 'concrete wall cladding india',
                 'stone look wall panels',
                 'artificial stone tiles india',
-                // Competitor capture keywords
                 'manufactured stone veneer india',
                 'artificial stone cladding price india',
                 'veneer stone panels india',
                 'stone cladding manufacturer mumbai',
                 'cultured stone manufacturer india',
-                'brick cladding india price',
                 'flexible cladding india',
                 'best stone cladding brand india',
-                // Whale client targeting — architects & developers
                 'architect specification stone cladding',
                 'developer facade materials india',
                 'commercial building cladding india',
@@ -96,42 +96,44 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
                 'hotel lobby stone wall',
                 'corporate office feature wall',
                 'township facade materials',
-                'builder bulk stone cladding',
-                'architect approved cladding systems',
                 'residential villa cladding india',
-                'luxury apartment facade india',
             ],
             openGraph: {
                 title: "UrbanClay® Modern Look | Engineered Stone for Architects & Developers",
-                description: "Architect-specified stone cladding from ₹85/sqft. Cultured Stone, EarthCast, Flexible Sheet — for IT parks, hotels, villas & commercial projects. Factory-direct, pan-India.",
-                url: 'https://urbanclay.in',
+                description: "Architect-specified stone cladding from ₹85/sqft. Cultured Stone, EarthCast, Flexible Sheet — for IT parks, hotels, villas & commercial projects. Pan-India delivery.",
+                url: MODERN_DOMAIN,
                 siteName: 'UrbanClay Modern Look',
                 locale: 'en_IN',
                 type: 'website',
-                images: [{ url: 'https://urbanclay.in/og-image-modern.png', width: 1200, height: 630, alt: 'UrbanClay Modern Look — Engineered Stone Cladding India' }]
+                images: [{ url: `${MODERN_DOMAIN}/og-image-modern.png`, width: 1200, height: 630, alt: 'UrbanClay Modern Look — Engineered Stone Cladding India' }]
             },
             twitter: {
                 card: 'summary_large_image',
                 title: 'UrbanClay® Modern Look | Engineered Stone India',
                 description: 'Cultured Stone, EarthCast, Flexible Sheet — modern architectural cladding systems. Pan-India delivery.',
-                images: ['https://urbanclay.in/og-image-modern.png']
+                images: [`${MODERN_DOMAIN}/og-image-modern.png`]
             },
             alternates: {
-                canonical: 'https://urbanclay.in',
+                canonical: MODERN_DOMAIN,
             }
         };
     }
 
     return {
         title: "UrbanClay® | India's #1 Terracotta Facade & Flexible Brick Cladding Systems",
-        description: "India's premier manufacturer of high-precision clay facade panels. Specializing in flexible brick tiles, brick claddings, terracotta wall tile, and wirecut perforated bricks for architectural mastery. Engineered for zero-failure performance with dry brick tile and clay flooring tile solutions. Explore India's most advanced terracotta jali and cladding systems.",
+        description: "India's premier supplier of high-precision clay facade panels. Specializing in flexible brick tiles, brick claddings, terracotta wall tile, and wirecut perforated bricks for architectural mastery. Engineered for zero-failure performance pan-India.",
         keywords: SEO_KEYWORDS,
         openGraph: {
             title: "UrbanClay® | India's #1 Terracotta Facade & Flexible Brick Cladding Systems",
-            description: "Built for the elements. Our engineered terracotta systems ensure thermal comfort and structural longevity, designed specifically for India's diverse architectural landscape.",
+            description: "Built for the elements. Our engineered terracotta systems ensure thermal comfort and structural longevity across India.",
+            url: CLASSIC_DOMAIN,
+            siteName: 'UrbanClay',
+            locale: 'en_IN',
+            type: 'website',
+            images: [{ url: `${CLASSIC_DOMAIN}/og-image.png`, width: 1200, height: 630, alt: 'UrbanClay — Architectural Clay Facade Systems India' }],
         },
         alternates: {
-            canonical: 'https://claytile.in',
+            canonical: CLASSIC_DOMAIN,
         }
     };
 }
@@ -139,10 +141,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 export default async function Home({ searchParams }: Props) {
     const resolvedParams = await searchParams;
     const injectedKeyword = extractSearchTerm(resolvedParams);
-    
-    // Sanitize range parameter to handle both string and array types safely
-    const rawRange = resolvedParams?.range;
-    const range = (Array.isArray(rawRange) ? rawRange[0] : rawRange) === 'hybrid' ? 'hybrid' : 'clay';
+    const range = await resolveRequestRange(resolvedParams?.range);
 
     // Run all 3 Sanity fetches in PARALLEL — 3x faster than sequential awaits
     const [products, allProjects, homePageData] = await Promise.all([
@@ -399,22 +398,33 @@ export default async function Home({ searchParams }: Props) {
         },
     } : null;
 
+    const tableSchema = range === 'hybrid'
+        ? {
+            '@context': 'https://schema.org',
+            '@type': 'Table',
+            about: 'Engineered stone vs Natural Stone vs ACP wall cladding cost comparison in India',
+            name: 'Engineered Stone Cladding Price Comparison India (10-Year Cost)',
+            description: 'Comparing UrbanClay Cultured Stone (₹110–₹160/sqft, ₹13,000 over 10 years, zero sealing), EarthCast Concrete Brick (₹85–₹130/sqft), Flexible Stone Sheet (₹95–₹140/sqft), ACP Panels (₹25,000), and Natural Quarried Stone (₹45,000+ over 10 years) for 100 sqft walls in India.',
+        }
+        : {
+            '@context': 'https://schema.org',
+            '@type': 'Table',
+            about: 'Wall cladding cost comparison in India — 10-year total cost including maintenance',
+            name: 'Wall Cladding Price Comparison India (10-Year Cost)',
+            description: 'Comparing exterior paint, clay brick cladding, cement texture, and natural stone by initial price per sqft, maintenance cost, and 10-year total cost for 100 sqft wall in India. Clay brick cladding (₹45–95/sqft) costs ₹7,000 over 10 years with zero maintenance — cheaper than paint (₹7,500 with repainting) and far cheaper than natural stone (₹45,000).',
+        };
+
+    const glossarySchema = generateDefinedTermSetSchema(range);
+
     return (
         <div className="min-h-screen bg-[var(--sand)] text-[var(--ink)]">
-            <JsonLd data={jsonLd} />
+            {range === 'clay' && <JsonLd data={jsonLd} />}
             {hybridOrgSchema && <JsonLd data={hybridOrgSchema} />}
-            <FAQSchema />
-            <SpeakableSchema url={range === 'hybrid' ? 'https://urbanclay.in' : 'https://claytile.in'} />
-            {/* GEO: Inline comparison schema — no separate page needed */}
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify({
-                    '@context': 'https://schema.org',
-                    '@type': 'Table',
-                    about: 'Wall cladding cost comparison in India — 10-year total cost including maintenance',
-                    name: 'Wall Cladding Price Comparison India (10-Year Cost)',
-                    description: 'Comparing exterior paint, clay brick cladding, cement texture, and natural stone by initial price per sqft, maintenance cost, and 10-year total cost for 100 sqft wall in India. Clay brick cladding (₹45–95/sqft) costs ₹7,000 over 10 years with zero maintenance — cheaper than paint (₹7,500 with repainting) and far cheaper than natural stone (₹45,000).',
-                }) }}
+            <JsonLd data={[glossarySchema, tableSchema]} />
+            <FAQSchema range={range} />
+            <SpeakableSchema
+                url={range === 'hybrid' ? MODERN_DOMAIN : CLASSIC_DOMAIN}
+                cssSelectors={['h1', '.hero-description', '.speakable-answer', '.faq-answer']}
             />
             <Header range={range} />
 
@@ -422,7 +432,7 @@ export default async function Home({ searchParams }: Props) {
                 {/* 1. HERO */}
                 <Hero data={homePageData} injectedKeyword={injectedKeyword} range={range} />
 
-                {/* 2. TRUST + COMPARISON (replaces old TechnicalEdge + TrustBar + TechnicalFAQ) */}
+                {/* 2. TRUST + COMPARISON */}
                 <TrustBar firms={homePageData?.trustedFirms} range={range} />
 
                 {/* 3. PRODUCTS */}
@@ -446,11 +456,16 @@ export default async function Home({ searchParams }: Props) {
                 <ScrollReveal>
                     <Projects projects={recentProjects} range={range} />
                 </ScrollReveal>
+
+                {/* 5. GEO ANSWER BLOCK, SPEC COMPARISON & VISIBLE FAQs */}
+                <ScrollReveal>
+                    <HomeSEOContent range={range} />
+                </ScrollReveal>
             </main>
 
             {/* FOOTER & LOGISTICS BADGE */}
             <ScrollReveal>
-                <Footer />
+                <Footer range={range} />
             </ScrollReveal>
         </div>
     );

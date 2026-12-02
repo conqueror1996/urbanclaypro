@@ -6,8 +6,9 @@ import { Metadata } from 'next';
 import ProjectDetailView from '@/components/project-page/ProjectDetailView';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
+import SpeakableSchema from '@/components/SpeakableSchema';
+import { resolveRequestRange, MODERN_DOMAIN, CLASSIC_DOMAIN, getCanonicalUrl } from '@/lib/range-resolver';
 
-// Force dynamic rendering
 export const dynamic = 'force-dynamic';
 
 interface PageProps {
@@ -17,13 +18,20 @@ interface PageProps {
 
 export async function generateMetadata({ params, searchParams }: PageProps): Promise<Metadata> {
     const [{ slug }, sp] = await Promise.all([params, searchParams]);
-    const range = sp.range === 'hybrid' ? 'hybrid' : 'clay';
-    const project = await getProject(slug, range);
+    let range = await resolveRequestRange(sp.range);
+    let project = await getProject(slug, range);
+
+    if (!project && !sp.range) {
+        const altRange = range === 'clay' ? 'hybrid' : 'clay';
+        const alt = await getProject(slug, altRange);
+        if (alt) {
+            project = alt;
+            range = altRange;
+        }
+    }
 
     if (!project) {
-        return {
-            title: 'Project Not Found | UrbanClay',
-        };
+        return { title: 'Project Not Found | UrbanClay' };
     }
 
     const productsUsedNames = project.productsUsed?.map(p => p.title) || [];
@@ -31,51 +39,56 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
     const keywords = Array.from(new Set([...baseKeywords, ...productsUsedNames]));
 
     const isHybrid = range === 'hybrid';
-    const baseUrl = isHybrid ? 'https://urbanclay.in' : 'https://claytile.in';
+    const baseUrl = isHybrid ? MODERN_DOMAIN : CLASSIC_DOMAIN;
+    const canonical = getCanonicalUrl(`/projects/${slug}`, range);
+    const ogImage = project.imageUrl
+        ? (project.imageUrl.startsWith('http') ? project.imageUrl : `${baseUrl}${project.imageUrl}`)
+        : (isHybrid ? `${MODERN_DOMAIN}/og-image-modern.png` : `${baseUrl}/api/og?type=project&slug=${slug}`);
 
     return {
-        title: `${project.title} | ${isHybrid ? 'Modern Look' : 'Premium'} ${project.type || 'Architectural'} in ${project.location || 'India'} | UrbanClay`,
-        description: project.description?.slice(0, 160) || `Explore the architectural excellence of ${project.title} in ${project.location}. ${isHybrid ? 'Engineered concrete stone' : 'Premium terracotta materials'} by UrbanClay.`,
+        title: `${project.title} | ${isHybrid ? 'Modern Look' : 'Architectural'} ${project.type || 'Facade'} in ${project.location || 'India'} | UrbanClay`,
+        description: project.description?.slice(0, 160) || `Explore ${project.title} in ${project.location}. ${isHybrid ? 'Engineered concrete stone' : 'Architectural terracotta materials'} by UrbanClay.`,
         keywords: keywords,
         openGraph: {
             title: project.title,
             description: project.description?.slice(0, 160),
-            url: `${baseUrl}/projects/${slug}${isHybrid ? '?range=hybrid' : ''}`,
-            siteName: 'UrbanClay',
+            url: canonical,
+            siteName: isHybrid ? 'UrbanClay Modern Look' : 'UrbanClay',
             locale: 'en_IN',
-            type: 'website',
-            images: [
-                {
-                    url: project.imageUrl || `/api/og?type=project&slug=${slug}`,
-                    width: 1200,
-                    height: 630,
-                    alt: project.title,
-                },
-            ],
+            type: 'article',
+            images: [{ url: ogImage, width: 1200, height: 630, alt: project.title }],
         },
-        alternates: {
-            canonical: `${baseUrl}/projects/${slug}${isHybrid ? '?range=hybrid' : ''}`
-        },
+        alternates: { canonical },
         twitter: {
             card: 'summary_large_image',
             title: `${project.title} | ${project.location}`,
             description: project.description?.slice(0, 200),
-            images: [project.imageUrl || `/api/og?type=project&slug=${slug}`],
+            images: [ogImage],
         },
     };
 }
 
 export default async function ProjectDetailPage({ params, searchParams }: PageProps) {
     const [{ slug }, sp] = await Promise.all([params, searchParams]);
-    const range = sp.range === 'hybrid' ? 'hybrid' : 'clay';
-    const project = await getProject(slug, range);
+    let range = await resolveRequestRange(sp.range);
+    let project = await getProject(slug, range);
+
+    if (!project && !sp.range) {
+        const altRange = range === 'clay' ? 'hybrid' : 'clay';
+        const alt = await getProject(slug, altRange);
+        if (alt) {
+            project = alt;
+            range = altRange;
+        }
+    }
 
     if (!project) {
         notFound();
     }
 
     const isHybrid = range === 'hybrid';
-    const baseUrl = isHybrid ? 'https://urbanclay.in' : 'https://claytile.in';
+    const baseUrl = isHybrid ? MODERN_DOMAIN : CLASSIC_DOMAIN;
+    const canonicalUrl = getCanonicalUrl(`/projects/${project.slug}`, range);
 
     const breadcrumbJsonLd = {
         '@context': 'https://schema.org',
@@ -83,13 +96,14 @@ export default async function ProjectDetailPage({ params, searchParams }: PagePr
         'itemListElement': [
             { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': baseUrl },
             { '@type': 'ListItem', 'position': 2, 'name': 'Projects', 'item': `${baseUrl}/projects` },
-            { '@type': 'ListItem', 'position': 3, 'name': project.title, 'item': `${baseUrl}/projects/${project.slug}${isHybrid ? '?range=hybrid' : ''}` }
+            { '@type': 'ListItem', 'position': 3, 'name': project.title, 'item': canonicalUrl }
         ]
     };
 
     const projectJsonLd = {
         '@context': 'https://schema.org',
         '@type': 'CreativeWork',
+        '@id': `${canonicalUrl}#project`,
         'name': project.title,
         'description': project.description || `Architectural project in ${project.location} featuring UrbanClay ${isHybrid ? 'Modern Look' : ''} materials.`,
         'image': project.imageUrl,
@@ -97,25 +111,24 @@ export default async function ProjectDetailPage({ params, searchParams }: PagePr
             '@type': 'Place',
             'name': project.location
         },
-        'author': {
-            '@type': 'Organization',
-            'name': 'UrbanClay'
-        },
+        'author': { '@id': `${baseUrl}/#organization` },
+        'publisher': { '@id': `${baseUrl}/#organization` },
         'about': project.productsUsed?.map(p => ({
             '@type': 'Product',
             'name': p.title,
-            'url': `${baseUrl}/products/${p.category || 'collection'}/${p.slug}${isHybrid ? '?range=hybrid' : ''}`
+            'url': `${baseUrl}/products/${p.category || 'collection'}/${p.slug}`
         })) || []
     };
 
     return (
         <React.Fragment>
             <JsonLd data={[breadcrumbJsonLd, projectJsonLd]} />
+            <SpeakableSchema url={canonicalUrl} cssSelectors={['h1', 'p']} />
             <Header range={range} />
             <main>
                 <ProjectDetailView project={project} />
             </main>
-            <Footer />
+            <Footer range={range} />
         </React.Fragment>
     );
 }

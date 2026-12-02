@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { resolveRequestRange } from '@/lib/range-resolver';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -16,7 +17,7 @@ const classicLocalBusinessSchema = {
     name: 'UrbanClay — Terracotta Tiles Nashik',
     description: 'Premium terracotta tiles, exposed brick, flexible clay tiles and architectural facade panels supplier serving Nashik and North Maharashtra.',
     url: 'https://claytile.in/nashik',
-    telephone: '+91-9876543210',
+    telephone: '+91-8080081951',
     email: 'info@urbanclay.in',
     areaServed: [
         { '@type': 'City', name: 'Nashik', containedInPlace: { '@type': 'State', name: 'Maharashtra', containedInPlace: { '@type': 'Country', name: 'India' } } },
@@ -73,7 +74,7 @@ const modernLocalBusinessSchema = {
     name: 'UrbanClay Modern Look — Cultured Stone Cladding Nashik',
     description: 'Cultured stone cladding, EarthCast brick tiles, flexible stone panels and engineered stone facade systems for Nashik architects, resort developers and builders. Serving the wine capital\'s luxury villa, boutique hotel and industrial estate market.',
     url: 'https://urbanclay.in/nashik',
-    telephone: '+91-9876543210',
+    telephone: '+91-8080081951',
     email: 'info@urbanclay.in',
     areaServed: [
         { '@type': 'City', name: 'Nashik', containedInPlace: { '@type': 'State', name: 'Maharashtra', containedInPlace: { '@type': 'Country', name: 'India' } } },
@@ -145,7 +146,8 @@ const MODERN_USE_CASES = [
 export async function generateMetadata(
     { searchParams }: { searchParams: Promise<{ range?: string }> }
 ): Promise<Metadata> {
-    const { range } = await searchParams;
+    const { range: rawRange } = await searchParams;
+    const range = await resolveRequestRange(rawRange);
     if (range === 'hybrid') {
         return {
             title: 'Cultured Stone Cladding Nashik | Engineered Stone Panels | UrbanClay Modern Look',
@@ -233,7 +235,8 @@ export async function generateMetadata(
 export default async function NashikPage(
     { searchParams }: { searchParams: Promise<{ range?: string }> }
 ) {
-    const { range } = await searchParams;
+    const { range: rawRange } = await searchParams;
+    const range = await resolveRequestRange(rawRange);
 
     if (range === 'hybrid') {
         return (
@@ -399,7 +402,7 @@ export default async function NashikPage(
                     </section>
                 </main>
 
-                <Footer />
+                <Footer range="hybrid" />
             </>
         );
     }

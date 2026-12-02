@@ -2,14 +2,24 @@ import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Manrope, Inter } from "next/font/google";
 import "./globals.css";
 import React from "react";
-import dynamic from "next/dynamic";
 import { SampleProvider } from '@/context/SampleContext';
 import { MaterialRangeProvider } from '@/context/MaterialRangeContext';
-// SecurityProvider removed — was a no-op wrapper
-// PageTransition replaced with CSS-only animation (no framer-motion in layout)
 import RangeTransition from "@/components/RangeTransition";
 import ResourceHints from "@/components/ResourceHints";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { SEO_KEYWORDS } from "@/lib/constants";
+import { resolveRequestRange, MODERN_DOMAIN, CLASSIC_DOMAIN } from "@/lib/range-resolver";
+import { GoogleAnalytics } from '@next/third-parties/google';
+import { Toaster } from 'sonner';
+import JsonLd from "@/components/JsonLd";
+import {
+  generateGlobalSchema,
+  generateServiceSchema,
+  generateHybridGlobalSchema,
+  generateHybridServiceSchema,
+} from "@/lib/schema";
+import GlobalClientFeatures from "@/components/GlobalClientFeatures";
+import ThemeManager from "@/components/ThemeManager";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -32,7 +42,7 @@ const inter = Inter({
   weight: ["300", "400", "500", "600", "700"],
   variable: "--font-inter",
   display: "swap",
-  preload: false, // Only for Modern Look — lazy load
+  preload: false,
 });
 
 export const viewport: Viewport = {
@@ -41,105 +51,195 @@ export const viewport: Viewport = {
   maximumScale: 5,
   minimumScale: 1,
   userScalable: true,
-  viewportFit: 'cover', // For notched devices (iPhone X+)
+  viewportFit: 'cover',
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#FAF9F6' },
     { media: '(prefers-color-scheme: dark)', color: '#1a1512' },
   ],
 };
 
-import { SEO_KEYWORDS } from "@/lib/constants";
+export async function generateMetadata(): Promise<Metadata> {
+  const range = await resolveRequestRange();
+  const isModern = range === 'hybrid';
+  const baseUrl = isModern ? MODERN_DOMAIN : CLASSIC_DOMAIN;
 
-export const metadata: Metadata = {
-  metadataBase: new URL('https://claytile.in'),
-  title: {
-    default: "UrbanClay® | Flexible Brick Tiles, Terracotta Panels, Exposed Bricks & Handmade Brick Tiles",
-    template: "%s | UrbanClay India"
-  },
-  description: "India's premier manufacturer of high-precision clay facades. Delivering flexible brick tiles, large format terracotta panels, and bespoke handmade bricks across all Indian states including Maharashtra, Karnataka, Tamil Nadu, Kerala, Gujarat, Delhi NCR, and more. Engineered for zero-failure performance in all Indian climates.",
-  keywords: SEO_KEYWORDS,
-  authors: [{ name: "UrbanClay", url: "https://claytile.in" }],
-  creator: "UrbanClay",
-  publisher: "UrbanClay",
-  manifest: '/manifest.json',
-  alternates: {
-    canonical: 'https://claytile.in',
-    languages: {
-      'en-IN': '/',
-      'hi-IN': '/',
-    },
-  },
-  formatDetection: {
-    email: false,
-    address: false,
-    telephone: false,
-  },
-  openGraph: {
-    title: "UrbanClay® | High-Precision Clay Facade Systems & Brick Tiles",
-    description: "Discover architectural mastery with ultra-lightweight flexible brick tiles and high-performance terracotta panels. Engineered for zero-failure facade integrity. Trusted by global architects.",
-    url: 'https://claytile.in',
-    siteName: 'UrbanClay',
-    locale: 'en_IN',
-    type: "website",
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'UrbanClay - Industrial Clay Facade Manufacturer India',
+  if (isModern) {
+    return {
+      metadataBase: new URL(MODERN_DOMAIN),
+      title: {
+        default: "UrbanClay® Modern Look | Engineered Stone Cladding, Cultured Stone & Concrete Panels India",
+        template: "%s | UrbanClay Modern Look"
       },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'UrbanClay® | Engineered Clay Facade Systems & Brick Tiles',
-    description: 'Transforming Indian architecture with high-precision flexible brick tiles and large-format terracotta panels. Pan-India delivery.',
-    images: ['/og-image.png'],
-  },
-  icons: {
-    icon: '/icon.png',
-    apple: '/apple-icon.png',
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
+      description:
+        "India's premier supplier of engineered concrete stone cladding — Cultured Stone Panels, EarthCast Concrete Brick Tiles, Flexible Stone Sheets & Rope Weave 3D Panels. 60% lighter than natural stone, UV-stable pigments, pan-India architect supply from ₹85/sqft.",
+      keywords: [
+        'cultured stone panels india',
+        'engineered concrete stone cladding',
+        'earthcast brick tile',
+        'flexible stone veneer india',
+        'rope weave 3d panels',
+        'manufactured stone cladding india',
+        'artificial stone facade panels',
+        'architectural concrete cladding india',
+        'urbanclay modern look',
+      ],
+      authors: [{ name: "UrbanClay Modern Look", url: MODERN_DOMAIN }],
+      creator: "UrbanClay Modern Look",
+      publisher: "UrbanClay India",
+      manifest: '/manifest.json',
+      alternates: {
+        languages: {
+          'en-IN': '/',
+        },
+      },
+      formatDetection: {
+        email: false,
+        address: false,
+        telephone: false,
+      },
+      openGraph: {
+        title: "UrbanClay® Modern Look | Engineered Stone & Concrete Cladding Systems India",
+        description:
+          "60% lighter than natural stone. Cultured Stone, EarthCast Concrete Brick, Flexible Sheet Stone & Rope Weave Panels engineered for contemporary Indian architecture.",
+        url: MODERN_DOMAIN,
+        siteName: 'UrbanClay Modern Look',
+        locale: 'en_IN',
+        type: 'website',
+        images: [
+          {
+            url: '/og-image-modern.png',
+            width: 1200,
+            height: 630,
+            alt: 'UrbanClay Modern Look — Engineered Stone Cladding India',
+          },
+        ],
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: 'UrbanClay® Modern Look | Engineered Stone Cladding India',
+        description:
+          'Cultured Stone, EarthCast Concrete Brick & Flexible Stone Sheets from ₹85/sqft. Pan-India delivery.',
+        images: ['/og-image-modern.png'],
+      },
+      icons: {
+        icon: '/icon.png',
+        apple: '/apple-icon.png',
+      },
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          'max-video-preview': -1,
+          'max-image-preview': 'large',
+          'max-snippet': -1,
+        },
+      },
+      verification: {
+        google: 'M3QQNfOSKQ4nnCku83gLqX_Q35z6Lf8eGnjSa1q77fc',
+        other: {
+          'p:domain_verify': '8b9f75c2a32f30d64cb6e272756b6886',
+        },
+      },
+      appleWebApp: {
+        capable: true,
+        statusBarStyle: 'black-translucent',
+        title: 'UrbanClay Modern',
+      },
+    };
+  }
+
+  return {
+    metadataBase: new URL(baseUrl),
+    title: {
+      default: "UrbanClay® | Flexible Brick Tiles, Terracotta Panels, Exposed Bricks & Handmade Brick Tiles",
+      template: "%s | UrbanClay India"
+    },
+    description:
+      "India's premier supplier of high-precision clay facades. Delivering flexible brick tiles, large format terracotta panels, exposed wirecut bricks, terracotta jali, and bespoke handmade bricks across Maharashtra, Karnataka, Tamil Nadu, Kerala, Gujarat, Delhi NCR & pan-India.",
+    keywords: SEO_KEYWORDS,
+    authors: [{ name: "UrbanClay", url: CLASSIC_DOMAIN }],
+    creator: "UrbanClay",
+    publisher: "UrbanClay",
+    manifest: '/manifest.json',
+    alternates: {
+      languages: {
+        'en-IN': '/',
+        'hi-IN': '/',
+      },
+    },
+    formatDetection: {
+      email: false,
+      address: false,
+      telephone: false,
+    },
+    openGraph: {
+      title: "UrbanClay® | High-Precision Clay Facade Systems & Brick Tiles",
+      description:
+        "Discover architectural mastery with ultra-lightweight flexible brick tiles, terracotta facade panels, and wirecut facing bricks engineered for Indian climates.",
+      url: CLASSIC_DOMAIN,
+      siteName: 'UrbanClay',
+      locale: 'en_IN',
+      type: "website",
+      images: [
+        {
+          url: '/og-image.png',
+          width: 1200,
+          height: 630,
+          alt: 'UrbanClay - Architectural Clay Facade Systems India',
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: 'UrbanClay® | Engineered Clay Facade Systems & Brick Tiles',
+      description:
+        'High-precision flexible brick tiles, terracotta rainscreen panels & exposed clay bricks. Pan-India delivery.',
+      images: ['/og-image.png'],
+    },
+    icons: {
+      icon: '/icon.png',
+      apple: '/apple-icon.png',
+    },
+    robots: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-video-preview': -1,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      },
     },
-  },
-  verification: {
-    google: 'M3QQNfOSKQ4nnCku83gLqX_Q35z6Lf8eGnjSa1q77fc',
-    other: {
-      'p:domain_verify': '8b9f75c2a32f30d64cb6e272756b6886',
-      'yandex-verification': '7b3c2d1e2f3a4b5d', // Placeholder for broader reach
+    verification: {
+      google: 'M3QQNfOSKQ4nnCku83gLqX_Q35z6Lf8eGnjSa1q77fc',
+      other: {
+        'p:domain_verify': '8b9f75c2a32f30d64cb6e272756b6886',
+      },
     },
-  },
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: 'black-translucent',
-    title: 'UrbanClay',
-  },
-};
+    appleWebApp: {
+      capable: true,
+      statusBarStyle: 'black-translucent',
+      title: 'UrbanClay',
+    },
+  };
+}
 
-import { GoogleAnalytics } from '@next/third-parties/google';
-
-import { Toaster } from 'sonner';
-import JsonLd from "@/components/JsonLd";
-import { generateGlobalSchema, generateServiceSchema } from "@/lib/schema";
-import GlobalClientFeatures from "@/components/GlobalClientFeatures";
-import ThemeManager from "@/components/ThemeManager";
-
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const range = await resolveRequestRange();
+  const globalSchemas =
+    range === 'hybrid'
+      ? [...generateHybridGlobalSchema(), generateHybridServiceSchema()]
+      : [...generateGlobalSchema(), generateServiceSchema()];
+
   return (
-    <html lang="en-IN" suppressHydrationWarning>
+    <html lang="en-IN" data-range={range} suppressHydrationWarning>
       <head>
         <ResourceHints />
         {/* Cabinet Grotesk — for Modern Look headings (display=swap prevents render blocking) */}
@@ -162,17 +262,14 @@ export default function RootLayout({
               (function() {
                 try {
                   const urlParams = new URLSearchParams(window.location.search);
-                  const range = urlParams.get('range');
-                  if (range === 'hybrid') {
-                    document.documentElement.setAttribute('data-range', 'hybrid');
-                  } else {
-                    document.documentElement.setAttribute('data-range', 'clay');
-                  }
+                  const paramRange = urlParams.get('range');
+                  const isUrbanHost = window.location.hostname.toLowerCase().indexOf('urbanclay.in') !== -1;
+                  const resolved = paramRange === 'hybrid' ? 'hybrid' : (paramRange === 'clay' ? 'clay' : (isUrbanHost ? 'hybrid' : 'clay'));
+                  document.documentElement.setAttribute('data-range', resolved);
                   const path = window.location.pathname;
                   if (path.startsWith('/dashboard') || path.startsWith('/studio')) {
                     document.documentElement.setAttribute('data-dashboard', 'true');
                   }
-                  // Restore sweep cover immediately so there is zero flash
                   var sweepColor = sessionStorage.getItem('uc_sweep_out');
                   if (sweepColor) {
                     sessionStorage.removeItem('uc_sweep_out');
@@ -180,7 +277,6 @@ export default function RootLayout({
                     cover.id = 'uc-ssr-sweep';
                     cover.style.cssText = 'position:fixed;inset:0;z-index:99999;background-color:' + sweepColor + ';pointer-events:all;will-change:transform;';
                     document.documentElement.appendChild(cover);
-                    // After DOM is painted, animate sweep-out
                     window.addEventListener('DOMContentLoaded', function() {
                       requestAnimationFrame(function() {
                         requestAnimationFrame(function() {
@@ -189,7 +285,6 @@ export default function RootLayout({
                             el.style.transition = 'transform 380ms cubic-bezier(0.76, 0, 0.24, 1)';
                             el.style.transform = 'translateX(101%)';
                             el.addEventListener('transitionend', function() { el.remove(); });
-                            // Safety fallback
                             setTimeout(function() { if (el.parentNode) el.remove(); }, 500);
                           }
                         });
@@ -203,12 +298,12 @@ export default function RootLayout({
         />
       </head>
       <body className={`${manrope.variable} ${spaceGrotesk.variable} ${inter.variable} font-sans antialiased`} suppressHydrationWarning>
-        <MaterialRangeProvider>
+        <MaterialRangeProvider initialRange={range}>
           <ThemeManager />
           <SampleProvider>
             <GlobalClientFeatures />
             <RangeTransition />
-            <JsonLd data={[...generateGlobalSchema(), generateServiceSchema()]} />
+            <JsonLd data={globalSchemas} />
             <main className="min-h-screen bg-[var(--sand)] relative overflow-x-hidden animate-fade-in">
               {children}
             </main>

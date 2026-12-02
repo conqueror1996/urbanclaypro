@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { resolveRequestRange } from '@/lib/range-resolver';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -12,7 +13,8 @@ export const revalidate = 86400;
 export async function generateMetadata(
     { searchParams }: { searchParams: Promise<{ range?: string }> }
 ): Promise<Metadata> {
-    const { range } = await searchParams;
+    const { range: rawRange } = await searchParams;
+    const range = await resolveRequestRange(rawRange);
     if (range === 'hybrid') {
         return {
             title: 'Stone Cladding Delhi NCR | For Architects & Developers | From ₹85/sqft | UrbanClay',
@@ -120,7 +122,7 @@ const classicLocalBusinessSchema = {
     name: 'UrbanClay — Terracotta Tiles Delhi NCR',
     description: 'Premium terracotta tiles, exposed brick, flexible clay tiles and architectural facade panels supplier serving Delhi, Gurgaon, Noida, Faridabad and all NCR districts.',
     url: 'https://claytile.in/delhi',
-    telephone: '+91-9876543210',
+    telephone: '+91-8080081951',
     email: 'info@urbanclay.in',
     areaServed: [
         { '@type': 'City', name: 'Delhi', containedInPlace: { '@type': 'State', name: 'Delhi', containedInPlace: { '@type': 'Country', name: 'India' } } },
@@ -284,7 +286,8 @@ const USE_CASES = [
 export default async function DelhiPage(
     { searchParams }: { searchParams: Promise<{ range?: string }> }
 ) {
-    const { range } = await searchParams;
+    const { range: rawRange } = await searchParams;
+    const range = await resolveRequestRange(rawRange);
     const isHybrid = range === 'hybrid';
 
     if (isHybrid) {
@@ -525,7 +528,7 @@ export default async function DelhiPage(
                     </section>
                 </main>
 
-                <Footer />
+                <Footer range="hybrid" />
             </>
         );
     }

@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { resolveRequestRange } from '@/lib/range-resolver';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -16,7 +17,7 @@ const classicLocalBusinessSchema = {
     name: 'UrbanClay — Terracotta Tiles Nagpur',
     description: 'Premium heat-resistant terracotta tiles, exposed brick, flexible clay tiles and architectural facade panels supplier serving Nagpur and Vidarbha region.',
     url: 'https://claytile.in/nagpur',
-    telephone: '+91-9876543210',
+    telephone: '+91-8080081951',
     email: 'info@urbanclay.in',
     areaServed: [
         { '@type': 'City', name: 'Nagpur', containedInPlace: { '@type': 'State', name: 'Maharashtra', containedInPlace: { '@type': 'Country', name: 'India' } } },
@@ -73,7 +74,7 @@ const modernLocalBusinessSchema = {
     name: 'UrbanClay Modern Look — Cultured Stone Cladding Nagpur',
     description: 'Cultured stone cladding, EarthCast brick tiles, flexible stone panels and engineered stone facade systems for Nagpur architects, builders and developers. Serving Vidarbha\'s industrial and luxury residential market.',
     url: 'https://urbanclay.in/nagpur',
-    telephone: '+91-9876543210',
+    telephone: '+91-8080081951',
     email: 'info@urbanclay.in',
     areaServed: [
         { '@type': 'City', name: 'Nagpur', containedInPlace: { '@type': 'State', name: 'Maharashtra', containedInPlace: { '@type': 'Country', name: 'India' } } },
@@ -145,7 +146,8 @@ const MODERN_USE_CASES = [
 export async function generateMetadata(
     { searchParams }: { searchParams: Promise<{ range?: string }> }
 ): Promise<Metadata> {
-    const { range } = await searchParams;
+    const { range: rawRange } = await searchParams;
+    const range = await resolveRequestRange(rawRange);
     if (range === 'hybrid') {
         return {
             title: 'Cultured Stone Cladding Nagpur | Engineered Stone Panels | UrbanClay Modern Look',
@@ -234,7 +236,8 @@ export async function generateMetadata(
 export default async function NagpurPage(
     { searchParams }: { searchParams: Promise<{ range?: string }> }
 ) {
-    const { range } = await searchParams;
+    const { range: rawRange } = await searchParams;
+    const range = await resolveRequestRange(rawRange);
 
     if (range === 'hybrid') {
         return (
@@ -400,7 +403,7 @@ export default async function NagpurPage(
                     </section>
                 </main>
 
-                <Footer />
+                <Footer range="hybrid" />
             </>
         );
     }

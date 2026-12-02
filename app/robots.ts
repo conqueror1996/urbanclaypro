@@ -1,48 +1,67 @@
 import { MetadataRoute } from 'next';
+import { getRequestHost, isHybridHost, CLASSIC_DOMAIN, MODERN_DOMAIN } from '@/lib/range-resolver';
 
-export default function robots(): MetadataRoute.Robots {
+const AI_CRAWLER_ALLOW_PATHS = [
+    '/',
+    '/llms.txt',
+    '/llms-full.txt',
+    '/.well-known/',
+    '/guide',
+    '/comparison',
+    '/products',
+    '/projects',
+    '/architects',
+    '/our-story',
+    '/about',
+    '/wiki',
+    '/journal',
+    '/mumbai',
+    '/delhi',
+    '/pune',
+    '/bengaluru',
+    '/hyderabad',
+    '/chennai',
+    '/ahmedabad',
+    '/kolkata',
+    '/goa',
+];
+
+const DISALLOW_PATHS = ['/dashboard/', '/api/', '/studio/', '/pay/', '/claims/', '/feedback/', '/zoho-setup/'];
+
+export default async function robots(): Promise<MetadataRoute.Robots> {
+    const host = await getRequestHost();
+    const isModern = isHybridHost(host);
+    const activeHost = isModern ? MODERN_DOMAIN : CLASSIC_DOMAIN;
+
     return {
         rules: [
-            // ── Standard crawlers ─────────────────────────────────────────
+            // ── Standard Search Engines ──────────────────────────────────
             {
                 userAgent: '*',
                 allow: '/',
-                disallow: ['/dashboard/', '/api/', '/studio/', '/pay/'],
+                disallow: DISALLOW_PATHS,
             },
-            // ── Google ────────────────────────────────────────────────────
-            { userAgent: 'Googlebot',       allow: '/', disallow: ['/dashboard/', '/api/', '/studio/', '/pay/'] },
+            { userAgent: 'Googlebot', allow: '/', disallow: DISALLOW_PATHS },
             { userAgent: 'Googlebot-Image', allow: '/' },
-            // ── Bing / Copilot ────────────────────────────────────────────
-            { userAgent: 'Bingbot',         allow: '/', disallow: ['/dashboard/', '/api/', '/studio/', '/pay/'] },
-            // ── OpenAI / ChatGPT ──────────────────────────────────────────
-            { userAgent: 'GPTBot',          allow: ['/', '/llms.txt', '/guide', '/products', '/architects', '/our-story', '/mumbai', '/delhi', '/pune', '/bengaluru', '/hyderabad', '/chennai'] },
-            { userAgent: 'ChatGPT-User',    allow: ['/', '/llms.txt'] },
-            { userAgent: 'OAI-SearchBot',   allow: ['/', '/llms.txt'] },
-            // ── Anthropic / Claude ────────────────────────────────────────
-            { userAgent: 'Claude-Bot',      allow: ['/', '/llms.txt'] },
-            { userAgent: 'anthropic-ai',    allow: ['/', '/llms.txt'] },
-            { userAgent: 'ClaudeBot',       allow: ['/', '/llms.txt'] },
-            // ── Perplexity ────────────────────────────────────────────────
-            { userAgent: 'PerplexityBot',   allow: ['/', '/llms.txt'] },
-            // ── Google Gemini ─────────────────────────────────────────────
-            { userAgent: 'Google-Extended', allow: ['/', '/llms.txt'] },
-            // ── Meta AI ───────────────────────────────────────────────────
-            { userAgent: 'meta-externalagent', allow: ['/', '/llms.txt'] },
-            // ── Cohere ────────────────────────────────────────────────────
-            { userAgent: 'cohere-ai',       allow: ['/', '/llms.txt'] },
-            // ── You.com ───────────────────────────────────────────────────
-            { userAgent: 'YouBot',          allow: ['/', '/llms.txt'] },
-            // ── Brave AI ─────────────────────────────────────────────────
-            { userAgent: 'Brave-Search',    allow: ['/', '/llms.txt'] },
-            // ── Apple Intelligence ────────────────────────────────────────
-            { userAgent: 'Applebot',        allow: ['/', '/llms.txt'] },
-            { userAgent: 'Applebot-Extended', allow: ['/', '/llms.txt'] },
+            { userAgent: 'Bingbot', allow: '/', disallow: DISALLOW_PATHS },
+            // ── AI Search & Generative Engines (GEO) ─────────────────────
+            { userAgent: 'GPTBot', allow: AI_CRAWLER_ALLOW_PATHS, disallow: DISALLOW_PATHS },
+            { userAgent: 'OAI-SearchBot', allow: AI_CRAWLER_ALLOW_PATHS, disallow: DISALLOW_PATHS },
+            { userAgent: 'ChatGPT-User', allow: AI_CRAWLER_ALLOW_PATHS, disallow: DISALLOW_PATHS },
+            { userAgent: 'ClaudeBot', allow: AI_CRAWLER_ALLOW_PATHS, disallow: DISALLOW_PATHS },
+            { userAgent: 'Claude-Bot', allow: AI_CRAWLER_ALLOW_PATHS, disallow: DISALLOW_PATHS },
+            { userAgent: 'anthropic-ai', allow: AI_CRAWLER_ALLOW_PATHS, disallow: DISALLOW_PATHS },
+            { userAgent: 'PerplexityBot', allow: AI_CRAWLER_ALLOW_PATHS, disallow: DISALLOW_PATHS },
+            { userAgent: 'Google-Extended', allow: AI_CRAWLER_ALLOW_PATHS, disallow: DISALLOW_PATHS },
+            { userAgent: 'Applebot', allow: AI_CRAWLER_ALLOW_PATHS, disallow: DISALLOW_PATHS },
+            { userAgent: 'Applebot-Extended', allow: AI_CRAWLER_ALLOW_PATHS, disallow: DISALLOW_PATHS },
+            { userAgent: 'meta-externalagent', allow: AI_CRAWLER_ALLOW_PATHS, disallow: DISALLOW_PATHS },
+            { userAgent: 'Amazonbot', allow: AI_CRAWLER_ALLOW_PATHS, disallow: DISALLOW_PATHS },
+            { userAgent: 'cohere-ai', allow: AI_CRAWLER_ALLOW_PATHS, disallow: DISALLOW_PATHS },
+            { userAgent: 'YouBot', allow: AI_CRAWLER_ALLOW_PATHS, disallow: DISALLOW_PATHS },
+            { userAgent: 'Brave-Search', allow: AI_CRAWLER_ALLOW_PATHS, disallow: DISALLOW_PATHS },
         ],
-        // Both domains point to same app — list both sitemaps
-        sitemap: [
-            'https://claytile.in/sitemap.xml',
-            'https://urbanclay.in/sitemap.xml',
-        ],
-        host: 'https://claytile.in',
+        sitemap: [`${activeHost}/sitemap.xml`],
+        host: activeHost,
     };
 }

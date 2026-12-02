@@ -19,9 +19,11 @@ interface Project {
 interface ProjectsPageAnimateProps {
     projects: Project[];
     AtlasComponent?: any; // The dynamic map component
+    range?: 'clay' | 'hybrid';
 }
 
-export default function ProjectsPageAnimate({ projects, AtlasComponent }: ProjectsPageAnimateProps) {
+export default function ProjectsPageAnimate({ projects, AtlasComponent, range = 'clay' }: ProjectsPageAnimateProps) {
+    const rangeQuery = range === 'hybrid' ? '?range=hybrid' : '';
     const { scrollY } = useScroll();
     
     // Calibrated for a 'sleek and snappy' feel: responsive yet jitter-free
@@ -54,7 +56,7 @@ export default function ProjectsPageAnimate({ projects, AtlasComponent }: Projec
             {/* --- HERO / FEATURED PROJECT --- */}
             {featuredProject && (
                 <section className="relative h-[85vh] flex items-end justify-start overflow-hidden group cursor-pointer text-left">
-                    <Link href={`/projects/${featuredProject.slug}`} className="absolute inset-0 z-20" aria-label={`View ${featuredProject.title}`} />
+                    <Link href={`/projects/${featuredProject.slug}${rangeQuery}`} className="absolute inset-0 z-20" aria-label={`View ${featuredProject.title}`} />
 
                     <motion.div
                         style={{ y: heroY, opacity: heroOpacity }}
@@ -147,7 +149,7 @@ export default function ProjectsPageAnimate({ projects, AtlasComponent }: Projec
                                 transition={{ duration: 0.4 }}
                                 className="group"
                             >
-                                <Link href={`/projects/${project.slug}`} className="block">
+                                <Link href={`/projects/${project.slug}${rangeQuery}`} className="block">
                                     <div className="aspect-[3/4] md:aspect-square relative overflow-hidden rounded-xl bg-black/5 mb-4 group-hover:shadow-2xl transition-all duration-500">
                                         {project.imageUrl ? (
                                             <Image

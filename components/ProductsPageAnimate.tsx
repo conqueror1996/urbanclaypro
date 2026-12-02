@@ -16,12 +16,14 @@ interface ProductsPageAnimateProps {
     products: Product[];
     initialCategory?: string;
     initialSearch?: string;
+    range?: 'clay' | 'hybrid';
 }
 
 // Utility to clean strings for slugs
 const toSlug = (text: string) => text.toLowerCase().replace(/\s+/g, '-');
 
-export default function ProductsPageAnimate({ products, initialCategory, initialSearch }: ProductsPageAnimateProps) {
+export default function ProductsPageAnimate({ products, initialCategory, initialSearch, range = 'clay' }: ProductsPageAnimateProps) {
+    const isHybrid = range === 'hybrid';
     const { addToBox, box, isInBox, setBoxOpen } = useSampleBox();
     const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -190,25 +192,33 @@ export default function ProductsPageAnimate({ products, initialCategory, initial
 
     return (
         <div className="bg-[var(--background)] min-h-screen text-[var(--foreground)] overflow-x-hidden">
-            <Header />
+            <Header range={range} />
 
             <main className="max-w-[1800px] mx-auto min-h-screen pt-40 md:pt-44 pb-20 px-0 md:px-6">
                 <div className="px-6 md:px-0 mb-8">
-                    <Breadcrumbs items={[{ name: 'Archive', href: '/products' }]} />
+                    <Breadcrumbs items={[{ name: isHybrid ? 'Modern Stone Catalog' : 'Archive', href: isHybrid ? '/products?range=hybrid' : '/products' }]} />
                 </div>
 
                 {/* --- CATALOG HEADER --- */}
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8 px-6 md:px-0">
                     <div>
                         <span className="text-[var(--terracotta)] font-bold tracking-[0.2em] uppercase text-xs mb-6 block">
-                            Material Library
+                            {isHybrid ? 'Modern Look Engineered Stone' : 'Material Library'}
                         </span>
                         <h1 className="text-[clamp(2.25rem,1.4rem+4.5vw,6rem)] font-serif text-[var(--foreground)] leading-[0.9]">
-                            The<br />Archive
+                            {isHybrid ? (
+                                <>Engineered<br />Stone Catalog</>
+                            ) : (
+                                <>The<br />Archive</>
+                            )}
                         </h1>
                     </div>
                     <div className="max-w-md text-[var(--foreground)]/60 text-sm leading-loose md:text-right">
-                        <p>Explore our curated collection of handcrafted terracotta iron-rich clay, blended for strength and fired at controlled temperatures.</p>
+                        <p>
+                            {isHybrid
+                                ? 'Explore architectural Cultured Stone, EarthCast concrete brick tiles, 8–12mm Flexible Stone Sheets, and Rope Weave 3D panels — 60% lighter than natural stone and shipped pan-India.'
+                                : 'Explore our curated collection of handcrafted terracotta and kiln-fired architectural clay, blended for compressive strength, low absorption, and lifetime colour permanence.'}
+                        </p>
                     </div>
                 </div>
 
@@ -469,7 +479,7 @@ export default function ProductsPageAnimate({ products, initialCategory, initial
                                                     </h3>
                                                     <div className="h-px bg-[var(--line)] flex-1 ml-4" />
                                                     <Link
-                                                        href={`/products/${product.category?.slug || 'collection'}/${product.slug}`}
+                                                        href={`/products/${product.category?.slug || 'collection'}/${product.slug}${isHybrid ? '?range=hybrid' : ''}`}
                                                         className="text-[var(--foreground)]/70 text-[10px] font-bold uppercase tracking-widest hover:text-[var(--terracotta)] transition-colors"
                                                     >
                                                         View Details
@@ -550,7 +560,7 @@ export default function ProductsPageAnimate({ products, initialCategory, initial
                     </motion.div>
                 )}
             </AnimatePresence>
-            <Footer />
+            <Footer range={range} />
         </div >
     );
 }

@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { resolveRequestRange } from '@/lib/range-resolver';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -12,7 +13,8 @@ export const revalidate = 86400;
 export async function generateMetadata(
     { searchParams }: { searchParams: Promise<{ range?: string }> }
 ): Promise<Metadata> {
-    const { range } = await searchParams;
+    const { range: rawRange } = await searchParams;
+    const range = await resolveRequestRange(rawRange);
     if (range === 'hybrid') {
         return {
             title: 'Stone Cladding Mumbai | For Architects & Developers | From ₹85/sqft | UrbanClay',
@@ -290,7 +292,8 @@ const MODERN_USE_CASES = [
 export default async function MumbaiPage(
     { searchParams }: { searchParams: Promise<{ range?: string }> }
 ) {
-    const { range } = await searchParams;
+    const { range: rawRange } = await searchParams;
+    const range = await resolveRequestRange(rawRange);
     const isHybrid = range === 'hybrid';
 
     if (isHybrid) {
@@ -520,7 +523,7 @@ export default async function MumbaiPage(
                     </section>
                 </main>
 
-                <Footer />
+                <Footer range="hybrid" />
             </>
         );
     }

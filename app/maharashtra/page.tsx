@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { resolveRequestRange, getRequestHost, isHybridHost } from '@/lib/range-resolver';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -95,7 +96,7 @@ export default async function MaharashtraPage({
     searchParams: Promise<{ range?: string }>
 }) {
     const { range } = await searchParams;
-    if (range === 'hybrid') redirect('/products?range=hybrid');
+    if ((await resolveRequestRange(range)) === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/products?range=hybrid');
 
     const localBusinessSchema = {
         '@context': 'https://schema.org',

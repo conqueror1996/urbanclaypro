@@ -33,7 +33,7 @@ const articleJsonLd = {
     '@type': 'TechArticle',
     headline: "Why Bricks Fail in Indian Monsoon: A Technical Analysis",
     image: [
-        "https://claytile.in/images/monsoon-damage-hero.jpg"
+        "https://claytile.in/images/raw-brick.jpg"
     ],
     author: {
         '@type': 'Organization',

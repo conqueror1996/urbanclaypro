@@ -84,48 +84,38 @@ const HYBRID_SIGNATURE_CATEGORIES = [
     {
         id: 'cultured-stone',
         label: 'Cultured Stone',
-        subtitle: 'Eco-Engineered Stone',
-        description: 'Bio-synthetic stone vectors engineered for high-performance facades. Capturing the raw tectonics of natural stone with a Carbon Zero manufacturing process.',
+        subtitle: '60% Lighter Natural Fieldstone',
+        description: 'Factory-cast concrete stone panels capturing rugged natural fieldstone textures at 60% less weight with UV-stable iron oxide pigments.',
         match: (p: Product) => {
             const searchText = [(p.title || ''), (p.category?.slug || ''), (p.category?.title || ''), (p.tag || '')].join(' ').toLowerCase();
-            return searchText.includes('stone') || searchText.includes('cultured') || searchText.includes('granite') || searchText.includes('marble');
-        }
-    },
-    {
-        id: 'flexible-brick-tile',
-        label: 'Flexible Brick Tile',
-        subtitle: 'Ultra-Thin Hybrid',
-        description: '0.8mm rollable hybrid ceramic sheets. Offering extreme curvature performance for complex facade geometries with authentic brick texture.',
-        match: (p: Product) => {
-            const searchText = [(p.title || ''), (p.category?.slug || ''), (p.category?.title || ''), (p.tag || '')].join(' ').toLowerCase();
-            return (searchText.includes('flexible') || searchText.includes('rollable')) && (searchText.includes('brick') || searchText.includes('tile'));
+            return searchText.includes('stone') || searchText.includes('cultured') || searchText.includes('fieldstone') || searchText.includes('ledgestone');
         }
     },
     {
         id: 'concrete-brick-tile',
-        label: 'Concrete Brick Tile',
-        subtitle: 'Industrial Tectonic',
-        description: 'Next-generation industrial concrete systems with carbon-negative aggregates. A high-performance solution for monolithic energy-efficient facades.',
+        label: 'EarthCast Brick Tile',
+        subtitle: 'Precision Architectural Concrete',
+        description: 'Zero-efflorescence cast concrete brick tiles with crisp ±1mm edges and uniform monochrome coursing for corporate and commercial walls.',
         match: (p: Product) => {
             const searchText = [(p.title || ''), (p.category?.slug || ''), (p.category?.title || ''), (p.tag || '')].join(' ').toLowerCase();
-            return searchText.includes('concrete') || searchText.includes('industrial') || searchText.includes('cement') || searchText.includes('tectonic');
+            return searchText.includes('earthcast') || searchText.includes('concrete') || searchText.includes('cement');
         }
     },
     {
         id: 'flexible-sheet',
-        label: 'Flexible Sheet',
-        subtitle: 'Rollable Surface cladding',
-        description: 'Ultra-thin architectural skins designed for aerodynamic facades and complex curvature cladding with zero structural load.',
+        label: 'Flexible Sheet Stone',
+        subtitle: 'Curved & Column Stone Veneer',
+        description: 'Ultra-thin 8–12mm mesh-backed stone veneer weighing just 12–18 kg/m² to wrap columns, arches, curved facades and high-rise ceilings.',
         match: (p: Product) => {
             const searchText = [(p.title || ''), (p.category?.slug || ''), (p.category?.title || ''), (p.tag || '')].join(' ').toLowerCase();
-            return searchText.includes('sheet') || searchText.includes('mcm') || searchText.includes('skin') || searchText.includes('membrane');
+            return searchText.includes('sheet') || searchText.includes('flexible') || searchText.includes('mcm') || searchText.includes('membrane');
         }
     },
     {
         id: 'rope-weave',
-        label: 'RopeWeave Cladding',
-        subtitle: 'Woven Architecture',
-        description: 'Industrial-grade fiber composites woven into flexible architectural skins. Redefining facade geometry through textile-driven high-stress engineering.',
+        label: 'Rope Weave Panels',
+        subtitle: '3D Relief Stone Architecture',
+        description: 'Modular 300×300mm woven-relief concrete panels sculpted for deep architectural light-and-shadow geometry on signature feature walls.',
         match: (p: Product) => {
             const searchText = [(p.title || ''), (p.category?.slug || ''), (p.tag || '')].join(' ').toLowerCase();
             return searchText.includes('rope') || searchText.includes('weave') || searchText.includes('knit');
@@ -135,7 +125,7 @@ const HYBRID_SIGNATURE_CATEGORIES = [
 
 export default function SignatureCollection({ products, range: propRange }: SignatureCollectionProps) {
     const { range: contextRange } = useMaterialRange();
-    const range = contextRange || 'clay';
+    const range = propRange || contextRange || 'clay';
     const categoriesList = range === 'clay' ? CLAY_SIGNATURE_CATEGORIES : HYBRID_SIGNATURE_CATEGORIES;
     const [activeTab, setActiveTab] = useState(categoriesList[0].id);
 
@@ -373,10 +363,10 @@ export default function SignatureCollection({ products, range: propRange }: Sign
                             {/* View All - Bottom centered */}
                             <div className="mt-16 md:mt-24 text-center">
                                 <Link
-                                    href={`/${activeCategory.id}${range === 'hybrid' ? '?range=hybrid' : ''}`}
+                                    href={range === 'hybrid' ? `/products/${activeCategory.id}?range=hybrid` : `/${activeCategory.id}`}
                                     className="btn-link-dotted text-[10px] md:text-xs font-extrabold uppercase tracking-[0.2em]"
                                 >
-                                    Explore {activeCategory.label} Pillar
+                                    Explore {activeCategory.label} {range === 'hybrid' ? 'Collection' : 'Pillar'}
                                     <span>→</span>
                                 </Link>
                             </div>
@@ -410,7 +400,11 @@ function ProductCard({ product, index, range }: { product: DisplayProduct, index
                         <>
                             <PremiumImage
                                 src={imageUrl}
-                                alt={`${title} ${subtitle} - Exposed Brick & Flexible Terracotta Panels by UrbanClay`}
+                                alt={
+                                    range === 'hybrid'
+                                        ? `${title} ${subtitle} - Engineered Stone Cladding by UrbanClay Modern Look`
+                                        : `${title} ${subtitle} - Exposed Brick & Flexible Terracotta Panels by UrbanClay`
+                                }
                                 fill
                                 sizes="(max-width: 1024px) 50vw, 25vw"
                                 className="object-cover transition-transform duration-1000 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-110"

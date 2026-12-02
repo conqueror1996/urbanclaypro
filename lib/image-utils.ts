@@ -33,7 +33,7 @@ export function optimizeImage(
     width = 1200,
     quality = 82
 ): string {
-    if (!url) return '/images/placeholder.webp'
+    if (!url) return '/images/raw-brick.jpg'
 
     // Only transform Sanity CDN images — leave external URLs untouched
     if (!url.includes(SANITY_CDN)) return url

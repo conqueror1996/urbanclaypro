@@ -1,4 +1,4 @@
-
+import { resolveRequestRange, getRequestHost, isHybridHost } from '@/lib/range-resolver';
 import React from 'react';
 import { redirect } from 'next/navigation';
 import Header from '@/components/Header';
@@ -26,7 +26,8 @@ export default async function JournalPage({
     searchParams: Promise<{ range?: string }>;
 }) {
     const params = await searchParams;
-    if (params.range === 'hybrid') redirect('/products?range=hybrid');
+    const resolvedRange = await resolveRequestRange(params.range);
+    if (resolvedRange === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/products?range=hybrid');
     // Fetch all posts, sorted by date (newest first)
     const allPosts = await getJournalPosts();
 
@@ -37,7 +38,7 @@ export default async function JournalPage({
             title: 'Why Bricks Fail in The Indian Monsoon',
             slug: 'why-bricks-fail-indian-monsoon',
             excerpt: 'An investigative report on why standard wirecut and handmade bricks suffer from efflorescence and algae during Indian monsoons.',
-            mainImage: '/images/monsoon-damage-hero.jpg',
+            mainImage: '/images/raw-brick.jpg',
             publishedAt: new Date().toISOString(),
             date: 'Technical Report',
             readTime: '6 min read',
@@ -49,7 +50,7 @@ export default async function JournalPage({
             title: 'Extruded vs. Handmade Bricks: The Comparison',
             slug: 'extruded-vs-wirecut-bricks',
             excerpt: 'The definitive guide to specifying modern clay products. Understand density, water absorption, and cost implications.',
-            mainImage: '/images/brick-types-hero.jpg',
+            mainImage: '/images/products/wirecut-texture.jpg',
             publishedAt: new Date().toISOString(),
             date: 'Specification Guide',
             readTime: '8 min read',
@@ -94,7 +95,7 @@ export default async function JournalPage({
                     <Link href="/journal/architects-guide-terracotta-cladding-bricks" className="group block relative rounded-2xl overflow-hidden bg-[#2A1E16] text-white aspect-[21/9] md:aspect-[2.5/1]">
                         <div className="absolute inset-0 opacity-60 mix-blend-overlay">
                             {/* Use a high-res pattern or generic texture if exact image not available */}
-                            <img src="/images/wirecut-texture.jpg" alt="" className="w-full h-full object-cover grayscale transition-transform duration-[1.5s] group-hover:scale-105" />
+                            <img src="/images/products/wirecut-texture.jpg" alt="" className="w-full h-full object-cover grayscale transition-transform duration-[1.5s] group-hover:scale-105" />
                         </div>
                         <div className="absolute inset-0 bg-gradient-to-r from-[#2A1E16] via-[#2A1E16]/80 to-transparent"></div>
 

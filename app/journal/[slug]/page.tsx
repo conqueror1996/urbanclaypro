@@ -1,4 +1,4 @@
-
+import { resolveRequestRange, getRequestHost, isHybridHost } from '@/lib/range-resolver';
 import React from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
             url: `https://claytile.in/journal/${slug}`,
             images: [
                 {
-                    url: post.mainImage || 'https://claytile.in/og-default.jpg',
+                    url: post.mainImage || 'https://claytile.in/og-image.png',
                     width: 1200,
                     height: 630,
                     alt: post.title
@@ -125,7 +125,8 @@ const ptComponents = {
 
 export default async function BlogPostPage({ params, searchParams }: PageProps) {
     const [{ slug }, sp] = await Promise.all([params, searchParams]);
-    if (sp.range === 'hybrid') redirect('/products?range=hybrid');
+    const resolvedRange = await resolveRequestRange(sp.range);
+    if (resolvedRange === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/products?range=hybrid');
     const post = await getJournalPost(slug);
     const suggestedPosts = await getSuggestedPosts(slug);
 
@@ -256,7 +257,7 @@ export default async function BlogPostPage({ params, searchParams }: PageProps) 
                             <SocialShare
                                 url={`https://claytile.in/journal/${slug}`}
                                 title={post.title}
-                                image={post.mainImage || 'https://claytile.in/og-default.jpg'}
+                                image={post.mainImage || 'https://claytile.in/og-image.png'}
                             />
                         </div>
                     </div>
@@ -288,7 +289,7 @@ export default async function BlogPostPage({ params, searchParams }: PageProps) 
             {/* Premium CTA */}
             <section className="relative py-28 overflow-hidden bg-[#2A1E16]">
                 <div className="absolute inset-0 opacity-10">
-                    <img src="https://claytile.in/images/pattern-grid.png" alt="" className="w-full h-full object-cover" />
+                    <img src="https://claytile.in/images/clay-texture.webp" alt="" className="w-full h-full object-cover" />
                 </div>
                 <div className="relative max-w-4xl mx-auto px-6 text-center text-white">
                     <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl mb-8 leading-tight">

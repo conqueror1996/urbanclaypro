@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { resolveRequestRange, getRequestHost, isHybridHost } from '@/lib/range-resolver';
 import { redirect } from 'next/navigation';
 import { getProducts, getPillarHeroImage, getPillarToolkitImage, getProjectsByCategory } from '@/lib/products';
 import PillarPageTemplate from '@/components/PillarPageTemplate';
@@ -25,13 +26,13 @@ export const metadata: Metadata = {
         siteName: 'UrbanClay',
         locale: 'en_IN',
         type: 'website',
-        images: [{ url: 'https://claytile.in/images/products/terracotta-jali.jpg', width: 1200, height: 630, alt: 'UrbanClay Terracotta Jali Blocks — Clay Breeze Screens India' }]
+        images: [{ url: 'https://claytile.in/images/breeze-block-interior.webp', width: 1200, height: 630, alt: 'UrbanClay Terracotta Jali Blocks — Clay Breeze Screens India' }]
     },
     twitter: {
         card: 'summary_large_image',
         title: 'Terracotta Jali Blocks | Clay Breeze Screens India | UrbanClay',
         description: 'Handcrafted clay jali blocks for passive cooling and architectural screening. Pan-India delivery.',
-        images: ['https://claytile.in/images/products/terracotta-jali.jpg']
+        images: ['https://claytile.in/images/breeze-block-interior.webp']
     },
     alternates: { canonical: 'https://claytile.in/terracotta-jali' }
 };
@@ -42,7 +43,8 @@ export default async function TerracottaJaliPillar({
     searchParams: Promise<{ range?: string }>;
 }) {
     const params = await searchParams;
-    if (params.range === 'hybrid') redirect('/products?range=hybrid');
+    const resolvedRange = await resolveRequestRange(params.range);
+    if (resolvedRange === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/products?range=hybrid');
     const [products, heroImage, specifierToolkitImage, projects] = await Promise.all([
         getProducts(),
         getPillarHeroImage('terracotta-jaalis', 'terracotta-jali').then(img => img || "/images/products/pressed-texture.jpg"),

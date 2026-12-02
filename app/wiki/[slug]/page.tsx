@@ -1,4 +1,4 @@
-
+import { resolveRequestRange, getRequestHost, isHybridHost } from '@/lib/range-resolver';
 import React from 'react';
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
@@ -148,7 +148,8 @@ import JsonLd from '@/components/JsonLd';
 
 export default async function WikiArticlePage({ params, searchParams }: PageProps) {
     const [{ slug }, sp] = await Promise.all([params, searchParams]);
-    if (sp.range === 'hybrid') redirect('/products?range=hybrid');
+    const resolvedRange = await resolveRequestRange(sp.range);
+    if (resolvedRange === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/products?range=hybrid');
 
     // Fetch full article with relations
     const article = await client.fetch(`

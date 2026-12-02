@@ -3,13 +3,16 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
+import SpeakableSchema from '@/components/SpeakableSchema';
+import { resolveRequestRange, MODERN_DOMAIN, CLASSIC_DOMAIN, getCanonicalUrl } from '@/lib/range-resolver';
 
 export const revalidate = 86400;
 
 export async function generateMetadata(
     { searchParams }: { searchParams: Promise<{ range?: string }> }
 ): Promise<Metadata> {
-    const { range } = await searchParams;
+    const { range: rawRange } = await searchParams;
+    const range = await resolveRequestRange(rawRange);
     const isHybrid = range === 'hybrid';
     return {
         title: isHybrid
@@ -19,12 +22,13 @@ export async function generateMetadata(
             ? 'UrbanClay Modern Look is India\'s leading engineered concrete stone cladding manufacturer. Based in Mumbai, we make cultured stone panels, EarthCast brick tiles, flexible stone sheets and Rope Weave panels for contemporary architecture.'
             : 'UrbanClay is India\'s leading terracotta and clay facade manufacturer. Based in Mumbai, we make flexible brick tiles, handmade clay tiles, wirecut bricks, terracotta jali and large-format facade panels.',
         alternates: {
-            canonical: isHybrid ? 'https://urbanclay.in/about' : 'https://claytile.in/about',
+            canonical: getCanonicalUrl('/about', range),
         },
         openGraph: {
             title: isHybrid ? 'About UrbanClay Modern Look' : 'About UrbanClay',
-            description: 'India\'s leading architectural cladding manufacturer. Two product lines: Classic (terracotta) and Modern (engineered stone). Mumbai-based, pan-India supply.',
-            images: [{ url: isHybrid ? 'https://urbanclay.in/og-image-modern.png' : 'https://claytile.in/og-image.png' }],
+            description: 'India\'s leading architectural cladding supplier. Two product lines: Classic (terracotta) and Modern (engineered stone). Mumbai-based, pan-India supply.',
+            url: getCanonicalUrl('/about', range),
+            images: [{ url: isHybrid ? `${MODERN_DOMAIN}/og-image-modern.png` : `${CLASSIC_DOMAIN}/og-image.png`, width: 1200, height: 630 }],
         },
     };
 }
@@ -178,17 +182,19 @@ const PRODUCT_LINES = [
 ];
 
 export default async function AboutPage({ searchParams }: { searchParams: Promise<{ range?: string }> }) {
-    const { range } = await searchParams;
+    const { range: rawRange } = await searchParams;
+    const range = await resolveRequestRange(rawRange);
     const isHybrid = range === 'hybrid';
     const accentColor = isHybrid ? '#4A6B82' : '#C2693E';
+    const canonical = getCanonicalUrl('/about', range);
 
     return (
         <>
-            <JsonLd data={classicOrgSchema} />
-            <JsonLd data={hybridOrgSchema} />
+            <JsonLd data={isHybrid ? hybridOrgSchema : classicOrgSchema} />
+            <SpeakableSchema url={canonical} cssSelectors={['h1', '.speakable-answer']} />
             {productDefinitions.map((def, i) => <JsonLd key={i} data={def} />)}
 
-            <Header range={isHybrid ? 'hybrid' : undefined} />
+            <Header range={range} />
 
             <main>
                 {/* HERO */}
@@ -347,7 +353,7 @@ export default async function AboutPage({ searchParams }: { searchParams: Promis
                 </section>
             </main>
 
-            <Footer />
+            <Footer range={range} />
         </>
     );
 }

@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { resolveRequestRange } from '@/lib/range-resolver';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -116,7 +117,8 @@ export async function generateMetadata({
 }: {
     searchParams: Promise<{ range?: string }>;
 }): Promise<Metadata> {
-    const { range } = await searchParams;
+    const { range: rawRange } = await searchParams;
+    const range = await resolveRequestRange(rawRange);
     return range === 'hybrid' ? modernMetadata : classicMetadata;
 }
 
@@ -129,7 +131,7 @@ const classicLocalBusiness = {
     description:
         'Premium salt-air resistant terracotta tiles, exposed wirecut bricks, flexible brick tiles and architectural clay facade panels supplier for Goa coastal resorts, boutique hotels and luxury villas.',
     url: 'https://claytile.in/goa',
-    telephone: '+91-9876543210',
+    telephone: '+91-8080081951',
     email: 'info@urbanclay.in',
     areaServed: [
         {
@@ -432,7 +434,8 @@ export default async function GoaPage({
 }: {
     searchParams: Promise<{ range?: string }>;
 }) {
-    const { range } = await searchParams;
+    const { range: rawRange } = await searchParams;
+    const range = await resolveRequestRange(rawRange);
     const isHybrid = range === 'hybrid';
 
     if (isHybrid) {
@@ -670,7 +673,7 @@ export default async function GoaPage({
                     </section>
                 </main>
 
-                <Footer />
+                <Footer range="hybrid" />
             </>
         );
     }

@@ -1,4 +1,4 @@
-
+import { resolveRequestRange, getRequestHost, isHybridHost } from '@/lib/range-resolver';
 import React from 'react';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
@@ -35,7 +35,8 @@ export default async function WikiHub({
     searchParams: Promise<{ range?: string }>;
 }) {
     const params = await searchParams;
-    if (params.range === 'hybrid') redirect('/products?range=hybrid');
+    const resolvedRange = await resolveRequestRange(params.range);
+    if (resolvedRange === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/products?range=hybrid');
     const { articles } = await getWikiData();
     const categories = ['installation', 'technical', 'maintenance', 'science', 'history'];
 

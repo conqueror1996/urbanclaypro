@@ -32,7 +32,7 @@ const articleJsonLd = {
     '@type': 'TechArticle',
     headline: "Extruded vs Wirecut vs Handmade: The Definitive Comparison",
     image: [
-        "https://claytile.in/images/brick-types-hero.jpg" // Placeholder
+        "https://claytile.in/images/products/wirecut-texture.jpg" // Placeholder
     ],
     author: {
         '@type': 'Organization',

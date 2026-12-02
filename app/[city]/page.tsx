@@ -1,4 +1,4 @@
-
+import { resolveRequestRange, getRequestHost, isHybridHost } from '@/lib/range-resolver';
 import { Metadata } from 'next';
 import { SEO_KEYWORDS } from '@/lib/constants';
 import Link from 'next/link';
@@ -22,24 +22,39 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-    const cities = await client.fetch(`*[_type == "cityPage"]{ "city": slug.current }`);
-    return cities;
+    try {
+        const cities = await client.fetch(`*[_type == "cityPage"]{ "city": slug.current }`);
+        return cities || [];
+    } catch {
+        return [];
+    }
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const { city } = await params;
 
-    const data = await client.fetch(`
-        *[_type == "cityPage" && slug.current == $city][0]{
-            name,
-            metaTitle,
-            metaDescription,
-            "slug": slug.current,
-            region
-        }
-    `, { city });
+    let data: any = null;
+    try {
+        data = await client.fetch(`
+            *[_type == "cityPage" && slug.current == $city][0]{
+                name,
+                metaTitle,
+                metaDescription,
+                "slug": slug.current,
+                region
+            }
+        `, { city });
+    } catch {
+        data = null;
+    }
 
-    if (!data) return { title: 'City Not Found' };
+    if (!data) {
+        const displayName = city.charAt(0).toUpperCase() + city.slice(1).replace(/-/g, ' ');
+        return {
+            title: `Terracotta Tiles & Facades in ${displayName} | UrbanClay`,
+            alternates: { canonical: `https://claytile.in/${city}` },
+        };
+    }
 
     // Boss SEO Template: [Category Hub] in [City] | Premium Terracotta | UrbanClay
     const title = data.metaTitle || `Premium Terracotta Tiles & Facades in ${data.name} | UrbanClay ${data.region || ''}`;
@@ -78,7 +93,8 @@ import { KNOWLEDGE_BASE } from '@/lib/knowledge-base';
 
 export default async function CityPage({ params, searchParams }: PageProps) {
     const [{ city }, sp] = await Promise.all([params, searchParams]);
-    if (sp.range === 'hybrid') redirect('/products?range=hybrid');
+    const resolvedRange = await resolveRequestRange(sp.range);
+    if (resolvedRange === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/products?range=hybrid');
 
     const query = `*[_type == "cityPage" && slug.current == $city][0]{
         name,

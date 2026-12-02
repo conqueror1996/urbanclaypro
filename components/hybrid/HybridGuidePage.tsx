@@ -331,6 +331,43 @@ export default function HybridGuidePage() {
                             </div>
                         </motion.div>
                     ) : null}
+                    <div className="mt-16 pt-12 border-t border-gray-200 max-w-3xl mx-auto text-left">
+                        <h2 className="font-serif text-3xl text-gray-900 mb-6 text-center">Engineered Stone Selection FAQs</h2>
+                        <div className="space-y-3">
+                            {[
+                                {
+                                    q: 'What is engineered stone cladding?',
+                                    a: 'Engineered stone cladding (also called cultured stone or manufactured stone) is a factory-cast concrete composite product replicating natural fieldstone, brick, or ledgestone at 60% less weight with UV-stable iron oxide pigments and zero maintenance.',
+                                },
+                                {
+                                    q: 'What is the price of cultured stone cladding in India?',
+                                    a: 'UrbanClay Modern Look panels range ₹85–₹180/sqft: EarthCast Brick Tile ₹85–₹130/sqft, Flexible Sheet Stone ₹95–₹140/sqft, Cultured Stone ₹110–₹160/sqft, and Rope Weave ₹140–₹180/sqft with 2–5 day pan-India dispatch.',
+                                },
+                                {
+                                    q: 'What is the difference between cultured stone and natural stone?',
+                                    a: 'Natural stone is quarried, heavy (60–110 kg/m²), irregular, and requires periodic sealing. Cultured stone weighs 12–55 kg/m², has calibrated ±1mm thickness, costs 40–60% less, and requires zero maintenance.',
+                                },
+                                {
+                                    q: 'Can engineered stone be used on boundary walls and compound walls?',
+                                    a: 'Yes — boundary wall and exterior villa facade cladding are signature applications for Cultured Stone and EarthCast panels, offering ≥17–20 MPa strength and 500-hour coastal salt-spray durability.',
+                                },
+                                {
+                                    q: 'How long does engineered stone cladding last in India?',
+                                    a: 'Panels carry UV-stable integral iron oxide colour rated for 25+ years without fading and 50+ years structural lifespan with 50+ freeze-thaw cycles.',
+                                },
+                            ].map((item, i) => (
+                                <details key={i} open={i === 0} className="bg-white rounded-2xl border border-gray-200 p-5">
+                                    <summary className="cursor-pointer font-semibold text-gray-900 list-none flex justify-between items-center gap-4">
+                                        <span>{item.q}</span>
+                                        <span className="text-[#4A6B82] text-xl">+</span>
+                                    </summary>
+                                    <p className="faq-answer mt-3 pt-3 border-t border-gray-100 text-sm text-gray-600 leading-relaxed">
+                                        {item.a}
+                                    </p>
+                                </details>
+                            ))}
+                        </div>
+                    </div>
                 </div>
             </section>
 
@@ -349,7 +386,7 @@ export default function HybridGuidePage() {
                 </div>
             </section>
 
-            <Footer />
+            <Footer range="hybrid" />
         </div>
     );
 }

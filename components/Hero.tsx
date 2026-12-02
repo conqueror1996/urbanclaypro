@@ -24,7 +24,7 @@ interface HeroProps {
 export default function Hero({ data, injectedKeyword, range: propRange }: HeroProps) {
     const { setBoxOpen } = useSampleBox();
     const { range: contextRange } = useMaterialRange();
-    const activeRange = contextRange || 'clay';
+    const activeRange = propRange || contextRange || 'clay';
 
     const content = {
         clay: {

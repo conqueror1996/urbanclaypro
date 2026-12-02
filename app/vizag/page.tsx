@@ -1,3 +1,5 @@
+import { redirect } from 'next/navigation';
+import { resolveRequestRange, getRequestHost, isHybridHost } from '@/lib/range-resolver';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/Header';
@@ -57,7 +59,7 @@ const localBusinessSchema = {
     name: 'UrbanClay — Terracotta Tiles Visakhapatnam (Vizag)',
     description: 'Premium salt-resistant terracotta tiles, exposed wirecut bricks, flexible clay tiles and architectural facade panels supplier serving Visakhapatnam (Vizag) and coastal Andhra Pradesh. ASTM B117 500hr salt-spray rated for Bay of Bengal conditions.',
     url: 'https://claytile.in/vizag',
-    telephone: '+91-9876543210',
+    telephone: '+91-8080081951',
     email: 'info@urbanclay.in',
     areaServed: [
         { '@type': 'City', name: 'Visakhapatnam', containedInPlace: { '@type': 'State', name: 'Andhra Pradesh', containedInPlace: { '@type': 'Country', name: 'India' } } },
@@ -183,7 +185,8 @@ const USE_CASES = [
     },
 ];
 
-export default function VizagPage() {
+export default async function VizagPage() {
+    if ((await resolveRequestRange()) === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/products?range=hybrid');
     return (
         <>
             <JsonLd data={localBusinessSchema} />

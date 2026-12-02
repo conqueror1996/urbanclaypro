@@ -47,35 +47,28 @@ const CLAY_CATEGORIES = [
 const HYBRID_CATEGORIES = [
     {
         title: 'Cultured Stone Cladding',
-        subtitle: 'Eco-Engineered Stone',
+        subtitle: '60% Lighter Stone Veneer',
         href: '/products/cultured-stone?range=hybrid',
         color: 'from-[#8c7b70] to-[#5d554f]',
         image: '/images/products/hybrid/cultured_stone.png'
     },
     {
-        title: 'Flexible Brick Tile',
-        subtitle: 'Ultra-Thin Hybrid',
-        href: '/products/flexible-brick-tiles?range=hybrid',
-        color: 'from-[#b45a3c] to-[#96472d]',
-        image: '/images/megamenu/menu_flexible_brick_1775251589486.webp'
-    },
-    {
-        title: 'Concrete Brick Tile',
-        subtitle: 'Industrial Tectonic',
+        title: 'EarthCast Brick Tile',
+        subtitle: 'Zero-Efflorescence Concrete',
         href: '/products/concrete-brick-tile?range=hybrid',
         color: 'from-[#6b7280] to-[#374151]',
         image: '/images/products/hybrid/earthcast.webp'
     },
     {
-        title: 'Flexible Sheet',
-        subtitle: 'Rollable Surface',
+        title: 'Flexible Sheet Stone',
+        subtitle: 'Curved & Column Veneer',
         href: '/products/flexible-sheet?range=hybrid',
         color: 'from-[#374151] to-[#111827]',
         image: '/images/products/hybrid/flexible-sheet.webp'
     },
     {
-        title: 'RopeWeave Cladding',
-        subtitle: 'Woven Architecture',
+        title: 'Rope Weave Panels',
+        subtitle: '3D Relief Architecture',
         href: '/products/rope-weave?range=hybrid',
         color: 'from-[#9ca3af] to-[#4b5563]',
         image: '/images/products/hybrid/rope-knit.webp'

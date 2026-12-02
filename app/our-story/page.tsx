@@ -1,43 +1,61 @@
 import React from 'react';
-import { redirect } from 'next/navigation';
 import { Metadata } from 'next';
 import OurStoryContent from '@/components/OurStoryContent';
-
-export const metadata: Metadata = {
-    title: 'Our Story & Heritage | UrbanClay',
-    description: 'Discover our legacy of transforming spaces through sustainable terracotta. From traditional firing to modern precision engineering.',
-    keywords: [
-        'urbanclay history',
-        'terracotta heritage',
-        'sustainable building materials',
-        'clay craftsmanship',
-        'ethical manufacturing',
-        'made in india'
-    ],
-    openGraph: {
-        title: 'The UrbanClay Story',
-        description: 'A journey of earth, fire, and architectural innovation.',
-        url: 'https://claytile.in/our-story',
-        siteName: 'UrbanClay',
-        locale: 'en_IN',
-        type: 'website',
-        images: [
-            {
-                url: 'https://claytile.in/images/kiln-firing-process.jpg',
-                width: 1200,
-                height: 630,
-                alt: 'Traditional Kiln Firing Process'
-            }
-        ]
-    },
-    alternates: {
-        canonical: 'https://claytile.in/our-story'
-    }
-};
-
 import { getAboutPageData } from '@/lib/company';
-
 import JsonLd from '@/components/JsonLd';
+import SpeakableSchema from '@/components/SpeakableSchema';
+import { resolveRequestRange, MODERN_DOMAIN, CLASSIC_DOMAIN, getCanonicalUrl } from '@/lib/range-resolver';
+
+export async function generateMetadata({
+    searchParams,
+}: {
+    searchParams: Promise<{ range?: string }>;
+}): Promise<Metadata> {
+    const params = await searchParams;
+    const range = await resolveRequestRange(params.range);
+    const isHybrid = range === 'hybrid';
+    const canonical = getCanonicalUrl('/our-story', range);
+
+    if (isHybrid) {
+        return {
+            title: 'Our Story & Engineering Ethos | UrbanClay Modern Look',
+            description: 'From Mumbai workshops to pan-India architectural projects — how UrbanClay Modern Look engineers lightweight Cultured Stone, EarthCast concrete bricks & flexible stone veneers.',
+            keywords: ['urbanclay modern look story', 'engineered stone cladding india', 'cultured stone mumbai', 'architectural concrete veneers'],
+            openGraph: {
+                title: 'The UrbanClay Modern Look Story',
+                description: 'Engineered stone precision crafted for contemporary Indian architecture.',
+                url: canonical,
+                siteName: 'UrbanClay Modern Look',
+                locale: 'en_IN',
+                type: 'website',
+                images: [{ url: `${MODERN_DOMAIN}/og-image-modern.png`, width: 1200, height: 630, alt: 'UrbanClay Modern Look Story' }]
+            },
+            alternates: { canonical },
+        };
+    }
+
+    return {
+        title: 'Our Story & Heritage | UrbanClay',
+        description: 'Discover our journey since 2006 supplying architectural terracotta, kiln-fired exposed bricks, flexible brick tiles, and sustainable clay facades across India.',
+        keywords: [
+            'urbanclay history',
+            'terracotta heritage',
+            'sustainable building materials',
+            'clay craftsmanship',
+            'architectural clay india'
+        ],
+        openGraph: {
+            title: 'The UrbanClay Story',
+            description: 'A journey of earth, fire, and architectural innovation since 2006.',
+            url: canonical,
+            siteName: 'UrbanClay',
+            locale: 'en_IN',
+            type: 'website',
+            images: [{ url: `${CLASSIC_DOMAIN}/images/raw-brick.jpg`, width: 1200, height: 630, alt: 'UrbanClay Clay Heritage' }]
+        },
+        alternates: { canonical },
+    };
+}
 
 export default async function OurStory({
     searchParams,
@@ -45,19 +63,27 @@ export default async function OurStory({
     searchParams: Promise<{ range?: string }>;
 }) {
     const params = await searchParams;
-    if (params.range === 'hybrid') redirect('/products?range=hybrid');
+    const range = await resolveRequestRange(params.range);
+    const isHybrid = range === 'hybrid';
     const data = await getAboutPageData();
+    const baseUrl = isHybrid ? MODERN_DOMAIN : CLASSIC_DOMAIN;
+    const canonicalUrl = getCanonicalUrl('/our-story', range);
 
     const jsonLd = {
         '@context': 'https://schema.org',
         '@type': 'AboutPage',
+        '@id': `${canonicalUrl}#about`,
+        url: canonicalUrl,
         mainEntity: {
             '@type': 'Organization',
-            name: 'UrbanClay',
-            foundingDate: '2020',
-            description: 'UrbanClay is India’s leading manufacturer of sustainable, high-precision terracotta cladding and jaali systems.',
-            url: 'https://claytile.in',
-            logo: 'https://claytile.in/urbanclay-logo.png',
+            '@id': `${baseUrl}/#organization`,
+            name: isHybrid ? 'UrbanClay Modern Look' : 'UrbanClay',
+            foundingDate: '2018-05-15',
+            description: isHybrid
+                ? 'UrbanClay Modern Look supplies precision-cast cultured stone, EarthCast brick tiles, flexible stone sheets, and Rope Weave 3D panels pan-India.'
+                : 'UrbanClay supplies sustainable, high-precision terracotta cladding, flexible brick tiles, exposed wirecut bricks, and jaali systems pan-India.',
+            url: baseUrl,
+            logo: isHybrid ? `${MODERN_DOMAIN}/urbanclay-hybrid-logo.png` : `${CLASSIC_DOMAIN}/urbanclay-logo.png`,
             sameAs: [
                 'https://www.linkedin.com/company/urbanclay',
                 'https://www.instagram.com/urbanclay.in',
@@ -69,8 +95,8 @@ export default async function OurStory({
     return (
         <>
             <JsonLd data={jsonLd} />
-            <OurStoryContent data={data} />
+            <SpeakableSchema url={canonicalUrl} cssSelectors={['h1', 'p']} />
+            <OurStoryContent data={data} range={range} />
         </>
     );
 }
-

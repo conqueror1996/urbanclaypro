@@ -65,7 +65,13 @@ export default function PremiumProductCard({ product, variant, index }: PremiumP
         window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
     };
 
-    const variantLink = `/products/${product.category?.slug || 'collection'}/${product.slug}${variant.name !== 'Standard' ? `?variant=${encodeURIComponent(variant.name)}` : ''}`;
+    const isHybrid = range === 'hybrid' || product.range === 'hybrid';
+    const baseHref = `/products/${product.category?.slug || 'collection'}/${product.slug}`;
+    const linkParams = new URLSearchParams();
+    if (variant.name && variant.name !== 'Standard') linkParams.set('variant', variant.name);
+    if (isHybrid) linkParams.set('range', 'hybrid');
+    const linkQs = linkParams.toString();
+    const variantLink = linkQs ? `${baseHref}?${linkQs}` : baseHref;
 
     return (
         <motion.div

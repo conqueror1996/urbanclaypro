@@ -9,34 +9,35 @@ import { GuideData } from '@/lib/products';
 
 interface GuideContentProps {
     data?: GuideData | null;
+    productImages?: Record<string, string>;
 }
 
-export default function GuideContent({ data }: GuideContentProps) {
+export default function GuideContent({ data, productImages = {} }: GuideContentProps) {
     // Fallback data if Sanity data is not available
     const spectrumItems = data?.spectrumItems || [
         {
             title: 'Wirecut',
-            imageUrl: '/images/products/wirecut-texture.jpg',
+            imageUrl: productImages['wirecut'] || productImages['exposed-brick'] || '/images/products/wirecut-texture.jpg',
             description: 'Precision-cut by wire. Sharp edges, uniform shape, and a modern, clean aesthetic.',
             features: ['Sharp, crisp edges', 'Uniform consistency', 'Modern aesthetic'],
             bestFor: 'Modern Facades',
-            link: '/products/exposed-bricks?variant=wirecut'
+            link: '/exposed-brick'
         },
         {
             title: 'Pressed',
-            imageUrl: '/images/products/pressed-texture.jpg',
+            imageUrl: productImages['pressed'] || productImages['terracotta-panels'] || '/images/products/pressed-texture.jpg',
             description: 'Compressed under high pressure. Extremely dense, consistent, and durable.',
             features: ['High density', 'Extreme durability', 'Smooth matte finish'],
             bestFor: 'Heavy Traffic Flooring',
-            link: '/products/exposed-bricks?variant=pressed'
+            link: '/products/floor-tiles'
         },
         {
             title: 'Handmade',
-            imageUrl: '/images/products/handmade-texture.jpg',
+            imageUrl: productImages['handmade'] || '/images/products/handmade-texture.jpg',
             description: 'Molded by hand. Each piece is unique with rustic imperfections and character.',
             features: ['Unique variations', 'Rustic charm', 'Organic texture'],
             bestFor: 'Heritage / Rustic Look',
-            link: '/products/exposed-bricks?variant=handmade'
+            link: '/handmade-brick-tiles'
         }
     ];
 

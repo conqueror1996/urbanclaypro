@@ -1,4 +1,3 @@
-
 import { Product } from './types';
 
 // SEO-Optimized Descriptions conforming to 300+ words best practices
@@ -81,6 +80,11 @@ const DESCRIPTIONS: Record<string, string> = {
 import { KNOWLEDGE_BASE } from './knowledge-base';
 
 export function enhanceProduct(product: Product): Product {
+    // Preserve Modern Look engineered concrete copy — never overwrite with Classic clay templates
+    if (product.range === 'hybrid') {
+        return product;
+    }
+
     // 1. Identify best match
     const categorySlug = product.category?.slug || '';
     const tag = product.tag ? product.tag.toLowerCase().replace(/\s+/g, '-') : '';
@@ -106,8 +110,8 @@ export function enhanceProduct(product: Product): Product {
         let linkedDesc = product.description;
         Object.values(KNOWLEDGE_BASE).forEach(k => {
             const regex = new RegExp(`\\b${k.term}\\b`, 'gi');
-            if (linkedDesc.includes(k.term) && !linkedDesc.includes(`knowledge/${k.slug}`)) {
-               linkedDesc = linkedDesc.replace(regex, `[${k.term}](/knowledge/${k.slug})`);
+            if (linkedDesc.includes(k.term) && !linkedDesc.includes(`wiki/${k.slug}`)) {
+               linkedDesc = linkedDesc.replace(regex, `[${k.term}](/wiki/${k.slug})`);
             }
         });
         return { ...product, description: linkedDesc };
@@ -123,8 +127,8 @@ export function enhanceProduct(product: Product): Product {
         // 3. Authority Interlinking (Knowledge Mesh)
         Object.values(KNOWLEDGE_BASE).forEach(k => {
             const regex = new RegExp(`\\b${k.term}\\b`, 'gi');
-            if (finalDesc.includes(k.term) && !finalDesc.includes(`knowledge/${k.slug}`)) {
-               finalDesc = finalDesc.replace(regex, `[${k.term}](/knowledge/${k.slug})`);
+            if (finalDesc.includes(k.term) && !finalDesc.includes(`wiki/${k.slug}`)) {
+               finalDesc = finalDesc.replace(regex, `[${k.term}](/wiki/${k.slug})`);
             }
         });
 

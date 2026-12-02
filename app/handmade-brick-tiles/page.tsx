@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { resolveRequestRange, getRequestHost, isHybridHost } from '@/lib/range-resolver';
 import { redirect } from 'next/navigation';
 import { getProducts, getPillarHeroImage, getPillarToolkitImage, getProjectsByCategory } from '@/lib/products';
 import PillarPageTemplate from '@/components/PillarPageTemplate';
@@ -25,13 +26,13 @@ export const metadata: Metadata = {
         siteName: 'UrbanClay',
         locale: 'en_IN',
         type: 'website',
-        images: [{ url: 'https://claytile.in/images/products/handmade-brick.jpg', width: 1200, height: 630, alt: 'UrbanClay Handmade Brick Tiles — Artisanal Clay Cladding India' }]
+        images: [{ url: 'https://claytile.in/images/products/handmade-texture.jpg', width: 1200, height: 630, alt: 'UrbanClay Handmade Brick Tiles — Artisanal Clay Cladding India' }]
     },
     twitter: {
         card: 'summary_large_image',
         title: 'Handmade Brick Tiles | Artisanal Cladding India | UrbanClay',
         description: 'Heritage-grade handmade clay brick tiles for luxury projects. Pan-India delivery.',
-        images: ['https://claytile.in/images/products/handmade-brick.jpg']
+        images: ['https://claytile.in/images/products/handmade-texture.jpg']
     },
     alternates: { canonical: 'https://claytile.in/handmade-brick-tiles' }
 };
@@ -42,7 +43,8 @@ export default async function HandmadeBrickTilesPillar({
     searchParams: Promise<{ range?: string }>;
 }) {
     const params = await searchParams;
-    if (params.range === 'hybrid') redirect('/products?range=hybrid');
+    const resolvedRange = await resolveRequestRange(params.range);
+    if (resolvedRange === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/products?range=hybrid');
     const [products, heroImage, specifierToolkitImage, projects_a, projects_b] = await Promise.all([
         getProducts(),
         getPillarHeroImage('handmade-brick-tiles', 'brick-wall-tiles').then(img => img || "/images/products/pressed-texture.jpg"),

@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { resolveRequestRange, getRequestHost, isHybridHost } from '@/lib/range-resolver';
 import { redirect } from 'next/navigation';
 import { getProducts, getPillarHeroImage, getPillarToolkitImage, getProjectsByCategory } from '@/lib/products';
 import { getJournalPosts } from '@/lib/journal';
@@ -26,13 +27,13 @@ export const metadata: Metadata = {
         siteName: 'UrbanClay',
         locale: 'en_IN',
         type: 'website',
-        images: [{ url: 'https://claytile.in/images/products/terracotta-panel.jpg', width: 1200, height: 630, alt: 'UrbanClay Terracotta Rainscreen Panels — Ventilated Facade India' }]
+        images: [{ url: 'https://claytile.in/images/premium-terracotta-facade.webp', width: 1200, height: 630, alt: 'UrbanClay Terracotta Rainscreen Panels — Ventilated Facade India' }]
     },
     twitter: {
         card: 'summary_large_image',
         title: 'Terracotta Facade Panels India | UrbanClay',
         description: 'A1 fire-rated large format terracotta rainscreen panels. Pan-India delivery.',
-        images: ['https://claytile.in/images/products/terracotta-panel.jpg']
+        images: ['https://claytile.in/images/premium-terracotta-facade.webp']
     },
     alternates: { canonical: 'https://claytile.in/terracotta-panels' }
 };
@@ -43,7 +44,8 @@ export default async function TerracottaPanelsPillar({
     searchParams: Promise<{ range?: string }>;
 }) {
     const params = await searchParams;
-    if (params.range === 'hybrid') redirect('/products?range=hybrid');
+    const resolvedRange = await resolveRequestRange(params.range);
+    if (resolvedRange === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/products?range=hybrid');
     const [products, heroImage, specifierToolkitImage, projects, allJournals] = await Promise.all([
         getProducts(),
         getPillarHeroImage('terracotta-panels', 'terracotta-panel').then(img => img || "/images/failure-free-facade.webp"),
