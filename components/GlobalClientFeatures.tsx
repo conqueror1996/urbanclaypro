@@ -5,7 +5,6 @@ import { usePathname } from 'next/navigation';
 import React from 'react';
 
 const FootprintTracker = dynamic(() => import("@/components/FootprintTracker"), { ssr: false });
-const WhatsAppFloat = dynamic(() => import("@/components/WhatsAppFloat"), { ssr: false });
 const MobileActionBar = dynamic(() => import("@/components/MobileActionBar"), { ssr: false });
 const SmartExitPopup = dynamic(() => import("@/components/SmartExitPopup"), { ssr: false });
 const GlobalSampleModal = dynamic(() => import("@/components/GlobalSampleModal"), { ssr: false });
@@ -31,7 +30,6 @@ export default function GlobalClientFeatures() {
             <WebVitalsReporter />
             <GlobalSampleModal />
             <SmartExitPopup />
-            <WhatsAppFloat />
             <MobileActionBar />
         </>
     );
