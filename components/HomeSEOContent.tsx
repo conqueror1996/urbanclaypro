@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { CLASSIC_HOMEPAGE_FAQS, HYBRID_HOMEPAGE_FAQS } from './FAQSchema';
+import { CLASSIC_HOMEPAGE_FAQS, HYBRID_HOMEPAGE_FAQS } from '@/lib/seo-faqs';
 
 interface HomeSEOContentProps {
     range?: 'clay' | 'hybrid';

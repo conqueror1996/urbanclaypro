@@ -1,4 +1,3 @@
-'use client';
 import JsonLd from './JsonLd';
 
 interface Step { name: string; text: string; image?: string; }

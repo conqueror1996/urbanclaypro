@@ -1,64 +1,11 @@
-'use client';
 import JsonLd from './JsonLd';
+import {
+    CLASSIC_HOMEPAGE_FAQS,
+    HYBRID_HOMEPAGE_FAQS,
+    type HomepageFaqItem,
+} from '@/lib/seo-faqs';
 
-export interface HomepageFaqItem {
-    question: string;
-    answer: string;
-}
-
-export const CLASSIC_HOMEPAGE_FAQS: HomepageFaqItem[] = [
-    {
-        question: 'Does clay brick cladding really cost less than exterior paint over 10 years?',
-        answer: 'Yes. Exterior paint requires repainting every 5 years (₹2,500 initial plus ₹5,000 in repaints for 100 sqft = ₹7,500 over 10 years, ongoing). Wirecut clay brick cladding (₹45–₹95/sqft, ~₹7,000 per 100 sqft) is kiln-fired at 1000–1200°C and requires zero repainting over a 50+ year lifespan.'
-    },
-    {
-        question: 'Can UrbanClay flexible brick tiles be installed over existing plastered or painted walls?',
-        answer: 'Yes. Flexible brick tiles are 3mm thick and weigh 6–8 kg/m² (90% lighter than full brick). They bond directly onto cured cement plaster, concrete, brick, drywall, or tile using polymer-modified C2TE tile adhesive — and wrap around circular columns down to 30cm radius without structural reinforcement.'
-    },
-    {
-        question: 'What types of terracotta tiles and exposed bricks does UrbanClay offer?',
-        answer: 'UrbanClay Classic Look supplies five core systems: Wirecut Exposed Bricks (₹45–₹95/sqft), 3mm Flexible Brick Tiles (₹85–₹150/sqft), Handmade Clay Brick Tiles (₹120–₹220/sqft), Terracotta Jali Breeze Blocks (₹180–₹450/sqft), and Ventilated Terracotta Rainscreen Panels (₹350–₹800/sqft).'
-    },
-    {
-        question: 'How do you prevent white efflorescence in exposed terracotta facades?',
-        answer: 'UrbanClay uses washed, low-alkali clay fired at 1000–1200°C to eliminate soluble salts before dispatch. Combined with proper polymer adhesive and breathable water-repellent sealing after installation, facades remain virtually efflorescence-free through heavy Indian monsoons.'
-    },
-    {
-        question: 'Are terracotta tiles and jalis effective in hot cities like Delhi, Hyderabad, and Ahmedabad?',
-        answer: 'Yes. Kiln-fired clay provides high thermal mass and low thermal conductivity (0.5–0.8 W/m·K), buffering heat transfer. Ventilated terracotta jalis and rainscreen panels lower indoor temperatures by 4–7°C and cut HVAC cooling loads by up to 20–30%.'
-    },
-    {
-        question: 'How fast does UrbanClay deliver samples and bulk orders across India?',
-        answer: 'Free physical sample boxes (up to 5 samples) ship within 24–48 hours pan-India. Bulk deliveries reach Mumbai and Pune within 1–2 days, and Bengaluru, Hyderabad, Chennai, Delhi NCR, Ahmedabad, Goa, and Kolkata within 2–5 working days.'
-    }
-];
-
-export const HYBRID_HOMEPAGE_FAQS: HomepageFaqItem[] = [
-    {
-        question: 'How is Cultured Stone different from natural quarried stone in India?',
-        answer: 'Cultured stone is factory-cast concrete composite reinforced with mineral aggregates and integral iron oxide pigments. It replicates natural fieldstone and ledgestone while weighing 60% less (45–55 kg/m² vs 110+ kg/m²), costing 40–60% less (₹110–₹160/sqft vs ₹250–₹2000/sqft), and requiring zero periodic sealing.'
-    },
-    {
-        question: 'What engineered stone cladding products are in UrbanClay Modern Look?',
-        answer: 'Modern Look comprises four specialized lines: Cultured Stone Fieldstone Panels (₹110–₹160/sqft), EarthCast Concrete Brick Tiles (₹85–₹130/sqft), Flexible Sheet Stone Veneer (8–12mm, ₹95–₹140/sqft), and Rope Weave 3D Panels (₹140–₹180/sqft).'
-    },
-    {
-        question: 'Can engineered stone cladding withstand Mumbai, Goa, and Chennai coastal weather?',
-        answer: 'Yes. Modern Look panels are tested to 500-hour ASTM B117 coastal salt spray resistance, 50+ freeze-thaw cycles, <10% water absorption, and ≥17–20 MPa compressive strength. Integral iron oxide mineral pigments ensure UV-stable colour permanence for 25+ years.'
-    },
-    {
-        question: 'Can Flexible Sheet Stone wrap curved walls, pillars, and exterior soffits?',
-        answer: 'Yes. UrbanClay Flexible Sheet Stone is 8–12mm thin, backed by high-tensile fiberglass mesh, and weighs only 12–18 kg/m². It bends around circular columns and curved walls with radii as tight as 50cm using C2TE polymer adhesive.'
-    },
-    {
-        question: 'What is the 10-year cost comparison between Cultured Stone, ACP, and Natural Stone?',
-        answer: 'Over 10 years on a 100 sqft exterior wall in India, Natural Stone totals ~₹45,000 including periodic sealing, and ACP totals ~₹25,000 with cleaning and panel fading. UrbanClay Cultured Stone totals ₹11,000–₹13,000 installed once with zero ongoing maintenance.'
-    },
-    {
-        question: 'Does UrbanClay support architects and developers on commercial IT parks and high-rise projects?',
-        answer: 'Yes. UrbanClay provides free architect sample kits, CAD section details, substrate load recommendations (mechanical anchor specs above G+4), bulk developer pricing, and direct dispatch across Mumbai, Pune, Bengaluru, Hyderabad, Delhi NCR, Chennai, Ahmedabad, Kolkata, and Goa.'
-    }
-];
+export { CLASSIC_HOMEPAGE_FAQS, HYBRID_HOMEPAGE_FAQS, type HomepageFaqItem };
 
 export default function FAQSchema({ range = 'clay' }: { range?: 'clay' | 'hybrid' }) {
     const items = range === 'hybrid' ? HYBRID_HOMEPAGE_FAQS : CLASSIC_HOMEPAGE_FAQS;
