@@ -151,12 +151,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: now,
         changeFrequency: 'weekly' as const,
         priority: route === '' ? 1.0
-            : route === '/products' ? 0.95
-            : ['/flexible-brick-tiles', '/terracotta-panels', '/exposed-brick', '/handmade-brick-tiles', '/terracotta-jali', '/terracotta-tiles-india'].includes(route) ? 0.92
-            : ['/hyderabad', '/bengaluru', '/chennai', '/maharashtra', '/mumbai'].includes(route) ? 0.95
-            : ['/pune', '/nagpur', '/nashik', '/aurangabad', '/delhi', '/ahmedabad', '/kolkata'].includes(route) ? 0.90
+            : ['/commercial', '/terracotta-panels', '/maharashtra', '/mumbai', '/pune', '/bengaluru', '/hyderabad', '/chennai', '/products'].includes(route) ? 0.96
+            : ['/nagpur', '/nashik', '/aurangabad', '/kochi', '/coimbatore', '/vizag', '/flexible-brick-tiles', '/exposed-brick', '/handmade-brick-tiles', '/terracotta-jali', '/terracotta-tiles-india'].includes(route) ? 0.92
+            : ['/delhi', '/ahmedabad', '/kolkata'].includes(route) ? 0.88
             : ['/guide', '/comparison', '/architects'].includes(route) ? 0.88
-            : ['/jaipur', '/goa', '/kochi', '/chandigarh', '/vizag', '/coimbatore'].includes(route) ? 0.85
+            : ['/jaipur', '/goa', '/chandigarh'].includes(route) ? 0.85
             : 0.78,
     }));
 

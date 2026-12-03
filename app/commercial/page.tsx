@@ -6,6 +6,12 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import QuoteForm from '@/components/QuoteForm';
+import JsonLd from '@/components/JsonLd';
+import {
+    generateEnterpriseClayFacadeGraph,
+    getRegionalEnterpriseKeywords,
+    getRegionalGeoMeta,
+} from '@/lib/enterprise-clay-seo';
 
 export const metadata: Metadata = {
     title: 'Commercial Cladding & Bulk Brick Supplier | UrbanClay B2B',
@@ -16,8 +22,11 @@ export const metadata: Metadata = {
         'Wholesale Terracotta Tiles',
         'Project Supplies Construction',
         'Builder Floor Tiles Wholesale',
-        'Institutional Architecture Materials'
+        'Institutional Architecture Materials',
+        ...getRegionalEnterpriseKeywords('commercial'),
     ],
+    other: getRegionalGeoMeta('commercial'),
+    alternates: { canonical: 'https://claytile.in/commercial' },
     openGraph: {
         title: 'Commercial & Institutional Supply | UrbanClay B2B',
         description: 'Volume pricing and technical support for large-scale developments.',
@@ -35,6 +44,7 @@ export default async function CommercialPage({
     if (resolvedRange === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/products?range=hybrid');
     return (
         <div className="bg-white min-h-screen text-[#2A1E16]">
+            <JsonLd data={generateEnterpriseClayFacadeGraph('commercial')} />
             <Header />
 
             {/* HERO */}

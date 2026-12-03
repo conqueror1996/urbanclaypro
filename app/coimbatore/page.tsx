@@ -6,6 +6,11 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 import LeadCapture from '@/components/LeadCapture';
+import {
+    generateEnterpriseClayFacadeGraph,
+    getRegionalEnterpriseKeywords,
+    getRegionalGeoMeta,
+} from '@/lib/enterprise-clay-seo';
 
 export const revalidate = 86400;
 
@@ -31,7 +36,9 @@ export const metadata: Metadata = {
         'tamil nadu terracotta supplier',
         'terracotta facade coimbatore price',
         'campus architecture exposed brick coimbatore',
+        ...getRegionalEnterpriseKeywords('coimbatore'),
     ],
+    other: getRegionalGeoMeta('coimbatore'),
     openGraph: {
         title: "Terracotta Tiles Coimbatore | Clay Brick & Exposed Brick | UrbanClay",
         description: "Coimbatore's #1 terracotta supplier. Wirecut exposed brick, flexible clay tiles & facade panels from ₹45/sqft. 2–3 day delivery across Tamil Nadu.",
@@ -227,6 +234,7 @@ export default async function CoimbatorePage() {
             <JsonLd data={faqSchema} />
             <JsonLd data={serviceSchema} />
             <JsonLd data={breadcrumbSchema} />
+            <JsonLd data={generateEnterpriseClayFacadeGraph('coimbatore')} />
 
             <Header />
 

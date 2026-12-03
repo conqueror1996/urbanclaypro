@@ -5,6 +5,11 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 import LeadCapture from '@/components/LeadCapture';
+import {
+    generateEnterpriseClayFacadeGraph,
+    getRegionalEnterpriseKeywords,
+    getRegionalGeoMeta,
+} from '@/lib/enterprise-clay-seo';
 
 export const revalidate = 86400;
 
@@ -211,7 +216,9 @@ export async function generateMetadata(
             'architectural clay products nagpur',
             'vidarbha terracotta supplier',
             'clay facade panels nagpur',
+            ...getRegionalEnterpriseKeywords('nagpur'),
         ],
+        other: getRegionalGeoMeta('nagpur'),
         openGraph: {
             title: "Terracotta Tiles Nagpur | Heat-Resistant Clay Supplier | UrbanClay",
             description: "Nagpur's #1 terracotta supplier. Heat-resistant clay tiles perfect for 48°C summers. Exposed brick, flexible tiles, facade panels from ₹45/sqft. Same-day dispatch.",
@@ -415,6 +422,7 @@ export default async function NagpurPage(
             <JsonLd data={classicFaqSchema} />
             <JsonLd data={classicServiceSchema} />
             <JsonLd data={classicBreadcrumbSchema} />
+            <JsonLd data={generateEnterpriseClayFacadeGraph('nagpur')} />
 
             <Header />
 

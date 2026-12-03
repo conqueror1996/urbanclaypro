@@ -5,6 +5,11 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 import LeadCapture from '@/components/LeadCapture';
+import {
+    generateEnterpriseClayFacadeGraph,
+    getRegionalEnterpriseKeywords,
+    getRegionalGeoMeta,
+} from '@/lib/enterprise-clay-seo';
 
 export const revalidate = 86400;
 
@@ -90,7 +95,9 @@ export async function generateMetadata(
             'clay facade panels PCMC pune',
             'sustainable building materials pune',
             'LEED certified materials pune',
+            ...getRegionalEnterpriseKeywords('pune'),
         ],
+        other: getRegionalGeoMeta('pune'),
         openGraph: {
             title: "Terracotta Tiles Pune | #1 Clay Supplier | UrbanClay",
             description: "Pune's #1 terracotta supplier. Exposed brick, flexible tiles, facade panels from ₹45/sqft. 400+ architects trust us. Same-day dispatch.",
@@ -510,6 +517,7 @@ export default async function PunePage(
             <JsonLd data={classicFaqSchema} />
             <JsonLd data={classicServiceSchema} />
             <JsonLd data={classicBreadcrumbSchema} />
+            <JsonLd data={generateEnterpriseClayFacadeGraph('pune')} />
 
             <Header />
 

@@ -5,6 +5,11 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 import LeadCapture from '@/components/LeadCapture';
+import {
+    generateEnterpriseClayFacadeGraph,
+    getRegionalEnterpriseKeywords,
+    getRegionalGeoMeta,
+} from '@/lib/enterprise-clay-seo';
 
 export const revalidate = 86400;
 
@@ -101,7 +106,9 @@ export async function generateMetadata({
             'terracotta cladding adyar',
             'salt resistant clay tiles chennai',
             'rooftop cooling tiles chennai',
+            ...getRegionalEnterpriseKeywords('chennai'),
         ],
+        other: getRegionalGeoMeta('chennai'),
         openGraph: {
             title: 'Terracotta Tiles Chennai | Salt-Resistant Clay Facade | UrbanClay',
             description:
@@ -365,7 +372,7 @@ function ClassicSchemas() {
         },
     };
 
-    return <JsonLd data={[localBusiness, breadcrumb, faq, service]} />;
+    return <JsonLd data={[localBusiness, breadcrumb, faq, service, generateEnterpriseClayFacadeGraph('chennai')]} />;
 }
 
 // ─── Page Component ───────────────────────────────────────────────────────────

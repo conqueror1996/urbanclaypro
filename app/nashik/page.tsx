@@ -5,6 +5,11 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 import LeadCapture from '@/components/LeadCapture';
+import {
+    generateEnterpriseClayFacadeGraph,
+    getRegionalEnterpriseKeywords,
+    getRegionalGeoMeta,
+} from '@/lib/enterprise-clay-seo';
 
 export const revalidate = 86400;
 
@@ -210,7 +215,9 @@ export async function generateMetadata(
             'wine country architecture nashik',
             'sustainable building materials nashik',
             'clay facade panels north maharashtra',
+            ...getRegionalEnterpriseKeywords('nashik'),
         ],
+        other: getRegionalGeoMeta('nashik'),
         openGraph: {
             title: "Terracotta Tiles Nashik | #1 Clay Supplier North Maharashtra | UrbanClay",
             description: "Nashik's #1 terracotta supplier. Clay tiles, exposed bricks, facade panels from ₹45/sqft. 200+ architects trust us. Same-day dispatch.",
@@ -414,6 +421,7 @@ export default async function NashikPage(
             <JsonLd data={classicFaqSchema} />
             <JsonLd data={classicServiceSchema} />
             <JsonLd data={classicBreadcrumbSchema} />
+            <JsonLd data={generateEnterpriseClayFacadeGraph('nashik')} />
 
             <Header />
 

@@ -4,6 +4,11 @@ import { redirect } from 'next/navigation';
 import { getProducts, getPillarHeroImage, getPillarToolkitImage, getProjectsByCategory } from '@/lib/products';
 import { getJournalPosts } from '@/lib/journal';
 import PillarPageTemplate from '@/components/PillarPageTemplate';
+import {
+    generateEnterpriseClayFacadeGraph,
+    getRegionalEnterpriseKeywords,
+    getRegionalGeoMeta,
+} from '@/lib/enterprise-clay-seo';
 
 export const metadata: Metadata = {
     title: "Large Format Terracotta Rainscreen Facade Panels India | UrbanClay",
@@ -18,8 +23,10 @@ export const metadata: Metadata = {
         'rainscreen facade panels',
         'extruded terracotta louvers',
         'terracotta baguettes',
-        'sustainable facade cladding india'
+        'sustainable facade cladding india',
+        ...getRegionalEnterpriseKeywords('panels'),
     ],
+    other: getRegionalGeoMeta('panels'),
     openGraph: {
         title: 'Terracotta Rainscreen Facade Panels | UrbanClay India',
         description: 'Large format terracotta facade panels — A1 fire-rated, thermal insulating, sustainable. For high-rise and commercial buildings across India.',
@@ -132,10 +139,13 @@ export default async function TerracottaPanelsPillar({
         ]
     };
 
+    const enterprisePanelSchema = generateEnterpriseClayFacadeGraph('panels');
+
     return (
         <>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(enterprisePanelSchema) }} />
         <PillarPageTemplate
             title="India’s Most Engineered Terracotta Facade System"
             subtitle="Designed for architects who refuse site failures."

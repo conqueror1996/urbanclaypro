@@ -5,6 +5,11 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 import LeadCapture from '@/components/LeadCapture';
+import {
+    generateEnterpriseClayFacadeGraph,
+    getRegionalEnterpriseKeywords,
+    getRegionalGeoMeta,
+} from '@/lib/enterprise-clay-seo';
 
 export const revalidate = 86400;
 
@@ -102,7 +107,9 @@ export async function generateMetadata({
             'terracotta cladding jubilee hills',
             'handmade bricks hyderabad',
             'cooling tiles hyderabad',
+            ...getRegionalEnterpriseKeywords('hyderabad'),
         ],
+        other: getRegionalGeoMeta('hyderabad'),
         openGraph: {
             title: 'Terracotta Tiles & Jali Blocks Hyderabad | UrbanClay',
             description:
@@ -721,6 +728,7 @@ export default async function HyderabadPage({
     return (
         <div className="min-h-screen bg-[#FAF9F6]">
             <JsonLd data={classicSchemas} />
+            <JsonLd data={generateEnterpriseClayFacadeGraph('hyderabad')} />
             <Header />
 
             {/* Announcement Bar */}

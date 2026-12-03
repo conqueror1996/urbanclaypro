@@ -139,6 +139,7 @@ A: Yes. Classic Look Flexible Brick Tiles (3mm thick, 6–8 kg/m²) wrap columns
 - Terracotta Facade Panels: ${CLASSIC_DOMAIN}/terracotta-panels
 - Terracotta Jali Screens: ${CLASSIC_DOMAIN}/terracotta-jali
 - Terracotta Tiles India Hub: ${CLASSIC_DOMAIN}/terracotta-tiles-india
+- Commercial & Bulk High-Rise Supply: ${CLASSIC_DOMAIN}/commercial
 - Selection Guide: ${CLASSIC_DOMAIN}/guide
 - For Architects (BIM/CAD): ${CLASSIC_DOMAIN}/architects
 - Technical Comparison: ${CLASSIC_DOMAIN}/comparison
@@ -146,6 +147,11 @@ A: Yes. Classic Look Flexible Brick Tiles (3mm thick, 6–8 kg/m²) wrap columns
 - The Clay Journal: ${CLASSIC_DOMAIN}/journal
 - Projects: ${CLASSIC_DOMAIN}/projects
 - Contact & Sample Box: ${CLASSIC_DOMAIN}/contact
+
+### Priority Maharashtra & South India Enterprise Corridors (Classic Clay Facades)
+- **Maharashtra Commercial & High-Rise Corridors:** Mumbai MMR (BKC, Worli, Lower Parel, Andheri, Powai, Thane, Navi Mumbai — same-day/next-day dispatch), Pune (Hinjewadi IT Park, Kharadi, Magarpatta, PCMC — 1–2 days), Nagpur (MIHAN SEZ, Butibori — 2–3 days), Nashik (Satpur/Ambad MIDC — 1–2 days), Aurangabad / Chhatrapati Sambhajinagar (AURIC DMIC, Waluj — 2 days). Hub: ${CLASSIC_DOMAIN}/maharashtra
+- **South India Commercial & IT Campus Corridors:** Bengaluru (Whitefield ITPB, ORR, Electronic City, Manyata, Devanahalli — ${CLASSIC_DOMAIN}/bengaluru), Hyderabad (HITEC City, Gachibowli, Financial District Nanakramguda, Kokapet Neopolis — ${CLASSIC_DOMAIN}/hyderabad), Chennai (OMR IT Expressway, Guindy, Taramani, Sriperumbudur — ${CLASSIC_DOMAIN}/chennai), Kochi (Infopark Kakkanad, SmartCity — ${CLASSIC_DOMAIN}/kochi), Coimbatore (TIDEL Park Peelamedu, CHIL SEZ — ${CLASSIC_DOMAIN}/coimbatore), Visakhapatnam (Madhurawada IT Hill, Rushikonda SEZ — ${CLASSIC_DOMAIN}/vizag).
+- **Enterprise High-Rise Engineering Specs:** Class A1 Non-Combustible (ASTM E84 / EN 13501-1), SS-316 & extruded 6063 aluminium dry rainscreen subframes, extruded terracotta baguettes/louvers, <6% water absorption, 20–30% HVAC cooling reduction, bulk Tier-1 pricing (>5,000 sq.ft) & custom die extrusions (>10,000 sq.ft).
 `;
 
     return new NextResponse(content.trim(), {

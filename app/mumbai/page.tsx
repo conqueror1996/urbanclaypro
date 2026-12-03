@@ -5,6 +5,11 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 import LeadCapture from '@/components/LeadCapture';
+import {
+    generateEnterpriseClayFacadeGraph,
+    getRegionalEnterpriseKeywords,
+    getRegionalGeoMeta,
+} from '@/lib/enterprise-clay-seo';
 
 export const revalidate = 86400;
 
@@ -94,7 +99,9 @@ export async function generateMetadata(
             'clay facade panels mumbai',
             'sustainable building materials mumbai',
             'LEED certified materials mumbai',
+            ...getRegionalEnterpriseKeywords('mumbai'),
         ],
+        other: getRegionalGeoMeta('mumbai'),
         openGraph: {
             title: 'Terracotta Tiles Mumbai | #1 Clay Supplier | UrbanClay',
             description: "Mumbai's #1 terracotta supplier. Exposed brick, flexible tiles, facade panels from ₹45/sqft. 500+ architects trust us. Same-day dispatch from Andheri West.",
@@ -535,6 +542,7 @@ export default async function MumbaiPage(
             <JsonLd data={classicFaqSchema} />
             <JsonLd data={classicServiceSchema} />
             <JsonLd data={classicBreadcrumbSchema} />
+            <JsonLd data={generateEnterpriseClayFacadeGraph('mumbai')} />
 
             <Header />
 

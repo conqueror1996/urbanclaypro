@@ -18,6 +18,10 @@ import {
   generateHybridGlobalSchema,
   generateHybridServiceSchema,
 } from "@/lib/schema";
+import {
+  getRegionalEnterpriseKeywords,
+  getRegionalGeoMeta,
+} from "@/lib/enterprise-clay-seo";
 import GlobalClientFeatures from "@/components/GlobalClientFeatures";
 import ThemeManager from "@/components/ThemeManager";
 
@@ -158,7 +162,8 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description:
       "India's premier supplier of high-precision clay facades. Delivering flexible brick tiles, large format terracotta panels, exposed wirecut bricks, terracotta jali, and bespoke handmade bricks across Maharashtra, Karnataka, Tamil Nadu, Kerala, Gujarat, Delhi NCR & pan-India.",
-    keywords: SEO_KEYWORDS,
+    keywords: [...SEO_KEYWORDS, ...getRegionalEnterpriseKeywords('national')],
+    other: getRegionalGeoMeta('national'),
     authors: [{ name: "UrbanClay", url: CLASSIC_DOMAIN }],
     creator: "UrbanClay",
     publisher: "UrbanClay",

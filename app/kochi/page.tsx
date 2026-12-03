@@ -6,6 +6,11 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 import LeadCapture from '@/components/LeadCapture';
+import {
+    generateEnterpriseClayFacadeGraph,
+    getRegionalEnterpriseKeywords,
+    getRegionalGeoMeta,
+} from '@/lib/enterprise-clay-seo';
 
 export const revalidate = 86400;
 
@@ -33,7 +38,9 @@ export const metadata: Metadata = {
         'salt spray resistant tiles kerala',
         'boutique hotel cladding kochi',
         'fort kochi heritage tiles',
+        ...getRegionalEnterpriseKeywords('kochi'),
     ],
+    other: getRegionalGeoMeta('kochi'),
     openGraph: {
         title: 'Terracotta Tiles Kochi | Coastal & Monsoon Rated Clay Supplier | UrbanClay',
         description: "Kochi's #1 terracotta supplier — ASTM B117 salt-spray rated for 85%+ coastal humidity. Fort Kochi heritage restoration, InfoPark campuses, luxury villas. From ₹45/sqft.",
@@ -229,6 +236,7 @@ export default async function KochiPage() {
             <JsonLd data={faqSchema} />
             <JsonLd data={serviceSchema} />
             <JsonLd data={breadcrumbSchema} />
+            <JsonLd data={generateEnterpriseClayFacadeGraph('kochi')} />
 
             <Header />
 

@@ -5,6 +5,11 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 import LeadCapture from '@/components/LeadCapture';
+import {
+    generateEnterpriseClayFacadeGraph,
+    getRegionalEnterpriseKeywords,
+    getRegionalGeoMeta,
+} from '@/lib/enterprise-clay-seo';
 
 export const revalidate = 86400;
 
@@ -105,7 +110,9 @@ export async function generateMetadata({
             'terracotta tiles whitefield',
             'LEED terracotta bangalore',
             'green building clay tiles bangalore',
+            ...getRegionalEnterpriseKeywords('bengaluru'),
         ],
+        other: getRegionalGeoMeta('bengaluru'),
         openGraph: {
             title: 'Terracotta Tiles Bangalore | LEED Clay Facade & Brick | UrbanClay',
             description:
@@ -706,7 +713,7 @@ export default async function BengaluruPage({
 
     return (
         <div className="min-h-screen bg-[#FAF9F6]">
-            <JsonLd data={[localBusinessSchema, breadcrumbSchema, faqSchema, serviceSchema]} />
+            <JsonLd data={[localBusinessSchema, breadcrumbSchema, faqSchema, serviceSchema, generateEnterpriseClayFacadeGraph('bengaluru')]} />
             <Header />
 
             {/* Announcement Bar */}

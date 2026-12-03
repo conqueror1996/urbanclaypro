@@ -9,6 +9,7 @@ import { getProducts, getProjects, getHomePageData } from '@/lib/products';
 import { extractSearchTerm, generateDynamicTitle } from '@/lib/search-injection';
 import { resolveRequestRange, getCanonicalUrl, MODERN_DOMAIN, CLASSIC_DOMAIN } from '@/lib/range-resolver';
 import { generateDefinedTermSetSchema } from '@/lib/schema';
+import { generateEnterpriseClayFacadeGraph, getRegionalEnterpriseKeywords, getRegionalGeoMeta } from '@/lib/enterprise-clay-seo';
 import { Metadata } from 'next';
 
 const SectionSkeleton = () => <div className="w-full py-20 animate-pulse bg-[var(--sand)]"><div className="max-w-6xl mx-auto px-4"><div className="h-8 bg-[var(--line)] rounded w-1/3 mb-6" /><div className="h-4 bg-[var(--line)] rounded w-2/3 mb-3" /><div className="h-4 bg-[var(--line)] rounded w-1/2" /></div></div>;
@@ -122,7 +123,8 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     return {
         title: "UrbanClay® | India's #1 Terracotta Facade & Flexible Brick Cladding Systems",
         description: "India's premier supplier of high-precision clay facade panels. Specializing in flexible brick tiles, brick claddings, terracotta wall tile, and wirecut perforated bricks for architectural mastery. Engineered for zero-failure performance pan-India.",
-        keywords: SEO_KEYWORDS,
+        keywords: [...SEO_KEYWORDS, ...getRegionalEnterpriseKeywords('national')],
+        other: getRegionalGeoMeta('national'),
         openGraph: {
             title: "UrbanClay® | India's #1 Terracotta Facade & Flexible Brick Cladding Systems",
             description: "Built for the elements. Our engineered terracotta systems ensure thermal comfort and structural longevity across India.",
@@ -418,7 +420,7 @@ export default async function Home({ searchParams }: Props) {
 
     return (
         <div className="min-h-screen bg-[var(--sand)] text-[var(--ink)]">
-            {range === 'clay' && <JsonLd data={jsonLd} />}
+            {range === 'clay' && <JsonLd data={[jsonLd, generateEnterpriseClayFacadeGraph('national')]} />}
             {hybridOrgSchema && <JsonLd data={hybridOrgSchema} />}
             <JsonLd data={[glossarySchema, tableSchema]} />
             <FAQSchema range={range} />

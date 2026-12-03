@@ -12,6 +12,7 @@ import { regions } from '@/lib/locations';
 
 import { truncate } from '@/lib/seo-utils';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import { getDynamicCitySeoEnhancement } from '@/lib/enterprise-clay-seo';
 
 // Revalidate every hour
 export const revalidate = 3600;
@@ -71,10 +72,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         `Best Cladding for ${data.name} Climate`
     ];
 
+    const dynSeo = getDynamicCitySeoEnhancement(data.slug, data.name, data.region);
+
     return {
         title: title,
         description: description,
-        keywords: [...cityKeywords, ...SEO_KEYWORDS],
+        keywords: [...cityKeywords, ...dynSeo.enterpriseKeywords, ...SEO_KEYWORDS],
+        other: dynSeo.geoMeta,
         openGraph: {
             title: title,
             description: description,
@@ -207,9 +211,14 @@ export default async function CityPage({ params, searchParams }: PageProps) {
         }))
     };
 
+    const dynSeo = getDynamicCitySeoEnhancement(data.slug, data.name, data.region);
+    const schemas = dynSeo.serviceGraph
+        ? [localBusinessJsonLd, breadcrumbJsonLd, faqJsonLd, dynSeo.serviceGraph]
+        : [localBusinessJsonLd, breadcrumbJsonLd, faqJsonLd];
+
     return (
         <div className="min-h-screen bg-white">
-            <JsonLd data={[localBusinessJsonLd, breadcrumbJsonLd, faqJsonLd]} />
+            <JsonLd data={schemas} />
             <Header />
 
             <main className="pt-32 pb-20">

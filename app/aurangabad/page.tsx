@@ -5,6 +5,11 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 import LeadCapture from '@/components/LeadCapture';
+import {
+    generateEnterpriseClayFacadeGraph,
+    getRegionalEnterpriseKeywords,
+    getRegionalGeoMeta,
+} from '@/lib/enterprise-clay-seo';
 
 export const revalidate = 86400;
 
@@ -210,7 +215,9 @@ export async function generateMetadata(
             'sustainable building materials aurangabad',
             'clay facade panels marathwada',
             'ajanta ellora architecture aurangabad',
+            ...getRegionalEnterpriseKeywords('aurangabad'),
         ],
+        other: getRegionalGeoMeta('aurangabad'),
         openGraph: {
             title: "Terracotta Tiles Aurangabad | #1 Clay Supplier Marathwada | UrbanClay",
             description: "Aurangabad's #1 terracotta supplier. Clay tiles, exposed bricks, facade panels from ₹45/sqft. 150+ architects trust us. 2-day delivery across Marathwada.",
@@ -414,6 +421,7 @@ export default async function AurangabadPage(
             <JsonLd data={classicFaqSchema} />
             <JsonLd data={classicServiceSchema} />
             <JsonLd data={classicBreadcrumbSchema} />
+            <JsonLd data={generateEnterpriseClayFacadeGraph('aurangabad')} />
 
             <Header />
 

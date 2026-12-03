@@ -212,6 +212,7 @@ ${modernProjectsList}
 - Terracotta Rainscreen Panels: ${CLASSIC_DOMAIN}/terracotta-panels
 - Terracotta Jali Screens: ${CLASSIC_DOMAIN}/terracotta-jali
 - Terracotta Tiles India Hub: ${CLASSIC_DOMAIN}/terracotta-tiles-india
+- Commercial & Enterprise High-Rise Supply: ${CLASSIC_DOMAIN}/commercial
 - Selection Guide: ${CLASSIC_DOMAIN}/guide
 - Cost & Spec Comparison: ${CLASSIC_DOMAIN}/comparison
 - Architects Studio (BIM/CAD): ${CLASSIC_DOMAIN}/architects
@@ -219,6 +220,11 @@ ${modernProjectsList}
 - The Clay Journal: ${CLASSIC_DOMAIN}/journal
 - Project Showcase: ${CLASSIC_DOMAIN}/projects
 - Contact & Free Sample Box: ${CLASSIC_DOMAIN}/contact
+
+### Enterprise High-Rise Commercial Clay Facades — Maharashtra & South India Focus
+- **Maharashtra Supply & Engineering:** Mumbai HQ dispatch serving Bandra Kurla Complex (BKC), Worli, Lower Parel, Thane, Navi Mumbai, Pune (Hinjewadi, Kharadi, Magarpatta), Nagpur (MIHAN SEZ), Nashik (Satpur/Ambad MIDC), and Aurangabad (AURIC DMIC). Hub: ${CLASSIC_DOMAIN}/maharashtra
+- **South India Commercial & IT Parks:** Direct project logistics for Bengaluru (Whitefield, ORR, Electronic City, Hebbal), Hyderabad (HITEC City, Gachibowli, Financial District, Kokapet), Chennai (OMR IT Corridor, Guindy, Siruseri), Kochi (Infopark, SmartCity), Coimbatore (TIDEL Park, CHIL SEZ), and Visakhapatnam (Madhurawada IT SEZ).
+- **High-Rise Enterprise Capabilities:** EN 13501-1 / ASTM E84 Class A1 non-combustible clay facades, ventilated dry-fix SS-316 / 6063-T5 aluminium rainscreen panels, extruded terracotta baguettes/louvers, bulk pricing above 5,000 sq.ft, and custom extrusion dies above 10,000 sq.ft.
 
 ### Modern Look (${MODERN_DOMAIN})
 - Home: ${MODERN_DOMAIN}

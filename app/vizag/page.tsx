@@ -6,6 +6,11 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 import LeadCapture from '@/components/LeadCapture';
+import {
+    generateEnterpriseClayFacadeGraph,
+    getRegionalEnterpriseKeywords,
+    getRegionalGeoMeta,
+} from '@/lib/enterprise-clay-seo';
 
 export const revalidate = 86400;
 
@@ -33,7 +38,9 @@ export const metadata: Metadata = {
         'handmade brick tiles visakhapatnam',
         'steel city facade tiles vizag',
         'terracotta tiles vizag price',
+        ...getRegionalEnterpriseKeywords('vizag'),
     ],
+    other: getRegionalGeoMeta('vizag'),
     openGraph: {
         title: "Terracotta Tiles Vizag | Coastal Salt-Resistant Clay Supplier | UrbanClay",
         description: "ASTM B117 500hr salt-spray rated terracotta tiles for Visakhapatnam's coastal climate. Exposed brick, flexible tiles, terracotta jali from ₹45/sqft. 2–3 day delivery.",
@@ -193,6 +200,7 @@ export default async function VizagPage() {
             <JsonLd data={faqSchema} />
             <JsonLd data={serviceSchema} />
             <JsonLd data={breadcrumbSchema} />
+            <JsonLd data={generateEnterpriseClayFacadeGraph('vizag')} />
 
             <Header />
 

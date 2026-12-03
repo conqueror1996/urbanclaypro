@@ -6,6 +6,11 @@ import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 import LeadCapture from '@/components/LeadCapture';
 import { redirect } from 'next/navigation';
+import {
+    generateEnterpriseClayFacadeGraph,
+    getRegionalEnterpriseKeywords,
+    getRegionalGeoMeta,
+} from '@/lib/enterprise-clay-seo';
 
 export const revalidate = 86400;
 
@@ -30,8 +35,10 @@ export const metadata: Metadata = {
         'premium terracotta supplier konkan',
         'terracotta tiles nagpur',
         'terracotta tiles nashik',
-        'clay tiles aurangabad'
+        'clay tiles aurangabad',
+        ...getRegionalEnterpriseKeywords('maharashtra'),
     ],
+    other: getRegionalGeoMeta('maharashtra'),
     openGraph: {
         title: "Terracotta Tiles Maharashtra | Mumbai-Based #1 Clay Supplier | UrbanClay",
         description: "Maharashtra's #1 terracotta manufacturer. Mumbai HQ. Clay tiles, wirecut bricks, facade panels, terracotta jali from ₹45/sqft. All 36 districts in 1-3 days.",
@@ -168,7 +175,7 @@ export default async function MaharashtraPage({
 
     return (
         <div className="min-h-screen bg-[#FAF9F6]">
-            <JsonLd data={[localBusinessSchema, breadcrumbSchema, faqSchema, serviceSchema]} />
+            <JsonLd data={[localBusinessSchema, breadcrumbSchema, faqSchema, serviceSchema, generateEnterpriseClayFacadeGraph('maharashtra')]} />
             <Header />
 
             {/* Announcement Bar */}
