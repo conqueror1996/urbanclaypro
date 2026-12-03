@@ -23,20 +23,6 @@ interface MaterialRangeContextType {
 
 const MaterialRangeContext = createContext<MaterialRangeContextType | undefined>(undefined);
 
-export function MaterialRangeProvider({
-    children,
-    initialRange = 'clay',
-}: {
-    children: React.ReactNode;
-    initialRange?: MaterialRange;
-}) {
-    return (
-        <React.Suspense fallback={null}>
-            <MaterialRangeInner initialRange={initialRange}>{children}</MaterialRangeInner>
-        </React.Suspense>
-    );
-}
-
 function getEffectiveClientRange(searchParamValue: string | null, fallback: MaterialRange): MaterialRange {
     if (searchParamValue === 'hybrid') return 'hybrid';
     if (searchParamValue === 'clay') return 'clay';
@@ -46,16 +32,31 @@ function getEffectiveClientRange(searchParamValue: string | null, fallback: Mate
     return fallback;
 }
 
-function MaterialRangeInner({
+function RangeSearchParamSync({
+    initialRange,
+    onRangeSync,
+}: {
+    initialRange: MaterialRange;
+    onRangeSync: (nextRange: MaterialRange) => void;
+}) {
+    const searchParams = useSearchParams();
+    const urlRange = getEffectiveClientRange(searchParams?.get('range') ?? null, initialRange);
+
+    useEffect(() => {
+        document.documentElement.setAttribute('data-range', urlRange);
+        onRangeSync(urlRange);
+    }, [urlRange, onRangeSync]);
+
+    return null;
+}
+
+export function MaterialRangeProvider({
     children,
     initialRange = 'clay',
 }: {
     children: React.ReactNode;
     initialRange?: MaterialRange;
 }) {
-    const searchParams = useSearchParams();
-    const urlRange = getEffectiveClientRange(searchParams?.get('range') ?? null, initialRange);
-
     // Initialize from server-resolved initialRange — 100% SSR & SEO accurate with zero hydration mismatch
     const [range, setRangeState] = useState<MaterialRange>(initialRange);
     const [sweepPhase, setSweepPhase] = useState<'idle' | 'in' | 'out'>('idle');
@@ -82,12 +83,6 @@ function MaterialRangeInner({
             window.removeEventListener('pageshow', handlePageShow);
         };
     }, []);
-
-    // Keep documentElement data-range and state in sync with URL/domain
-    useEffect(() => {
-        document.documentElement.setAttribute('data-range', urlRange);
-        setRangeState(urlRange);
-    }, [urlRange]);
 
     const setRange = useCallback((newRange: MaterialRange) => {
         if (typeof window === 'undefined') return;
@@ -150,6 +145,9 @@ function MaterialRangeInner({
                 sweepColor,
             }}
         >
+            <React.Suspense fallback={null}>
+                <RangeSearchParamSync initialRange={initialRange} onRangeSync={setRangeState} />
+            </React.Suspense>
             {children}
         </MaterialRangeContext.Provider>
     );

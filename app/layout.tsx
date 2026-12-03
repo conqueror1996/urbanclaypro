@@ -298,12 +298,12 @@ export default async function RootLayout({
         />
       </head>
       <body className={`${manrope.variable} ${spaceGrotesk.variable} ${inter.variable} font-sans antialiased`} suppressHydrationWarning>
+        <JsonLd data={globalSchemas} />
         <MaterialRangeProvider initialRange={range}>
           <ThemeManager />
           <SampleProvider>
             <GlobalClientFeatures />
             <RangeTransition />
-            <JsonLd data={globalSchemas} />
             <main className="min-h-screen bg-[var(--sand)] relative overflow-x-clip animate-fade-in">
               {children}
             </main>
