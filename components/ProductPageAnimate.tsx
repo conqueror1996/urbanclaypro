@@ -341,10 +341,24 @@ export default function ProductPageAnimate({ product, relatedProducts, quoteUrl,
                             </AnimatePresence>
 
                             {displayImages.length > 1 && (
-                                <div className="absolute bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 md:gap-2 bg-[var(--background)]/80 backdrop-blur-md px-2 py-1 md:px-3 md:py-2 rounded-full border border-[var(--line)] transition-all">
-                                    <button onClick={() => setActiveImageIndex((i) => (i - 1 + displayImages.length) % displayImages.length)} className="w-10 h-10 md:w-8 md:h-8 rounded-full flex items-center justify-center hover:bg-[var(--line)] active:bg-[var(--line)] text-[var(--foreground)] transition-colors">←</button>
-                                    <span className="text-[9px] md:text-[10px] font-mono font-medium text-[var(--foreground)]/70 w-10 md:w-12 text-center">{activeImageIndex + 1} / {displayImages.length}</span>
-                                    <button onClick={() => setActiveImageIndex((i) => (i + 1) % displayImages.length)} className="w-10 h-10 md:w-8 md:h-8 rounded-full flex items-center justify-center hover:bg-[var(--line)] active:bg-[var(--line)] text-[var(--foreground)] transition-colors">→</button>
+                                <div className="absolute bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1 md:gap-2 bg-[var(--background)]/85 backdrop-blur-md px-1.5 py-1 md:px-2.5 md:py-1.5 rounded-full border border-[var(--line)] shadow-sm transition-all">
+                                    <button
+                                        onClick={() => setActiveImageIndex((i) => (i - 1 + displayImages.length) % displayImages.length)}
+                                        aria-label="Previous image"
+                                        className="w-7 h-7 md:w-8 md:h-8 !min-h-0 rounded-full flex items-center justify-center hover:bg-[var(--line)] active:bg-[var(--line)] text-[var(--foreground)] !text-xs md:!text-sm !leading-none transition-colors shrink-0"
+                                    >
+                                        ←
+                                    </button>
+                                    <span className="!text-[10px] md:!text-[11px] !leading-none font-mono font-medium text-[var(--foreground)]/75 whitespace-nowrap px-1.5 min-w-[2.25rem] md:min-w-[2.75rem] text-center">
+                                        {activeImageIndex + 1} / {displayImages.length}
+                                    </span>
+                                    <button
+                                        onClick={() => setActiveImageIndex((i) => (i + 1) % displayImages.length)}
+                                        aria-label="Next image"
+                                        className="w-7 h-7 md:w-8 md:h-8 !min-h-0 rounded-full flex items-center justify-center hover:bg-[var(--line)] active:bg-[var(--line)] text-[var(--foreground)] !text-xs md:!text-sm !leading-none transition-colors shrink-0"
+                                    >
+                                        →
+                                    </button>
                                 </div>
                             )}
                         </div>
