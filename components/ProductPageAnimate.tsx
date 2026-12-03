@@ -299,9 +299,9 @@ export default function ProductPageAnimate({ product, relatedProducts, quoteUrl,
                         <div className="relative w-full aspect-[4/3] rounded-[2rem] lg:rounded-[3rem] overflow-hidden bg-[var(--background)] border border-[var(--line)] shadow-2xl group">
 
                             {/* Disclaimer on Border */}
-                            <div className="absolute z-20 pointer-events-none top-1/2 -left-[72px] w-[160px] -rotate-90 md:top-2 md:left-0 md:right-0 md:w-auto md:rotate-0 md:text-center py-1">
-                                <p className="text-[7px] md:text-[8px] text-gray-600 font-medium uppercase tracking-widest leading-none whitespace-nowrap md:whitespace-normal">
-                                    Note: Color & appearance may vary
+                            <div className="absolute z-20 pointer-events-none inset-y-4 left-0 w-4 flex items-center justify-center md:inset-y-auto md:top-2 md:left-0 md:right-0 md:w-auto md:block md:text-center md:py-1">
+                                <p className="!text-[6.5px] sm:!text-[7px] md:!text-[8px] !leading-none text-gray-600 font-medium uppercase tracking-[0.06em] sm:tracking-[0.1em] md:tracking-widest whitespace-nowrap [writing-mode:vertical-rl] rotate-180 md:[writing-mode:horizontal-tb] md:rotate-0 md:whitespace-normal">
+                                    Note: Color &amp; appearance may vary
                                 </p>
                             </div>
 
