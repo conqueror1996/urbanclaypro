@@ -24,7 +24,7 @@ export default function PageTransition({
                 duration: 0.2,
                 ease: 'easeOut'
             }}
-            className="min-h-screen bg-[var(--sand)] relative transform-gpu overflow-x-hidden"
+            className="min-h-screen bg-[var(--sand)] relative transform-gpu overflow-x-clip"
         >
             {children}
         </motion.div>

@@ -186,7 +186,7 @@ export default function ProductPageAnimate({ product, relatedProducts, quoteUrl,
     };
 
     return (
-        <main className="bg-[var(--background)] text-[var(--foreground)] min-h-screen selection:bg-[var(--terracotta)] selection:text-white pb-0 lg:pb-0 overflow-x-hidden w-full relative">
+        <main className="bg-[var(--background)] text-[var(--foreground)] min-h-screen selection:bg-[var(--terracotta)] selection:text-white pb-0 lg:pb-0 overflow-x-clip w-full relative">
 
             {/* --- HERO SECTION: Swiss Hierarchy --- */}
             <section className="relative min-h-[90vh] flex flex-col pt-36 lg:pt-48 pb-12 px-4 md:px-12 max-w-[1800px] mx-auto overflow-hidden">

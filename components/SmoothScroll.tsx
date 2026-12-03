@@ -23,8 +23,8 @@ export default function SmoothScroll() {
             return;
         }
 
-        // Only enable on desktop (min-width: 1024px)
-        const mediaQuery = window.matchMedia('(min-width: 1024px)');
+        // Only enable on fine-pointer desktop screens (never hijack touch devices)
+        const mediaQuery = window.matchMedia('(min-width: 1024px) and (pointer: fine)');
         let lenis: Lenis | null = null;
         let rafId: number | null = null;
 

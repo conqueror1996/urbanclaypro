@@ -62,13 +62,25 @@ function MaterialRangeInner({
     const [sweepColor, setSweepColor] = useState<string>('#55504B');
     const isNavigatingRef = useRef(false);
 
-    // On mount: clean up any stale SSR sweep cover
+    // On mount: clean up any stale SSR sweep cover and reset BFCache navigation locks
     useEffect(() => {
         const timer = setTimeout(() => {
             const ssrCover = document.getElementById('uc-ssr-sweep');
             if (ssrCover) ssrCover.remove();
         }, 800);
-        return () => clearTimeout(timer);
+
+        const handlePageShow = () => {
+            isNavigatingRef.current = false;
+            setSweepPhase('idle');
+            const ssrCover = document.getElementById('uc-ssr-sweep');
+            if (ssrCover) ssrCover.remove();
+        };
+
+        window.addEventListener('pageshow', handlePageShow);
+        return () => {
+            clearTimeout(timer);
+            window.removeEventListener('pageshow', handlePageShow);
+        };
     }, []);
 
     // Keep documentElement data-range and state in sync with URL/domain

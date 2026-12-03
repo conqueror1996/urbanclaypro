@@ -191,7 +191,7 @@ export default function PillarPageTemplate({
     }, []);
 
     return (
-        <main className="bg-[var(--background)] min-h-screen text-[var(--foreground)] selection:bg-[var(--terracotta)] selection:text-white font-sans overflow-x-hidden">
+        <main className="bg-[var(--background)] min-h-screen text-[var(--foreground)] selection:bg-[var(--terracotta)] selection:text-white font-sans overflow-x-clip">
             <JsonLd data={jsonLd} />
             <Header hideAnnouncement={true} />
 

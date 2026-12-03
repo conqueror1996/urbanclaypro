@@ -304,7 +304,7 @@ export default async function RootLayout({
             <GlobalClientFeatures />
             <RangeTransition />
             <JsonLd data={globalSchemas} />
-            <main className="min-h-screen bg-[var(--sand)] relative overflow-x-hidden animate-fade-in">
+            <main className="min-h-screen bg-[var(--sand)] relative overflow-x-clip animate-fade-in">
               {children}
             </main>
             <Toaster position="top-right" richColors />

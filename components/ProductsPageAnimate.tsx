@@ -191,7 +191,7 @@ export default function ProductsPageAnimate({ products, initialCategory, initial
     };
 
     return (
-        <div className="bg-[var(--background)] min-h-screen text-[var(--foreground)] overflow-x-hidden">
+        <div className="bg-[var(--background)] min-h-screen text-[var(--foreground)] overflow-x-clip">
             <Header range={range} />
 
             <main className="max-w-[1800px] mx-auto min-h-screen pt-40 md:pt-44 pb-20 px-0 md:px-6">

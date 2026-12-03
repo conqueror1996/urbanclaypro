@@ -540,7 +540,7 @@ export default async function SmartProductRouter({ params, searchParams }: PageP
         );
 
         return (
-            <div className="bg-[var(--background)] min-h-screen text-[var(--foreground)] overflow-x-hidden">
+            <div className="bg-[var(--background)] min-h-screen text-[var(--foreground)] overflow-x-clip">
                 <JsonLd data={[jsonLdCat, faqJsonLd, breadcrumbJsonLd]} />
                 <SpeakableSchema url={canonicalUrl} cssSelectors={['h1', '.speakable-answer', '.faq-answer']} />
                 <Header range={selectedRange} />
