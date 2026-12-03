@@ -63,6 +63,7 @@ const HybridExperience = () => {
                             src="/images/hybrid-facade-hero.jpg"
                             alt="UrbanClay Engineered Stone Facade — Cultured Stone Cladding on Modern Villa"
                             fill
+                            sizes="(max-width: 1024px) 100vw, 50vw"
                             className="object-cover group-hover:scale-105 transition-transform duration-[3s] ease-out"
                         />
                         

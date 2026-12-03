@@ -239,7 +239,7 @@ export default async function RootLayout({
       : [...generateGlobalSchema(), generateServiceSchema()];
 
   return (
-    <html lang="en-IN" data-range={range} suppressHydrationWarning>
+    <html lang="en-IN" data-range={range} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <ResourceHints />
         {/* Cabinet Grotesk — for Modern Look headings (display=swap prevents render blocking) */}

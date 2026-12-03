@@ -144,8 +144,9 @@ export default function Header({ hideAnnouncement = false, range: propRange }: {
                         height={range === 'hybrid' ? 353 : 100}
                         className={`h-10 sm:h-12 md:h-14 lg:h-16 w-auto group-hover:opacity-80 transition-opacity duration-300`}
                         style={range === 'hybrid' ? {
+                            width: 'auto',
                             filter: 'brightness(0) saturate(0) opacity(0.83)'
-                        } : undefined}
+                        } : { width: 'auto' }}
                         priority
                     />
                 </Link>

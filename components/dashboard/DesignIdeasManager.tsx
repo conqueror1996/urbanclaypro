@@ -54,9 +54,10 @@ export default function DesignIdeasManager() {
                 setItems([]);
                 setStatusMessage({ type: 'error', text: json.error || 'Failed to load Design Ideas' });
             }
-        } catch (err: any) {
+        } catch (err: unknown) {
+            const msg = err instanceof Error ? err.message : 'Failed to load Design Ideas from Sanity';
             console.error('Failed to load Design Ideas:', err);
-            setStatusMessage({ type: 'error', text: err.message || 'Failed to load Design Ideas from Sanity' });
+            setStatusMessage({ type: 'error', text: msg });
         } finally {
             setIsLoading(false);
         }
@@ -103,8 +104,9 @@ export default function DesignIdeasManager() {
                 type: 'success',
                 text: `Uploaded photo to ${isModern ? 'Modern Look' : 'Classic Look'} Sanity DB. Click "Save to Sanity" to publish.`,
             });
-        } catch (err: any) {
-            setStatusMessage({ type: 'error', text: err.message || 'Failed to upload image' });
+        } catch (err: unknown) {
+            const msg = err instanceof Error ? err.message : 'Failed to upload image';
+            setStatusMessage({ type: 'error', text: msg });
         } finally {
             setUploadingIndex(null);
         }
@@ -141,8 +143,9 @@ export default function DesignIdeasManager() {
                 type: 'success',
                 text: `Uploaded ${newCards.length} photo${newCards.length > 1 ? 's' : ''} to ${isModern ? 'Modern Look' : 'Classic Look'} Sanity DB. Edit labels below and click "Save to Sanity".`,
             });
-        } catch (err: any) {
-            setStatusMessage({ type: 'error', text: err.message || 'Multi-upload failed' });
+        } catch (err: unknown) {
+            const msg = err instanceof Error ? err.message : 'Multi-upload failed';
+            setStatusMessage({ type: 'error', text: msg });
         } finally {
             setIsMultiUploading(false);
         }
@@ -253,8 +256,9 @@ export default function DesignIdeasManager() {
             } else {
                 setStatusMessage({ type: 'error', text: json.message || json.error || 'Save failed' });
             }
-        } catch (err: any) {
-            setStatusMessage({ type: 'error', text: err.message || 'Save failed' });
+        } catch (err: unknown) {
+            const msg = err instanceof Error ? err.message : 'Save failed';
+            setStatusMessage({ type: 'error', text: msg });
         } finally {
             setIsSaving(false);
         }

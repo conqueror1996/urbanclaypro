@@ -141,6 +141,7 @@ Sent from UrbanClay ${mode === 'export' ? 'Global' : ''}`;
                         src="/images/architect-hero-confidence.webp"
                         alt="Texture"
                         fill
+                        sizes="(max-width: 1024px) 100vw, 40vw"
                         className="object-cover grayscale"
                     />
                 </div>

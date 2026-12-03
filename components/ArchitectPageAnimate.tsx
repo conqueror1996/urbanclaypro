@@ -149,6 +149,7 @@ export default function ArchitectPageAnimate({ heroImage }: ArchitectPageAnimate
                         src={heroImage || defaultHeroImage}
                         alt="UrbanClay delivered facade project"
                         fill
+                        sizes="100vw"
                         className="object-cover object-center brightness-[0.35]"
                         priority
                     />
@@ -239,6 +240,7 @@ export default function ArchitectPageAnimate({ heroImage }: ArchitectPageAnimate
                                             src={project.image}
                                             alt={project.title}
                                             fill
+                                            sizes="(max-width: 768px) 100vw, 33vw"
                                             className="object-cover transition-transform duration-700 group-hover:scale-105"
                                         />
                                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
@@ -352,6 +354,7 @@ export default function ArchitectPageAnimate({ heroImage }: ArchitectPageAnimate
                                             src={cat.image}
                                             alt={cat.title}
                                             fill
+                                            sizes="(max-width: 768px) 200px, 20vw"
                                             className="object-cover transition-transform duration-700 group-hover:scale-105"
                                         />
                                         {/* Dark gradient to hide baked-in image text and ensure readability */}

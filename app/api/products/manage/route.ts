@@ -428,10 +428,10 @@ export async function POST(req: NextRequest) {
         }
 
         if (action === 'update_design_ideas') {
-            const rawItems = Array.isArray(data?.items) ? data.items : [];
-            const sanitizedIdeas = rawItems.map((item: any) => {
-                const key = item._key || item.id || crypto.randomUUID();
-                const base: Record<string, any> = {
+            const rawItems: Array<Record<string, unknown>> = Array.isArray(data?.items) ? data.items : [];
+            const sanitizedIdeas = rawItems.map((item) => {
+                const key = String(item._key || item.id || crypto.randomUUID());
+                const base: Record<string, unknown> = {
                     _key: key,
                     _type: 'designIdeaItem',
                     title: String(item.title || 'Architectural Space').trim(),
@@ -444,7 +444,7 @@ export async function POST(req: NextRequest) {
                 if (item.imageAssetId) {
                     base.image = {
                         _type: 'image',
-                        asset: { _type: 'reference', _ref: item.imageAssetId },
+                        asset: { _type: 'reference', _ref: String(item.imageAssetId) },
                     };
                 } else if (item.image) {
                     base.imageUrl = String(item.image);
@@ -495,11 +495,12 @@ export async function POST(req: NextRequest) {
 
         return NextResponse.json({ error: 'Invalid Action' }, { status: 400 });
 
-    } catch (error: any) {
+    } catch (error: unknown) {
+        const message = error instanceof Error ? error.message : String(error);
         console.error("Manage API Error:", error);
         return NextResponse.json({ 
             error: 'Server Error', 
-            message: error.message || String(error),
+            message,
             details: error instanceof Error ? error.stack : undefined 
         }, { status: 500 });
     }
