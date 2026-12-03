@@ -4,142 +4,30 @@ import React, { useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, useScroll, useTransform } from 'framer-motion';
+import {
+    InspirationItem,
+    CLAY_INSPIRATIONS,
+    HYBRID_INSPIRATIONS,
+    getInspirationHref,
+} from '@/lib/inspirations';
 
-interface InspirationItem {
-    id: string;
-    title: string;
-    category: string;
-    image: string;
-    productName: string;
-    productSlug: string;
-    priceTag: string;
-    size?: 'large' | 'medium' | 'small';
-}
-
-const CLAY_INSPIRATIONS: InspirationItem[] = [
-    {
-        id: 'villa-facade',
-        title: 'Modern Villa Facade',
-        category: 'Exterior',
-        image: '/images/inspiration/villa-facade.jpg',
-        productName: 'Terracotta Panels',
-        productSlug: 'terracotta-panels',
-        priceTag: 'From ₹85/sqft',
-        size: 'large',
-    },
-    {
-        id: 'living-room',
-        title: 'Living Room Accent Wall',
-        category: 'Interior',
-        image: '/images/inspiration/living-room-brick.jpg',
-        productName: 'Exposed Brick Tiles',
-        productSlug: 'exposed-brick',
-        priceTag: 'From ₹45/sqft',
-        size: 'medium',
-    },
-    {
-        id: 'restaurant',
-        title: 'Restaurant Feature Wall',
-        category: 'Commercial',
-        image: '/images/inspiration/restaurant-brick.jpg',
-        productName: 'Wirecut Brick Tiles',
-        productSlug: 'exposed-brick',
-        priceTag: 'From ₹40/sqft',
-        size: 'medium',
-    },
-    {
-        id: 'office-lobby',
-        title: 'Corporate Office Lobby',
-        category: 'Commercial',
-        image: '/images/inspiration/office-lobby.jpg',
-        productName: 'Flexible Brick Tiles',
-        productSlug: 'flexible-brick-tiles',
-        priceTag: 'From ₹65/sqft',
-        size: 'medium',
-    },
-    {
-        id: 'courtyard',
-        title: 'Courtyard Privacy Screen',
-        category: 'Landscape',
-        image: '/images/inspiration/courtyard-jali.jpg',
-        productName: 'Terracotta Jali',
-        productSlug: 'terracotta-jali',
-        priceTag: 'From ₹120/piece',
-        size: 'large',
-    },
-    {
-        id: 'bathroom',
-        title: 'Spa Bathroom Floor',
-        category: 'Interior',
-        image: '/images/inspiration/bathroom-rustic.jpg',
-        productName: 'Handmade Brick Tiles',
-        productSlug: 'handmade-brick-tiles',
-        priceTag: 'From ₹55/sqft',
-        size: 'medium',
-    },
-    {
-        id: 'hotel-wall',
-        title: 'Hotel Reception Wall',
-        category: 'Commercial',
-        image: '/images/inspiration/hotel-stone-wall.jpg',
-        productName: 'Cultured Stone',
-        productSlug: 'products',
-        priceTag: 'From ₹110/sqft',
-        size: 'medium',
-    },
-    {
-        id: 'penthouse',
-        title: 'Penthouse Terrace',
-        category: 'Exterior',
-        image: '/images/inspiration/penthouse-terrace.jpg',
-        productName: 'Brick Cladding',
-        productSlug: 'exposed-brick',
-        priceTag: 'From ₹45/sqft',
-        size: 'medium',
-    },
-];
-
-const HYBRID_INSPIRATIONS: InspirationItem[] = [
-    {
-        id: 'modern-hotel',
-        title: 'Boutique Hotel Lobby',
-        category: 'Commercial',
-        image: '/images/inspiration/modern-hotel-stone.jpg',
-        productName: 'Cultured Stone',
-        productSlug: 'products',
-        priceTag: 'From ₹110/sqft',
-        size: 'large',
-    },
-    {
-        id: 'modern-living',
-        title: 'Penthouse Living Room',
-        category: 'Interior',
-        image: '/images/inspiration/modern-living-stone.jpg',
-        productName: 'Flexible Stone Sheet',
-        productSlug: 'products',
-        priceTag: 'From ₹95/sqft',
-        size: 'medium',
-    },
-    {
-        id: 'modern-terrace',
-        title: 'Rooftop Terrace Lounge',
-        category: 'Exterior',
-        image: '/images/inspiration/modern-terrace-stone.jpg',
-        productName: 'Stone Panels',
-        productSlug: 'products',
-        priceTag: 'From ₹95/sqft',
-        size: 'medium',
-    },
-];
-
-function InspirationCard({ item, index }: { item: InspirationItem; index: number }) {
+function InspirationCard({
+    item,
+    index,
+    range,
+}: {
+    item: InspirationItem;
+    index: number;
+    range: 'clay' | 'hybrid';
+}) {
     const [isHovered, setIsHovered] = useState(false);
-    const ref = useRef(null);
+    const ref = useRef<HTMLDivElement>(null);
     const { scrollYProgress } = useScroll({
         target: ref,
         offset: ['start end', 'end start'],
     });
     const imgY = useTransform(scrollYProgress, [0, 1], ['0%', '8%']);
+    const href = getInspirationHref(item.productSlug, range);
 
     return (
         <motion.div
@@ -148,11 +36,11 @@ function InspirationCard({ item, index }: { item: InspirationItem; index: number
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-50px' }}
             transition={{ duration: 0.6, delay: index * 0.08 }}
-            className="group relative cursor-pointer"
+            className="group relative cursor-pointer h-full"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
         >
-            <Link href={`/products/${item.productSlug}`} className="block h-full">
+            <Link href={href} className="block h-full">
                 <div className="relative overflow-hidden rounded-2xl md:rounded-3xl bg-[var(--ink)]/5 h-full">
                     {/* Image with parallax */}
                     <div className="relative aspect-[4/5] md:aspect-auto md:h-full min-h-[280px] overflow-hidden">
@@ -171,11 +59,13 @@ function InspirationCard({ item, index }: { item: InspirationItem; index: number
                     <div className={`absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent transition-opacity duration-500 ${isHovered ? 'opacity-100' : 'md:opacity-0 opacity-100'}`} />
 
                     {/* Category pill — top left */}
-                    <div className="absolute top-3 left-3 md:top-4 md:left-4">
-                        <span className="bg-white/90 backdrop-blur-sm text-[var(--ink)] text-[10px] md:text-xs font-bold uppercase tracking-wider px-2.5 py-1 md:px-3 md:py-1.5 rounded-full">
-                            {item.category}
-                        </span>
-                    </div>
+                    {item.category && (
+                        <div className="absolute top-3 left-3 md:top-4 md:left-4">
+                            <span className="bg-white/90 backdrop-blur-sm text-[var(--ink)] text-[10px] md:text-xs font-bold uppercase tracking-wider px-2.5 py-1 md:px-3 md:py-1.5 rounded-full">
+                                {item.category}
+                            </span>
+                        </div>
+                    )}
 
                     {/* Content overlay — bottom */}
                     <div className={`absolute bottom-0 left-0 right-0 p-4 md:p-5 transition-all duration-500 ${isHovered ? 'translate-y-0 opacity-100' : 'md:translate-y-4 md:opacity-0 translate-y-0 opacity-100'}`}>
@@ -183,12 +73,14 @@ function InspirationCard({ item, index }: { item: InspirationItem; index: number
                             {item.title}
                         </h3>
                         <div className="flex items-center justify-between gap-2">
-                            <span className="text-white/70 text-xs md:text-sm">
+                            <span className="text-white/70 text-xs md:text-sm truncate">
                                 {item.productName}
                             </span>
-                            <span className="text-white font-bold text-xs md:text-sm bg-white/15 backdrop-blur-sm px-2 py-0.5 rounded-full whitespace-nowrap">
-                                {item.priceTag}
-                            </span>
+                            {item.priceTag && (
+                                <span className="text-white font-bold text-xs md:text-sm bg-white/15 backdrop-blur-sm px-2 py-0.5 rounded-full whitespace-nowrap">
+                                    {item.priceTag}
+                                </span>
+                            )}
                         </div>
                     </div>
                 </div>
@@ -199,18 +91,24 @@ function InspirationCard({ item, index }: { item: InspirationItem; index: number
 
 interface InspirationWallProps {
     range?: 'clay' | 'hybrid';
+    items?: InspirationItem[];
 }
 
-export default function InspirationWall({ range = 'clay' }: InspirationWallProps) {
-    const items = range === 'hybrid' ? HYBRID_INSPIRATIONS : CLAY_INSPIRATIONS;
+export default function InspirationWall({ range = 'clay', items: propItems }: InspirationWallProps) {
+    const sanityItems = Array.isArray(propItems) ? propItems.filter((item) => Boolean(item?.image)) : [];
+    const items = sanityItems.length > 0
+        ? sanityItems
+        : (range === 'hybrid' ? HYBRID_INSPIRATIONS : CLAY_INSPIRATIONS);
+
     const scrollRef = useRef<HTMLDivElement>(null);
     const [activeFilter, setActiveFilter] = useState('All');
 
-    const categories = ['All', ...Array.from(new Set(items.map(i => i.category)))];
-    const filtered = activeFilter === 'All' ? items : items.filter(i => i.category === activeFilter);
+    const categories = ['All', ...Array.from(new Set(items.map((i) => i.category).filter(Boolean)))];
+    const effectiveFilter = categories.includes(activeFilter) ? activeFilter : 'All';
+    const filtered = effectiveFilter === 'All' ? items : items.filter((i) => i.category === effectiveFilter);
 
     return (
-        <section className="py-16 md:py-24 bg-[var(--sand)]">
+        <section id="design-ideas" className="relative py-16 md:py-24 bg-[var(--sand)]">
             <div className="max-w-7xl mx-auto px-4 md:px-8">
                 {/* Header */}
                 <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-8 md:mb-12 gap-4">
@@ -250,7 +148,7 @@ export default function InspirationWall({ range = 'clay' }: InspirationWallProps
                                 key={cat}
                                 onClick={() => setActiveFilter(cat)}
                                 className={`px-4 py-2 rounded-full text-sm font-bold transition-all ${
-                                    activeFilter === cat
+                                    effectiveFilter === cat
                                         ? 'bg-[var(--ink)] text-white'
                                         : 'bg-white text-gray-500 hover:bg-gray-100 border border-gray-200'
                                 }`}
@@ -268,7 +166,7 @@ export default function InspirationWall({ range = 'clay' }: InspirationWallProps
                             key={cat}
                             onClick={() => setActiveFilter(cat)}
                             className={`px-4 py-2 rounded-full text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
-                                activeFilter === cat
+                                effectiveFilter === cat
                                     ? 'bg-[var(--ink)] text-white'
                                     : 'bg-white text-gray-500 border border-gray-200'
                             }`}
@@ -285,10 +183,10 @@ export default function InspirationWall({ range = 'clay' }: InspirationWallProps
                 >
                     {filtered.map((item, i) => (
                         <div
-                            key={item.id}
+                            key={item._key || item.id || i}
                             className="snap-center shrink-0 w-[72vw] sm:w-[55vw]"
                         >
-                            <InspirationCard item={item} index={i} />
+                            <InspirationCard item={item} index={i} range={range} />
                         </div>
                     ))}
                 </div>
@@ -297,14 +195,14 @@ export default function InspirationWall({ range = 'clay' }: InspirationWallProps
                 <div className="hidden md:grid md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-5 auto-rows-[280px] lg:auto-rows-[320px]">
                     {filtered.map((item, i) => (
                         <div
-                            key={item.id}
+                            key={item._key || item.id || i}
                             className={
                                 item.size === 'large'
                                     ? 'md:col-span-2 md:row-span-2'
                                     : 'md:col-span-1 md:row-span-1'
                             }
                         >
-                            <InspirationCard item={item} index={i} />
+                            <InspirationCard item={item} index={i} range={range} />
                         </div>
                     ))}
                 </div>
@@ -317,7 +215,7 @@ export default function InspirationWall({ range = 'clay' }: InspirationWallProps
                     className="text-center mt-10 md:mt-14"
                 >
                     <Link
-                        href="/products"
+                        href={range === 'hybrid' ? '/products?range=hybrid' : '/products'}
                         className="inline-flex items-center gap-2 bg-[var(--ink)] text-white px-8 py-4 rounded-full font-bold text-sm uppercase tracking-wider hover:bg-[var(--terracotta)] transition-colors shadow-lg"
                     >
                         Browse All Products

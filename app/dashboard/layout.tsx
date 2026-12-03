@@ -8,7 +8,7 @@ import {
     ChevronLeft, ChevronRight, LayoutDashboard, Target, Users,
     Receipt, Package, ShoppingBag, RotateCcw, Activity,
     Truck, Cpu, PenTool, Globe, BookOpen, MessageSquare,
-    LayoutTemplate, LogOut, Search, Briefcase, Layers, Factory, Zap
+    LayoutTemplate, LogOut, Search, Briefcase, Layers, Factory, Zap, Image as ImageIcon
 } from 'lucide-react';
 import CommandPalette from '@/components/dashboard/CommandPalette';
 import { verifyAdminPassword } from '@/lib/auth-actions';
@@ -137,6 +137,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             items: [
                 { label: 'Projects', href: '/dashboard/projects', icon: Briefcase },
                 { label: 'Modern Projects', href: '/dashboard/modern-projects', icon: Briefcase },
+                { label: 'Design Ideas', href: '/dashboard/design-ideas', icon: ImageIcon },
                 { label: 'Campaigns', href: '/dashboard/campaigns', icon: PenTool },
                 { label: 'SEO Suite', href: '/dashboard/seo', icon: Globe },
                 { label: 'Journal Manager', href: '/dashboard/journal', icon: BookOpen },

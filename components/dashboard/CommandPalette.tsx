@@ -62,6 +62,7 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
         { id: 'nav-stocks', label: 'Inventory Management', icon: Package, href: '/dashboard/stocks', group: 'Navigation', keywords: ['stock', 'inventory'] },
         { id: 'nav-products', label: 'Classic Look Catalog', icon: ShoppingBag, href: '/dashboard/products', group: 'Navigation', keywords: ['products', 'classic', 'clay', 'terracotta', 'brick'] },
         { id: 'nav-modern-products', label: 'Modern Look Catalog', icon: Layers, href: '/dashboard/modern-products', group: 'Navigation', keywords: ['modern', 'hybrid', 'concrete', 'stone', 'engineered'] },
+        { id: 'nav-design-ideas', label: 'Design Ideas Gallery', icon: FileText, href: '/dashboard/design-ideas', group: 'Navigation', keywords: ['design', 'ideas', 'space', 'inspiration', 'gallery', 'photos'] },
 
         // Actions
         { id: 'act-payment', label: 'Create Payment Link', icon: DollarSign, href: '/dashboard/orders/create', group: 'Quick Actions', keywords: ['new', 'payment', 'link', 'generate'] },

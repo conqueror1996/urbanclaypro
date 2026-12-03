@@ -50,6 +50,32 @@ export async function GET(req: NextRequest) {
         return NextResponse.json(categories);
     }
 
+    if (intent === 'design_ideas') {
+        const doc = await client.fetch(`*[_type == "homePage"][0] {
+            _id,
+            "designIdeas": designIdeas[]{
+                "_key": _key,
+                "id": _key,
+                title,
+                category,
+                "image": coalesce(image.asset->url, imageUrl),
+                "imageAssetId": image.asset._ref,
+                productName,
+                productSlug,
+                priceTag,
+                size
+            }
+        }`);
+        const cfg = client.config();
+        return NextResponse.json({
+            success: true,
+            range,
+            projectId: cfg.projectId,
+            dataset: cfg.dataset,
+            items: Array.isArray(doc?.designIdeas) ? doc.designIdeas : [],
+        });
+    }
+
     return NextResponse.json({ error: 'Invalid Intent' }, { status: 400 });
 }
 
@@ -399,6 +425,72 @@ export async function POST(req: NextRequest) {
             try { revalidatePath('/dashboard/seo/city-manager'); } catch (e) {}
             // Revalidate the specific city page (we don't know the slug here easily without fetch, but we can try generic)
             return NextResponse.json({ success: true });
+        }
+
+        if (action === 'update_design_ideas') {
+            const rawItems = Array.isArray(data?.items) ? data.items : [];
+            const sanitizedIdeas = rawItems.map((item: any) => {
+                const key = item._key || item.id || crypto.randomUUID();
+                const base: Record<string, any> = {
+                    _key: key,
+                    _type: 'designIdeaItem',
+                    title: String(item.title || 'Architectural Space').trim(),
+                    category: String(item.category || 'Exterior').trim(),
+                    productName: String(item.productName || '').trim(),
+                    productSlug: String(item.productSlug || 'products').trim(),
+                    priceTag: String(item.priceTag || '').trim(),
+                    size: item.size === 'large' ? 'large' : 'medium',
+                };
+                if (item.imageAssetId) {
+                    base.image = {
+                        _type: 'image',
+                        asset: { _type: 'reference', _ref: item.imageAssetId },
+                    };
+                } else if (item.image) {
+                    base.imageUrl = String(item.image);
+                }
+                return base;
+            });
+
+            const existingHome = await client.fetch(`*[_type == "homePage"][0] { _id }`);
+            if (!existingHome?._id) {
+                await client.create({
+                    _type: 'homePage',
+                    title: range === 'hybrid' ? 'Modern Look Home Page' : 'Main Home Page',
+                    designIdeas: sanitizedIdeas,
+                });
+            } else {
+                await client.patch(existingHome._id).set({ designIdeas: sanitizedIdeas }).commit();
+            }
+
+            try {
+                revalidatePath('/');
+                revalidatePath('/dashboard/content');
+                revalidatePath('/dashboard/design-ideas');
+            } catch (e) {}
+
+            const updated = await client.fetch(`*[_type == "homePage"][0] {
+                "designIdeas": designIdeas[]{
+                    "_key": _key,
+                    "id": _key,
+                    title,
+                    category,
+                    "image": coalesce(image.asset->url, imageUrl),
+                    "imageAssetId": image.asset._ref,
+                    productName,
+                    productSlug,
+                    priceTag,
+                    size
+                }
+            }`);
+            const cfg = client.config();
+            return NextResponse.json({
+                success: true,
+                range,
+                projectId: cfg.projectId,
+                dataset: cfg.dataset,
+                items: Array.isArray(updated?.designIdeas) ? updated.designIdeas : [],
+            });
         }
 
         return NextResponse.json({ error: 'Invalid Action' }, { status: 400 });

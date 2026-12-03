@@ -449,7 +449,7 @@ export default async function Home({ searchParams }: Props) {
 
                 {/* 3.75 INSPIRATION WALL — Design Ideas Gallery */}
                 <ScrollReveal>
-                    <InspirationWall range={range} />
+                    <InspirationWall range={range} items={homePageData?.designIdeas} />
                 </ScrollReveal>
 
                 {/* 4. PROJECTS — visual proof */}

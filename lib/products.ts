@@ -1,5 +1,6 @@
 import { groq } from 'next-sanity';
 import { Product, Project } from './types';
+import { InspirationItem } from './inspirations';
 import { enhanceProducts, enhanceProduct } from './seo-content';
 import { getSanityClient } from '@/sanity/lib/client';
 import {
@@ -437,6 +438,7 @@ export interface HomePageData {
     technicalEdgeImageUrl?: string;
     specifierToolkitImageUrl?: string;
     trustedFirms?: { name: string }[];
+    designIdeas?: InspirationItem[];
 }
 
 const homePageQuery = groq`*[_type == "homePage"][0] {
@@ -446,7 +448,19 @@ const homePageQuery = groq`*[_type == "homePage"][0] {
   "ourStoryImageUrl": ourStoryImage.asset->url,
   "technicalEdgeImageUrl": technicalEdgeImage.asset->url,
   "specifierToolkitImageUrl": specifierToolkitImage.asset->url,
-  trustedFirms
+  trustedFirms,
+  "designIdeas": designIdeas[]{
+    "_key": _key,
+    "id": _key,
+    title,
+    category,
+    "image": coalesce(image.asset->url, imageUrl),
+    "imageAssetId": image.asset._ref,
+    productName,
+    productSlug,
+    priceTag,
+    size
+  }
 }`;
 
 export async function getHomePageData(range?: 'clay' | 'hybrid'): Promise<HomePageData | null> {

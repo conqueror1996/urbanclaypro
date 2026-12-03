@@ -21,7 +21,7 @@ export function getSanityClient(range: 'clay' | 'hybrid' = 'clay') {
         : (process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || projectId);
         
     const targetDataset = isHybrid 
-        ? (process.env.NEXT_PUBLIC_SANITY_HYBRID_DATASET || 'hybrid') 
+        ? (process.env.NEXT_PUBLIC_SANITY_HYBRID_DATASET || 'production') 
         : dataset;
 
     const targetToken = isHybrid 

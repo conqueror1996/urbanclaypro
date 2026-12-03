@@ -7,10 +7,11 @@ import { publishBlog } from '@/app/actions/publish-blog';
 import { getHomePageDataAction, getGuideDataAction, getArchitectsGuideDataAction } from '@/app/actions/dashboard-data';
 import { updateHomePageFirms, updateTechnicalEdgeImage, updateSpecifierToolkitImage, updateGuideHeroImage, updateArchitectsHeroImage } from '@/app/actions/manage-home';
 import { authenticatedFetch } from '@/lib/auth-utils';
-import { Plus, Trash2, Save, Sparkles, Home } from 'lucide-react';
+import { Plus, Trash2, Save, Sparkles, Home, Images } from 'lucide-react';
+import DesignIdeasManager from '@/components/dashboard/DesignIdeasManager';
 
 export default function ContentEnginePage() {
-    const [activeTab, setActiveTab] = useState<'blog' | 'home'>('blog');
+    const [activeTab, setActiveTab] = useState<'blog' | 'home' | 'design-ideas'>('blog');
     const [isLoading, setIsLoading] = useState(false);
     const [isPublishing, setIsPublishing] = useState(false);
 
@@ -280,9 +281,18 @@ export default function ContentEnginePage() {
                     <Home size={14} />
                     Homepage Assets
                 </button>
+                <button
+                    onClick={() => setActiveTab('design-ideas')}
+                    className={`flex items-center gap-2 px-6 py-3 rounded-xl font-bold uppercase tracking-widest text-xs transition-all ${activeTab === 'design-ideas' ? 'bg-[#2A1E16] text-white shadow-lg' : 'bg-white text-gray-600 border border-gray-100 hover:border-gray-200'}`}
+                >
+                    <Images size={14} />
+                    Design Ideas
+                </button>
             </div>
 
-            {activeTab === 'blog' ? (
+            {activeTab === 'design-ideas' ? (
+                <DesignIdeasManager />
+            ) : activeTab === 'blog' ? (
                 <>
                     {!draftRequest && !publishedResult && (
                         <div className="bg-white rounded-2xl p-8 border border-[#e5e0d8] shadow-sm">
