@@ -61,7 +61,7 @@ export async function generateMetadata({
                 description:
                     "Chennai's #1 stone cladding for architects & developers. OMR, Boat Club, ECR, Nungambakkam. From ₹85/sqft.",
                 url: 'https://urbanclay.in/chennai',
-                siteName: 'UrbanClay Modern Look',
+                siteName: 'UrbanClay Stone Series',
                 locale: 'en_IN',
                 type: 'website',
                 images: [
@@ -69,13 +69,13 @@ export async function generateMetadata({
                         url: 'https://urbanclay.in/og-image-modern.png',
                         width: 1200,
                         height: 630,
-                        alt: 'UrbanClay Modern Look — Stone Cladding Chennai',
+                        alt: 'UrbanClay Stone Series — Stone Cladding Chennai',
                     },
                 ],
             },
             twitter: {
                 card: 'summary_large_image',
-                title: 'Cultured Stone Cladding Chennai | UrbanClay Modern Look',
+                title: 'Cultured Stone Cladding Chennai | UrbanClay Stone Series',
                 description: "Chennai's #1 cultured stone & engineered stone cladding supplier. From ₹85/sqft.",
                 images: ['https://urbanclay.in/og-image-modern.png'],
             },
@@ -167,7 +167,7 @@ const MODERN_LOCAL_BUSINESS_SCHEMA = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     '@id': 'https://urbanclay.in/chennai#business',
-    name: 'UrbanClay Modern Look — Engineered Stone Cladding Chennai',
+    name: 'UrbanClay Stone Series — Engineered Stone Cladding Chennai',
     description:
         'Cultured stone cladding, EarthCast brick tiles, flexible stone panels and engineered stone facade systems for Chennai architects, builders and developers.',
     url: 'https://urbanclay.in/chennai',
@@ -214,7 +214,7 @@ const MODERN_FAQ_SCHEMA = {
             name: "Is cultured stone cladding suitable for Chennai's coastal heat and salt air?",
             acceptedAnswer: {
                 '@type': 'Answer',
-                text: "Yes. UrbanClay Modern Look panels are engineered for Chennai's demanding coastal climate — intense UV, sea salt, and high humidity. Water absorption is below 10% (Cultured Stone) and 8% (EarthCast), preventing salt ingress and spalling. Mineral oxide pigments resist UV degradation. Ideal for ECR beach houses and Besant Nagar villas.",
+                text: "Yes. UrbanClay Stone Series panels are engineered for Chennai's demanding coastal climate — intense UV, sea salt, and high humidity. Water absorption is below 10% (Cultured Stone) and 8% (EarthCast), preventing salt ingress and spalling. Mineral oxide pigments resist UV degradation. Ideal for ECR beach houses and Besant Nagar villas.",
             },
         },
         {
@@ -263,7 +263,7 @@ const MODERN_BREADCRUMB_SCHEMA = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'UrbanClay Modern Look', item: 'https://urbanclay.in' },
+        { '@type': 'ListItem', position: 1, name: 'UrbanClay Stone Series', item: 'https://urbanclay.in' },
         { '@type': 'ListItem', position: 2, name: 'Chennai', item: 'https://urbanclay.in/chennai' },
     ],
 };
@@ -416,7 +416,7 @@ export default async function ChennaiPage({
                             <div className="max-w-4xl">
                                 {/* Breadcrumb */}
                                 <nav className="flex items-center gap-2 text-xs mb-10 font-medium" style={{ color: '#6B8FA3' }}>
-                                    <Link href="/?range=hybrid" className="hover:text-white transition-colors">UrbanClay Modern Look</Link>
+                                    <Link href="/?range=hybrid" className="hover:text-white transition-colors">UrbanClay Stone Series</Link>
                                     <span className="opacity-40">›</span>
                                     <span style={{ color: '#94A3B8' }}>Chennai</span>
                                 </nav>

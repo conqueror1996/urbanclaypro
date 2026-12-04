@@ -102,7 +102,7 @@ export default function DesignIdeasManager() {
             setHasUnsavedChanges(true);
             setStatusMessage({
                 type: 'success',
-                text: `Uploaded photo to ${isModern ? 'Modern Look' : 'Classic Look'} Sanity DB. Click "Save to Sanity" to publish.`,
+                text: `Uploaded photo to ${isModern ? 'Stone Series' : 'Clay Series'} Sanity DB. Click "Save to Sanity" to publish.`,
             });
         } catch (err: unknown) {
             const msg = err instanceof Error ? err.message : 'Failed to upload image';
@@ -141,7 +141,7 @@ export default function DesignIdeasManager() {
             setHasUnsavedChanges(true);
             setStatusMessage({
                 type: 'success',
-                text: `Uploaded ${newCards.length} photo${newCards.length > 1 ? 's' : ''} to ${isModern ? 'Modern Look' : 'Classic Look'} Sanity DB. Edit labels below and click "Save to Sanity".`,
+                text: `Uploaded ${newCards.length} photo${newCards.length > 1 ? 's' : ''} to ${isModern ? 'Stone Series' : 'Clay Series'} Sanity DB. Edit labels below and click "Save to Sanity".`,
             });
         } catch (err: unknown) {
             const msg = err instanceof Error ? err.message : 'Multi-upload failed';
@@ -251,7 +251,7 @@ export default function DesignIdeasManager() {
                 setHasUnsavedChanges(false);
                 setStatusMessage({
                     type: 'success',
-                    text: `Saved ${items.length} Design Idea cards to ${isModern ? 'Modern Look' : 'Classic Look'} Sanity DB (${json.projectId}). Live homepage refreshed!`,
+                    text: `Saved ${items.length} Design Idea cards to ${isModern ? 'Stone Series' : 'Clay Series'} Sanity DB (${json.projectId}). Live homepage refreshed!`,
                 });
             } else {
                 setStatusMessage({ type: 'error', text: json.message || json.error || 'Save failed' });
@@ -277,7 +277,7 @@ export default function DesignIdeasManager() {
                             See It In Your Space
                         </h2>
                         <p className="text-sm text-gray-500 mt-1">
-                            Upload & manage photos separately for Classic Look and Modern Look in each range&apos;s own Sanity database.
+                            Upload & manage photos separately for Clay Series and Stone Series in each range&apos;s own Sanity database.
                         </p>
                     </div>
 
@@ -292,7 +292,7 @@ export default function DesignIdeasManager() {
                                         : 'text-gray-600 hover:text-gray-900'
                                 }`}
                             >
-                                Classic Look
+                                Clay Series
                             </button>
                             <button
                                 onClick={() => switchRange('hybrid')}
@@ -302,7 +302,7 @@ export default function DesignIdeasManager() {
                                         : 'text-gray-600 hover:text-gray-900'
                                 }`}
                             >
-                                Modern Look
+                                Stone Series
                             </button>
                         </div>
 
@@ -328,7 +328,7 @@ export default function DesignIdeasManager() {
                         >
                             <Database size={13} />
                             <span>
-                                {isModern ? 'Modern Look Sanity DB' : 'Classic Look Sanity DB'}
+                                {isModern ? 'Stone Series Sanity DB' : 'Clay Series Sanity DB'}
                                 {dbMeta.projectId ? ` · ${dbMeta.projectId} (${dbMeta.dataset || 'production'})` : ''}
                             </span>
                         </span>
@@ -408,11 +408,11 @@ export default function DesignIdeasManager() {
                         <ImageIcon size={26} />
                     </div>
                     <h3 className="text-xl font-serif text-[#2A1E16]">
-                        No Uploaded Photos in {isModern ? 'Modern Look' : 'Classic Look'} Sanity DB Yet
+                        No Uploaded Photos in {isModern ? 'Stone Series' : 'Clay Series'} Sanity DB Yet
                     </h3>
                     <p className="text-sm text-gray-500 max-w-lg mx-auto">
                         The live homepage currently displays built-in fallback photos for{' '}
-                        <strong>{isModern ? 'Modern Look' : 'Classic Look'}</strong>. Upload your own project photos now or import the built-in starter cards to edit them.
+                        <strong>{isModern ? 'Stone Series' : 'Clay Series'}</strong>. Upload your own project photos now or import the built-in starter cards to edit them.
                     </p>
                     <div className="flex flex-wrap justify-center gap-3 pt-2">
                         <label

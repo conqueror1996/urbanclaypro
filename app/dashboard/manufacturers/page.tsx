@@ -81,8 +81,8 @@ export default function ManufacturersDashboard() {
                         className="px-3 py-2 rounded-lg border border-gray-200 text-sm"
                     >
                         <option value="all">All Ranges</option>
-                        <option value="classic">Classic Look</option>
-                        <option value="modern">Modern Look</option>
+                        <option value="classic">Clay Series</option>
+                        <option value="modern">Stone Series</option>
                         <option value="both">Both Ranges</option>
                     </select>
                     <div className="flex border border-gray-200 rounded-lg overflow-hidden">

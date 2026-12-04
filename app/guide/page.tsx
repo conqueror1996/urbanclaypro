@@ -20,7 +20,7 @@ export async function generateMetadata({ searchParams }: GuidePageProps): Promis
     if (range === 'hybrid') {
         const canonical = getCanonicalUrl('/guide', 'hybrid');
         return {
-            title: 'How to Choose Engineered Stone Cladding India | UrbanClay Modern Look Guide',
+            title: 'How to Choose Engineered Stone Cladding India | UrbanClay Stone Series Guide',
             description: 'Complete guide to selecting, specifying & installing UrbanClay engineered concrete stone panels. Cultured Stone, EarthCast, Flexible Sheet & Rope Weave comparison, substrate matrix & pricing pan-India.',
             keywords: [
                 'engineered stone cladding india',
@@ -37,13 +37,13 @@ export async function generateMetadata({ searchParams }: GuidePageProps): Promis
                 'stone veneer panels india',
             ],
             openGraph: {
-                title: 'Engineered Stone Selection Guide | UrbanClay Modern Look',
+                title: 'Engineered Stone Selection Guide | UrbanClay Stone Series',
                 description: 'Product comparison, installation guide, substrate compatibility and pricing for engineered concrete stone panels pan-India.',
                 url: canonical,
-                siteName: 'UrbanClay Modern Look',
+                siteName: 'UrbanClay Stone Series',
                 locale: 'en_IN',
                 type: 'article',
-                images: [{ url: `${MODERN_DOMAIN}/og-image-modern.png`, width: 1200, height: 630, alt: 'UrbanClay Modern Look — Engineered Stone Selection Guide' }],
+                images: [{ url: `${MODERN_DOMAIN}/og-image-modern.png`, width: 1200, height: 630, alt: 'UrbanClay Stone Series — Engineered Stone Selection Guide' }],
             },
             twitter: {
                 card: 'summary_large_image',
@@ -130,7 +130,7 @@ export default async function SelectionGuide({ searchParams }: GuidePageProps) {
     const hybridHowToSchema = {
         '@context': 'https://schema.org',
         '@type': 'HowTo',
-        name: 'How to Choose & Install Engineered Stone Panels — UrbanClay Modern Look',
+        name: 'How to Choose & Install Engineered Stone Panels — UrbanClay Stone Series',
         description: 'Complete guide to selecting and installing UrbanClay engineered concrete stone cladding panels for modern architecture.',
         url: `${MODERN_DOMAIN}/guide`,
         publisher: { '@id': `${MODERN_DOMAIN}/#organization` },
@@ -149,7 +149,7 @@ export default async function SelectionGuide({ searchParams }: GuidePageProps) {
             '@type': 'FAQPage',
             mainEntity: [
                 { '@type': 'Question', name: 'What is engineered stone cladding?', acceptedAnswer: { '@type': 'Answer', text: 'Engineered stone cladding (also called cultured stone or manufactured stone) is a factory-cast concrete composite product replicating natural fieldstone, brick, or ledgestone at 60% less weight with UV-stable iron oxide pigments and zero maintenance.' } },
-                { '@type': 'Question', name: 'What is the price of cultured stone cladding in India?', acceptedAnswer: { '@type': 'Answer', text: 'UrbanClay Modern Look panels range ₹85–₹180/sqft: EarthCast Brick Tile ₹85–₹130/sqft, Flexible Sheet Stone ₹95–₹140/sqft, Cultured Stone ₹110–₹160/sqft, and Rope Weave ₹140–₹180/sqft with 2–5 day pan-India dispatch.' } },
+                { '@type': 'Question', name: 'What is the price of cultured stone cladding in India?', acceptedAnswer: { '@type': 'Answer', text: 'UrbanClay Stone Series panels range ₹85–₹180/sqft: EarthCast Brick Tile ₹85–₹130/sqft, Flexible Sheet Stone ₹95–₹140/sqft, Cultured Stone ₹110–₹160/sqft, and Rope Weave ₹140–₹180/sqft with 2–5 day pan-India dispatch.' } },
                 { '@type': 'Question', name: 'What is the difference between cultured stone and natural stone?', acceptedAnswer: { '@type': 'Answer', text: 'Natural stone is quarried, heavy (60–110 kg/m²), irregular, and requires periodic sealing. Cultured stone weighs 12–55 kg/m², has calibrated ±1mm thickness, costs 40–60% less, and requires zero maintenance.' } },
                 { '@type': 'Question', name: 'Can engineered stone be used on boundary walls and compound walls?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — boundary wall and exterior villa facade cladding are signature applications for Cultured Stone and EarthCast panels, offering ≥17–20 MPa strength and 500-hour coastal salt-spray durability.' } },
                 { '@type': 'Question', name: 'How long does engineered stone cladding last in India?', acceptedAnswer: { '@type': 'Answer', text: 'Panels carry UV-stable integral iron oxide colour rated for 25+ years without fading and 50+ years structural lifespan with 50+ freeze-thaw cycles.' } },
@@ -159,7 +159,7 @@ export default async function SelectionGuide({ searchParams }: GuidePageProps) {
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
             itemListElement: [
-                { '@type': 'ListItem', position: 1, name: 'UrbanClay Modern Look', item: MODERN_DOMAIN },
+                { '@type': 'ListItem', position: 1, name: 'UrbanClay Stone Series', item: MODERN_DOMAIN },
                 { '@type': 'ListItem', position: 2, name: 'Selection Guide', item: `${MODERN_DOMAIN}/guide` },
             ]
         };

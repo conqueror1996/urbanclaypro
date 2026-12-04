@@ -46,14 +46,14 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
         : (isHybrid ? `${MODERN_DOMAIN}/og-image-modern.png` : `${baseUrl}/api/og?type=project&slug=${slug}`);
 
     return {
-        title: `${project.title} | ${isHybrid ? 'Modern Look' : 'Architectural'} ${project.type || 'Facade'} in ${project.location || 'India'} | UrbanClay`,
+        title: `${project.title} | ${isHybrid ? 'Stone Series' : 'Architectural'} ${project.type || 'Facade'} in ${project.location || 'India'} | UrbanClay`,
         description: project.description?.slice(0, 160) || `Explore ${project.title} in ${project.location}. ${isHybrid ? 'Engineered concrete stone' : 'Architectural terracotta materials'} by UrbanClay.`,
         keywords: keywords,
         openGraph: {
             title: project.title,
             description: project.description?.slice(0, 160),
             url: canonical,
-            siteName: isHybrid ? 'UrbanClay Modern Look' : 'UrbanClay',
+            siteName: isHybrid ? 'UrbanClay Stone Series' : 'UrbanClay',
             locale: 'en_IN',
             type: 'article',
             images: [{ url: ogImage, width: 1200, height: 630, alt: project.title }],
@@ -105,7 +105,7 @@ export default async function ProjectDetailPage({ params, searchParams }: PagePr
         '@type': 'CreativeWork',
         '@id': `${canonicalUrl}#project`,
         'name': project.title,
-        'description': project.description || `Architectural project in ${project.location} featuring UrbanClay ${isHybrid ? 'Modern Look' : ''} materials.`,
+        'description': project.description || `Architectural project in ${project.location} featuring UrbanClay ${isHybrid ? 'Stone Series' : ''} materials.`,
         'image': project.imageUrl,
         'contentLocation': {
             '@type': 'Place',

@@ -402,7 +402,7 @@ function ProductCard({ product, index, range }: { product: DisplayProduct, index
                                 src={imageUrl}
                                 alt={
                                     range === 'hybrid'
-                                        ? `${title} ${subtitle} - Engineered Stone Cladding by UrbanClay Modern Look`
+                                        ? `${title} ${subtitle} - Engineered Stone Cladding by UrbanClay Stone Series`
                                         : `${title} ${subtitle} - Exposed Brick & Flexible Terracotta Panels by UrbanClay`
                                 }
                                 fill

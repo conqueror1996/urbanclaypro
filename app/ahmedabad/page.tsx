@@ -107,7 +107,7 @@ const modernLocalBusinessSchema = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     '@id': 'https://urbanclay.in/ahmedabad#business',
-    name: 'UrbanClay Modern Look — Engineered Stone Cladding Ahmedabad',
+    name: 'UrbanClay Stone Series — Engineered Stone Cladding Ahmedabad',
     description: 'Cultured stone cladding, EarthCast brick tiles, flexible stone panels and engineered stone facade systems for Ahmedabad architects, builders and GIFT City developers.',
     url: 'https://urbanclay.in/ahmedabad',
     telephone: '+91-8080081951',
@@ -148,7 +148,7 @@ const modernFaqSchema = {
             name: 'Is cultured stone cladding suitable for GIFT City commercial campuses?',
             acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'Yes — GIFT City corporate campuses are an excellent use case for UrbanClay Modern Look cladding. EarthCast Brick Tile and Linear Stack Stone panels meet the clean, modern aesthetic required for financial district buildings. The panels are lightweight (reducing structural load), UV-stable for Gujarat\'s intense sun, and virtually maintenance-free — ideal for large-scale commercial facades. We provide project-specific installation method statements and CAD details for GIFT City projects.'
+                text: 'Yes — GIFT City corporate campuses are an excellent use case for UrbanClay Stone Series cladding. EarthCast Brick Tile and Linear Stack Stone panels meet the clean, modern aesthetic required for financial district buildings. The panels are lightweight (reducing structural load), UV-stable for Gujarat\'s intense sun, and virtually maintenance-free — ideal for large-scale commercial facades. We provide project-specific installation method statements and CAD details for GIFT City projects.'
             }
         },
         {
@@ -188,7 +188,7 @@ const modernBreadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'UrbanClay Modern Look', item: 'https://urbanclay.in' },
+        { '@type': 'ListItem', position: 1, name: 'UrbanClay Stone Series', item: 'https://urbanclay.in' },
         { '@type': 'ListItem', position: 2, name: 'Gujarat', item: 'https://urbanclay.in/gujarat' },
         { '@type': 'ListItem', position: 3, name: 'Ahmedabad', item: 'https://urbanclay.in/ahmedabad' },
     ]
@@ -246,7 +246,7 @@ export async function generateMetadata(
 
     if (isHybrid) {
         return {
-            title: 'Cultured Stone Cladding Ahmedabad | Engineered Stone Panels | UrbanClay Modern Look',
+            title: 'Cultured Stone Cladding Ahmedabad | Engineered Stone Panels | UrbanClay Stone Series',
             description: "Ahmedabad's premium supplier of cultured stone cladding, EarthCast brick tiles & flexible stone panels. For architects, builders & GIFT City developers. From ₹85/sqft. 1–2 day delivery to Ahmedabad. Free samples.",
             keywords: [
                 'cultured stone cladding ahmedabad',
@@ -269,13 +269,13 @@ export async function generateMetadata(
                 'engineered stone bopal thaltej',
             ],
             openGraph: {
-                title: 'Cultured Stone Cladding Ahmedabad | UrbanClay Modern Look',
+                title: 'Cultured Stone Cladding Ahmedabad | UrbanClay Stone Series',
                 description: "Ahmedabad's premium cultured stone & engineered stone cladding. For SG Highway villas, GIFT City campuses & gated communities. From ₹85/sqft.",
                 url: 'https://urbanclay.in/ahmedabad',
-                siteName: 'UrbanClay Modern Look',
+                siteName: 'UrbanClay Stone Series',
                 locale: 'en_IN',
                 type: 'website',
-                images: [{ url: 'https://urbanclay.in/og-image-modern.png', width: 1200, height: 630, alt: 'UrbanClay Modern Look — Stone Cladding Ahmedabad' }]
+                images: [{ url: 'https://urbanclay.in/og-image-modern.png', width: 1200, height: 630, alt: 'UrbanClay Stone Series — Stone Cladding Ahmedabad' }]
             },
             twitter: {
                 card: 'summary_large_image',
@@ -371,7 +371,7 @@ export default async function AhmedabadPage(
                             <div className="max-w-4xl">
                                 {/* Breadcrumb */}
                                 <nav className="flex items-center gap-2 text-xs mb-10 font-medium" style={{ color: '#6B8FA3' }}>
-                                    <Link href="/?range=hybrid" className="hover:text-white transition-colors">UrbanClay Modern Look</Link>
+                                    <Link href="/?range=hybrid" className="hover:text-white transition-colors">UrbanClay Stone Series</Link>
                                     <span className="opacity-40">›</span>
                                     <span style={{ color: '#94A3B8' }}>Ahmedabad</span>
                                 </nav>

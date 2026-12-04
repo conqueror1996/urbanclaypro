@@ -18,17 +18,17 @@ export async function generateMetadata({ searchParams }: ContactPageProps): Prom
     if (range === 'hybrid') {
         const canonical = getCanonicalUrl('/contact', 'hybrid');
         return {
-            title: 'Contact Us | UrbanClay Modern Look',
-            description: 'Get in touch for engineered concrete stone panel inquiries, Cultured Stone pricing & free architect sample kits. UrbanClay Modern Look — pan-India delivery. Phone: +91 80800 81951.',
+            title: 'Contact Us | UrbanClay Stone Series',
+            description: 'Get in touch for engineered concrete stone panel inquiries, Cultured Stone pricing & free architect sample kits. UrbanClay Stone Series — pan-India delivery. Phone: +91 80800 81951.',
             keywords: ['contact urbanclay modern look', 'cultured stone panels inquiry', 'engineered facade india', 'modern cladding sample kit'],
             openGraph: {
-                title: 'Contact UrbanClay Modern Look',
+                title: 'Contact UrbanClay Stone Series',
                 description: 'Engineered concrete stone panel inquiries, free sample kits & architect consultations.',
                 url: canonical,
-                siteName: 'UrbanClay Modern Look',
+                siteName: 'UrbanClay Stone Series',
                 locale: 'en_IN',
                 type: 'website',
-                images: [{ url: `${MODERN_DOMAIN}/og-image-modern.png`, width: 1200, height: 630, alt: 'Contact UrbanClay Modern Look' }]
+                images: [{ url: `${MODERN_DOMAIN}/og-image-modern.png`, width: 1200, height: 630, alt: 'Contact UrbanClay Stone Series' }]
             },
             alternates: { canonical },
         };
@@ -71,15 +71,15 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
         '@context': 'https://schema.org',
         '@type': 'ContactPage',
         '@id': `${canonicalUrl}#contact`,
-        name: isHybrid ? 'Contact UrbanClay Modern Look' : 'Contact UrbanClay',
+        name: isHybrid ? 'Contact UrbanClay Stone Series' : 'Contact UrbanClay',
         url: canonicalUrl,
         description: isHybrid
-            ? 'Get in touch for engineered concrete stone panel inquiries. UrbanClay Modern Look — pan-India delivery.'
+            ? 'Get in touch for engineered concrete stone panel inquiries. UrbanClay Stone Series — pan-India delivery.'
             : 'Visit our Mumbai studio or contact us for pan-India delivery of terracotta tiles and facades.',
         mainEntity: {
             '@type': 'LocalBusiness',
             '@id': `${baseUrl}/#localbusiness`,
-            name: isHybrid ? 'UrbanClay Modern Look' : 'UrbanClay Experience Center',
+            name: isHybrid ? 'UrbanClay Stone Series' : 'UrbanClay Experience Center',
             image: isHybrid ? `${MODERN_DOMAIN}/og-image-modern.png` : `${CLASSIC_DOMAIN}/og-image.png`,
             telephone: '+91-8080081951',
             email: contactEmail,
@@ -128,7 +128,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
 
                     <div className="max-w-7xl mx-auto relative z-10 text-center">
                         <span className="inline-block py-1.5 px-4 rounded-full border border-white/10 bg-white/5 backdrop-blur-md text-[10px] md:text-xs font-bold tracking-[0.2em] uppercase mb-8" style={{ color: isHybrid ? '#6B8FA3' : 'var(--terracotta)' }}>
-                            {isHybrid ? 'Modern Look Inquiry' : 'Get in Touch'}
+                            {isHybrid ? 'Stone Series Inquiry' : 'Get in Touch'}
                         </span>
                         <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl text-[#F5F0EB] mb-8 tracking-tight drop-shadow-lg">
                             {isHybrid ? (
@@ -236,7 +236,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                 <section id="partner" className="py-24 max-w-6xl mx-auto px-6">
                     <div className="text-center mb-12">
                         <h2 className="text-4xl font-serif text-[#2A1E16] mb-4">
-                            {isHybrid ? 'Modern Look Inquiry' : 'Project Inquiry'}
+                            {isHybrid ? 'Stone Series Inquiry' : 'Project Inquiry'}
                         </h2>
                         <p className="text-gray-500">
                             {isHybrid

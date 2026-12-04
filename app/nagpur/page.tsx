@@ -76,7 +76,7 @@ const modernLocalBusinessSchema = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     '@id': 'https://urbanclay.in/nagpur#business',
-    name: 'UrbanClay Modern Look — Cultured Stone Cladding Nagpur',
+    name: 'UrbanClay Stone Series — Cultured Stone Cladding Nagpur',
     description: 'Cultured stone cladding, EarthCast brick tiles, flexible stone panels and engineered stone facade systems for Nagpur architects, builders and developers. Serving Vidarbha\'s industrial and luxury residential market.',
     url: 'https://urbanclay.in/nagpur',
     telephone: '+91-8080081951',
@@ -96,7 +96,7 @@ const modernFaqSchema = {
     '@type': 'FAQPage',
     mainEntity: [
         { '@type': 'Question', name: 'What is the price of cultured stone cladding in Nagpur?', acceptedAnswer: { '@type': 'Answer', text: 'Cultured stone cladding prices in Nagpur start from ₹85/sqft for EarthCast Brick Tile, ₹95/sqft for Flexible Sheet Stone, and ₹110–₹160/sqft for Cultured Stone fieldstone panels. Rope Weave Cladding is ₹140–₹180/sqft. All prices include GST. Delivery to Nagpur in 2–3 days from our Maharashtra hub.' } },
-        { '@type': 'Question', name: 'Can engineered stone cladding withstand Nagpur\'s 48°C summer heat?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. UrbanClay Modern Look panels are engineered to handle extreme thermal conditions. The mineral oxide pigments and reinforced concrete composite construction remain stable in temperatures far exceeding Nagpur\'s 48°C summer peaks. Unlike natural stone, there is no risk of thermal expansion cracking. The panels are tested to BS EN 13055 standards for high-temperature stability.' } },
+        { '@type': 'Question', name: 'Can engineered stone cladding withstand Nagpur\'s 48°C summer heat?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. UrbanClay Stone Series panels are engineered to handle extreme thermal conditions. The mineral oxide pigments and reinforced concrete composite construction remain stable in temperatures far exceeding Nagpur\'s 48°C summer peaks. Unlike natural stone, there is no risk of thermal expansion cracking. The panels are tested to BS EN 13055 standards for high-temperature stability.' } },
         { '@type': 'Question', name: 'Is cultured stone cladding suitable for Civil Lines luxury villas in Nagpur?', acceptedAnswer: { '@type': 'Answer', text: 'Absolutely. Civil Lines, Dharampeth and Wardha Road\'s premium villa market increasingly demands European-inspired stone aesthetics. Our Cultured Stone fieldstone panels and Linear Stack Stone replicate the look of natural sandstone and limestone at a fraction of the cost and weight — ideal for Nagpur\'s luxury residential market.' } },
         { '@type': 'Question', name: 'Do you supply stone cladding for Nagpur\'s industrial and commercial projects?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. We regularly supply EarthCast Brick Tile and Flexible Sheet Stone to Nagpur\'s commercial buildings, industrial campuses in Butibori and Hingna MIDC, and IT parks along Wardha Road. The low-maintenance panels are ideal for high-traffic commercial facades that need to look premium year after year.' } },
         { '@type': 'Question', name: 'How quickly can I get stone cladding samples delivered to Nagpur?', acceptedAnswer: { '@type': 'Answer', text: 'Sample boxes are delivered to Nagpur addresses in 2–3 business days. Samples include Cultured Stone, EarthCast Brick Tile, Flexible Sheet, and Rope Weave — all curated for your project type. Free for registered architects, interior designers, and developers. Contact us via WhatsApp for fastest response.' } },
@@ -107,7 +107,7 @@ const modernBreadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'UrbanClay Modern Look', item: 'https://urbanclay.in' },
+        { '@type': 'ListItem', position: 1, name: 'UrbanClay Stone Series', item: 'https://urbanclay.in' },
         { '@type': 'ListItem', position: 2, name: 'Nagpur', item: 'https://urbanclay.in/nagpur' },
     ]
 };
@@ -143,7 +143,7 @@ const MODERN_USE_CASES = [
     { icon: '🏡', title: 'Civil Lines Luxury Villas', desc: 'Cultured Stone fieldstone cladding on compound walls and entrance piers is Nagpur\'s fastest growing premium trend — instantly elevates Civil Lines and Dharampeth bungalows with a European estate look.' },
     { icon: '🏢', title: 'Wardha Road Commercial Facades', desc: 'EarthCast Brick Tile and Linear Stack Stone are the material of choice for Nagpur\'s premium commercial strip along Wardha Road — high-impact aesthetics with zero maintenance.' },
     { icon: '🏗️', title: 'Butibori & Hingna Industrial Campuses', desc: 'Modern stone cladding on factory offices and IT parks in Butibori MIDC and Hingna creates a professional, premium look that attracts tenants and clients.' },
-    { icon: '🌡️', title: 'Extreme Heat — Engineered to Endure', desc: 'All UrbanClay Modern Look panels are tested for thermal stability at temperatures far beyond Nagpur\'s 48°C summer peak. Mineral oxide pigments resist UV fading and no thermal cracking, ever.' },
+    { icon: '🌡️', title: 'Extreme Heat — Engineered to Endure', desc: 'All UrbanClay Stone Series panels are tested for thermal stability at temperatures far beyond Nagpur\'s 48°C summer peak. Mineral oxide pigments resist UV fading and no thermal cracking, ever.' },
 ];
 
 // ─── Metadata ─────────────────────────────────────────────────────────────────
@@ -155,7 +155,7 @@ export async function generateMetadata(
     const range = await resolveRequestRange(rawRange);
     if (range === 'hybrid') {
         return {
-            title: 'Cultured Stone Cladding Nagpur | Engineered Stone Panels | UrbanClay Modern Look',
+            title: 'Cultured Stone Cladding Nagpur | Engineered Stone Panels | UrbanClay Stone Series',
             description: "Nagpur's #1 cultured stone cladding supplier. EarthCast brick tile, flexible stone panels, manufactured stone from ₹85/sqft. For Civil Lines villas, Wardha Road commercial & Butibori industrial campuses. 2–3 day delivery.",
             keywords: [
                 'cultured stone cladding nagpur',
@@ -176,13 +176,13 @@ export async function generateMetadata(
                 'stone panels nagpur price',
             ],
             openGraph: {
-                title: 'Cultured Stone Cladding Nagpur | UrbanClay Modern Look',
+                title: 'Cultured Stone Cladding Nagpur | UrbanClay Stone Series',
                 description: "Nagpur's #1 cultured stone & engineered stone cladding supplier. From ₹85/sqft. 2–3 day delivery across Vidarbha.",
                 url: 'https://urbanclay.in/nagpur',
-                siteName: 'UrbanClay Modern Look',
+                siteName: 'UrbanClay Stone Series',
                 locale: 'en_IN',
                 type: 'website',
-                images: [{ url: 'https://urbanclay.in/og-image-modern.png', width: 1200, height: 630, alt: 'UrbanClay Modern Look — Stone Cladding Nagpur' }]
+                images: [{ url: 'https://urbanclay.in/og-image-modern.png', width: 1200, height: 630, alt: 'UrbanClay Stone Series — Stone Cladding Nagpur' }]
             },
             twitter: {
                 card: 'summary_large_image',
@@ -260,7 +260,7 @@ export default async function NagpurPage(
                     <section className="py-20 px-4" style={{ backgroundColor: '#1C1F24' }}>
                         <div className="max-w-6xl mx-auto">
                             <nav className="text-sm text-blue-300 mb-6 flex gap-2 items-center flex-wrap">
-                                <Link href="/?range=hybrid" className="hover:text-white transition-colors">UrbanClay Modern Look</Link>
+                                <Link href="/?range=hybrid" className="hover:text-white transition-colors">UrbanClay Stone Series</Link>
                                 <span>›</span>
                                 <span className="text-[#F5F0EB] font-medium">Nagpur</span>
                             </nav>

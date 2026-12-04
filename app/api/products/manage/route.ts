@@ -456,7 +456,7 @@ export async function POST(req: NextRequest) {
             if (!existingHome?._id) {
                 await client.create({
                     _type: 'homePage',
-                    title: range === 'hybrid' ? 'Modern Look Home Page' : 'Main Home Page',
+                    title: range === 'hybrid' ? 'Stone Series Home Page' : 'Main Home Page',
                     designIdeas: sanitizedIdeas,
                 });
             } else {

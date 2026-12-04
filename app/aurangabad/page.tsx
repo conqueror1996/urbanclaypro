@@ -76,7 +76,7 @@ const modernLocalBusinessSchema = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     '@id': 'https://urbanclay.in/aurangabad#business',
-    name: 'UrbanClay Modern Look — Cultured Stone Cladding Aurangabad',
+    name: 'UrbanClay Stone Series — Cultured Stone Cladding Aurangabad',
     description: 'Cultured stone cladding, EarthCast brick tiles, flexible stone panels and engineered stone facade systems for Aurangabad architects, hotel developers and builders. Serving the Ajanta-Ellora heritage tourism zone, DMIC premium corridor and Waluj MIDC commercial market.',
     url: 'https://urbanclay.in/aurangabad',
     telephone: '+91-8080081951',
@@ -97,7 +97,7 @@ const modernFaqSchema = {
     mainEntity: [
         { '@type': 'Question', name: 'What is the price of cultured stone cladding in Aurangabad?', acceptedAnswer: { '@type': 'Answer', text: 'Cultured stone cladding prices in Aurangabad start from ₹85/sqft for EarthCast Brick Tile, ₹95/sqft for Flexible Sheet Stone, and ₹110–₹160/sqft for Cultured Stone fieldstone panels. Rope Weave Cladding is ₹140–₹180/sqft. All prices include GST. Delivery to Aurangabad in 2 days from our Maharashtra hub.' } },
         { '@type': 'Question', name: 'Is cultured stone cladding suitable for Aurangabad\'s Ajanta-Ellora heritage hotel projects?', acceptedAnswer: { '@type': 'Answer', text: 'Absolutely. Aurangabad\'s thriving heritage tourism market around Ajanta and Ellora caves drives demand for luxury hotel finishes. Our Cultured Stone fieldstone panels in warm limestone and sandstone tones complement the ancient stone aesthetic of the heritage zone — ideal for boutique hotels, heritage resorts and high-end hospitality projects near CIDCO and Aurangabad Airport Road.' } },
-        { '@type': 'Question', name: 'Can engineered stone cladding withstand Aurangabad\'s 42°C summer heat?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. UrbanClay Modern Look panels are engineered for extreme heat stability. The mineral oxide pigments and reinforced concrete composite construction remain dimensionally stable in temperatures far exceeding Aurangabad\'s 42°C summer peaks. Unlike natural stone, there is no risk of thermal expansion cracking or colour shift. Panels are tested to BS EN 13055 standards.' } },
+        { '@type': 'Question', name: 'Can engineered stone cladding withstand Aurangabad\'s 42°C summer heat?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. UrbanClay Stone Series panels are engineered for extreme heat stability. The mineral oxide pigments and reinforced concrete composite construction remain dimensionally stable in temperatures far exceeding Aurangabad\'s 42°C summer peaks. Unlike natural stone, there is no risk of thermal expansion cracking or colour shift. Panels are tested to BS EN 13055 standards.' } },
         { '@type': 'Question', name: 'Do you supply stone cladding for Aurangabad\'s DMIC corridor and Waluj MIDC projects?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. We regularly supply EarthCast Brick Tile, Linear Stack Stone and Flexible Sheet Stone to Aurangabad\'s DMIC (Delhi-Mumbai Industrial Corridor) premium zone, Waluj MIDC commercial buildings and Chikalthana industrial campus offices. These panels create a premium, low-maintenance appearance that attracts anchor tenants and corporate clients.' } },
         { '@type': 'Question', name: 'How quickly can I get stone cladding samples delivered to Aurangabad?', acceptedAnswer: { '@type': 'Answer', text: 'Sample boxes are delivered to Aurangabad in 2 business days. Samples include Cultured Stone, EarthCast Brick Tile, Flexible Sheet, and Rope Weave — curated for your project type. Free for registered architects, interior designers, hotel developers and builders. Contact us via WhatsApp for fastest response.' } },
     ]
@@ -107,7 +107,7 @@ const modernBreadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'UrbanClay Modern Look', item: 'https://urbanclay.in' },
+        { '@type': 'ListItem', position: 1, name: 'UrbanClay Stone Series', item: 'https://urbanclay.in' },
         { '@type': 'ListItem', position: 2, name: 'Aurangabad', item: 'https://urbanclay.in/aurangabad' },
     ]
 };
@@ -155,7 +155,7 @@ export async function generateMetadata(
     const range = await resolveRequestRange(rawRange);
     if (range === 'hybrid') {
         return {
-            title: 'Cultured Stone Cladding Aurangabad | Engineered Stone Panels | UrbanClay Modern Look',
+            title: 'Cultured Stone Cladding Aurangabad | Engineered Stone Panels | UrbanClay Stone Series',
             description: "Aurangabad's #1 cultured stone cladding supplier. EarthCast brick tile, flexible stone panels, manufactured stone from ₹85/sqft. For Ajanta-Ellora heritage hotels, DMIC premium zone & Waluj MIDC. 2-day delivery across Marathwada.",
             keywords: [
                 'cultured stone cladding aurangabad',
@@ -176,13 +176,13 @@ export async function generateMetadata(
                 'marathwada stone panels supplier',
             ],
             openGraph: {
-                title: 'Cultured Stone Cladding Aurangabad | UrbanClay Modern Look',
+                title: 'Cultured Stone Cladding Aurangabad | UrbanClay Stone Series',
                 description: "Aurangabad's #1 cultured stone & engineered stone cladding supplier. From ₹85/sqft. 2-day delivery across Marathwada.",
                 url: 'https://urbanclay.in/aurangabad',
-                siteName: 'UrbanClay Modern Look',
+                siteName: 'UrbanClay Stone Series',
                 locale: 'en_IN',
                 type: 'website',
-                images: [{ url: 'https://urbanclay.in/og-image-modern.png', width: 1200, height: 630, alt: 'UrbanClay Modern Look — Stone Cladding Aurangabad' }]
+                images: [{ url: 'https://urbanclay.in/og-image-modern.png', width: 1200, height: 630, alt: 'UrbanClay Stone Series — Stone Cladding Aurangabad' }]
             },
             twitter: {
                 card: 'summary_large_image',
@@ -259,7 +259,7 @@ export default async function AurangabadPage(
                     <section className="py-20 px-4" style={{ backgroundColor: '#1C1F24' }}>
                         <div className="max-w-6xl mx-auto">
                             <nav className="text-sm text-blue-300 mb-6 flex gap-2 items-center flex-wrap">
-                                <Link href="/?range=hybrid" className="hover:text-white transition-colors">UrbanClay Modern Look</Link>
+                                <Link href="/?range=hybrid" className="hover:text-white transition-colors">UrbanClay Stone Series</Link>
                                 <span>›</span>
                                 <span className="text-[#F5F0EB] font-medium">Aurangabad</span>
                             </nav>
@@ -274,7 +274,7 @@ export default async function AurangabadPage(
                                 </div>
                             </div>
                             <p className="text-xl text-[#C8C3BC] max-w-3xl leading-relaxed mb-8">
-                                Where Ajanta-Ellora&apos;s grandeur meets modern construction. UrbanClay Modern Look brings premium engineered stone cladding to Aurangabad&apos;s heritage tourism hotels, DMIC corridor offices and Waluj MIDC commercial campuses — delivered in 2 days across Marathwada.
+                                Where Ajanta-Ellora&apos;s grandeur meets modern construction. UrbanClay Stone Series brings premium engineered stone cladding to Aurangabad&apos;s heritage tourism hotels, DMIC corridor offices and Waluj MIDC commercial campuses — delivered in 2 days across Marathwada.
                             </p>
                             <div className="flex flex-wrap gap-4 text-sm">
                                 {['From ₹85/sqft', '2-Day Marathwada Delivery', 'Heritage Hotel Specialists', 'Free Samples', 'Architect Specials'].map(tag => (

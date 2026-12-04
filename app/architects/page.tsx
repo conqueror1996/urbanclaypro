@@ -19,8 +19,8 @@ export async function generateMetadata({ searchParams }: ArchitectsPageProps): P
     if (range === 'hybrid') {
         const canonical = getCanonicalUrl('/architects', 'hybrid');
         return {
-            title: 'Engineered Stone Installation Systems & Technical Specs India | UrbanClay Modern Look',
-            description: 'Complete technical specifications, substrate compatibility matrix, mortar-bed & adhesive installation systems, and CAD details for UrbanClay Modern Look engineered stone panels.',
+            title: 'Engineered Stone Installation Systems & Technical Specs India | UrbanClay Stone Series',
+            description: 'Complete technical specifications, substrate compatibility matrix, mortar-bed & adhesive installation systems, and CAD details for UrbanClay Stone Series engineered stone panels.',
             keywords: [
                 'cultured stone installation india',
                 'engineered stone technical specifications india',
@@ -34,13 +34,13 @@ export async function generateMetadata({ searchParams }: ArchitectsPageProps): P
                 'stone cladding technical data sheet',
             ],
             openGraph: {
-                title: 'Engineered Stone Installation Systems | UrbanClay Modern Look',
+                title: 'Engineered Stone Installation Systems | UrbanClay Stone Series',
                 description: 'Technical specifications and installation systems for engineered concrete stone. Substrate guide, tools, and CAD details.',
                 url: canonical,
-                siteName: 'UrbanClay Modern Look',
+                siteName: 'UrbanClay Stone Series',
                 locale: 'en_IN',
                 type: 'article',
-                images: [{ url: `${MODERN_DOMAIN}/og-image-modern.png`, width: 1200, height: 630, alt: 'UrbanClay Modern Look — Technical Systems Guide' }],
+                images: [{ url: `${MODERN_DOMAIN}/og-image-modern.png`, width: 1200, height: 630, alt: 'UrbanClay Stone Series — Technical Systems Guide' }],
             },
             twitter: {
                 card: 'summary_large_image',
@@ -116,7 +116,7 @@ export default async function ArchitectsPage({ searchParams }: ArchitectsPagePro
     const hybridTechArticleSchema = {
         '@context': 'https://schema.org',
         '@type': 'TechArticle',
-        headline: 'Engineered Stone Installation Systems — UrbanClay Modern Look Technical Guide',
+        headline: 'Engineered Stone Installation Systems — UrbanClay Stone Series Technical Guide',
         description: 'Complete technical specifications, substrate compatibility matrix, installation methods, and tools guide for UrbanClay engineered concrete stone panels.',
         url: `${MODERN_DOMAIN}/architects`,
         author: { '@id': `${MODERN_DOMAIN}/#organization` },
@@ -146,7 +146,7 @@ export default async function ArchitectsPage({ searchParams }: ArchitectsPagePro
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
             itemListElement: [
-                { '@type': 'ListItem', position: 1, name: 'UrbanClay Modern Look', item: MODERN_DOMAIN },
+                { '@type': 'ListItem', position: 1, name: 'UrbanClay Stone Series', item: MODERN_DOMAIN },
                 { '@type': 'ListItem', position: 2, name: 'Technical Systems', item: `${MODERN_DOMAIN}/architects` },
             ]
         };

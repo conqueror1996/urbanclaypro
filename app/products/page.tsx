@@ -29,10 +29,10 @@ export async function generateMetadata({ searchParams }: ProductsPageProps): Pro
                         title: hybridData.metaTitle,
                         description: hybridData.metaDescription,
                         url: `${MODERN_DOMAIN}/products/${hybridKey}`,
-                        siteName: 'UrbanClay Modern Look',
+                        siteName: 'UrbanClay Stone Series',
                         type: 'website',
                         locale: 'en_IN',
-                        images: [{ url: `${MODERN_DOMAIN}/og-image-modern.png`, width: 1200, height: 630, alt: `${hybridData.displayTitle} — UrbanClay Modern Look` }],
+                        images: [{ url: `${MODERN_DOMAIN}/og-image-modern.png`, width: 1200, height: 630, alt: `${hybridData.displayTitle} — UrbanClay Stone Series` }],
                     },
                     twitter: {
                         card: 'summary_large_image',
@@ -63,17 +63,17 @@ export async function generateMetadata({ searchParams }: ProductsPageProps): Pro
                 'cultured stone manufacturer india',
             ],
             openGraph: {
-                title: 'Engineered Stone Collection | UrbanClay Modern Look',
+                title: 'Engineered Stone Collection | UrbanClay Stone Series',
                 description: "Architect-specified engineered stone cladding from ₹85/sqft. Cultured Stone, EarthCast, Flexible Sheet & Rope Weave.",
                 url: `${MODERN_DOMAIN}/products`,
-                siteName: 'UrbanClay Modern Look',
+                siteName: 'UrbanClay Stone Series',
                 type: 'website',
                 locale: 'en_IN',
-                images: [{ url: `${MODERN_DOMAIN}/og-image-modern.png`, width: 1200, height: 630, alt: 'UrbanClay Modern Look Collection' }],
+                images: [{ url: `${MODERN_DOMAIN}/og-image-modern.png`, width: 1200, height: 630, alt: 'UrbanClay Stone Series Collection' }],
             },
             twitter: {
                 card: 'summary_large_image',
-                title: 'Engineered Stone Collection | UrbanClay Modern Look',
+                title: 'Engineered Stone Collection | UrbanClay Stone Series',
                 description: "Cultured Stone, EarthCast Brick, Flexible Sheet Stone & Rope Weave Panels from ₹85/sqft.",
                 images: [`${MODERN_DOMAIN}/og-image-modern.png`],
             },
@@ -162,7 +162,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
         '@id': `${baseUrl}/products#collection`,
-        name: isHybrid ? 'UrbanClay Modern Look — Engineered Stone Collection' : 'UrbanClay Classic Look — Terracotta & Clay Products',
+        name: isHybrid ? 'UrbanClay Stone Series — Engineered Stone Collection' : 'UrbanClay Clay Series — Terracotta & Clay Products',
         description: isHybrid
             ? "India's premier engineered concrete stone panels, cultured stone cladding, and modern facade systems."
             : "India's finest terracotta facade panels, flexible brick tiles, exposed wirecut bricks, and clay floor tiles.",
@@ -187,7 +187,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-            { '@type': 'ListItem', position: 1, name: isHybrid ? 'UrbanClay Modern Look' : 'UrbanClay', item: baseUrl },
+            { '@type': 'ListItem', position: 1, name: isHybrid ? 'UrbanClay Stone Series' : 'UrbanClay', item: baseUrl },
             { '@type': 'ListItem', position: 2, name: isHybrid ? 'Modern Stone Catalog' : 'Products', item: `${baseUrl}/products` },
         ],
     };

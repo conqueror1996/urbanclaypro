@@ -39,7 +39,7 @@ export default function MobileActionBar() {
     const whatsappNumber = "918080081951";
     const isHybrid = range === 'hybrid';
     const whatsappMessage = isHybrid
-        ? "Hi UrbanClay, I'm interested in your Modern Look engineered stone. Can I get samples and pricing?"
+        ? "Hi UrbanClay, I'm interested in your Stone Series engineered stone. Can I get samples and pricing?"
         : "Hi UrbanClay, I'm interested in your clay wall cladding. Can I get samples and pricing?";
 
     return (

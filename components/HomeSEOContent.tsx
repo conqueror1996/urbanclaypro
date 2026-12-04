@@ -26,13 +26,13 @@ export default function HomeSEOContent({ range = 'clay' }: HomeSEOContentProps) 
                     </span>
                     <h2 className="text-2xl md:text-4xl font-serif text-[var(--ink)] mb-5 leading-tight">
                         {isModern
-                            ? 'What Is UrbanClay® Modern Look Engineered Stone Cladding?'
-                            : 'Why Architects Specify UrbanClay® Classic Terracotta Cladding'}
+                            ? 'What Is UrbanClay® Stone Series Engineered Stone Cladding?'
+                            : 'Why Architects Specify UrbanClay® Clay Series Terracotta Cladding'}
                     </h2>
                     <p className="speakable-answer hero-description text-base md:text-lg text-[var(--foreground)]/80 leading-relaxed max-w-4xl font-light mb-8">
                         {isModern
-                            ? 'UrbanClay® Modern Look supplies factory-cast engineered concrete stone panels — Cultured Stone (₹110–₹160/sqft), EarthCast Brick Tiles (₹85–₹130/sqft), 8–12mm Flexible Sheet Stone (₹95–₹140/sqft), and Rope Weave 3D Panels (₹140–₹180/sqft). At 60% less weight than quarried natural stone and rated ≥17 MPa compressive strength, panels ship pan-India from Mumbai with zero maintenance and 25+ year UV-stable mineral colour.'
-                            : 'UrbanClay® Classic Look supplies high-fired natural clay and terracotta facade systems across India — Wirecut Exposed Bricks (₹45–₹95/sqft), 3mm Flexible Brick Tiles (₹85–₹150/sqft), Handmade Clay Brick Tiles (₹120–₹220/sqft), Terracotta Jali Screens (₹180–₹450/sqft), and Rainscreen Facade Panels (₹350–₹800/sqft). Fired at 1000–1200°C for <6–8% absorption and near-zero efflorescence, clay systems lower cooling loads and eliminate exterior repainting for 50+ years.'}
+                            ? 'UrbanClay® Stone Series supplies factory-cast engineered concrete stone panels — Cultured Stone (₹110–₹160/sqft), EarthCast Brick Tiles (₹85–₹130/sqft), 8–12mm Flexible Sheet Stone (₹95–₹140/sqft), and Rope Weave 3D Panels (₹140–₹180/sqft). At 60% less weight than quarried natural stone and rated ≥17 MPa compressive strength, panels ship pan-India from Mumbai with zero maintenance and 25+ year UV-stable mineral colour.'
+                            : 'UrbanClay® Clay Series supplies high-fired natural clay and terracotta facade systems across India — Wirecut Exposed Bricks (₹45–₹95/sqft), 3mm Flexible Brick Tiles (₹85–₹150/sqft), Handmade Clay Brick Tiles (₹120–₹220/sqft), Terracotta Jali Screens (₹180–₹450/sqft), and Rainscreen Facade Panels (₹350–₹800/sqft). Fired at 1000–1200°C for <6–8% absorption and near-zero efflorescence, clay systems lower cooling loads and eliminate exterior repainting for 50+ years.'}
                     </p>
 
                     <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">

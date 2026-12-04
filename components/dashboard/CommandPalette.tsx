@@ -60,14 +60,14 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
         { id: 'nav-leads', label: 'Sales Leads', icon: Users, href: '/dashboard/leads', group: 'Navigation', keywords: ['leads', 'inbox'] },
         { id: 'nav-orders', label: 'Orders & Payments', icon: Receipt, href: '/dashboard/orders', group: 'Navigation', keywords: ['orders', 'billing'] },
         { id: 'nav-stocks', label: 'Inventory Management', icon: Package, href: '/dashboard/stocks', group: 'Navigation', keywords: ['stock', 'inventory'] },
-        { id: 'nav-products', label: 'Classic Look Catalog', icon: ShoppingBag, href: '/dashboard/products', group: 'Navigation', keywords: ['products', 'classic', 'clay', 'terracotta', 'brick'] },
-        { id: 'nav-modern-products', label: 'Modern Look Catalog', icon: Layers, href: '/dashboard/modern-products', group: 'Navigation', keywords: ['modern', 'hybrid', 'concrete', 'stone', 'engineered'] },
+        { id: 'nav-products', label: 'Clay Series Catalog', icon: ShoppingBag, href: '/dashboard/products', group: 'Navigation', keywords: ['products', 'classic', 'clay', 'terracotta', 'brick'] },
+        { id: 'nav-modern-products', label: 'Stone Series Catalog', icon: Layers, href: '/dashboard/modern-products', group: 'Navigation', keywords: ['modern', 'hybrid', 'concrete', 'stone', 'engineered'] },
         { id: 'nav-design-ideas', label: 'Design Ideas Gallery', icon: FileText, href: '/dashboard/design-ideas', group: 'Navigation', keywords: ['design', 'ideas', 'space', 'inspiration', 'gallery', 'photos'] },
 
         // Actions
         { id: 'act-payment', label: 'Create Payment Link', icon: DollarSign, href: '/dashboard/orders/create', group: 'Quick Actions', keywords: ['new', 'payment', 'link', 'generate'] },
-        { id: 'act-modern-product', label: 'Add Modern Look Product', icon: Plus, href: '/dashboard/modern-products?action=create', group: 'Quick Actions', keywords: ['new', 'modern', 'hybrid', 'concrete', 'product', 'create'] },
-        { id: 'act-product', label: 'Add Classic Look Product', icon: Plus, href: '/dashboard/products', group: 'Quick Actions', keywords: ['new', 'product', 'create', 'classic', 'clay', 'terracotta'] },
+        { id: 'act-modern-product', label: 'Add Stone Series Product', icon: Plus, href: '/dashboard/modern-products?action=create', group: 'Quick Actions', keywords: ['new', 'modern', 'hybrid', 'concrete', 'stone', 'product', 'create'] },
+        { id: 'act-product', label: 'Add Clay Series Product', icon: Plus, href: '/dashboard/products', group: 'Quick Actions', keywords: ['new', 'product', 'create', 'classic', 'clay', 'terracotta'] },
         { id: 'act-campaign', label: 'Start New Campaign', icon: PenTool, href: '/dashboard/campaigns/new', group: 'Quick Actions', keywords: ['marketing', 'email', 'new'] },
 
         // Tools

@@ -117,8 +117,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             items: [
                 { label: 'Payment Links', href: '/dashboard/orders', icon: Receipt },
                 { label: 'Inventory', href: '/dashboard/stocks', icon: Package },
-                { label: 'Classic Look', href: '/dashboard/products', icon: ShoppingBag },
-                { label: 'Modern Look', href: '/dashboard/modern-products', icon: Layers },
+                { label: 'Clay Series', href: '/dashboard/products', icon: ShoppingBag },
+                { label: 'Stone Series', href: '/dashboard/modern-products', icon: Layers },
                 { label: 'Returns/Disputes', href: '/dashboard/returns', icon: RotateCcw },
             ]
         },
@@ -136,7 +136,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             title: "Content & Growth",
             items: [
                 { label: 'Projects', href: '/dashboard/projects', icon: Briefcase },
-                { label: 'Modern Projects', href: '/dashboard/modern-projects', icon: Briefcase },
+                { label: 'Stone Projects', href: '/dashboard/modern-projects', icon: Briefcase },
                 { label: 'Design Ideas', href: '/dashboard/design-ideas', icon: ImageIcon },
                 { label: 'Campaigns', href: '/dashboard/campaigns', icon: PenTool },
                 { label: 'SEO Suite', href: '/dashboard/seo', icon: Globe },

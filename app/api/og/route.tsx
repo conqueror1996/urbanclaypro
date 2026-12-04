@@ -57,7 +57,7 @@ export async function GET(request: Request) {
         const categoryData = await getCategoryHero(productSlug, rangeParam);
         if (categoryData) {
             item = categoryData;
-            label = isHybrid ? 'Modern Look Collection' : 'Curated Collection';
+            label = isHybrid ? 'Stone Series Collection' : 'Curated Collection';
             categoryTitle = isHybrid ? 'UrbanClay Modern' : 'UrbanClay Series';
         }
     }
@@ -73,7 +73,7 @@ export async function GET(request: Request) {
                 priceRange: null
             };
             label = `Serving ${cityData.region} India`;
-            categoryTitle = isHybrid ? 'Modern Look Stone' : 'Local Experience';
+            categoryTitle = isHybrid ? 'Stone Series Stone' : 'Local Experience';
         }
     }
     // 4. JOURNAL

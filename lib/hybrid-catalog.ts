@@ -33,11 +33,11 @@ export const HYBRID_COLLECTIONS: HybridCollectionFallback[] = [
         description:
             'Factory-cast engineered fieldstone and ledgestone panels — 60% lighter than quarried natural stone, ±1mm calibrated thickness, UV-stable mineral pigments, and zero efflorescence.',
         bottomContent:
-            'UrbanClay Modern Look Cultured Stone panels replicate rough-hewn natural fieldstone, stacked slate, and splitface limestone at 45–55 kg/m² weight (versus 110+ kg/m² natural stone). Rated ≥17 MPa compressive strength, <10% water absorption, 50+ freeze-thaw cycles, and 500-hour ASTM B117 coastal salt-spray resistance. Priced from ₹110–₹160/sqft pan-India with free architect sample kits.',
+            'UrbanClay Stone Series Cultured Stone panels replicate rough-hewn natural fieldstone, stacked slate, and splitface limestone at 45–55 kg/m² weight (versus 110+ kg/m² natural stone). Rated ≥17 MPa compressive strength, <10% water absorption, 50+ freeze-thaw cycles, and 500-hour ASTM B117 coastal salt-spray resistance. Priced from ₹110–₹160/sqft pan-India with free architect sample kits.',
         imageUrl: '/images/products/hybrid/cultured_stone.png',
         filterTags: ['Cultured Stone', 'cultured-stone', 'Engineered Stone', 'engineered-stone'],
         seo: {
-            metaTitle: 'Cultured Stone Panels India | Engineered Stone Cladding | UrbanClay Modern Look',
+            metaTitle: 'Cultured Stone Panels India | Engineered Stone Cladding | UrbanClay Stone Series',
             metaDescription:
                 'Factory-cast Cultured Stone cladding panels in India from ₹110/sqft. 60% lighter than natural stone, UV-stable mineral pigments, 50+ year life. Pan-India architect supply.',
             keywords: [
@@ -67,7 +67,7 @@ export const HYBRID_COLLECTIONS: HybridCollectionFallback[] = [
         imageUrl: '/images/products/hybrid/earthcast.webp',
         filterTags: ['EarthCast', 'concrete-brick-tile', 'Concrete Wall Panels', 'concrete-wall-panels'],
         seo: {
-            metaTitle: 'EarthCast Concrete Brick Tiles | Engineered Brick Cladding | UrbanClay Modern Look',
+            metaTitle: 'EarthCast Concrete Brick Tiles | Engineered Brick Cladding | UrbanClay Stone Series',
             metaDescription:
                 'EarthCast precision-cast concrete brick tiles from ₹85/sqft. Crisp edges, zero efflorescence, ≥20 MPa strength for modern offices, retail & exterior facades pan-India.',
             keywords: [
@@ -93,7 +93,7 @@ export const HYBRID_COLLECTIONS: HybridCollectionFallback[] = [
         imageUrl: '/images/products/hybrid/flexible-sheet.webp',
         filterTags: ['Flexible Sheet', 'flexible-sheet', 'Modern Cladding', 'modern-cladding'],
         seo: {
-            metaTitle: 'Flexible Stone Sheets | Curved Wall Stone Veneer India | UrbanClay Modern Look',
+            metaTitle: 'Flexible Stone Sheets | Curved Wall Stone Veneer India | UrbanClay Stone Series',
             metaDescription:
                 'Ultra-lightweight Flexible Stone Sheets (12–18 kg/m²) from ₹95/sqft. Wraps columns, curves & arches without structural load. Direct adhesive install pan-India.',
             keywords: [
@@ -119,7 +119,7 @@ export const HYBRID_COLLECTIONS: HybridCollectionFallback[] = [
         imageUrl: '/images/products/hybrid/rope-knit.webp',
         filterTags: ['Rope Weave', 'rope-weave'],
         seo: {
-            metaTitle: 'Rope Weave 3D Stone Panels | Textured Wall Cladding India | UrbanClay Modern Look',
+            metaTitle: 'Rope Weave 3D Stone Panels | Textured Wall Cladding India | UrbanClay Stone Series',
             metaDescription:
                 '3D woven-texture engineered stone panels from ₹140/sqft. Modular 300×300mm architectural relief tiles for luxury hotel lobbies, boardrooms & feature walls.',
             keywords: [
@@ -152,7 +152,7 @@ export const HYBRID_PRODUCTS: Product[] = [
         priceTier: 'Mid-Range',
         priceRange: '₹110 - ₹160/sqft',
         description:
-            'UrbanClay Modern Look Cultured Stone Panels deliver the rugged character of quarried fieldstone and ledgestone at 45–55 kg/m² — 60% lighter than natural stone with ±1mm backing calibration. Cast with UV-stable iron oxide mineral pigments for zero fading across 25+ years and rated for 500-hour coastal salt spray.',
+            'UrbanClay Stone Series Cultured Stone Panels deliver the rugged character of quarried fieldstone and ledgestone at 45–55 kg/m² — 60% lighter than natural stone with ±1mm backing calibration. Cast with UV-stable iron oxide mineral pigments for zero fading across 25+ years and rated for 500-hour coastal salt spray.',
         distinctiveCharacter:
             'Factory-cast Portland cement composite reinforced with mineral aggregates, designed for Indian monsoons, high UV exposure, and rapid mortar-bed installation on villas, IT campuses, and boundary walls.',
         imageUrl: '/images/products/hybrid/cultured_stone.png',
@@ -181,7 +181,7 @@ export const HYBRID_PRODUCTS: Product[] = [
                 gallery: ['/images/products/hybrid/cultured_stone.png', '/images/inspiration/modern-hotel-stone.jpg'],
                 badge: 'Architect Choice',
                 seo: {
-                    metaTitle: 'Nordic Slate Cultured Stone Panels | UrbanClay Modern Look',
+                    metaTitle: 'Nordic Slate Cultured Stone Panels | UrbanClay Stone Series',
                     metaDescription: 'Nordic Slate Charcoal Fieldstone engineered stone cladding from ₹110/sqft. 60% lighter than natural slate.',
                 },
             },

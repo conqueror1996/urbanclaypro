@@ -67,7 +67,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 
     if (range === 'hybrid') {
         return {
-            title: "UrbanClay® Modern Look | Engineered Stone Cladding for Architects & Developers — India",
+            title: "UrbanClay® Stone Series | Engineered Stone Cladding for Architects & Developers — India",
             description: "Architect-specified engineered stone cladding from ₹85/sqft. Cultured Stone, EarthCast Brick, Flexible Sheet Stone — factory-direct for IT parks, hotels, villas & commercial facades. Free architect sample kit. Pan-India delivery.",
             keywords: [
                 'engineered concrete stone india',
@@ -100,17 +100,17 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
                 'residential villa cladding india',
             ],
             openGraph: {
-                title: "UrbanClay® Modern Look | Engineered Stone for Architects & Developers",
+                title: "UrbanClay® Stone Series | Engineered Stone for Architects & Developers",
                 description: "Architect-specified stone cladding from ₹85/sqft. Cultured Stone, EarthCast, Flexible Sheet — for IT parks, hotels, villas & commercial projects. Pan-India delivery.",
                 url: MODERN_DOMAIN,
-                siteName: 'UrbanClay Modern Look',
+                siteName: 'UrbanClay Stone Series',
                 locale: 'en_IN',
                 type: 'website',
-                images: [{ url: `${MODERN_DOMAIN}/og-image-modern.png`, width: 1200, height: 630, alt: 'UrbanClay Modern Look — Engineered Stone Cladding India' }]
+                images: [{ url: `${MODERN_DOMAIN}/og-image-modern.png`, width: 1200, height: 630, alt: 'UrbanClay Stone Series — Engineered Stone Cladding India' }]
             },
             twitter: {
                 card: 'summary_large_image',
-                title: 'UrbanClay® Modern Look | Engineered Stone India',
+                title: 'UrbanClay® Stone Series | Engineered Stone India',
                 description: 'Cultured Stone, EarthCast, Flexible Sheet — modern architectural cladding systems. Pan-India delivery.',
                 images: [`${MODERN_DOMAIN}/og-image-modern.png`]
             },
@@ -361,11 +361,11 @@ export default async function Home({ searchParams }: Props) {
         '@context': 'https://schema.org',
         '@type': 'Organization',
         '@id': 'https://urbanclay.in/#organization',
-        name: 'UrbanClay Modern Look',
+        name: 'UrbanClay Stone Series',
         alternateName: ['UrbanClay', 'Urban Clay Modern', 'UrbanClay Engineered Stone'],
         url: 'https://urbanclay.in',
         logo: 'https://urbanclay.in/urbanclay-hybrid-logo.png',
-        description: 'UrbanClay Modern Look manufactures engineered concrete stone cladding panels — cultured stone, EarthCast brick tiles, flexible stone sheets and Rope Weave panels — for contemporary architecture across India. Products are factory-cast in Mumbai and shipped pan-India.',
+        description: 'UrbanClay Stone Series manufactures engineered concrete stone cladding panels — cultured stone, EarthCast brick tiles, flexible stone sheets and Rope Weave panels — for contemporary architecture across India. Products are factory-cast in Mumbai and shipped pan-India.',
         telephone: '+91-8080081951',
         email: 'info@urbanclay.in',
         address: {

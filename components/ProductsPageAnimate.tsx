@@ -203,7 +203,7 @@ export default function ProductsPageAnimate({ products, initialCategory, initial
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8 px-6 md:px-0">
                     <div>
                         <span className="text-[var(--terracotta)] font-bold tracking-[0.2em] uppercase text-xs mb-6 block">
-                            {isHybrid ? 'Modern Look Engineered Stone' : 'Material Library'}
+                            {isHybrid ? 'Stone Series Engineered Stone' : 'Clay Series Material Library'}
                         </span>
                         <h1 className="text-[clamp(2.25rem,1.4rem+4.5vw,6rem)] font-serif text-[var(--foreground)] leading-[0.9]">
                             {isHybrid ? (

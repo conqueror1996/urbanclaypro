@@ -139,13 +139,13 @@ export default function ProductDashboardPage() {
                             onClick={() => setCurrentRange('clay')}
                             className={`flex-1 py-2 text-[10px] font-bold uppercase tracking-widest z-10 transition-colors ${currentRange === 'clay' ? 'text-[var(--terracotta)]' : 'text-gray-500 hover:text-gray-700'}`}
                         >
-                            Classic Look
+                            Clay Series
                         </button>
                         <button
                             onClick={() => setCurrentRange('hybrid')}
                             className={`flex-1 py-2 text-[10px] font-bold uppercase tracking-widest z-10 transition-colors ${currentRange === 'hybrid' ? 'text-indigo-600' : 'text-gray-500 hover:text-gray-700'}`}
                         >
-                            Modern Look
+                            Stone Series
                         </button>
                     </div>
 

@@ -54,10 +54,10 @@ export async function generateMetadata(
                 title: 'Stone Cladding Delhi NCR | For Architects & Developers | UrbanClay',
                 description: "Delhi NCR's premium stone cladding for architects & developers. Gurgaon villas, Noida IT campuses, Delhi commercial. From ₹85/sqft.",
                 url: 'https://urbanclay.in/delhi',
-                siteName: 'UrbanClay Modern Look',
+                siteName: 'UrbanClay Stone Series',
                 locale: 'en_IN',
                 type: 'website',
-                images: [{ url: 'https://urbanclay.in/og-image-modern.png', width: 1200, height: 630, alt: 'UrbanClay Modern Look — Stone Cladding Delhi NCR' }]
+                images: [{ url: 'https://urbanclay.in/og-image-modern.png', width: 1200, height: 630, alt: 'UrbanClay Stone Series — Stone Cladding Delhi NCR' }]
             },
             twitter: {
                 card: 'summary_large_image',
@@ -178,7 +178,7 @@ const modernLocalBusinessSchema = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     '@id': 'https://urbanclay.in/delhi#business',
-    name: 'UrbanClay Modern Look — Engineered Stone Cladding Delhi NCR',
+    name: 'UrbanClay Stone Series — Engineered Stone Cladding Delhi NCR',
     description: 'Cultured stone cladding, EarthCast brick tiles, flexible stone panels and engineered stone facade systems for Delhi NCR architects, builders and developers.',
     url: 'https://urbanclay.in/delhi',
     telephone: '+91-8080081951',
@@ -209,7 +209,7 @@ const modernFaqSchema = {
     '@type': 'FAQPage',
     mainEntity: [
         { '@type': 'Question', name: 'What is the price of cultured stone cladding in Delhi NCR?', acceptedAnswer: { '@type': 'Answer', text: 'UrbanClay cultured stone cladding in Delhi NCR starts from ₹85/sqft for EarthCast brick tiles to ₹180/sqft for premium Rope Weave panels. Installation typically adds ₹40–70/sqft. We offer free samples and site-visit consultations in Delhi, Gurgaon, and Noida.' } },
-        { '@type': 'Question', name: 'Do you supply stone cladding for Gurgaon villas and DLF projects?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. UrbanClay Modern Look is widely specified for DLF, Emaar, and independent luxury villa projects in Gurgaon, Sohna Road, and Golf Course Road. Our cultured stone panels are ideal for boundary walls, feature facades, and entrance gates of premium residences.' } },
+        { '@type': 'Question', name: 'Do you supply stone cladding for Gurgaon villas and DLF projects?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. UrbanClay Stone Series is widely specified for DLF, Emaar, and independent luxury villa projects in Gurgaon, Sohna Road, and Golf Course Road. Our cultured stone panels are ideal for boundary walls, feature facades, and entrance gates of premium residences.' } },
         { '@type': 'Question', name: 'Can engineered stone panels be used on high-rise buildings in Noida and Delhi?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. UrbanClay lightweight flexible stone sheets (12–18 kg/m²) and EarthCast panels are WIND load rated and suitable for high-rise facades up to 30+ floors in Noida IT campuses, Greater Noida commercial zones, and Delhi commercial towers.' } },
         { '@type': 'Question', name: 'How long does delivery take to Delhi NCR from your Mumbai warehouse?', acceptedAnswer: { '@type': 'Answer', text: 'Standard delivery to Delhi NCR takes 3–5 business days via our logistics partners. Express dispatch (2 days) is available for stocked products including EarthCast Brick Tile and Cultured Stone panels. Minimum order: 50 sqft.' } },
         { '@type': 'Question', name: 'Do UrbanClay stone panels withstand Delhi winters and extreme heat?', acceptedAnswer: { '@type': 'Answer', text: 'UrbanClay engineered stone panels are tested for Delhi\'s temperature swings (−2°C winters to 45°C summers). They are UV-stable with mineral oxide pigments, frost-resistant, and do not crack under thermal cycling. No painting or sealing required for 25+ years.' } },
@@ -234,7 +234,7 @@ const modernBreadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'UrbanClay Modern Look', item: 'https://urbanclay.in' },
+        { '@type': 'ListItem', position: 1, name: 'UrbanClay Stone Series', item: 'https://urbanclay.in' },
         { '@type': 'ListItem', position: 2, name: 'Delhi NCR', item: 'https://urbanclay.in/delhi' },
     ],
 };
@@ -320,7 +320,7 @@ export default async function DelhiPage(
                             <div className="max-w-4xl">
                                 {/* Breadcrumb */}
                                 <nav className="flex items-center gap-2 text-xs mb-10 font-medium" style={{ color: '#6B8FA3' }}>
-                                    <Link href="/?range=hybrid" className="hover:text-white transition-colors">UrbanClay Modern Look</Link>
+                                    <Link href="/?range=hybrid" className="hover:text-white transition-colors">UrbanClay Stone Series</Link>
                                     <span className="opacity-40">›</span>
                                     <span style={{ color: '#94A3B8' }}>Delhi NCR</span>
                                 </nav>

@@ -75,7 +75,7 @@ export default function ModernProjectsDashboardPage() {
                 <div className="p-6 border-b border-gray-100 bg-gray-50/50 flex justify-between items-center">
                     <div>
                         <h2 className="font-bold text-[#1a1512] font-serif text-xl">Modern Projects</h2>
-                        <p className="text-xs text-blue-500 font-medium mt-0.5 uppercase tracking-wider">Modern Look · Hybrid Range</p>
+                        <p className="text-xs text-blue-500 font-medium mt-0.5 uppercase tracking-wider">Stone Series · Hybrid Range</p>
                     </div>
                     <button
                         onClick={() => { setSelectedProject(null); setViewMode('create'); }}
@@ -141,7 +141,7 @@ export default function ModernProjectsDashboardPage() {
                                             className="text-[10px] px-1.5 py-0.5 rounded font-bold"
                                             style={{ backgroundColor: BLUE_LIGHT, color: BLUE }}
                                         >
-                                            Modern Look
+                                            Stone Series
                                         </span>
                                     </div>
                                 </div>
@@ -167,7 +167,7 @@ export default function ModernProjectsDashboardPage() {
                                 </svg>
                             </div>
                             <h3 className="font-serif text-2xl text-gray-300">Select a Project</h3>
-                            <p className="text-gray-400 mt-2 text-sm">Manage Modern Look project details, images and gallery.</p>
+                            <p className="text-gray-400 mt-2 text-sm">Manage Stone Series project details, images and gallery.</p>
                         </motion.div>
                     )}
 
@@ -211,7 +211,7 @@ function CreateModernProjectWizard({
                 className="text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-4"
                 style={{ backgroundColor: BLUE_LIGHT, color: BLUE }}
             >
-                Modern Look · New Entry
+                Stone Series · New Entry
             </div>
             <h3 className="text-2xl font-serif mb-6 text-gray-900">New Modern Project</h3>
             <div className="w-full space-y-4">
@@ -473,7 +473,7 @@ function ModernProjectEditor({
                         className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full inline-block mb-2"
                         style={{ backgroundColor: BLUE_LIGHT, color: BLUE }}
                     >
-                        Modern Look
+                        Stone Series
                     </div>
                     <h1 className="text-3xl font-serif text-[#1a1512]">{form.title}</h1>
                     <div className="flex gap-4 mt-2 text-xs font-bold uppercase tracking-wider text-gray-600 items-center">

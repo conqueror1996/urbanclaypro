@@ -54,7 +54,7 @@ const classicMetadata: Metadata = {
 
 // ─── MODERN metadata (range=hybrid) ──────────────────────────────────────────
 const modernMetadata: Metadata = {
-    title: 'Cultured Stone Cladding Kolkata | Engineered Stone Panels | UrbanClay Modern Look',
+    title: 'Cultured Stone Cladding Kolkata | Engineered Stone Panels | UrbanClay Stone Series',
     description: "Kolkata's premium engineered stone & cultured stone cladding supplier. EarthCast brick tile, flexible stone panels, Rope Weave for New Town Rajarhat IT campuses & Alipore luxury apartments. From ₹85/sqft. 3–5 day delivery.",
     keywords: [
         'cultured stone cladding kolkata',
@@ -75,13 +75,13 @@ const modernMetadata: Metadata = {
         'modern exterior cladding kolkata architect',
     ],
     openGraph: {
-        title: 'Cultured Stone Cladding Kolkata | UrbanClay Modern Look',
+        title: 'Cultured Stone Cladding Kolkata | UrbanClay Stone Series',
         description: "Kolkata's #1 cultured stone & engineered stone cladding supplier for New Town, Salt Lake & Alipore. From ₹85/sqft. 3–5 day delivery.",
         url: 'https://urbanclay.in/kolkata',
-        siteName: 'UrbanClay Modern Look',
+        siteName: 'UrbanClay Stone Series',
         locale: 'en_IN',
         type: 'website',
-        images: [{ url: 'https://urbanclay.in/og-image-modern.png', width: 1200, height: 630, alt: 'UrbanClay Modern Look — Stone Cladding Kolkata' }],
+        images: [{ url: 'https://urbanclay.in/og-image-modern.png', width: 1200, height: 630, alt: 'UrbanClay Stone Series — Stone Cladding Kolkata' }],
     },
     twitter: {
         card: 'summary_large_image',
@@ -164,7 +164,7 @@ const modernLocalBusiness = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     '@id': 'https://urbanclay.in/kolkata#business',
-    name: 'UrbanClay Modern Look — Engineered Stone Cladding Kolkata',
+    name: 'UrbanClay Stone Series — Engineered Stone Cladding Kolkata',
     description: 'Cultured stone cladding, EarthCast brick tiles, flexible stone panels and engineered stone facade systems for Kolkata architects, builders, and IT campus developers in New Town Rajarhat and Salt Lake Sector V.',
     url: 'https://urbanclay.in/kolkata',
     telephone: '+91-8080081951',
@@ -185,7 +185,7 @@ const modernFaq = {
     '@type': 'FAQPage',
     mainEntity: [
         { '@type': 'Question', name: 'How long does delivery take from Mumbai to Kolkata for stone cladding?', acceptedAnswer: { '@type': 'Answer', text: 'Delivery from our Mumbai facility to Kolkata typically takes 3–5 business days via surface freight (LTL/FTL) for large project orders, or 2–3 days via air cargo for urgent sample deliveries. We coordinate directly with freight partners experienced in Kolkata and West Bengal logistics. All consignments are insured and tracked. Contact us for exact freight rates based on order volume.' } },
-        { '@type': 'Question', name: 'Is engineered stone cladding humidity-resistant for Kolkata monsoons?', acceptedAnswer: { '@type': 'Answer', text: "Yes — UrbanClay Modern Look panels are specifically engineered for high-humidity climates. Our cultured stone has water absorption below 10% and EarthCast Brick Tile below 8%, preventing moisture ingress, salt spalling, and mold growth in Kolkata's 90%+ monsoon humidity. Mineral oxide pigments are UV-stable, resisting colour fade even in Bengal's intense post-monsoon sun. The products are tested for 50+ cycles." } },
+        { '@type': 'Question', name: 'Is engineered stone cladding humidity-resistant for Kolkata monsoons?', acceptedAnswer: { '@type': 'Answer', text: "Yes — UrbanClay Stone Series panels are specifically engineered for high-humidity climates. Our cultured stone has water absorption below 10% and EarthCast Brick Tile below 8%, preventing moisture ingress, salt spalling, and mold growth in Kolkata's 90%+ monsoon humidity. Mineral oxide pigments are UV-stable, resisting colour fade even in Bengal's intense post-monsoon sun. The products are tested for 50+ cycles." } },
         { '@type': 'Question', name: 'Can engineered stone be used for New Town Rajarhat IT campus cladding?', acceptedAnswer: { '@type': 'Answer', text: "Absolutely. EarthCast Brick Tile and Linear Stack Stone panels are ideal for New Town Rajarhat's IT campuses and commercial towers. These panels are lightweight (3–6 kg/sqft), dramatically reducing structural load compared to natural stone. They are available in large-format options for fast installation, and we provide project-specific CAD details, installation method statements, and specification sheets for Kolkata architects and PMCs. Contact us for a complimentary project consultation." } },
         { '@type': 'Question', name: 'Can I receive a sample of cultured stone at my Kolkata architect office?', acceptedAnswer: { '@type': 'Answer', text: "Yes. We dispatch curated sample boxes via courier to any Kolkata address. Samples include Cultured Stone, EarthCast Brick Tile, Flexible Sheet, and Rope Weave panels — typically delivered within 3–4 business days. Free for registered architects, interior designers, and developers working on West Bengal projects. Standard clients pay a small handling charge refundable on order." } },
         { '@type': 'Question', name: 'What is the price of cultured stone cladding for West Bengal projects?', acceptedAnswer: { '@type': 'Answer', text: "Cultured stone cladding for Kolkata and West Bengal projects is priced at: EarthCast Brick Tile ₹85–₹130/sqft, Flexible Stone Sheet ₹95–₹140/sqft, Cultured Stone fieldstone panels ₹110–₹160/sqft, Rope Weave Cladding ₹140–₹180/sqft. Freight from Mumbai to Kolkata is additional and varies by order size — bulk orders above 500 sqft receive preferential freight rates. All prices include GST." } },
@@ -210,7 +210,7 @@ const modernBreadcrumb = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'UrbanClay Modern Look', item: 'https://urbanclay.in' },
+        { '@type': 'ListItem', position: 1, name: 'UrbanClay Stone Series', item: 'https://urbanclay.in' },
         { '@type': 'ListItem', position: 2, name: 'Kolkata', item: 'https://urbanclay.in/kolkata' },
     ],
 };
@@ -296,7 +296,7 @@ export default async function KolkataPage({
                             <div className="max-w-4xl">
                                 {/* Breadcrumb */}
                                 <nav className="flex items-center gap-2 text-xs mb-10 font-medium" style={{ color: '#6B8FA3' }}>
-                                    <Link href="/?range=hybrid" className="hover:text-white transition-colors">UrbanClay Modern Look</Link>
+                                    <Link href="/?range=hybrid" className="hover:text-white transition-colors">UrbanClay Stone Series</Link>
                                     <span className="opacity-40">›</span>
                                     <span style={{ color: '#94A3B8' }}>Kolkata</span>
                                 </nav>

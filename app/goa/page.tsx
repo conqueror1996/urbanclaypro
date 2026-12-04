@@ -64,7 +64,7 @@ const classicMetadata: Metadata = {
 
 // ─── MODERN METADATA ─────────────────────────────────────────────────────────
 const modernMetadata: Metadata = {
-    title: 'Cultured Stone Cladding Goa | Luxury Villa & Resort Facades | UrbanClay Modern Look',
+    title: 'Cultured Stone Cladding Goa | Luxury Villa & Resort Facades | UrbanClay Stone Series',
     description:
         "Goa's premium cultured stone cladding supplier. EarthCast brick tile, flexible stone panels & rope weave cladding for Assagao & Siolim luxury villas, boutique resort facades. From ₹85/sqft. Delivery 2–3 days from Mumbai.",
     keywords: [
@@ -86,11 +86,11 @@ const modernMetadata: Metadata = {
         'villa facade panaji goa',
     ],
     openGraph: {
-        title: 'Cultured Stone Cladding Goa | Luxury Villa Facades | UrbanClay Modern Look',
+        title: 'Cultured Stone Cladding Goa | Luxury Villa Facades | UrbanClay Stone Series',
         description:
             "Premium cultured stone & EarthCast panels for Goa's luxury villas and boutique resorts. From ₹85/sqft. 2–3 day delivery from Mumbai.",
         url: 'https://urbanclay.in/goa',
-        siteName: 'UrbanClay Modern Look',
+        siteName: 'UrbanClay Stone Series',
         locale: 'en_IN',
         type: 'website',
         images: [
@@ -98,13 +98,13 @@ const modernMetadata: Metadata = {
                 url: 'https://urbanclay.in/og-image-modern.png',
                 width: 1200,
                 height: 630,
-                alt: 'UrbanClay Modern Look — Stone Cladding Goa',
+                alt: 'UrbanClay Stone Series — Stone Cladding Goa',
             },
         ],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Cultured Stone Cladding Goa | UrbanClay Modern Look',
+        title: 'Cultured Stone Cladding Goa | UrbanClay Stone Series',
         description:
             "Premium stone cladding for Goa's luxury villas & boutique resorts. From ₹85/sqft.",
         images: ['https://urbanclay.in/og-image-modern.png'],
@@ -214,7 +214,7 @@ const modernLocalBusiness = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     '@id': 'https://urbanclay.in/goa#business',
-    name: 'UrbanClay Modern Look — Cultured Stone Cladding Goa',
+    name: 'UrbanClay Stone Series — Cultured Stone Cladding Goa',
     description:
         'Cultured stone cladding, EarthCast brick tiles, flexible stone panels and rope weave cladding for Goa luxury villa facades, boutique resort exteriors, and high-end residential projects.',
     url: 'https://urbanclay.in/goa',
@@ -249,7 +249,7 @@ const modernFaq = {
             name: 'Is cultured stone cladding salt-air resistant for Goa\'s coastal conditions?',
             acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'Yes. UrbanClay Modern Look panels are engineered for coastal environments. Water absorption is kept below 10% (Cultured Stone) and 8% (EarthCast), preventing salt ingress. Mineral oxide pigments are UV-stable under intense coastal sunlight. The panels are tested for 50+ cycles of salt spray exposure and pass BIS durability standards — far superior to natural stone veneers, which delaminate in high-humidity coastal conditions.',
+                text: 'Yes. UrbanClay Stone Series panels are engineered for coastal environments. Water absorption is kept below 10% (Cultured Stone) and 8% (EarthCast), preventing salt ingress. Mineral oxide pigments are UV-stable under intense coastal sunlight. The panels are tested for 50+ cycles of salt spray exposure and pass BIS durability standards — far superior to natural stone veneers, which delaminate in high-humidity coastal conditions.',
             },
         },
         {
@@ -291,7 +291,7 @@ const modernBreadcrumb = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'UrbanClay Modern Look', item: 'https://urbanclay.in' },
+        { '@type': 'ListItem', position: 1, name: 'UrbanClay Stone Series', item: 'https://urbanclay.in' },
         { '@type': 'ListItem', position: 2, name: 'Goa', item: 'https://urbanclay.in/goa' },
     ],
 };
@@ -459,7 +459,7 @@ export default async function GoaPage({
                         <div className="max-w-6xl mx-auto">
                             <nav className="text-sm text-blue-300 mb-6 flex gap-2 items-center flex-wrap">
                                 <Link href="/?range=hybrid" className="hover:text-white transition-colors">
-                                    UrbanClay Modern Look
+                                    UrbanClay Stone Series
                                 </Link>
                                 <span>›</span>
                                 <span className="text-[#F5F0EB] font-medium">Goa</span>

@@ -109,7 +109,7 @@ export default function HybridSystemsPage() {
                         <span style={{ color: '#4A6B82' }}>Specifications</span>
                     </h1>
                     <p className="max-w-2xl mx-auto text-lg md:text-xl leading-relaxed font-light" style={{ color: '#C8C3BC' }}>
-                        Installation systems, substrate guides, and full technical data for UrbanClay Modern Look engineered concrete stone panels.
+                        Installation systems, substrate guides, and full technical data for UrbanClay Stone Series engineered concrete stone panels.
                     </p>
                     <div className="flex flex-wrap gap-4 justify-center mt-10">
                         <a href="#systems" className="px-6 py-3 rounded-full text-sm font-bold text-white transition-all hover:opacity-90" style={{ backgroundColor: '#4A6B82' }}>

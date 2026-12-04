@@ -14,7 +14,7 @@ export const HYBRID_CATEGORY_METADATA: Record<string, {
 }> = {
     'cultured-stone': {
         displayTitle: 'Cultured Stone',
-        metaTitle: 'Cultured Stone Panels India | Engineered Stone Cladding | UrbanClay Modern Look',
+        metaTitle: 'Cultured Stone Panels India | Engineered Stone Cladding | UrbanClay Stone Series',
         metaDescription: 'Premium Cultured Stone cladding panels — the look of natural quarried stone at 60% less weight. Perfect for villa facades, compound walls, feature walls. Pan-India delivery.',
         keywords: ['cultured stone india', 'engineered stone panels', 'faux stone cladding', 'artificial stone facade', 'stone cladding for house', 'modern stone veneer india', 'stone wall cladding price'],
         canonicalBase: 'https://urbanclay.in'

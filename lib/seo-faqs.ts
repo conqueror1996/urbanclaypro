@@ -16,7 +16,7 @@ export const CLASSIC_HOMEPAGE_FAQS: HomepageFaqItem[] = [
     },
     {
         question: 'What types of terracotta tiles and exposed bricks does UrbanClay offer?',
-        answer: 'UrbanClay Classic Look supplies five core systems: Wirecut Exposed Bricks (₹45–₹95/sqft), 3mm Flexible Brick Tiles (₹85–₹150/sqft), Handmade Clay Brick Tiles (₹120–₹220/sqft), Terracotta Jali Breeze Blocks (₹180–₹450/sqft), and Ventilated Terracotta Rainscreen Panels (₹350–₹800/sqft).'
+        answer: 'UrbanClay Clay Series supplies five core systems: Wirecut Exposed Bricks (₹45–₹95/sqft), 3mm Flexible Brick Tiles (₹85–₹150/sqft), Handmade Clay Brick Tiles (₹120–₹220/sqft), Terracotta Jali Breeze Blocks (₹180–₹450/sqft), and Ventilated Terracotta Rainscreen Panels (₹350–₹800/sqft).'
     },
     {
         question: 'How do you prevent white efflorescence in exposed terracotta facades?',
@@ -38,12 +38,12 @@ export const HYBRID_HOMEPAGE_FAQS: HomepageFaqItem[] = [
         answer: 'Cultured stone is factory-cast concrete composite reinforced with mineral aggregates and integral iron oxide pigments. It replicates natural fieldstone and ledgestone while weighing 60% less (45–55 kg/m² vs 110+ kg/m²), costing 40–60% less (₹110–₹160/sqft vs ₹250–₹2000/sqft), and requiring zero periodic sealing.'
     },
     {
-        question: 'What engineered stone cladding products are in UrbanClay Modern Look?',
-        answer: 'Modern Look comprises four specialized lines: Cultured Stone Fieldstone Panels (₹110–₹160/sqft), EarthCast Concrete Brick Tiles (₹85–₹130/sqft), Flexible Sheet Stone Veneer (8–12mm, ₹95–₹140/sqft), and Rope Weave 3D Panels (₹140–₹180/sqft).'
+        question: 'What engineered stone cladding products are in UrbanClay Stone Series?',
+        answer: 'Stone Series comprises four specialized lines: Cultured Stone Fieldstone Panels (₹110–₹160/sqft), EarthCast Concrete Brick Tiles (₹85–₹130/sqft), Flexible Sheet Stone Veneer (8–12mm, ₹95–₹140/sqft), and Rope Weave 3D Panels (₹140–₹180/sqft).'
     },
     {
         question: 'Can engineered stone cladding withstand Mumbai, Goa, and Chennai coastal weather?',
-        answer: 'Yes. Modern Look panels are tested to 500-hour ASTM B117 coastal salt spray resistance, 50+ freeze-thaw cycles, <10% water absorption, and ≥17–20 MPa compressive strength. Integral iron oxide mineral pigments ensure UV-stable colour permanence for 25+ years.'
+        answer: 'Yes. Stone Series panels are tested to 500-hour ASTM B117 coastal salt spray resistance, 50+ freeze-thaw cycles, <10% water absorption, and ≥17–20 MPa compressive strength. Integral iron oxide mineral pigments ensure UV-stable colour permanence for 25+ years.'
     },
     {
         question: 'Can Flexible Sheet Stone wrap curved walls, pillars, and exterior soffits?',
@@ -66,11 +66,11 @@ export function getCategoryFaqs(category: string, productName?: string, range: '
     const generalFaqs: FAQ[] = isHybrid ? [
         {
             question: `What material is UrbanClay ${name} made from?`,
-            answer: `UrbanClay Modern Look ${name} panels are factory-cast from Portland cement composite, graded mineral aggregates, and integral iron oxide pigments. Designed specifically for contemporary facades, they replicate natural stone or architectural brick at 60% less weight with zero efflorescence.`
+            answer: `UrbanClay Stone Series ${name} panels are factory-cast from Portland cement composite, graded mineral aggregates, and integral iron oxide pigments. Designed specifically for contemporary facades, they replicate natural stone or architectural brick at 60% less weight with zero efflorescence.`
         },
         {
             question: `What is the price and weight of ${name} in India?`,
-            answer: `UrbanClay Modern Look stone panels range from ₹85 to ₹180/sqft depending on texture and relief depth (Cultured Stone ₹110–₹160, EarthCast Brick ₹85–₹130, Flexible Sheet ₹95–₹140, Rope Weave ₹140–₹180). Weight ranges from 12–18 kg/m² for Flexible Sheets up to 45–60 kg/m² for relief panels.`
+            answer: `UrbanClay Stone Series stone panels range from ₹85 to ₹180/sqft depending on texture and relief depth (Cultured Stone ₹110–₹160, EarthCast Brick ₹85–₹130, Flexible Sheet ₹95–₹140, Rope Weave ₹140–₹180). Weight ranges from 12–18 kg/m² for Flexible Sheets up to 45–60 kg/m² for relief panels.`
         },
         {
             question: `Is ${name} weatherproof for coastal and monsoon climates in India?`,

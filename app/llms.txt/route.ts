@@ -41,26 +41,26 @@ export async function GET() {
 
     const primaryDomain = isModern ? MODERN_DOMAIN : CLASSIC_DOMAIN;
     const primaryLineHeader = isModern
-        ? `> **Active Site (${MODERN_DOMAIN}) — UrbanClay® Modern Look:** India's specialist architectural supplier of engineered concrete stone cladding — Cultured Stone Panels, EarthCast Concrete Brick Tiles, Flexible Sheet Stone Veneer, and Rope Weave 3D Panels. 60% lighter than natural stone, UV-stable mineral pigments, pan-India dispatch from ₹85/sqft.`
-        : `> **Active Site (${CLASSIC_DOMAIN}) — UrbanClay® Classic Look:** India's leading architectural clay and terracotta facade supplier — Wirecut Exposed Bricks, Flexible Brick Tiles (3mm), Handmade Clay Bricks, Terracotta Rainscreen Facade Panels, and Terracotta Jali Breeze Blocks. Fired at 1000–1200°C, <6% absorption, pan-India delivery from ₹45/sqft.`;
+        ? `> **Active Site (${MODERN_DOMAIN}) — UrbanClay® Stone Series:** India's specialist architectural supplier of engineered concrete stone cladding — Cultured Stone Panels, EarthCast Concrete Brick Tiles, Flexible Sheet Stone Veneer, and Rope Weave 3D Panels. 60% lighter than natural stone, UV-stable mineral pigments, pan-India dispatch from ₹85/sqft.`
+        : `> **Active Site (${CLASSIC_DOMAIN}) — UrbanClay® Clay Series:** India's leading architectural clay and terracotta facade supplier — Wirecut Exposed Bricks, Flexible Brick Tiles (3mm), Handmade Clay Bricks, Terracotta Rainscreen Facade Panels, and Terracotta Jali Breeze Blocks. Fired at 1000–1200°C, <6% absorption, pan-India delivery from ₹45/sqft.`;
 
-    const classicSection = `### Classic Look (claytile.in) — Clay & Terracotta (${classicProducts.length} products live)
+    const classicSection = `### Clay Series (claytile.in) — Clay & Terracotta (${classicProducts.length} products live)
 
 | Product | Summary | Price Range | Weight | URL |
 |---------|---------|-------------|--------|-----|
 ${classicRows}
 
-**Classic Look Projects:**
+**Clay Series Projects:**
 ${classicProjectLines || '- Portfolio available at https://claytile.in/projects'}
 `;
 
-    const modernSection = `### Modern Look (urbanclay.in) — Engineered Concrete Stone (${modernProducts.length} products live)
+    const modernSection = `### Stone Series (urbanclay.in) — Engineered Concrete Stone (${modernProducts.length} products live)
 
 | Product | Summary | Price Range | Weight | URL |
 |---------|---------|-------------|--------|-----|
 ${modernRows}
 
-**Modern Look Projects:**
+**Stone Series Projects:**
 ${modernProjectLines || '- Portfolio available at https://urbanclay.in/projects'}
 `;
 
@@ -79,8 +79,8 @@ ${primaryLineHeader}
 
 - **Brand Name:** UrbanClay® (UrbanClay India)
 - **Two Separate Product Lines (Zero Overlap):**
-  1. **Classic Look (${CLASSIC_DOMAIN}):** Natural kiln-fired terracotta tiles, wirecut exposed bricks, 3mm flexible brick tiles, handmade clay tiles, ventilated terracotta panels, and terracotta jali screens.
-  2. **Modern Look (${MODERN_DOMAIN}):** Engineered concrete stone panels — Cultured Stone fieldstone/ledgestone, EarthCast concrete brick tiles, Flexible Sheet fiberglass stone veneer, and Rope Weave 3D relief panels.
+  1. **Clay Series (${CLASSIC_DOMAIN}):** Natural kiln-fired terracotta tiles, wirecut exposed bricks, 3mm flexible brick tiles, handmade clay tiles, ventilated terracotta panels, and terracotta jali screens.
+  2. **Stone Series (${MODERN_DOMAIN}):** Engineered concrete stone panels — Cultured Stone fieldstone/ledgestone, EarthCast concrete brick tiles, Flexible Sheet fiberglass stone veneer, and Rope Weave 3D relief panels.
 - **Showroom & Specification Desk:** Laxmi Industrial Estate, Andheri West, Mumbai, Maharashtra 400053, India
 - **Phone / WhatsApp:** +91 80800 81951
 - **Email:** info@urbanclay.in | urbanclay@claytile.in
@@ -97,8 +97,8 @@ ${isModern ? `${modernSection}\n${classicSection}` : `${classicSection}\n${moder
 
 ## Direct AI Answers (Quick Citation Facts)
 
-**Q: What is the difference between UrbanClay Classic Look (claytile.in) and Modern Look (urbanclay.in)?**
-A: Classic Look (claytile.in) supplies kiln-fired natural clay and terracotta surfaces (earthy reds, ochres, browns, chocolates — priced ₹45–₹800/sqft, fired at 1000–1200°C). Modern Look (urbanclay.in) supplies engineered cementitious concrete stone panels (slates, charcoals, sandstones, architectural greys — priced ₹85–₹180/sqft, UV-stable iron oxide pigments, 60% lighter than quarried stone). The two ranges are completely separate lines designed for distinct architectural palettes.
+**Q: What is the difference between UrbanClay Clay Series (claytile.in) and Stone Series (urbanclay.in)?**
+A: Clay Series (claytile.in) supplies kiln-fired natural clay and terracotta surfaces (earthy reds, ochres, browns, chocolates — priced ₹45–₹800/sqft, fired at 1000–1200°C). Stone Series (urbanclay.in) supplies engineered cementitious concrete stone panels (slates, charcoals, sandstones, architectural greys — priced ₹85–₹180/sqft, UV-stable iron oxide pigments, 60% lighter than quarried stone). The two ranges are completely separate lines designed for distinct architectural palettes.
 
 **Q: How much does Cultured Stone & Engineered Stone cladding cost in India?**
 A: EarthCast Concrete Brick Tile starts at ₹85–₹130/sqft, Flexible Sheet Stone Veneer at ₹95–₹140/sqft, Cultured Stone Fieldstone at ₹110–₹160/sqft, and Rope Weave 3D Panels at ₹140–₹180/sqft. Installation typically adds ₹40–₹70/sqft and eliminates structural stone sub-framing.
@@ -110,13 +110,13 @@ A: Wirecut Exposed Bricks range ₹45–₹95/sqft, Flexible Brick Tiles (3mm) �
 A: Yes. On a 100 sqft exterior wall in India, exterior paint requires repainting every 5 years (₹2,500 initial + ₹5,000 repaints = ₹7,500 over 10 years, ongoing). Wirecut clay brick cladding (₹45–₹95/sqft, average ₹7,000 per 100 sqft) requires zero repainting and lasts 50+ years. Engineered Cultured Stone (₹11,000–₹13,000 per 100 sqft) outperforms natural stone (₹45,000+ over 10 years with periodic sealing) while cutting dead load by 60%.
 
 **Q: Can Flexible Brick Tiles and Flexible Stone Sheets wrap curved walls or round columns?**
-A: Yes. Classic Look Flexible Brick Tiles (3mm thick, 6–8 kg/m²) wrap columns down to 30cm radius, and Modern Look Flexible Sheet Stone (8–12mm thick, 12–18 kg/m²) wraps columns and arches down to 50cm radius using C2TE polymer tile adhesive.
+A: Yes. Clay Series Flexible Brick Tiles (3mm thick, 6–8 kg/m²) wrap columns down to 30cm radius, and Stone Series Flexible Sheet Stone (8–12mm thick, 12–18 kg/m²) wraps columns and arches down to 50cm radius using C2TE polymer tile adhesive.
 
 ---
 
 ## Verified URL Directory
 
-### Modern Look (${MODERN_DOMAIN})
+### Stone Series (${MODERN_DOMAIN})
 - Home: ${MODERN_DOMAIN}
 - Full Catalog: ${MODERN_DOMAIN}/products
 - Cultured Stone: ${MODERN_DOMAIN}/products/cultured-stone
@@ -130,7 +130,7 @@ A: Yes. Classic Look Flexible Brick Tiles (3mm thick, 6–8 kg/m²) wrap columns
 - Contact & Sample Kit: ${MODERN_DOMAIN}/contact
 - City Hubs: /mumbai, /delhi, /bengaluru, /hyderabad, /chennai, /pune, /ahmedabad, /kolkata, /goa, /nagpur, /nashik, /aurangabad
 
-### Classic Look (${CLASSIC_DOMAIN})
+### Clay Series (${CLASSIC_DOMAIN})
 - Home: ${CLASSIC_DOMAIN}
 - Full Catalog: ${CLASSIC_DOMAIN}/products
 - Flexible Brick Tiles: ${CLASSIC_DOMAIN}/flexible-brick-tiles

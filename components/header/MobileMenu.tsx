@@ -131,22 +131,22 @@ export default function MobileMenu({
                 style={{ WebkitOverflowScrolling: 'touch' }}
                 data-lenis-prevent
             >
-                <div className="p-6 pb-24 flex flex-col gap-6 min-h-full">
+                <div className="p-5 sm:p-6 pb-24 flex flex-col gap-6 min-h-full">
                     {/* Header in Menu */}
-                    <div className="flex items-center justify-between mb-2">
-                        <Link href={range === 'hybrid' ? '/?range=hybrid' : '/'} onClick={onClose}>
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                        <Link href={range === 'hybrid' ? '/?range=hybrid' : '/'} onClick={onClose} className="shrink-0">
                             <Image
                                 src={range === 'hybrid' ? "/urbanclay-hybrid-logo.png" : "/urbanclay-logo.png"}
                                 alt="UrbanClay"
                                 width={120}
                                 height={32}
-                                className="h-8 w-auto"
+                                className="h-7 sm:h-8 w-auto"
                                 style={range === 'hybrid' ? { width: 'auto', filter: 'brightness(0) saturate(0) opacity(0.83)' } : { width: 'auto' }}
                             />
                         </Link>
-                        
+
                         {/* Mobile Range Toggle — clean architectural pill */}
-                        <div className="flex bg-[#F0F0EE] p-[3px] rounded-full border border-[#E0DDD8] relative overflow-hidden h-10 shadow-inner">
+                        <div className="flex bg-[#F0F0EE] p-[3px] rounded-full border border-[#E0DDD8] relative overflow-hidden h-9 sm:h-10 shadow-inner shrink-0">
                             {/* Sliding Active Pill */}
                             <motion.div
                                 className="absolute top-[3px] bottom-[3px] rounded-full z-0"
@@ -162,18 +162,18 @@ export default function MobileMenu({
                                     damping: 30
                                 }}
                             />
-                            
-                            <button 
+
+                            <button
                                 onClick={() => setRange('clay')}
-                                className={`flex-1 px-3 py-1 text-[9px] font-black uppercase tracking-[0.12em] rounded-full transition-colors duration-300 relative z-10 whitespace-nowrap ${range === 'clay' ? 'text-white' : 'text-[#6B6B6B]'}`}
+                                className={`flex-1 px-2 sm:px-2.5 py-1 !text-[7.5px] sm:!text-[8.5px] !leading-none font-black uppercase tracking-[0.05em] rounded-full transition-colors duration-300 relative z-10 whitespace-nowrap !min-h-0 flex items-center justify-center ${range === 'clay' ? 'text-white' : 'text-[#6B6B6B]'}`}
                             >
-                                Classic
+                                Clay Series
                             </button>
-                            <button 
+                            <button
                                 onClick={() => setRange('hybrid')}
-                                className={`flex-1 px-3 py-1 text-[9px] font-black uppercase tracking-[0.12em] rounded-full transition-colors duration-300 relative z-10 whitespace-nowrap ${range === 'hybrid' ? 'text-white' : 'text-[#6B6B6B]'}`}
+                                className={`flex-1 px-2 sm:px-2.5 py-1 !text-[7.5px] sm:!text-[8.5px] !leading-none font-black uppercase tracking-[0.05em] rounded-full transition-colors duration-300 relative z-10 whitespace-nowrap !min-h-0 flex items-center justify-center ${range === 'hybrid' ? 'text-white' : 'text-[#6B6B6B]'}`}
                             >
-                                Modern
+                                Stone Series
                             </button>
                         </div>
                     </div>
@@ -187,7 +187,7 @@ export default function MobileMenu({
                             <div className="pl-2 flex flex-col gap-1 border-l border-gray-100">
                                 {categories.map((cat, idx) => {
                                     const isActive = pathname === cat.href;
-                                    const rangeAwareHref = range === 'hybrid' 
+                                    const rangeAwareHref = range === 'hybrid'
                                         ? `${cat.href}${cat.href.includes('?') ? '&' : '?'}range=hybrid`
                                         : cat.href;
                                     return (
@@ -219,7 +219,7 @@ export default function MobileMenu({
 
                         {navLinks.filter(l => l.label !== 'Products').map((link) => {
                             const isActive = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href));
-                            const rangeAwareHref = range === 'hybrid' 
+                            const rangeAwareHref = range === 'hybrid'
                                 ? `${link.href}${link.href.includes('?') ? '&' : '?'}range=hybrid`
                                 : link.href;
                             return (
@@ -250,7 +250,7 @@ export default function MobileMenu({
                         </button>
                         <div className="text-center pt-2">
                             <p className="text-xs text-gray-600 mb-2">Need help?</p>
-                             <a href="tel:+918080081951" className="text-base font-medium text-[var(--ink)] block min-h-[44px] flex items-center justify-center hover:text-[var(--terracotta)] transition-colors">+91 80800 81951</a>
+                            <a href="tel:+918080081951" className="text-base font-medium text-[var(--ink)] block min-h-[44px] flex items-center justify-center hover:text-[var(--terracotta)] transition-colors">+91 80800 81951</a>
                         </div>
                     </div>
                 </div>

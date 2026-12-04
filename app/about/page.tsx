@@ -16,16 +16,16 @@ export async function generateMetadata(
     const isHybrid = range === 'hybrid';
     return {
         title: isHybrid
-            ? 'About UrbanClay Modern Look | Engineered Stone Cladding Manufacturer India'
+            ? 'About UrbanClay Stone Series | Engineered Stone Cladding Manufacturer India'
             : 'About UrbanClay | Terracotta & Clay Facade Manufacturer India',
         description: isHybrid
-            ? 'UrbanClay Modern Look is India\'s leading engineered concrete stone cladding manufacturer. Based in Mumbai, we make cultured stone panels, EarthCast brick tiles, flexible stone sheets and Rope Weave panels for contemporary architecture.'
+            ? 'UrbanClay Stone Series is India\'s leading engineered concrete stone cladding manufacturer. Based in Mumbai, we make cultured stone panels, EarthCast brick tiles, flexible stone sheets and Rope Weave panels for contemporary architecture.'
             : 'UrbanClay is India\'s leading terracotta and clay facade manufacturer. Based in Mumbai, we make flexible brick tiles, handmade clay tiles, wirecut bricks, terracotta jali and large-format facade panels.',
         alternates: {
             canonical: getCanonicalUrl('/about', range),
         },
         openGraph: {
-            title: isHybrid ? 'About UrbanClay Modern Look' : 'About UrbanClay',
+            title: isHybrid ? 'About UrbanClay Stone Series' : 'About UrbanClay',
             description: 'India\'s leading architectural cladding supplier. Two product lines: Classic (terracotta) and Modern (engineered stone). Mumbai-based, pan-India supply.',
             url: getCanonicalUrl('/about', range),
             images: [{ url: isHybrid ? `${MODERN_DOMAIN}/og-image-modern.png` : `${CLASSIC_DOMAIN}/og-image.png`, width: 1200, height: 630 }],
@@ -87,11 +87,11 @@ const hybridOrgSchema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     '@id': 'https://urbanclay.in/#organization',
-    name: 'UrbanClay Modern Look',
+    name: 'UrbanClay Stone Series',
     alternateName: ['UrbanClay', 'Urban Clay Modern', 'UrbanClay Engineered Stone', 'urbanclay.in'],
     url: 'https://urbanclay.in',
     logo: 'https://urbanclay.in/urbanclay-hybrid-logo.png',
-    description: 'UrbanClay Modern Look is India\'s leading manufacturer of engineered concrete stone cladding panels — cultured stone, EarthCast brick tiles, flexible stone sheets and Rope Weave panels — for contemporary architecture. Factory-based in Mumbai; ships pan-India. Products are factory-cast cement composites that replicate natural stone at a fraction of the cost and weight.',
+    description: 'UrbanClay Stone Series is India\'s leading manufacturer of engineered concrete stone cladding panels — cultured stone, EarthCast brick tiles, flexible stone sheets and Rope Weave panels — for contemporary architecture. Factory-based in Mumbai; ships pan-India. Products are factory-cast cement composites that replicate natural stone at a fraction of the cost and weight.',
     address: {
         '@type': 'PostalAddress',
         streetAddress: 'Laxmi Industrial Estate, Andheri West',
@@ -160,7 +160,7 @@ const FACTS = [
 
 const PRODUCT_LINES = [
     {
-        range: 'Classic Look',
+        range: 'Clay Series',
         domain: 'claytile.in',
         tagline: 'Earth, fired to last.',
         description: 'Natural terracotta and clay products — flexible brick tiles, handmade clay bricks, wirecut exposed bricks, terracotta jali, and large-format terracotta panels. Earthy tones, traditional or industrial aesthetic.',
@@ -170,7 +170,7 @@ const PRODUCT_LINES = [
         color: '#C2693E',
     },
     {
-        range: 'Modern Look',
+        range: 'Stone Series',
         domain: 'urbanclay.in',
         tagline: 'Stone. Engineered for India.',
         description: 'Engineered concrete stone panels — cultured stone cladding, EarthCast brick tiles, flexible stone sheets, and Rope Weave panels. Contemporary grey-stone aesthetic for modern architecture.',
@@ -300,7 +300,7 @@ export default async function AboutPage({ searchParams }: { searchParams: Promis
                         <h2 className="font-serif text-3xl text-slate-900 mb-10">Product Specifications</h2>
                         <div className="grid md:grid-cols-2 gap-8">
                             <div>
-                                <h3 className="font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100">Classic Look — Clay & Terracotta</h3>
+                                <h3 className="font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100">Clay Series — Clay & Terracotta</h3>
                                 <ul className="space-y-2 text-sm text-slate-600">
                                     <li><span className="font-medium text-slate-800">Firing temp:</span> 1,000–1,200°C</li>
                                     <li><span className="font-medium text-slate-800">Water absorption:</span> &lt;6% (wirecut), &lt;10% (handmade)</li>
@@ -312,7 +312,7 @@ export default async function AboutPage({ searchParams }: { searchParams: Promis
                                 </ul>
                             </div>
                             <div>
-                                <h3 className="font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100">Modern Look — Engineered Stone</h3>
+                                <h3 className="font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100">Stone Series — Engineered Stone</h3>
                                 <ul className="space-y-2 text-sm text-slate-600">
                                     <li><span className="font-medium text-slate-800">Base material:</span> Portland cement composite</li>
                                     <li><span className="font-medium text-slate-800">Pigments:</span> Mineral oxide (UV-stable, permanent)</li>

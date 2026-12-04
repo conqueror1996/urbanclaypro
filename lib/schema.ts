@@ -26,7 +26,7 @@ export function generateHybridGlobalSchema() {
             '@context': 'https://schema.org',
             '@type': 'WebSite',
             '@id': 'https://urbanclay.in/#website',
-            name: 'UrbanClay Modern Look',
+            name: 'UrbanClay Stone Series',
             alternateName: ['UrbanClay Engineered Stone', 'urbanclay.in'],
             url: 'https://urbanclay.in',
             publisher: { '@id': 'https://urbanclay.in/#organization' },
@@ -40,7 +40,7 @@ export function generateHybridGlobalSchema() {
             '@context': 'https://schema.org',
             '@type': 'Organization',
             '@id': 'https://urbanclay.in/#organization',
-            name: 'UrbanClay Modern Look',
+            name: 'UrbanClay Stone Series',
             legalName: 'UrbanClay India Private Limited',
             url: 'https://urbanclay.in',
             email: 'info@urbanclay.in',
@@ -99,7 +99,7 @@ export function generateHybridGlobalSchema() {
             '@context': 'https://schema.org',
             '@type': 'LocalBusiness',
             '@id': 'https://urbanclay.in/#localbusiness',
-            name: 'UrbanClay Modern Look — Engineered Stone India',
+            name: 'UrbanClay Stone Series — Engineered Stone India',
             image: 'https://urbanclay.in/og-image-modern.png',
             telephone: '+91-8080081951',
             email: 'info@urbanclay.in',
@@ -148,7 +148,7 @@ export function generateHybridServiceSchema() {
         description: 'Premium engineered concrete stone panels, cultured stone cladding, and modern facade systems for architects and developers across India.',
         hasOfferCatalog: {
             '@type': 'OfferCatalog',
-            name: 'Modern Look Products',
+            name: 'Stone Series Products',
             itemListElement: [
                 {
                     '@type': 'Offer',
@@ -225,7 +225,7 @@ export function generateHybridProductSchema(product: Product, canonicalUrl: stri
         category: product.category?.title || 'Engineered Stone Cladding',
         brand: {
             '@type': 'Brand',
-            name: 'UrbanClay Modern Look'
+            name: 'UrbanClay Stone Series'
         },
         material: 'Engineered Concrete Composite with Iron Oxide Mineral Pigments',
         manufacturer: {
@@ -278,7 +278,7 @@ export function generateGlobalSchema() {
             '@type': 'WebSite',
             '@id': 'https://claytile.in/#website',
             name: 'UrbanClay',
-            alternateName: ['UrbanClay Classic Look', 'claytile.in'],
+            alternateName: ['UrbanClay Clay Series', 'claytile.in'],
             url: 'https://claytile.in',
             publisher: { '@id': 'https://claytile.in/#organization' },
             potentialAction: {
@@ -587,7 +587,7 @@ export function generateDefinedTermSetSchema(range: 'clay' | 'hybrid') {
             '@context': 'https://schema.org',
             '@type': 'DefinedTermSet',
             '@id': 'https://urbanclay.in/#glossary',
-            name: 'Engineered Stone Cladding Specifications & Terms — UrbanClay Modern Look',
+            name: 'Engineered Stone Cladding Specifications & Terms — UrbanClay Stone Series',
             hasDefinedTerm: [
                 {
                     '@type': 'DefinedTerm',
@@ -617,7 +617,7 @@ export function generateDefinedTermSetSchema(range: 'clay' | 'hybrid') {
         '@context': 'https://schema.org',
         '@type': 'DefinedTermSet',
         '@id': 'https://claytile.in/#glossary',
-        name: 'Terracotta & Clay Cladding Specifications — UrbanClay Classic Look',
+        name: 'Terracotta & Clay Cladding Specifications — UrbanClay Clay Series',
         hasDefinedTerm: [
             {
                 '@type': 'DefinedTerm',

@@ -101,7 +101,7 @@ export default function Footer({ range: propRange }: { range?: 'clay' | 'hybrid'
                                     <li><FooterLink href="/guide?range=hybrid">Stone Selection Guide</FooterLink></li>
                                     <li><FooterLink href="/comparison?range=hybrid">10-Year Cost Comparison</FooterLink></li>
                                     <li><FooterLink href="/contact?range=hybrid">Technical Support</FooterLink></li>
-                                    <li><FooterLink href="/about?range=hybrid">About Modern Look</FooterLink></li>
+                                    <li><FooterLink href="/about?range=hybrid">About Stone Series</FooterLink></li>
                                 </>
                             ) : (
                                 <>

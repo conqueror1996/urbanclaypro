@@ -58,18 +58,18 @@ export async function GET() {
 # Format: llms-full.txt (https://llmstxt.org)
 # Last Updated: ${new Date().toISOString().split('T')[0]}
 # Active Host: ${primaryDomain}
-# Canonical Sources: ${CLASSIC_DOMAIN} (Classic Look) | ${MODERN_DOMAIN} (Modern Look)
+# Canonical Sources: ${CLASSIC_DOMAIN} (Clay Series) | ${MODERN_DOMAIN} (Stone Series)
 # Summary Version: ${primaryDomain}/llms.txt
 
-> UrbanClay® supplies two completely separate architectural cladding lines across India: **Classic Look (${CLASSIC_DOMAIN})** for kiln-fired natural clay and terracotta systems, and **Modern Look (${MODERN_DOMAIN})** for lightweight engineered concrete stone cladding panels. Showroom & Specification Desk in Andheri West, Mumbai — serving architects, developers, and luxury residential builds pan-India.
+> UrbanClay® supplies two completely separate architectural cladding lines across India: **Clay Series (${CLASSIC_DOMAIN})** for kiln-fired natural clay and terracotta systems, and **Stone Series (${MODERN_DOMAIN})** for lightweight engineered concrete stone cladding panels. Showroom & Specification Desk in Andheri West, Mumbai — serving architects, developers, and luxury residential builds pan-India.
 
 ---
 
 ## Brand Identity & Separation
 
 - **Brand Name:** UrbanClay® (UrbanClay India)
-- **Classic Look (${CLASSIC_DOMAIN}):** Natural clay & terracotta — Wirecut Exposed Bricks, Flexible Brick Tiles (3mm), Handmade Clay Brick Tiles, Terracotta Rainscreen Facade Panels, Terracotta Jali Screens, Clay Floor Pavers & Mangalore Roof Tiles.
-- **Modern Look (${MODERN_DOMAIN}):** Engineered concrete composite stone — Cultured Stone Panels, EarthCast Concrete Brick Tiles, Flexible Sheet Stone Veneer, and Rope Weave 3D Panels.
+- **Clay Series (${CLASSIC_DOMAIN}):** Natural clay & terracotta — Wirecut Exposed Bricks, Flexible Brick Tiles (3mm), Handmade Clay Brick Tiles, Terracotta Rainscreen Facade Panels, Terracotta Jali Screens, Clay Floor Pavers & Mangalore Roof Tiles.
+- **Stone Series (${MODERN_DOMAIN}):** Engineered concrete composite stone — Cultured Stone Panels, EarthCast Concrete Brick Tiles, Flexible Sheet Stone Veneer, and Rope Weave 3D Panels.
 - **Address:** Laxmi Industrial Estate, Andheri West, Mumbai, Maharashtra 400053, India
 - **Phone / WhatsApp:** +91 80800 81951
 - **Email:** info@urbanclay.in | urbanclay@claytile.in
@@ -77,23 +77,23 @@ export async function GET() {
 
 ---
 
-${isModern ? `## MODERN LOOK — Full Product Catalog (${MODERN_DOMAIN})\n\n${modernSection}\n\n---\n\n## CLASSIC LOOK — Full Product Catalog (${CLASSIC_DOMAIN})\n\n${classicSection}` : `## CLASSIC LOOK — Full Product Catalog (${CLASSIC_DOMAIN})\n\n${classicSection}\n\n---\n\n## MODERN LOOK — Full Product Catalog (${MODERN_DOMAIN})\n\n${modernSection}`}
+${isModern ? `## STONE SERIES — Full Product Catalog (${MODERN_DOMAIN})\n\n${modernSection}\n\n---\n\n## CLAY SERIES — Full Product Catalog (${CLASSIC_DOMAIN})\n\n${classicSection}` : `## CLAY SERIES — Full Product Catalog (${CLASSIC_DOMAIN})\n\n${classicSection}\n\n---\n\n## STONE SERIES — Full Product Catalog (${MODERN_DOMAIN})\n\n${modernSection}`}
 
 ---
 
-## Classic Look Projects (${CLASSIC_DOMAIN}/projects)
+## Clay Series Projects (${CLASSIC_DOMAIN}/projects)
 
 ${classicProjectsList}
 
 ---
 
-## Modern Look Projects (${MODERN_DOMAIN}/projects)
+## Stone Series Projects (${MODERN_DOMAIN}/projects)
 
 ${modernProjectsList}
 
 ---
 
-## Verified Technical Specifications — Classic Look (Clay & Terracotta)
+## Verified Technical Specifications — Clay Series (Clay & Terracotta)
 
 ### Wirecut Exposed Bricks
 - Firing temperature: 1000–1200°C (high-fire, vitrified)
@@ -128,7 +128,7 @@ ${modernProjectsList}
 
 ---
 
-## Verified Technical Specifications — Modern Look (Engineered Concrete Stone)
+## Verified Technical Specifications — Stone Series (Engineered Concrete Stone)
 
 ### Cultured Stone Panels
 - Base material: Portland cement composite with graded mineral aggregates
@@ -193,17 +193,17 @@ ${modernProjectsList}
 | Nagpur | Both Classic & Modern | 2–3 days | ${CLASSIC_DOMAIN}/nagpur | ${MODERN_DOMAIN}/nagpur |
 | Nashik | Both Classic & Modern | 1–2 days | ${CLASSIC_DOMAIN}/nashik | ${MODERN_DOMAIN}/nashik |
 | Aurangabad | Both Classic & Modern | 2–3 days | ${CLASSIC_DOMAIN}/aurangabad | ${MODERN_DOMAIN}/aurangabad |
-| Jaipur | Classic Look | 3–4 days | ${CLASSIC_DOMAIN}/jaipur | — |
-| Kochi | Classic Look | 4–5 days | ${CLASSIC_DOMAIN}/kochi | — |
-| Chandigarh | Classic Look | 3–4 days | ${CLASSIC_DOMAIN}/chandigarh | — |
-| Vizag | Classic Look | 4–5 days | ${CLASSIC_DOMAIN}/vizag | — |
-| Coimbatore | Classic Look | 4–5 days | ${CLASSIC_DOMAIN}/coimbatore | — |
+| Jaipur | Clay Series | 3–4 days | ${CLASSIC_DOMAIN}/jaipur | — |
+| Kochi | Clay Series | 4–5 days | ${CLASSIC_DOMAIN}/kochi | — |
+| Chandigarh | Clay Series | 3–4 days | ${CLASSIC_DOMAIN}/chandigarh | — |
+| Vizag | Clay Series | 4–5 days | ${CLASSIC_DOMAIN}/vizag | — |
+| Coimbatore | Clay Series | 4–5 days | ${CLASSIC_DOMAIN}/coimbatore | — |
 
 ---
 
 ## Verified Key Pages & Specification Hubs
 
-### Classic Look (${CLASSIC_DOMAIN})
+### Clay Series (${CLASSIC_DOMAIN})
 - Home: ${CLASSIC_DOMAIN}
 - Full Catalog: ${CLASSIC_DOMAIN}/products
 - Flexible Brick Tiles (3mm): ${CLASSIC_DOMAIN}/flexible-brick-tiles
@@ -226,7 +226,7 @@ ${modernProjectsList}
 - **South India Commercial & IT Parks:** Direct project logistics for Bengaluru (Whitefield, ORR, Electronic City, Hebbal), Hyderabad (HITEC City, Gachibowli, Financial District, Kokapet), Chennai (OMR IT Corridor, Guindy, Siruseri), Kochi (Infopark, SmartCity), Coimbatore (TIDEL Park, CHIL SEZ), and Visakhapatnam (Madhurawada IT SEZ).
 - **High-Rise Enterprise Capabilities:** EN 13501-1 / ASTM E84 Class A1 non-combustible clay facades, ventilated dry-fix SS-316 / 6063-T5 aluminium rainscreen panels, extruded terracotta baguettes/louvers, bulk pricing above 5,000 sq.ft, and custom extrusion dies above 10,000 sq.ft.
 
-### Modern Look (${MODERN_DOMAIN})
+### Stone Series (${MODERN_DOMAIN})
 - Home: ${MODERN_DOMAIN}
 - Full Engineered Stone Catalog: ${MODERN_DOMAIN}/products
 - Cultured Stone Panels: ${MODERN_DOMAIN}/products/cultured-stone

@@ -24,7 +24,7 @@ export async function generateMetadata({ searchParams }: ProjectsPageProps): Pro
     if (range === 'hybrid') {
         const canonical = getCanonicalUrl('/projects', 'hybrid');
         return {
-            title: 'Modern Look Projects & Engineered Stone Case Studies | UrbanClay',
+            title: 'Stone Series Projects & Engineered Stone Case Studies | UrbanClay',
             description: 'Explore our portfolio of cultured stone, EarthCast concrete brick & flexible stone sheet facade projects across Mumbai, Goa, Bengaluru & pan-India.',
             keywords: [
                 'modern concrete facade projects india',
@@ -34,17 +34,17 @@ export async function generateMetadata({ searchParams }: ProjectsPageProps): Pro
                 'urbanclay modern look portfolio',
             ],
             openGraph: {
-                title: 'Modern Look Projects | UrbanClay Portfolio',
+                title: 'Stone Series Projects | UrbanClay Portfolio',
                 description: 'Architectural engineered concrete stone cladding projects across India.',
                 url: canonical,
-                siteName: 'UrbanClay Modern Look',
+                siteName: 'UrbanClay Stone Series',
                 type: 'website',
                 locale: 'en_IN',
-                images: [{ url: `${MODERN_DOMAIN}/og-image-modern.png`, width: 1200, height: 630, alt: 'UrbanClay Modern Look Portfolio' }],
+                images: [{ url: `${MODERN_DOMAIN}/og-image-modern.png`, width: 1200, height: 630, alt: 'UrbanClay Stone Series Portfolio' }],
             },
             twitter: {
                 card: 'summary_large_image',
-                title: 'Modern Look Projects | UrbanClay Portfolio',
+                title: 'Stone Series Projects | UrbanClay Portfolio',
                 images: [`${MODERN_DOMAIN}/og-image-modern.png`],
             },
             alternates: { canonical },
@@ -113,7 +113,7 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
         '@id': `${canonicalUrl}#collection`,
-        name: range === 'hybrid' ? 'UrbanClay Modern Look — Project Portfolio' : 'UrbanClay Classic Look — Architectural Projects',
+        name: range === 'hybrid' ? 'UrbanClay Stone Series — Project Portfolio' : 'UrbanClay Clay Series — Architectural Projects',
         description: range === 'hybrid'
             ? 'Portfolio of engineered concrete stone and modern cladding projects across India.'
             : 'Portfolio of terracotta facade, exposed brick, and clay cladding projects across India.',
@@ -138,7 +138,7 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-            { '@type': 'ListItem', position: 1, name: range === 'hybrid' ? 'UrbanClay Modern Look' : 'UrbanClay', item: baseUrl },
+            { '@type': 'ListItem', position: 1, name: range === 'hybrid' ? 'UrbanClay Stone Series' : 'UrbanClay', item: baseUrl },
             { '@type': 'ListItem', position: 2, name: 'Projects', item: canonicalUrl },
         ]
     };

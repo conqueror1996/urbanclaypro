@@ -18,17 +18,17 @@ export async function generateMetadata({
 
     if (isHybrid) {
         return {
-            title: 'Our Story & Engineering Ethos | UrbanClay Modern Look',
-            description: 'From Mumbai workshops to pan-India architectural projects — how UrbanClay Modern Look engineers lightweight Cultured Stone, EarthCast concrete bricks & flexible stone veneers.',
+            title: 'Our Story & Engineering Ethos | UrbanClay Stone Series',
+            description: 'From Mumbai workshops to pan-India architectural projects — how UrbanClay Stone Series engineers lightweight Cultured Stone, EarthCast concrete bricks & flexible stone veneers.',
             keywords: ['urbanclay modern look story', 'engineered stone cladding india', 'cultured stone mumbai', 'architectural concrete veneers'],
             openGraph: {
-                title: 'The UrbanClay Modern Look Story',
+                title: 'The UrbanClay Stone Series Story',
                 description: 'Engineered stone precision crafted for contemporary Indian architecture.',
                 url: canonical,
-                siteName: 'UrbanClay Modern Look',
+                siteName: 'UrbanClay Stone Series',
                 locale: 'en_IN',
                 type: 'website',
-                images: [{ url: `${MODERN_DOMAIN}/og-image-modern.png`, width: 1200, height: 630, alt: 'UrbanClay Modern Look Story' }]
+                images: [{ url: `${MODERN_DOMAIN}/og-image-modern.png`, width: 1200, height: 630, alt: 'UrbanClay Stone Series Story' }]
             },
             alternates: { canonical },
         };
@@ -77,10 +77,10 @@ export default async function OurStory({
         mainEntity: {
             '@type': 'Organization',
             '@id': `${baseUrl}/#organization`,
-            name: isHybrid ? 'UrbanClay Modern Look' : 'UrbanClay',
+            name: isHybrid ? 'UrbanClay Stone Series' : 'UrbanClay',
             foundingDate: '2018-05-15',
             description: isHybrid
-                ? 'UrbanClay Modern Look supplies precision-cast cultured stone, EarthCast brick tiles, flexible stone sheets, and Rope Weave 3D panels pan-India.'
+                ? 'UrbanClay Stone Series supplies precision-cast cultured stone, EarthCast brick tiles, flexible stone sheets, and Rope Weave 3D panels pan-India.'
                 : 'UrbanClay supplies sustainable, high-precision terracotta cladding, flexible brick tiles, exposed wirecut bricks, and jaali systems pan-India.',
             url: baseUrl,
             logo: isHybrid ? `${MODERN_DOMAIN}/urbanclay-hybrid-logo.png` : `${CLASSIC_DOMAIN}/urbanclay-logo.png`,

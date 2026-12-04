@@ -245,7 +245,7 @@ export default function ModernProductsDashboardPage() {
     // Handler: Quick Seed Sample Modern Products
     const handleSeedSampleProducts = async () => {
         if (products.length > 0) {
-            if (!confirm('You already have products in Modern Look. Do you want to add starter concrete stone items?')) return;
+            if (!confirm('You already have products in Stone Series. Do you want to add starter concrete stone items?')) return;
         }
 
         setIsSeeding(true);
@@ -297,7 +297,7 @@ export default function ModernProductsDashboardPage() {
             }
 
             await loadModernData();
-            alert('✅ 3 Modern Look starter products added successfully to Sanity (rq5up8pm)!');
+            alert('✅ 3 Stone Series starter products added successfully to Sanity (rq5up8pm)!');
         } catch (e: any) {
             console.error(e);
             alert('Seed failed: ' + e.message);
@@ -316,7 +316,7 @@ export default function ModernProductsDashboardPage() {
                     <div className="flex items-center gap-3 mb-3">
                         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                             <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse" />
-                            Modern Look • Hybrid Range
+                            Stone Series • Hybrid Range
                         </span>
                         <span className="text-[10px] text-gray-400 font-mono hidden sm:inline">
                             Dataset: rq5up8pm / production
@@ -372,7 +372,7 @@ export default function ModernProductsDashboardPage() {
                         </div>
                     </div>
                     <div className="text-3xl font-serif text-[#1a1512]">{products.length}</div>
-                    <div className="text-[10px] text-gray-500 mt-1">Modern Look Series</div>
+                    <div className="text-[10px] text-gray-500 mt-1">Stone Series</div>
                 </div>
 
                 <div className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-gray-100/80">
@@ -492,13 +492,13 @@ export default function ModernProductsDashboardPage() {
                         </div>
 
                         <h3 className="text-xl sm:text-2xl font-serif text-[#1a1512]">
-                            {search || selectedCategory !== 'all' ? 'No Matching Products Found' : 'No Modern Look Products Added Yet'}
+                            {search || selectedCategory !== 'all' ? 'No Matching Products Found' : 'No Stone Series Products Added Yet'}
                         </h3>
 
                         <p className="text-xs sm:text-sm text-gray-500 mt-2 leading-relaxed">
                             {search || selectedCategory !== 'all'
                                 ? 'Try adjusting your search query or clear the category filter to see all items.'
-                                : 'Your Modern Look Sanity dataset (rq5up8pm) is connected and ready. Add engineered concrete stone cladding panels and tiles to populate the catalog.'}
+                                : 'Your Stone Series Sanity dataset (rq5up8pm) is connected and ready. Add engineered concrete stone cladding panels and tiles to populate the catalog.'}
                         </p>
 
                         <div className="flex flex-col sm:flex-row items-center gap-3 mt-8 w-full sm:w-auto">
@@ -866,7 +866,7 @@ function CreateModernProductModal({
                     <div>
                         <div className="flex items-center gap-2 text-[10px] font-bold text-indigo-600 uppercase tracking-widest mb-1">
                             <span className="w-2 h-2 rounded-full bg-indigo-600" />
-                            Modern Look • Hybrid Range
+                            Stone Series • Hybrid Range
                         </div>
                         <h2 className="text-xl font-serif text-[#1a1512]">New Modern Product</h2>
                     </div>
@@ -974,7 +974,7 @@ function CreateModernProductModal({
                     <div className="p-3 bg-indigo-50/60 rounded-xl border border-indigo-100 flex items-start gap-2 text-indigo-700 text-xs">
                         <Info size={16} className="shrink-0 mt-0.5 text-indigo-500" />
                         <p>
-                            This product will be saved directly into the <strong>Modern Look dataset</strong>. After creating, you can upload hero images, add sub-variants, and fine-tune technical specifications.
+                            This product will be saved directly into the <strong>Stone Series dataset</strong>. After creating, you can upload hero images, add sub-variants, and fine-tune technical specifications.
                         </p>
                     </div>
 
@@ -1106,7 +1106,7 @@ function EditModernProductModal({
                 <div className="p-6 border-b border-gray-100 bg-gray-50/50 flex justify-between items-center">
                     <div>
                         <div className="flex items-center gap-2 text-[10px] font-bold text-indigo-600 uppercase tracking-widest mb-1">
-                            <span>Modern Look Product Editor</span>
+                            <span>Stone Series Product Editor</span>
                             <span>•</span>
                             <span className="text-gray-400 font-mono">{form.slug}</span>
                         </div>
@@ -1183,7 +1183,7 @@ function EditModernProductModal({
                                 <div className="flex-1 space-y-1 text-center sm:text-left">
                                     <h4 className="text-sm font-bold text-gray-800">Catalog Hero Image</h4>
                                     <p className="text-xs text-gray-500 leading-relaxed">
-                                        Upload an architectural photograph of this modern concrete stone panel. Uploads directly into the isolated Modern Look storage bucket.
+                                        Upload an architectural photograph of this modern concrete stone panel. Uploads directly into the isolated Stone Series storage bucket.
                                     </p>
                                     {imageUploading && (
                                         <span className="inline-block text-xs text-indigo-600 font-bold animate-pulse mt-2">

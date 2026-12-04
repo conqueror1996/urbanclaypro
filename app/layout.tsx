@@ -71,8 +71,8 @@ export async function generateMetadata(): Promise<Metadata> {
     return {
       metadataBase: new URL(MODERN_DOMAIN),
       title: {
-        default: "UrbanClay® Modern Look | Engineered Stone Cladding, Cultured Stone & Concrete Panels India",
-        template: "%s | UrbanClay Modern Look"
+        default: "UrbanClay® Stone Series | Engineered Stone Cladding, Cultured Stone & Concrete Panels India",
+        template: "%s | UrbanClay Stone Series"
       },
       description:
         "India's premier supplier of engineered concrete stone cladding — Cultured Stone Panels, EarthCast Concrete Brick Tiles, Flexible Stone Sheets & Rope Weave 3D Panels. 60% lighter than natural stone, UV-stable pigments, pan-India architect supply from ₹85/sqft.",
@@ -87,8 +87,8 @@ export async function generateMetadata(): Promise<Metadata> {
         'architectural concrete cladding india',
         'urbanclay modern look',
       ],
-      authors: [{ name: "UrbanClay Modern Look", url: MODERN_DOMAIN }],
-      creator: "UrbanClay Modern Look",
+      authors: [{ name: "UrbanClay Stone Series", url: MODERN_DOMAIN }],
+      creator: "UrbanClay Stone Series",
       publisher: "UrbanClay India",
       manifest: '/manifest.json',
       alternates: {
@@ -102,11 +102,11 @@ export async function generateMetadata(): Promise<Metadata> {
         telephone: false,
       },
       openGraph: {
-        title: "UrbanClay® Modern Look | Engineered Stone & Concrete Cladding Systems India",
+        title: "UrbanClay® Stone Series | Engineered Stone & Concrete Cladding Systems India",
         description:
           "60% lighter than natural stone. Cultured Stone, EarthCast Concrete Brick, Flexible Sheet Stone & Rope Weave Panels engineered for contemporary Indian architecture.",
         url: MODERN_DOMAIN,
-        siteName: 'UrbanClay Modern Look',
+        siteName: 'UrbanClay Stone Series',
         locale: 'en_IN',
         type: 'website',
         images: [
@@ -114,13 +114,13 @@ export async function generateMetadata(): Promise<Metadata> {
             url: '/og-image-modern.png',
             width: 1200,
             height: 630,
-            alt: 'UrbanClay Modern Look — Engineered Stone Cladding India',
+            alt: 'UrbanClay Stone Series — Engineered Stone Cladding India',
           },
         ],
       },
       twitter: {
         card: 'summary_large_image',
-        title: 'UrbanClay® Modern Look | Engineered Stone Cladding India',
+        title: 'UrbanClay® Stone Series | Engineered Stone Cladding India',
         description:
           'Cultured Stone, EarthCast Concrete Brick & Flexible Stone Sheets from ₹85/sqft. Pan-India delivery.',
         images: ['/og-image-modern.png'],

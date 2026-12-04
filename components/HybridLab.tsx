@@ -22,7 +22,7 @@ const HybridExperience = () => {
                         transition={{ duration: 0.8 }}
                     >
                         <span className="inline-block px-4 py-1.5 rounded-full bg-[var(--accent-brand)]/10 border border-[var(--accent-brand)]/20 text-[var(--accent-brand)] text-[10px] sm:text-[11px] font-black uppercase tracking-[0.3em] mb-6">
-                            Modern Look Range
+                            Stone Series Range
                         </span>
                         
                         <h2 className="font-serif text-[#121417] mb-6 leading-[0.9] tracking-tighter" style={{ fontSize: 'clamp(2.25rem, 1.5rem + 3.5vw, 4.5rem)' }}>

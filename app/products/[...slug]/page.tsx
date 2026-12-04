@@ -66,7 +66,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
             ? [
                 product.title,
                 product.category?.title || product.tag || 'Engineered Stone',
-                'UrbanClay Modern Look',
+                'UrbanClay Stone Series',
                 'Cultured Stone India',
                 'Engineered Concrete Stone Cladding',
                 'Manufactured Stone Veneer India',
@@ -91,7 +91,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
         const categoryBrand = product.category?.title || product.tag || (isHybrid ? 'Engineered Stone' : 'Terracotta');
         let metaTitle =
             product.seo?.metaTitle ||
-            `${product.title} — ${categoryBrand} | ${isHybrid ? 'UrbanClay Modern Look' : 'UrbanClay India'}`;
+            `${product.title} — ${categoryBrand} | ${isHybrid ? 'UrbanClay Stone Series' : 'UrbanClay India'}`;
         let metaDescription = truncate(
             product.seo?.metaDescription ||
                 product.description ||
@@ -169,7 +169,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
                 title: metaTitle,
                 description: metaDescription,
                 url: canonicalUrl,
-                siteName: isHybrid ? 'UrbanClay Modern Look' : 'UrbanClay',
+                siteName: isHybrid ? 'UrbanClay Stone Series' : 'UrbanClay',
                 locale: 'en_IN',
                 type: 'website',
                 images: currentOgImages.map((url) => ({
@@ -245,7 +245,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
         const baseKeywords = isHybrid
             ? [
                 dynamicCollection.title,
-                'UrbanClay Modern Look',
+                'UrbanClay Stone Series',
                 'Engineered Stone India',
                 'Cultured Stone Cladding',
                 'Concrete Facade Panels',
@@ -265,7 +265,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
 
         const metaTitle =
             dynamicCollection.seo?.metaTitle ||
-            `${dynamicCollection.title} Collection | ${isHybrid ? 'UrbanClay Modern Look' : 'UrbanClay India'}`;
+            `${dynamicCollection.title} Collection | ${isHybrid ? 'UrbanClay Stone Series' : 'UrbanClay India'}`;
         const metaDescription = truncate(
             dynamicCollection.seo?.metaDescription ||
                 dynamicCollection.description ||
@@ -315,7 +315,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
                 title: hybridMeta.metaTitle,
                 description: hybridMeta.metaDescription,
                 url: canonical,
-                siteName: 'UrbanClay Modern Look',
+                siteName: 'UrbanClay Stone Series',
                 type: 'website',
                 locale: 'en_IN',
                 images: [{ url: DEFAULT_OG_IMAGE_HYBRID, width: 1200, height: 630, alt: hybridMeta.displayTitle }],
@@ -548,7 +548,7 @@ export default async function SmartProductRouter({ params, searchParams }: PageP
                     <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8 border-b border-[var(--line)] pb-12">
                         <div>
                             <span className="text-[var(--terracotta)] font-bold tracking-[0.2em] uppercase text-xs mb-6 block">
-                                {isHybrid ? 'Modern Look Collection' : 'Clay Collection'}
+                                {isHybrid ? 'Stone Series Collection' : 'Clay Collection'}
                             </span>
                             <h1 className="text-4xl md:text-7xl font-serif text-[var(--foreground)] leading-[0.9] mb-6 break-words">
                                 {title}
@@ -562,7 +562,7 @@ export default async function SmartProductRouter({ params, searchParams }: PageP
                             <div className="hidden md:block w-36 h-36 rounded-2xl overflow-hidden border border-[var(--line)] shrink-0">
                                 <Image
                                     src={collection.imageUrl}
-                                    alt={`${title} — ${isHybrid ? 'UrbanClay Modern Look' : 'UrbanClay India'}`}
+                                    alt={`${title} — ${isHybrid ? 'UrbanClay Stone Series' : 'UrbanClay India'}`}
                                     width={200}
                                     height={200}
                                     className="object-cover w-full h-full"

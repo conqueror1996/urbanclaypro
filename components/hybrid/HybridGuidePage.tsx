@@ -116,7 +116,7 @@ export default function HybridGuidePage() {
                         <span style={{ color: '#4A6B82' }}>Engineered Stone</span>
                     </h1>
                     <p className="max-w-2xl mx-auto text-lg md:text-xl leading-relaxed font-light" style={{ color: '#C8C3BC' }}>
-                        Our complete guide to selecting, specifying, and understanding UrbanClay Modern Look — engineered concrete stone panels for contemporary architecture.
+                        Our complete guide to selecting, specifying, and understanding UrbanClay Stone Series — engineered concrete stone panels for contemporary architecture.
                     </p>
                     <div className="flex flex-wrap gap-4 justify-center mt-10">
                         <a href="#products" className="px-6 py-3 rounded-full text-sm font-bold text-white transition-all hover:opacity-90" style={{ backgroundColor: '#4A6B82' }}>
@@ -136,7 +136,7 @@ export default function HybridGuidePage() {
                         <span className="text-xs font-bold tracking-widest text-blue-500 uppercase">What Is It?</span>
                         <h2 className="font-serif text-4xl text-gray-900 mt-3 mb-6">Engineered Concrete Stone — Not Natural, Not Fake</h2>
                         <p className="text-gray-500 leading-relaxed mb-5">
-                            UrbanClay Modern Look panels are factory-manufactured from Portland cement, fine aggregates, iron oxide pigments, and mineral admixtures — cast under controlled conditions for consistent thickness, density, and colour.
+                            UrbanClay Stone Series panels are factory-manufactured from Portland cement, fine aggregates, iron oxide pigments, and mineral admixtures — cast under controlled conditions for consistent thickness, density, and colour.
                         </p>
                         <p className="text-gray-500 leading-relaxed mb-5">
                             Unlike natural stone, every panel is identical in thickness (±1mm tolerance) — making installation predictable and waste-free. Unlike cheap cladding, the colour is mineral-based and UV-stable — it will not fade.
@@ -226,7 +226,7 @@ export default function HybridGuidePage() {
                                 {/* Specs badges overlaid on image */}
                                 <div className="absolute top-4 left-4 flex flex-col gap-2">
                                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold text-white backdrop-blur-sm" style={{ backgroundColor: 'rgba(59,130,246,0.85)' }}>
-                                        Modern Look
+                                        Stone Series
                                     </span>
                                 </div>
                                 <div className="absolute bottom-6 left-6 right-6">
@@ -341,7 +341,7 @@ export default function HybridGuidePage() {
                                 },
                                 {
                                     q: 'What is the price of cultured stone cladding in India?',
-                                    a: 'UrbanClay Modern Look panels range ₹85–₹180/sqft: EarthCast Brick Tile ₹85–₹130/sqft, Flexible Sheet Stone ₹95–₹140/sqft, Cultured Stone ₹110–₹160/sqft, and Rope Weave ₹140–₹180/sqft with 2–5 day pan-India dispatch.',
+                                    a: 'UrbanClay Stone Series panels range ₹85–₹180/sqft: EarthCast Brick Tile ₹85–₹130/sqft, Flexible Sheet Stone ₹95–₹140/sqft, Cultured Stone ₹110–₹160/sqft, and Rope Weave ₹140–₹180/sqft with 2–5 day pan-India dispatch.',
                                 },
                                 {
                                     q: 'What is the difference between cultured stone and natural stone?',

@@ -76,7 +76,7 @@ const modernLocalBusinessSchema = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     '@id': 'https://urbanclay.in/nashik#business',
-    name: 'UrbanClay Modern Look — Cultured Stone Cladding Nashik',
+    name: 'UrbanClay Stone Series — Cultured Stone Cladding Nashik',
     description: 'Cultured stone cladding, EarthCast brick tiles, flexible stone panels and engineered stone facade systems for Nashik architects, resort developers and builders. Serving the wine capital\'s luxury villa, boutique hotel and industrial estate market.',
     url: 'https://urbanclay.in/nashik',
     telephone: '+91-8080081951',
@@ -97,7 +97,7 @@ const modernFaqSchema = {
     mainEntity: [
         { '@type': 'Question', name: 'What is the price of cultured stone cladding in Nashik?', acceptedAnswer: { '@type': 'Answer', text: 'Cultured stone cladding prices in Nashik start from ₹85/sqft for EarthCast Brick Tile, ₹95/sqft for Flexible Sheet Stone, and ₹110–₹160/sqft for Cultured Stone fieldstone panels. Rope Weave Cladding is ₹140–₹180/sqft. All prices include GST. Delivery to Nashik in 1–2 days from our Maharashtra hub.' } },
         { '@type': 'Question', name: 'Is cultured stone cladding suitable for Nashik\'s wine resort and boutique hotel projects?', acceptedAnswer: { '@type': 'Answer', text: 'Absolutely. Nashik\'s booming wine tourism market demands luxury materials that complement the vineyard landscape. Our Cultured Stone fieldstone panels in warm sandstone and limestone tones perfectly evoke a Provence or Tuscany estate feel, ideal for Gangapur Road resorts, Trimbak Road villa compounds and boutique hotel facades.' } },
-        { '@type': 'Question', name: 'Can engineered stone withstand Nashik\'s climate including cold winters and monsoon?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. UrbanClay Modern Look panels are tested for 50+ freeze-thaw cycles, making them ideal for Nashik\'s temperature swings from cold winters to warm summers. Water absorption is kept below 10%, preventing salt ingress and spalling during the monsoon. Mineral oxide pigments resist UV fading year-round.' } },
+        { '@type': 'Question', name: 'Can engineered stone withstand Nashik\'s climate including cold winters and monsoon?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. UrbanClay Stone Series panels are tested for 50+ freeze-thaw cycles, making them ideal for Nashik\'s temperature swings from cold winters to warm summers. Water absorption is kept below 10%, preventing salt ingress and spalling during the monsoon. Mineral oxide pigments resist UV fading year-round.' } },
         { '@type': 'Question', name: 'Do you supply stone cladding for Nashik\'s industrial estates and IT parks?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. We supply EarthCast Brick Tile and Flexible Sheet Stone to Nashik\'s commercial buildings and industrial estates in Satpur and Ambad. These panels are ideal for high-traffic commercial facades that need a premium, low-maintenance appearance for offices, warehouses and IT campuses.' } },
         { '@type': 'Question', name: 'How quickly can I get stone cladding samples delivered to Nashik?', acceptedAnswer: { '@type': 'Answer', text: 'Sample boxes are delivered to Nashik addresses within 1–2 business days. Samples include Cultured Stone, EarthCast Brick Tile, Flexible Sheet, and Rope Weave — curated for your project type. Free for registered architects, interior designers, resort developers and hospitality builders. Contact us via WhatsApp for fastest response.' } },
     ]
@@ -107,7 +107,7 @@ const modernBreadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'UrbanClay Modern Look', item: 'https://urbanclay.in' },
+        { '@type': 'ListItem', position: 1, name: 'UrbanClay Stone Series', item: 'https://urbanclay.in' },
         { '@type': 'ListItem', position: 2, name: 'Nashik', item: 'https://urbanclay.in/nashik' },
     ]
 };
@@ -155,7 +155,7 @@ export async function generateMetadata(
     const range = await resolveRequestRange(rawRange);
     if (range === 'hybrid') {
         return {
-            title: 'Cultured Stone Cladding Nashik | Engineered Stone Panels | UrbanClay Modern Look',
+            title: 'Cultured Stone Cladding Nashik | Engineered Stone Panels | UrbanClay Stone Series',
             description: "Nashik's #1 cultured stone cladding supplier. EarthCast brick tile, flexible stone panels, manufactured stone from ₹85/sqft. For wine resort facades, Gangapur Road villas, Satpur industrial estates. 1–2 day delivery.",
             keywords: [
                 'cultured stone cladding nashik',
@@ -176,13 +176,13 @@ export async function generateMetadata(
                 'stone panels nashik price',
             ],
             openGraph: {
-                title: 'Cultured Stone Cladding Nashik | UrbanClay Modern Look',
+                title: 'Cultured Stone Cladding Nashik | UrbanClay Stone Series',
                 description: "Nashik's #1 cultured stone & engineered stone cladding supplier. From ₹85/sqft. 1–2 day delivery across North Maharashtra.",
                 url: 'https://urbanclay.in/nashik',
-                siteName: 'UrbanClay Modern Look',
+                siteName: 'UrbanClay Stone Series',
                 locale: 'en_IN',
                 type: 'website',
-                images: [{ url: 'https://urbanclay.in/og-image-modern.png', width: 1200, height: 630, alt: 'UrbanClay Modern Look — Stone Cladding Nashik' }]
+                images: [{ url: 'https://urbanclay.in/og-image-modern.png', width: 1200, height: 630, alt: 'UrbanClay Stone Series — Stone Cladding Nashik' }]
             },
             twitter: {
                 card: 'summary_large_image',
@@ -259,7 +259,7 @@ export default async function NashikPage(
                     <section className="py-20 px-4" style={{ backgroundColor: '#1C1F24' }}>
                         <div className="max-w-6xl mx-auto">
                             <nav className="text-sm text-blue-300 mb-6 flex gap-2 items-center flex-wrap">
-                                <Link href="/?range=hybrid" className="hover:text-white transition-colors">UrbanClay Modern Look</Link>
+                                <Link href="/?range=hybrid" className="hover:text-white transition-colors">UrbanClay Stone Series</Link>
                                 <span>›</span>
                                 <span className="text-[#F5F0EB] font-medium">Nashik</span>
                             </nav>
@@ -274,7 +274,7 @@ export default async function NashikPage(
                                 </div>
                             </div>
                             <p className="text-xl text-[#C8C3BC] max-w-3xl leading-relaxed mb-8">
-                                India&apos;s wine capital deserves a premium stone aesthetic. UrbanClay Modern Look brings European vineyard-inspired cultured stone cladding to Nashik&apos;s resorts, boutique hotels and luxury villa market — delivered in 1–2 days across North Maharashtra.
+                                India&apos;s wine capital deserves a premium stone aesthetic. UrbanClay Stone Series brings European vineyard-inspired cultured stone cladding to Nashik&apos;s resorts, boutique hotels and luxury villa market — delivered in 1–2 days across North Maharashtra.
                             </p>
                             <div className="flex flex-wrap gap-4 text-sm">
                                 {['From ₹85/sqft', '1–2 Day Nashik Delivery', 'Resort Specialists', 'Free Samples', 'Architect Specials'].map(tag => (

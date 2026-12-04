@@ -138,7 +138,7 @@ export default function Header({ hideAnnouncement = false, range: propRange }: {
                 <Link href={range === 'hybrid' ? '/?range=hybrid' : '/'} className="flex items-center group relative z-50 shrink-0">
                     <Image
                         src={range === 'hybrid' ? "/urbanclay-hybrid-logo.png" : "/urbanclay-logo.png"}
-                        alt={range === 'hybrid' ? "UrbanClay Modern Look Logo" : "UrbanClay Logo"}
+                        alt={range === 'hybrid' ? "UrbanClay Stone Series Logo" : "UrbanClay Clay Series Logo"}
                         width={range === 'hybrid' ? 501 : 200}
                         height={range === 'hybrid' ? 353 : 100}
                         className={`h-10 sm:h-12 md:h-14 lg:h-16 w-auto group-hover:opacity-80 transition-opacity duration-300`}
@@ -213,7 +213,7 @@ export default function Header({ hideAnnouncement = false, range: propRange }: {
                                     ${range === 'clay' ? 'text-white' : 'text-slate-400 hover:text-slate-900'}
                                 `}
                             >
-                                Classic Look
+                                Clay Series
                             </button>
                             <button
                                 onClick={() => setRange('hybrid')}
@@ -222,7 +222,7 @@ export default function Header({ hideAnnouncement = false, range: propRange }: {
                                     ${range === 'hybrid' ? 'text-white' : 'text-slate-400 hover:text-slate-900'}
                                 `}
                             >
-                                Modern Look
+                                Stone Series
                             </button>
                         </div>
                     </div>

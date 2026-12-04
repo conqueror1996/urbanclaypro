@@ -59,10 +59,10 @@ export async function generateMetadata(
                 title: 'Stone Cladding Mumbai | For Architects & Developers | UrbanClay',
                 description: "Mumbai's #1 stone cladding for architects & developers. Cultured Stone, EarthCast — from ₹85/sqft. Same-day dispatch.",
                 url: 'https://urbanclay.in/mumbai',
-                siteName: 'UrbanClay Modern Look',
+                siteName: 'UrbanClay Stone Series',
                 locale: 'en_IN',
                 type: 'website',
-                images: [{ url: 'https://urbanclay.in/og-image-modern.png', width: 1200, height: 630, alt: 'UrbanClay Modern Look — Stone Cladding Mumbai' }]
+                images: [{ url: 'https://urbanclay.in/og-image-modern.png', width: 1200, height: 630, alt: 'UrbanClay Stone Series — Stone Cladding Mumbai' }]
             },
             twitter: {
                 card: 'summary_large_image',
@@ -193,7 +193,7 @@ const modernLocalBusinessSchema = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     '@id': 'https://urbanclay.in/mumbai#business',
-    name: 'UrbanClay Modern Look — Engineered Stone Cladding Mumbai',
+    name: 'UrbanClay Stone Series — Engineered Stone Cladding Mumbai',
     description: 'Cultured stone cladding, EarthCast brick tiles, flexible stone panels and engineered stone facade systems for Mumbai architects, builders and developers.',
     url: 'https://urbanclay.in/mumbai',
     telephone: '+91-8080081951',
@@ -222,7 +222,7 @@ const modernFaqSchema = {
     '@type': 'FAQPage',
     mainEntity: [
         { '@type': 'Question', name: 'What is the price of cultured stone cladding in Mumbai?', acceptedAnswer: { '@type': 'Answer', text: 'Cultured stone cladding prices in Mumbai start from ₹85/sqft for EarthCast Brick Tile, ₹95/sqft for Flexible Sheet Stone, and ₹120–₹180/sqft for Cultured Stone fieldstone panels. Rope Weave Cladding is ₹150–₹220/sqft. All prices include GST. Same-day dispatch from our Andheri West facility, delivered to any Mumbai address within 1–2 hours.' } },
-        { '@type': 'Question', name: 'Is cultured stone cladding suitable for Mumbai\'s coastal climate?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. UrbanClay Modern Look panels are specifically engineered for coastal conditions. Water absorption is kept below 10% (Cultured Stone) and 8% (EarthCast), preventing salt ingress and spalling. Mineral oxide pigments resist UV degradation from coastal sunlight. The panels are tested for 50+ freeze-thaw cycles and pass BIS durability standards.' } },
+        { '@type': 'Question', name: 'Is cultured stone cladding suitable for Mumbai\'s coastal climate?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. UrbanClay Stone Series panels are specifically engineered for coastal conditions. Water absorption is kept below 10% (Cultured Stone) and 8% (EarthCast), preventing salt ingress and spalling. Mineral oxide pigments resist UV degradation from coastal sunlight. The panels are tested for 50+ freeze-thaw cycles and pass BIS durability standards.' } },
         { '@type': 'Question', name: 'Can engineered stone cladding be used on Mumbai high-rise buildings?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, with the correct mechanical anchor installation system. For G+4 and above, we recommend the Mortar Bed system with mechanical fixings rather than adhesive-only. We provide project-specific installation method statements, structural load calculations, and CAD details for Mumbai high-rise projects. Contact us for a consultation.' } },
         { '@type': 'Question', name: 'Do you supply to Navi Mumbai, Thane, and Bandra-Kurla Complex?', acceptedAnswer: { '@type': 'Answer', text: 'Yes! We are headquartered in Andheri West and deliver to all Mumbai areas — Bandra, Powai, South Mumbai, Navi Mumbai, Thane, BKC, and surrounding suburbs — within 1–2 hours or same-day. We also serve Pune, Nagpur, and all Maharashtra locations.' } },
         { '@type': 'Question', name: 'How quickly can I receive a sample of cultured stone in Mumbai?', acceptedAnswer: { '@type': 'Answer', text: 'Sample boxes are delivered to any Mumbai address same-day or next-day from our Andheri West studio. Samples include Cultured Stone, EarthCast Brick Tile, Flexible Sheet, and Rope Weave — all curated for your project type. Free for registered architects, interior designers, and developers.' } },
@@ -247,7 +247,7 @@ const modernBreadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'UrbanClay Modern Look', item: 'https://urbanclay.in' },
+        { '@type': 'ListItem', position: 1, name: 'UrbanClay Stone Series', item: 'https://urbanclay.in' },
         { '@type': 'ListItem', position: 2, name: 'Mumbai', item: 'https://urbanclay.in/mumbai' },
     ]
 };
@@ -333,7 +333,7 @@ export default async function MumbaiPage(
                             <div className="max-w-4xl">
                                 {/* Breadcrumb */}
                                 <nav className="flex items-center gap-2 text-xs mb-10 font-medium" style={{ color: '#6B8FA3' }}>
-                                    <Link href="/?range=hybrid" className="hover:text-white transition-colors">UrbanClay Modern Look</Link>
+                                    <Link href="/?range=hybrid" className="hover:text-white transition-colors">UrbanClay Stone Series</Link>
                                     <span className="opacity-40">›</span>
                                     <span style={{ color: '#94A3B8' }}>Mumbai</span>
                                 </nav>

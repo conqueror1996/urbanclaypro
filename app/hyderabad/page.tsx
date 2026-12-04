@@ -62,7 +62,7 @@ export async function generateMetadata({
                 description:
                     "Hyderabad's #1 stone cladding for architects & developers. HITEC City, Gachibowli, Jubilee Hills. From ₹85/sqft.",
                 url: 'https://urbanclay.in/hyderabad',
-                siteName: 'UrbanClay Modern Look',
+                siteName: 'UrbanClay Stone Series',
                 locale: 'en_IN',
                 type: 'website',
                 images: [
@@ -70,7 +70,7 @@ export async function generateMetadata({
                         url: 'https://urbanclay.in/og-image-modern.png',
                         width: 1200,
                         height: 630,
-                        alt: 'UrbanClay Modern Look — Stone Cladding Hyderabad',
+                        alt: 'UrbanClay Stone Series — Stone Cladding Hyderabad',
                     },
                 ],
             },
@@ -176,7 +176,7 @@ const modernLocalBusinessSchema = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     '@id': 'https://urbanclay.in/hyderabad#business',
-    name: 'UrbanClay Modern Look — Engineered Stone Cladding Hyderabad',
+    name: 'UrbanClay Stone Series — Engineered Stone Cladding Hyderabad',
     description:
         'Cultured stone cladding, EarthCast brick tiles, flexible stone panels and engineered stone facade systems for Hyderabad architects, builders and developers — HITEC City, Gachibowli, Jubilee Hills.',
     url: 'https://urbanclay.in/hyderabad',
@@ -231,7 +231,7 @@ const modernFaqSchema = {
             name: "Is cultured stone cladding suitable for Hyderabad's hot and dry climate?",
             acceptedAnswer: {
                 '@type': 'Answer',
-                text: "Yes. UrbanClay Modern Look panels are engineered to withstand extreme heat. Our mineral oxide pigments are UV-stable — no colour fade in Hyderabad's intense sun. Water absorption is below 10%, and panels are rated for 100+ years in semi-arid conditions. Ideal for HITEC City IT campuses and Jubilee Hills villa facades.",
+                text: "Yes. UrbanClay Stone Series panels are engineered to withstand extreme heat. Our mineral oxide pigments are UV-stable — no colour fade in Hyderabad's intense sun. Water absorption is below 10%, and panels are rated for 100+ years in semi-arid conditions. Ideal for HITEC City IT campuses and Jubilee Hills villa facades.",
             },
         },
         {
@@ -280,7 +280,7 @@ const modernBreadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'UrbanClay Modern Look', item: 'https://urbanclay.in' },
+        { '@type': 'ListItem', position: 1, name: 'UrbanClay Stone Series', item: 'https://urbanclay.in' },
         { '@type': 'ListItem', position: 2, name: 'Hyderabad', item: 'https://urbanclay.in/hyderabad' },
     ],
 };
@@ -475,7 +475,7 @@ export default async function HyderabadPage({
                             <div className="max-w-4xl">
                                 {/* Breadcrumb */}
                                 <nav className="flex items-center gap-2 text-xs mb-10 font-medium" style={{ color: '#6B8FA3' }}>
-                                    <Link href="/?range=hybrid" className="hover:text-white transition-colors">UrbanClay Modern Look</Link>
+                                    <Link href="/?range=hybrid" className="hover:text-white transition-colors">UrbanClay Stone Series</Link>
                                     <span className="opacity-40">›</span>
                                     <span style={{ color: '#94A3B8' }}>Hyderabad</span>
                                 </nav>

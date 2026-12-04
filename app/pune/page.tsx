@@ -56,10 +56,10 @@ export async function generateMetadata(
                 title: 'Stone Cladding Pune | For Architects & Developers | UrbanClay',
                 description: "Pune's #1 stone cladding for architects & developers. Hinjewadi, Koregaon Park, Kharadi. From ₹85/sqft.",
                 url: 'https://urbanclay.in/pune',
-                siteName: 'UrbanClay Modern Look',
+                siteName: 'UrbanClay Stone Series',
                 locale: 'en_IN',
                 type: 'website',
-                images: [{ url: 'https://urbanclay.in/og-image-modern.png', width: 1200, height: 630, alt: 'UrbanClay Modern Look — Stone Cladding Pune' }]
+                images: [{ url: 'https://urbanclay.in/og-image-modern.png', width: 1200, height: 630, alt: 'UrbanClay Stone Series — Stone Cladding Pune' }]
             },
             twitter: {
                 card: 'summary_large_image',
@@ -180,7 +180,7 @@ const modernLocalBusinessSchema = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     '@id': 'https://urbanclay.in/pune#business',
-    name: 'UrbanClay Modern Look — Engineered Stone Cladding Pune',
+    name: 'UrbanClay Stone Series — Engineered Stone Cladding Pune',
     description: 'Cultured stone cladding, EarthCast brick tiles, flexible stone panels and engineered stone facade systems for Pune architects, builders and developers in Koregaon Park, Hinjewadi, Baner, Kharadi and beyond.',
     url: 'https://urbanclay.in/pune',
     telephone: '+91-8080081951',
@@ -225,7 +225,7 @@ const modernBreadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'UrbanClay Modern Look', item: 'https://urbanclay.in' },
+        { '@type': 'ListItem', position: 1, name: 'UrbanClay Stone Series', item: 'https://urbanclay.in' },
         { '@type': 'ListItem', position: 2, name: 'Pune', item: 'https://urbanclay.in/pune' },
     ]
 };
@@ -311,7 +311,7 @@ export default async function PunePage(
                             <div className="max-w-4xl">
                                 {/* Breadcrumb */}
                                 <nav className="flex items-center gap-2 text-xs mb-10 font-medium" style={{ color: '#6B8FA3' }}>
-                                    <Link href="/?range=hybrid" className="hover:text-white transition-colors">UrbanClay Modern Look</Link>
+                                    <Link href="/?range=hybrid" className="hover:text-white transition-colors">UrbanClay Stone Series</Link>
                                     <span className="opacity-40">›</span>
                                     <span style={{ color: '#94A3B8' }}>Pune</span>
                                 </nav>

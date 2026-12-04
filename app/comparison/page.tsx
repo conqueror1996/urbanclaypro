@@ -23,7 +23,7 @@ export async function generateMetadata({
 
     if (isHybrid) {
         return {
-            title: 'Cultured Stone vs Natural Stone vs ACP Comparison (India) | UrbanClay Modern Look',
+            title: 'Cultured Stone vs Natural Stone vs ACP Comparison (India) | UrbanClay Stone Series',
             description: 'Side-by-side comparison of UrbanClay Engineered Stone (₹85–₹180/sqft) vs Natural Quarried Stone (₹200–₹2,000/sqft) vs ACP Cladding — weight, 10-year cost, lifespan & monsoon performance.',
             keywords: [
                 'cultured stone vs natural stone india',
@@ -33,10 +33,10 @@ export async function generateMetadata({
                 'urbanclay modern look comparison',
             ],
             openGraph: {
-                title: 'Cultured Stone vs Natural Stone vs ACP Comparison | UrbanClay Modern Look',
+                title: 'Cultured Stone vs Natural Stone vs ACP Comparison | UrbanClay Stone Series',
                 description: '60% lighter weight and 70% lower 10-year cost than natural stone. Complete engineered stone comparison matrix for Indian architects.',
                 url: canonical,
-                siteName: 'UrbanClay Modern Look',
+                siteName: 'UrbanClay Stone Series',
                 locale: 'en_IN',
                 type: 'article',
                 images: [{ url: `${MODERN_DOMAIN}/og-image-modern.png`, width: 1200, height: 630 }],
@@ -137,7 +137,7 @@ export default async function ComparisonPage({
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-            { '@type': 'ListItem', position: 1, name: isHybrid ? 'UrbanClay Modern Look' : 'UrbanClay', item: baseUrl },
+            { '@type': 'ListItem', position: 1, name: isHybrid ? 'UrbanClay Stone Series' : 'UrbanClay', item: baseUrl },
             { '@type': 'ListItem', position: 2, name: 'Comparison', item: canonicalUrl },
         ],
     };
@@ -152,7 +152,7 @@ export default async function ComparisonPage({
                 <ScrollReveal>
                     <div className="text-center mb-16">
                         <span className="text-[var(--terracotta)] font-bold tracking-[0.2em] uppercase text-xs mb-4 block">
-                            {isHybrid ? 'Modern Look Performance Matrix' : 'The Technical Edge'}
+                            {isHybrid ? 'Stone Series Performance Matrix' : 'The Technical Edge'}
                         </span>
                         <h1 className="text-4xl md:text-6xl font-serif text-[#2A1E16] mb-6">
                             {isHybrid ? (
@@ -176,7 +176,7 @@ export default async function ComparisonPage({
                                 <thead>
                                     <tr className="bg-[#1C1F24] text-white">
                                         <th className="py-6 px-6 font-serif text-lg">Comparison Metric</th>
-                                        <th className="py-6 px-6 font-bold text-[#8FB3CC]">UrbanClay Modern Look</th>
+                                        <th className="py-6 px-6 font-bold text-[#8FB3CC]">UrbanClay Stone Series</th>
                                         <th className="py-6 px-6 font-medium text-white/70">Natural Quarried Stone</th>
                                         <th className="py-6 px-6 font-medium text-white/70">ACP / HPL Cladding</th>
                                     </tr>
