@@ -25,19 +25,8 @@ export default function ProjectDetailView({ project }: ProjectDetailViewProps) {
     const heroTextY = useTransform(smoothProgress, [0, 0.4], ["0%", "50%"]);
     const opacityHero = useTransform(smoothProgress, [0, 0.4], [1, 0]);
 
-    // Content Images (Parallax Shift)
-    const yParallax = useTransform(smoothProgress, [0, 1], ["0%", "-10%"]);
-
-    // Gallery images
-    const galleryImages = project.gallery || [];
-
-    // Split gallery for narrative flow if possible, else use all
-    const mainStoryImage = galleryImages.length > 0 ? galleryImages[0] : null;
-    const secondaryStoryImage = galleryImages.length > 1 ? galleryImages[1] : null;
-    const remainingGallery = galleryImages.slice(2);
-
     return (
-        <article ref={containerRef} className="bg-[var(--background)] min-h-screen text-[var(--foreground)]">
+        <article ref={containerRef} className="relative bg-[var(--background)] min-h-screen text-[var(--foreground)]">
             {/* 1. CINEMATIC HERO */}
             <section className="relative h-screen w-full overflow-hidden">
                 <motion.div
@@ -52,7 +41,7 @@ export default function ProjectDetailView({ project }: ProjectDetailViewProps) {
                             sizes="100vw"
                             className="object-cover"
                             priority
-                            quality={100}
+                            quality={90}
                         />
                     ) : (
                         <div className="w-full h-full bg-[#d6cbb8]" />
@@ -159,7 +148,7 @@ export default function ProjectDetailView({ project }: ProjectDetailViewProps) {
                                     <span className="w-4 h-[1px] bg-[var(--terracotta)]"></span> Materials
                                 </span>
                                 <div className="flex flex-wrap gap-2">
-                                    {(project.productsUsed?.slice(0, 3) || [{ title: 'Exposed Brick' }, { title: 'Terracotta' }]).map((m: any, i: number) => (
+                                    {(project.productsUsed?.slice(0, 3) || [{ title: 'Exposed Brick' }, { title: 'Terracotta' }]).map((m: { title: string; slug?: string; category?: string }, i: number) => (
                                         <Link href={m.slug ? `/products/${m.category || 'collection'}/${m.slug}` : '#'} key={i} className="px-4 py-2 border border-[var(--foreground)]/15 hover:border-[var(--terracotta)] hover:bg-[var(--terracotta)] hover:text-white transition-colors duration-300 rounded-full text-xs font-semibold uppercase tracking-wider text-[var(--foreground)]/70">
                                             {m.title}
                                         </Link>
@@ -189,7 +178,7 @@ export default function ProjectDetailView({ project }: ProjectDetailViewProps) {
                         <div className="p-8 md:p-16 lg:p-24 border-b border-[var(--foreground)]/10 relative overflow-hidden bg-white">
                             {/* Accent Background Quote */}
                             <div className="absolute -top-10 -left-6 md:-top-20 md:left-6 text-[15rem] md:text-[25rem] font-serif leading-none text-[var(--foreground)]/[0.02] select-none pointer-events-none">
-                                "
+                                &ldquo;
                             </div>
                             <motion.h2
                                 initial={{ opacity: 0, y: 30 }}
@@ -206,7 +195,7 @@ export default function ProjectDetailView({ project }: ProjectDetailViewProps) {
                             {/* Detailed Text Block */}
                             <div className="grid lg:grid-cols-12 gap-12 p-8 md:p-16 lg:p-24 relative">
                                 <div className="lg:col-span-5 font-serif text-2xl md:text-3xl text-[var(--terracotta)] leading-snug lg:sticky lg:top-32 self-start">
-                                    "Architecture should speak of its time and place, but yearn for timelessness."
+                                    &ldquo;Architecture should speak of its time and place, but yearn for timelessness.&rdquo;
                                 </div>
                                 <div className="lg:col-span-7 text-[var(--foreground)]/80 text-lg md:text-xl leading-[1.8] space-y-8 font-light max-w-3xl">
                                     {project.description?.split('\n').filter(p => p.length > 5).map((paragraph, i) => (
@@ -238,6 +227,7 @@ export default function ProjectDetailView({ project }: ProjectDetailViewProps) {
                                                             src={img}
                                                             alt={`${project.title} - Architectural Detail ${idx + 1} - ${project.location}`}
                                                             fill
+                                                            sizes={isFullWidth ? "(max-width: 768px) 100vw, 90vw" : "(max-width: 768px) 100vw, 45vw"}
                                                             className="object-cover transition-transform duration-[2s] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-[1.03]"
                                                         />
                                                     </motion.div>
@@ -272,6 +262,7 @@ export default function ProjectDetailView({ project }: ProjectDetailViewProps) {
                                                         src={p.imageUrl}
                                                         alt={p.title}
                                                         fill
+                                                        sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
                                                         className="object-cover group-hover:scale-110 transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,1,0.5,1)]"
                                                     />
                                                 ) : (

@@ -12,13 +12,30 @@ const WebVitalsReporter = dynamic(() => import("../components/WebVitalsReporter"
 const SmoothScroll = dynamic(() => import("@/components/SmoothScroll"), { loading: () => null });
 
 const emptySubscribe = () => () => {};
+const DESKTOP_POINTER_QUERY = '(min-width: 1024px) and (pointer: fine)';
 
 function useIsClient(): boolean {
     return useSyncExternalStore(emptySubscribe, () => true, () => false);
 }
 
+function subscribeDesktopPointer(cb: () => void): () => void {
+    if (typeof window === 'undefined') return () => {};
+    const mq = window.matchMedia(DESKTOP_POINTER_QUERY);
+    mq.addEventListener('change', cb);
+    return () => mq.removeEventListener('change', cb);
+}
+
+function useIsDesktopFinePointer(): boolean {
+    return useSyncExternalStore(
+        subscribeDesktopPointer,
+        () => typeof window !== 'undefined' && window.matchMedia(DESKTOP_POINTER_QUERY).matches,
+        () => false,
+    );
+}
+
 export default function GlobalClientFeatures() {
     const isClient = useIsClient();
+    const isDesktopPointer = useIsDesktopFinePointer();
     const pathname = usePathname();
     const isStudio = pathname?.startsWith('/studio');
     const isDashboard = pathname?.startsWith('/dashboard');
@@ -28,8 +45,8 @@ export default function GlobalClientFeatures() {
 
     return (
         <Suspense fallback={null}>
-            {/* SmoothScroll (Lenis) — only on public pages, NOT dashboard */}
-            {!isDashboard && <SmoothScroll />}
+            {/* SmoothScroll (Lenis) — load chunk only on desktop fine-pointer devices, never on mobile or dashboard */}
+            {!isDashboard && isDesktopPointer && <SmoothScroll />}
             <FootprintTracker />
             <WebVitalsReporter />
             <GlobalSampleModal />

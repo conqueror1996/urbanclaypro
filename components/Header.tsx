@@ -146,6 +146,7 @@ export default function Header({ hideAnnouncement = false, range: propRange }: {
                             width: 'auto',
                             filter: 'brightness(0) saturate(0) opacity(0.83)'
                         } : { width: 'auto' }}
+                        loading="eager"
                         priority
                     />
                 </Link>
