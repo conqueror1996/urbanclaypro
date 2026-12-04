@@ -303,7 +303,10 @@ export async function getPillarToolkitImage(categorySlug: string, fallbackSlug?:
 
         const client = getSanityClient(range);
         const result = await client.fetch(query, { slugs, primary: categorySlug }, { next: { revalidate: 60 } });
-        return result?.imageUrl;
+        if (result?.imageUrl) return result.imageUrl;
+
+        const homeFallback = await client.fetch(`*[_type == "homePage"][0]{ "imageUrl": specifierToolkitImage.asset->url }`, {}, { next: { revalidate: 60 } });
+        return homeFallback?.imageUrl;
     } catch (e) {
         console.error('Error fetching pillar toolkit image', e);
         return undefined;

@@ -10,7 +10,7 @@ import Image from 'next/image';
 
 const QuoteForm = dynamic(() => import('@/components/QuoteForm'), { ssr: false });
 import Link from 'next/link';
-import { Product, Project, getHomePageData } from '@/lib/products';
+import type { Product, Project } from '@/lib/products';
 import { useSampleBox } from '@/context/SampleContext';
 import PremiumProductCard from '@/components/PremiumProductCard';
 import RelatedArticles from '@/components/RelatedArticles';
@@ -55,20 +55,8 @@ export default function PillarPageTemplate({
     heroTitleOverride
 }: PillarPageTemplateProps) {
     const firstProductImage = products?.[0]?.imageUrl || products?.[0]?.variants?.[0]?.imageUrl;
-    const [specifierImage, setSpecifierImage] = useState<string>(specifierToolkitImage || firstProductImage || "/images/technical-detail.webp");
+    const specifierImage = specifierToolkitImage || firstProductImage || "/images/technical-detail.webp";
     const { setBoxOpen } = useSampleBox();
-
-    useEffect(() => {
-        const loadData = async () => {
-            if (specifierToolkitImage || firstProductImage) return; // Prioritize the specific one passed as prop or product image
-
-            const data = await getHomePageData();
-            if (data?.specifierToolkitImageUrl) {
-                setSpecifierImage(data.specifierToolkitImageUrl);
-            }
-        };
-        loadData();
-    }, [specifierToolkitImage, firstProductImage]);
 
     const jsonLd = {
         '@context': 'https://schema.org',

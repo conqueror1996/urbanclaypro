@@ -7,8 +7,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { Product } from '@/lib/products';
 import { useSampleBox } from '@/context/SampleContext';
-import dynamic from 'next/dynamic';
-import CoverageCalculator from '@/components/product-page/CoverageCalculator';
 // import PatternVisualizer from '@/components/product-page/PatternVisualizer';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import RelatedArticles from '@/components/RelatedArticles';
@@ -22,6 +20,16 @@ import SocialShare from '@/components/SocialShare';
 // });
 import { generateLuxurySpecs, generateArtisticDescription, generateUniqueNarrative } from '@/lib/catalogue-content';
 import QuoteModal from '@/components/QuoteModal'; // Assuming this exists or used by QuoteUrl logic
+
+type ResourceFileRef = {
+    fileUrl?: string;
+    title?: string;
+};
+
+type WindowWithAnalytics = Window & {
+    gtag?: (command: string, eventName: string, params: Record<string, string>) => void;
+    _sampleBtnRef?: HTMLButtonElement;
+};
 
 interface ProductPageAnimateProps {
     product: Product;
@@ -98,7 +106,7 @@ const CuratedProductCard = ({ product }: { product: Product }) => {
 
 
 
-export default function ProductPageAnimate({ product, relatedProducts, quoteUrl, variantName, journalPosts, faqs }: ProductPageAnimateProps) {
+export default function ProductPageAnimate({ product, relatedProducts, variantName, journalPosts, faqs }: ProductPageAnimateProps) {
     const router = useRouter();
     const pathname = usePathname();
     const searchParams = useSearchParams();
@@ -108,19 +116,9 @@ export default function ProductPageAnimate({ product, relatedProducts, quoteUrl,
     const initialVariant = variantName ? product.variants?.find(v => v.name === variantName) : null;
     const [selectedVariant, setSelectedVariant] = useState(initialVariant);
     const [activeImageIndex, setActiveImageIndex] = useState(0);
-    const [isMobile, setIsMobile] = useState(false);
     const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
     const [flyingImage, setFlyingImage] = useState<{ src: string, x: number, y: number } | null>(null);
     const isSampleDisabled = product.category?.slug === 'facades' || product.tag === 'Terracotta Panels';
-
-    React.useEffect(() => {
-        const checkMobile = () => setIsMobile(window.innerWidth < 768);
-        checkMobile();
-        window.addEventListener('resize', checkMobile);
-        return () => window.removeEventListener('resize', checkMobile);
-    }, []);
-
-
 
     // Active Parallax only on Desktop
 
@@ -176,8 +174,9 @@ export default function ProductPageAnimate({ product, relatedProducts, quoteUrl,
         router.replace(`${pathname}${query}`, { scroll: false });
 
         // Track Variant Selection
-        if (typeof window !== 'undefined' && (window as any).gtag && v) {
-            (window as any).gtag('event', 'select_content', {
+        const win = typeof window !== 'undefined' ? (window as WindowWithAnalytics) : null;
+        if (win?.gtag && v) {
+            win.gtag('event', 'select_content', {
                 content_type: 'product_variant',
                 item_id: `${product.slug}-${v.name}`,
                 variant_name: v.name
@@ -305,245 +304,245 @@ export default function ProductPageAnimate({ product, relatedProducts, quoteUrl,
                                 </p>
                             </div>
 
-                            <div className="absolute inset-0 bg-gradient-to-br from-[var(--terracotta)]/5 to-transparent z-0" />
+                                    <div className="absolute inset-0 bg-gradient-to-br from-[var(--terracotta)]/5 to-transparent z-0" />
 
-                            <AnimatePresence>
-                                <motion.div
-                                    key={activeImage}
-                                    initial={{ opacity: 0, scale: 1.05 }}
-                                    animate={{ opacity: 1, scale: 1 }}
-                                    exit={{ opacity: 0 }}
-                                    transition={{ duration: 0.8, ease: "easeOut" }}
-                                    className="absolute inset-0 z-10 p-4 md:p-12"
-                                >
-                                    <div className="relative w-full h-full shadow-2xl rounded-2xl overflow-hidden">
-                                        {activeImage && (
+                                    <AnimatePresence>
+                                        <motion.div
+                                            key={activeImage}
+                                            initial={{ opacity: 0, scale: 1.05 }}
+                                            animate={{ opacity: 1, scale: 1 }}
+                                            exit={{ opacity: 0 }}
+                                            transition={{ duration: 0.8, ease: "easeOut" }}
+                                            className="absolute inset-0 z-10 p-4 md:p-12"
+                                        >
+                                            <div className="relative w-full h-full shadow-2xl rounded-2xl overflow-hidden">
+                                                {activeImage && (
+                                                    <Image
+                                                        src={activeImage}
+                                                        alt={`${product.title} ${product.category?.title || 'Terracotta Panel'} - Flexible Brick Tile & Exposed Brick by UrbanClay`}
+                                                        fill
+                                                        sizes="(max-width: 768px) 100vw, 50vw"
+                                                        className="object-cover"
+                                                        priority
+                                                        quality={80}
+                                                    />
+                                                )}
+                                                {/* Main Image Badge Overlay */}
+                                                {((selectedVariant?.badge) || (!selectedVariant && product.variants?.find(v => v.imageUrl === activeImage)?.badge)) && (
+                                                    <div className={`absolute top-6 right-6 px-3 py-1.5 text-xs font-bold uppercase text-white rounded shadow-sm z-20 ${(selectedVariant?.badge || product.variants?.find(v => v.imageUrl === activeImage)?.badge) === 'Hot' ? 'bg-red-600' : 'bg-[var(--terracotta)]'}`}>
+                                                        {(selectedVariant?.badge || product.variants?.find(v => v.imageUrl === activeImage)?.badge)}
+                                                    </div>
+                                                )}
+                                            </div>
+                                        </motion.div>
+
+
+                                    </AnimatePresence>
+
+                                    {displayImages.length > 1 && (
+                                        <div className="absolute bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1 md:gap-2 bg-[var(--background)]/85 backdrop-blur-md px-1.5 py-1 md:px-2.5 md:py-1.5 rounded-full border border-[var(--line)] shadow-sm transition-all">
+                                            <button
+                                                onClick={() => setActiveImageIndex((i) => (i - 1 + displayImages.length) % displayImages.length)}
+                                                aria-label="Previous image"
+                                                className="w-7 h-7 md:w-8 md:h-8 !min-h-0 rounded-full flex items-center justify-center hover:bg-[var(--line)] active:bg-[var(--line)] text-[var(--foreground)] !text-xs md:!text-sm !leading-none transition-colors shrink-0"
+                                            >
+                                                ←
+                                            </button>
+                                            <span className="!text-[10px] md:!text-[11px] !leading-none font-mono font-medium text-[var(--foreground)]/75 whitespace-nowrap px-1.5 min-w-[2.25rem] md:min-w-[2.75rem] text-center">
+                                                {activeImageIndex + 1} / {displayImages.length}
+                                            </span>
+                                            <button
+                                                onClick={() => setActiveImageIndex((i) => (i + 1) % displayImages.length)}
+                                                aria-label="Next image"
+                                                className="w-7 h-7 md:w-8 md:h-8 !min-h-0 rounded-full flex items-center justify-center hover:bg-[var(--line)] active:bg-[var(--line)] text-[var(--foreground)] !text-xs md:!text-sm !leading-none transition-colors shrink-0"
+                                            >
+                                                →
+                                            </button>
+                                        </div>
+                                    )}
+                            </div>
+
+                            {/* --- VARIANT CHIPS: MOBILE (Horizontal Scroll) --- */}
+                            <div className="w-full max-w-[90vw] lg:hidden mt-4 flex flex-col items-center">
+                                {product.variants && product.variants.length > 0 && (
+                                    <div className="flex overflow-x-auto no-scrollbar gap-4 px-4 py-2 snap-x w-full justify-start md:justify-center">
+                                        {product.variants.map((v, i) => (
+                                            <button
+                                                key={v._key || i}
+                                                onClick={() => handleVariantSelect(v.name)}
+                                                className={`group/chip flex-shrink-0 relative w-14 h-14 rounded-full overflow-hidden border-2 transition-all duration-300 snap-center ${selectedVariant?.name === v.name || (!selectedVariant && activeImage === v.imageUrl)
+                                                    ? 'border-[var(--terracotta)] ring-2 ring-[var(--terracotta)] ring-offset-2 ring-offset-[#120d0b] scale-110'
+                                                    : 'border-white/20'
+                                                    }`}
+                                                title={v.name}
+                                            >
+                                                {v.imageUrl ? (
+                                                    <Image
+                                                        src={v.imageUrl}
+                                                        alt={v.altText || `${v.name} ${product.title} - Flexible Brick Tile & Handmade Brick Panel`}
+                                                        fill
+                                                        sizes="56px"
+                                                        className="object-cover"
+                                                    />
+                                                ) : (
+                                                    <div className="w-full h-full bg-[#3a3430]" />
+                                                )}
+
+                                                {/* Quick Add Overlay - Mobile: Always Visible Corner Badge */}
+                                                {!isSampleDisabled && (
+                                                    <div className="absolute inset-0 z-10 pointer-events-none">
+                                                        <div
+                                                            className={`absolute bottom-0 right-0 w-6 h-6 flex items-center justify-center cursor-pointer pointer-events-auto transition-all ${isInBox(`${product.slug}-${v.name}`)
+                                                                ? 'bg-[var(--terracotta)] text-white'
+                                                                : 'bg-black/60 text-white hover:bg-[var(--terracotta)]'
+                                                                }`}
+                                                            style={{ borderTopLeftRadius: '12px' }}
+                                                            onClick={(e) => {
+                                                                e.stopPropagation();
+                                                                if (isInBox(`${product.slug}-${v.name}`)) {
+                                                                    setBoxOpen(true);
+                                                                    return;
+                                                                }
+
+                                                                const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+                                                                setFlyingImage({
+                                                                    src: v.imageUrl || activeImage,
+                                                                    x: rect.left + rect.width / 2,
+                                                                    y: rect.top + rect.height / 2
+                                                                });
+
+                                                                setTimeout(() => {
+                                                                    addToBox({
+                                                                        id: `${product.slug}-${v.name}`,
+                                                                        name: `${product.title} - ${v.name}`,
+                                                                        color: '#b45a3c',
+                                                                        texture: v.imageUrl || activeImage
+                                                                    });
+                                                                    setBoxOpen(true);
+                                                                    setFlyingImage(null);
+                                                                }, 800);
+                                                            }}
+                                                        >
+                                                            {isInBox(`${product.slug}-${v.name}`) ? (
+                                                                <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>
+                                                            ) : (
+                                                                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" /></svg>
+                                                            )}
+                                                        </div>
+                                                    </div>
+                                                )}
+                                            </button>
+                                        ))}
+                                    </div>
+                                )}
+                                <div className="mt-2 text-center h-6">
+                                    {(selectedVariant || product.variants?.find(v => v.imageUrl === activeImage)) && (
+                                        <motion.div
+                                            initial={{ opacity: 0, y: 5 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            key={selectedVariant?.name || activeImage}
+                                            className="text-[var(--terracotta)] text-[10px] font-bold uppercase tracking-widest flex items-center justify-center gap-2"
+                                        >
+                                            <span className="w-1 h-1 rounded-full bg-[var(--terracotta)]"></span>
+                                            {selectedVariant?.name || product.variants?.find(v => v.imageUrl === activeImage)?.name}
+                                        </motion.div>
+
+
+                                    )}
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    {/* --- VARIANT CHIPS: DESKTOP (Full Width Grid) --- */}
+                    <div className="mt-20 w-full hidden lg:flex flex-col items-center border-t border-[var(--line)] pt-12">
+                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[var(--foreground)]/70 mb-8">Select Variant</span>
+                        {product.variants && product.variants.length > 0 && (
+                            <div className="flex flex-wrap justify-center gap-6">
+                                {product.variants.map((v, i) => (
+                                    <button
+                                        key={v._key || i}
+                                        onClick={() => handleVariantSelect(v.name)}
+                                        className={`group/btn relative w-20 h-20 rounded-full overflow-hidden border-2 transition-all duration-300 ${selectedVariant?.name === v.name || (!selectedVariant && activeImage === v.imageUrl)
+                                            ? 'border-[var(--terracotta)] ring-2 ring-[var(--terracotta)] ring-offset-4 ring-offset-[var(--background)] scale-110'
+                                            : 'border-[var(--line)] hover:border-[var(--terracotta)] hover:scale-105'
+                                            }`}
+                                        title={v.name}
+                                    >
+                                        {v.imageUrl ? (
                                             <Image
-                                                src={activeImage}
-                                                alt={`${product.title} ${product.category?.title || 'Terracotta Panel'} - Flexible Brick Tile & Exposed Brick by UrbanClay`}
+                                                src={v.imageUrl}
+                                                alt={v.altText || `${v.name} ${product.title} - Flexible Brick Tile & Handmade Brick`}
                                                 fill
-                                                sizes="(max-width: 768px) 100vw, 50vw"
+                                                sizes="80px"
                                                 className="object-cover"
-                                                priority
-                                                quality={80}
                                             />
+                                        ) : (
+                                            <div className="w-full h-full bg-[#3a3430]" />
                                         )}
-                                        {/* Main Image Badge Overlay */}
-                                        {((selectedVariant?.badge) || (!selectedVariant && product.variants?.find(v => v.imageUrl === activeImage)?.badge)) && (
-                                            <div className={`absolute top-6 right-6 px-3 py-1.5 text-xs font-bold uppercase text-white rounded shadow-sm z-20 ${(selectedVariant?.badge || product.variants?.find(v => v.imageUrl === activeImage)?.badge) === 'Hot' ? 'bg-red-600' : 'bg-[var(--terracotta)]'}`}>
-                                                {(selectedVariant?.badge || product.variants?.find(v => v.imageUrl === activeImage)?.badge)}
+
+                                        {/* Quick Add Overlay */}
+                                        {!isSampleDisabled && (
+                                            <div
+                                                className="absolute inset-0 z-10 opacity-0 group-hover/btn:opacity-100 flex items-center justify-center transition-opacity pointer-events-none bg-black/20"
+                                            >
+                                                <div
+                                                    className="w-10 h-10 rounded-full bg-[var(--background)]/80 flex items-center justify-center cursor-pointer pointer-events-auto hover:bg-[var(--terracotta)] hover:scale-110 transition-all backdrop-blur-sm shadow-xl border border-[var(--line)]"
+                                                    onClick={(e) => {
+                                                        e.stopPropagation();
+                                                        if (isInBox(`${product.slug}-${v.name}`)) {
+                                                            setBoxOpen(true);
+                                                            return;
+                                                        }
+
+                                                        const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+                                                        setFlyingImage({
+                                                            src: v.imageUrl || activeImage,
+                                                            x: rect.left + rect.width / 2,
+                                                            y: rect.top + rect.height / 2
+                                                        });
+
+                                                        setTimeout(() => {
+                                                            addToBox({
+                                                                id: `${product.slug}-${v.name}`,
+                                                                name: `${product.title} - ${v.name}`,
+                                                                color: '#b45a3c',
+                                                                texture: v.imageUrl || activeImage
+                                                            });
+                                                            setBoxOpen(true);
+                                                            setFlyingImage(null);
+                                                        }, 800);
+                                                    }}
+                                                >
+                                                    {isInBox(`${product.slug}-${v.name}`) ? (
+                                                        <svg className="w-5 h-5 text-[var(--terracotta)]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>
+                                                    ) : (
+                                                        <svg className="w-6 h-6 text-[var(--foreground)]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" /></svg>
+                                                    )}
+                                                </div>
                                             </div>
                                         )}
-                                    </div>
+                                    </button>
+                                ))}
+                            </div>
+                        )}
+                        <div className="mt-6 text-center h-8">
+                            {(selectedVariant || product.variants?.find(v => v.imageUrl === activeImage)) && (
+                                <motion.div
+                                    initial={{ opacity: 0, y: 5 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    key={selectedVariant?.name || activeImage}
+                                    className="text-[var(--terracotta)] text-sm font-bold uppercase tracking-widest flex items-center justify-center gap-2"
+                                >
+                                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--terracotta)]"></span>
+                                    {selectedVariant?.name || product.variants?.find(v => v.imageUrl === activeImage)?.name}
                                 </motion.div>
 
 
-                            </AnimatePresence>
-
-                            {displayImages.length > 1 && (
-                                <div className="absolute bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1 md:gap-2 bg-[var(--background)]/85 backdrop-blur-md px-1.5 py-1 md:px-2.5 md:py-1.5 rounded-full border border-[var(--line)] shadow-sm transition-all">
-                                    <button
-                                        onClick={() => setActiveImageIndex((i) => (i - 1 + displayImages.length) % displayImages.length)}
-                                        aria-label="Previous image"
-                                        className="w-7 h-7 md:w-8 md:h-8 !min-h-0 rounded-full flex items-center justify-center hover:bg-[var(--line)] active:bg-[var(--line)] text-[var(--foreground)] !text-xs md:!text-sm !leading-none transition-colors shrink-0"
-                                    >
-                                        ←
-                                    </button>
-                                    <span className="!text-[10px] md:!text-[11px] !leading-none font-mono font-medium text-[var(--foreground)]/75 whitespace-nowrap px-1.5 min-w-[2.25rem] md:min-w-[2.75rem] text-center">
-                                        {activeImageIndex + 1} / {displayImages.length}
-                                    </span>
-                                    <button
-                                        onClick={() => setActiveImageIndex((i) => (i + 1) % displayImages.length)}
-                                        aria-label="Next image"
-                                        className="w-7 h-7 md:w-8 md:h-8 !min-h-0 rounded-full flex items-center justify-center hover:bg-[var(--line)] active:bg-[var(--line)] text-[var(--foreground)] !text-xs md:!text-sm !leading-none transition-colors shrink-0"
-                                    >
-                                        →
-                                    </button>
-                                </div>
                             )}
                         </div>
-
-                        {/* --- VARIANT CHIPS: MOBILE (Horizontal Scroll) --- */}
-                        <div className="w-full max-w-[90vw] lg:hidden mt-4 flex flex-col items-center">
-                            {product.variants && product.variants.length > 0 && (
-                                <div className="flex overflow-x-auto no-scrollbar gap-4 px-4 py-2 snap-x w-full justify-start md:justify-center">
-                                    {product.variants.map((v, i) => (
-                                        <button
-                                            key={v._key || i}
-                                            onClick={() => handleVariantSelect(v.name)}
-                                            className={`group/chip flex-shrink-0 relative w-14 h-14 rounded-full overflow-hidden border-2 transition-all duration-300 snap-center ${selectedVariant?.name === v.name || (!selectedVariant && activeImage === v.imageUrl)
-                                                ? 'border-[var(--terracotta)] ring-2 ring-[var(--terracotta)] ring-offset-2 ring-offset-[#120d0b] scale-110'
-                                                : 'border-white/20'
-                                                }`}
-                                            title={v.name}
-                                        >
-                                            {v.imageUrl ? (
-                                                <Image
-                                                    src={v.imageUrl}
-                                                    alt={v.altText || `${v.name} ${product.title} - Flexible Brick Tile & Handmade Brick Panel`}
-                                                    fill
-                                                    sizes="56px"
-                                                    className="object-cover"
-                                                />
-                                            ) : (
-                                                <div className="w-full h-full bg-[#3a3430]" />
-                                            )}
-
-                                            {/* Quick Add Overlay - Mobile: Always Visible Corner Badge */}
-                                            {!isSampleDisabled && (
-                                                <div className="absolute inset-0 z-10 pointer-events-none">
-                                                    <div
-                                                        className={`absolute bottom-0 right-0 w-6 h-6 flex items-center justify-center cursor-pointer pointer-events-auto transition-all ${isInBox(`${product.slug}-${v.name}`)
-                                                            ? 'bg-[var(--terracotta)] text-white'
-                                                            : 'bg-black/60 text-white hover:bg-[var(--terracotta)]'
-                                                            }`}
-                                                        style={{ borderTopLeftRadius: '12px' }}
-                                                        onClick={(e) => {
-                                                            e.stopPropagation();
-                                                            if (isInBox(`${product.slug}-${v.name}`)) {
-                                                                setBoxOpen(true);
-                                                                return;
-                                                            }
-
-                                                            const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
-                                                            setFlyingImage({
-                                                                src: v.imageUrl || activeImage,
-                                                                x: rect.left + rect.width / 2,
-                                                                y: rect.top + rect.height / 2
-                                                            });
-
-                                                            setTimeout(() => {
-                                                                addToBox({
-                                                                    id: `${product.slug}-${v.name}`,
-                                                                    name: `${product.title} - ${v.name}`,
-                                                                    color: '#b45a3c',
-                                                                    texture: v.imageUrl || activeImage
-                                                                });
-                                                                setBoxOpen(true);
-                                                                setFlyingImage(null);
-                                                            }, 800);
-                                                        }}
-                                                    >
-                                                        {isInBox(`${product.slug}-${v.name}`) ? (
-                                                            <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>
-                                                        ) : (
-                                                            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" /></svg>
-                                                        )}
-                                                    </div>
-                                                </div>
-                                            )}
-                                        </button>
-                                    ))}
-                                </div>
-                            )}
-                            <div className="mt-2 text-center h-6">
-                                {(selectedVariant || product.variants?.find(v => v.imageUrl === activeImage)) && (
-                                    <motion.div
-                                        initial={{ opacity: 0, y: 5 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        key={selectedVariant?.name || activeImage}
-                                        className="text-[var(--terracotta)] text-[10px] font-bold uppercase tracking-widest flex items-center justify-center gap-2"
-                                    >
-                                        <span className="w-1 h-1 rounded-full bg-[var(--terracotta)]"></span>
-                                        {selectedVariant?.name || product.variants?.find(v => v.imageUrl === activeImage)?.name}
-                                    </motion.div>
-
-
-                                )}
-                            </div>
-                        </div>
-
                     </div>
-                </div>
-
-                {/* --- VARIANT CHIPS: DESKTOP (Full Width Grid) --- */}
-                <div className="mt-20 w-full hidden lg:flex flex-col items-center border-t border-[var(--line)] pt-12">
-                    <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[var(--foreground)]/70 mb-8">Select Variant</span>
-                    {product.variants && product.variants.length > 0 && (
-                        <div className="flex flex-wrap justify-center gap-6">
-                            {product.variants.map((v, i) => (
-                                <button
-                                    key={v._key || i}
-                                    onClick={() => handleVariantSelect(v.name)}
-                                    className={`group/btn relative w-20 h-20 rounded-full overflow-hidden border-2 transition-all duration-300 ${selectedVariant?.name === v.name || (!selectedVariant && activeImage === v.imageUrl)
-                                        ? 'border-[var(--terracotta)] ring-2 ring-[var(--terracotta)] ring-offset-4 ring-offset-[var(--background)] scale-110'
-                                        : 'border-[var(--line)] hover:border-[var(--terracotta)] hover:scale-105'
-                                        }`}
-                                    title={v.name}
-                                >
-                                    {v.imageUrl ? (
-                                        <Image
-                                            src={v.imageUrl}
-                                            alt={v.altText || `${v.name} ${product.title} - Flexible Brick Tile & Handmade Brick`}
-                                            fill
-                                            sizes="80px"
-                                            className="object-cover"
-                                        />
-                                    ) : (
-                                        <div className="w-full h-full bg-[#3a3430]" />
-                                    )}
-
-                                    {/* Quick Add Overlay */}
-                                    {!isSampleDisabled && (
-                                        <div
-                                            className="absolute inset-0 z-10 opacity-0 group-hover/btn:opacity-100 flex items-center justify-center transition-opacity pointer-events-none bg-black/20"
-                                        >
-                                            <div
-                                                className="w-10 h-10 rounded-full bg-[var(--background)]/80 flex items-center justify-center cursor-pointer pointer-events-auto hover:bg-[var(--terracotta)] hover:scale-110 transition-all backdrop-blur-sm shadow-xl border border-[var(--line)]"
-                                                onClick={(e) => {
-                                                    e.stopPropagation();
-                                                    if (isInBox(`${product.slug}-${v.name}`)) {
-                                                        setBoxOpen(true);
-                                                        return;
-                                                    }
-
-                                                    const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
-                                                    setFlyingImage({
-                                                        src: v.imageUrl || activeImage,
-                                                        x: rect.left + rect.width / 2,
-                                                        y: rect.top + rect.height / 2
-                                                    });
-
-                                                    setTimeout(() => {
-                                                        addToBox({
-                                                            id: `${product.slug}-${v.name}`,
-                                                            name: `${product.title} - ${v.name}`,
-                                                            color: '#b45a3c',
-                                                            texture: v.imageUrl || activeImage
-                                                        });
-                                                        setBoxOpen(true);
-                                                        setFlyingImage(null);
-                                                    }, 800);
-                                                }}
-                                            >
-                                                {isInBox(`${product.slug}-${v.name}`) ? (
-                                                    <svg className="w-5 h-5 text-[var(--terracotta)]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>
-                                                ) : (
-                                                    <svg className="w-6 h-6 text-[var(--foreground)]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" /></svg>
-                                                )}
-                                            </div>
-                                        </div>
-                                    )}
-                                </button>
-                            ))}
-                        </div>
-                    )}
-                    <div className="mt-6 text-center h-8">
-                        {(selectedVariant || product.variants?.find(v => v.imageUrl === activeImage)) && (
-                            <motion.div
-                                initial={{ opacity: 0, y: 5 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                key={selectedVariant?.name || activeImage}
-                                className="text-[var(--terracotta)] text-sm font-bold uppercase tracking-widest flex items-center justify-center gap-2"
-                            >
-                                <span className="w-1.5 h-1.5 rounded-full bg-[var(--terracotta)]"></span>
-                                {selectedVariant?.name || product.variants?.find(v => v.imageUrl === activeImage)?.name}
-                            </motion.div>
-
-
-                        )}
-                    </div>
-                </div>
             </section>
 
             {/* --- OVERVIEW & SPECS: Centered Layout (Sidebar Removed) --- */}
@@ -615,11 +614,11 @@ export default function ProductPageAnimate({ product, relatedProducts, quoteUrl,
                             </div>
                             <div className="bg-[var(--sand)] border border-[var(--line)] rounded-3xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
                                 <div>
-                                    <h3 className="text-2xl font-serif text-[var(--foreground)] mb-2">Architect's Toolkit</h3>
+                                    <h3 className="text-2xl font-serif text-[var(--foreground)] mb-2">Architect&apos;s Toolkit</h3>
                                     <p className="text-[var(--foreground)]/80 text-sm max-w-md font-light">Download high-res textures, BIM objects, and technical specifications for your project documentation.</p>
                                 </div>
                                 <div className="flex flex-wrap gap-3">
-                                    {product.resources?.technicalSheets?.map((sheet: any, i: number) => (
+                                    {product.resources?.technicalSheets?.map((sheet: ResourceFileRef, i: number) => (
                                         <a key={i} href={`${sheet.fileUrl}?dl=`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-4 py-3 bg-[var(--background)] hover:bg-[var(--line)] border border-[var(--line)] rounded-xl transition-all">
                                             <svg className="w-5 h-5 text-[var(--terracotta)]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
                                             <div className="text-left">
@@ -628,7 +627,7 @@ export default function ProductPageAnimate({ product, relatedProducts, quoteUrl,
                                             </div>
                                         </a>
                                     ))}
-                                    {product.resources?.bimModels?.map((model: any, i: number) => (
+                                    {product.resources?.bimModels?.map((model: ResourceFileRef, i: number) => (
                                         <a key={i} href={`${model.fileUrl}?dl=`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-4 py-3 bg-[var(--background)] hover:bg-[var(--line)] border border-[var(--line)] rounded-xl transition-all">
                                             <svg className="w-5 h-5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
                                             <div className="text-left">
@@ -795,7 +794,7 @@ export default function ProductPageAnimate({ product, relatedProducts, quoteUrl,
                         {!isSampleDisabled && (
                             <button
                                 ref={(el) => {
-                                    if (el) (window as any)._sampleBtnRef = el;
+                                    if (el) (window as WindowWithAnalytics)._sampleBtnRef = el;
                                 }}
                                 onClick={(e) => {
                                     if (isInBox(selectedVariant ? `${product.slug}-${selectedVariant.name}` : product.slug)) {

@@ -35,7 +35,7 @@ const ParallaxProjectCard = ({ project, index, isMixed, isLarge, range }: { proj
         >
             <motion.article
                 ref={ref}
-                className="group cursor-pointer h-full flex flex-col bg-transparent rounded-3xl p-0 transition-all duration-700 border-none hover:-translate-y-2"
+                className="relative group cursor-pointer h-full flex flex-col bg-transparent rounded-3xl p-0 transition-all duration-700 border-none hover:-translate-y-2"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}

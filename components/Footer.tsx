@@ -4,11 +4,9 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { usePathname } from 'next/navigation';
 import { useMaterialRange } from '@/context/MaterialRangeContext';
 
 export default function Footer({ range: propRange }: { range?: 'clay' | 'hybrid' } = {}) {
-    const pathname = usePathname();
     const { range: contextRange } = useMaterialRange();
     const range = propRange || contextRange || 'clay';
 
@@ -32,6 +30,7 @@ export default function Footer({ range: propRange }: { range?: 'clay' | 'hybrid'
                                 alt="UrbanClay"
                                 width={140}
                                 height={44}
+                                style={{ width: 'auto' }}
                                 className={`h-8 md:h-10 w-auto opacity-90 ${range === 'hybrid' ? 'mix-blend-multiply contrast-[1.1] brightness-[1.1]' : ''}`}
                             />
                         </Link>

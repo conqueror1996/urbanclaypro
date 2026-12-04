@@ -83,21 +83,26 @@ const HYBRID_CATEGORIES = [
     }
 ];
 
+interface MobileNavLink {
+    href: string;
+    label: string;
+    hasDropdown?: boolean;
+    isSpecial?: boolean;
+}
+
 interface MobileMenuProps {
     isOpen: boolean;
     onClose: () => void;
     pathname: string;
-    searchParams: any;
-    navLinks: any[];
+    searchParams?: unknown;
+    navLinks: MobileNavLink[];
     boxLength: number;
     setBoxOpen: (open: boolean) => void;
 }
 
 export default function MobileMenu({
-    isOpen,
     onClose,
     pathname,
-    searchParams,
     navLinks,
     boxLength,
     setBoxOpen
@@ -136,7 +141,7 @@ export default function MobileMenu({
                                 width={120}
                                 height={32}
                                 className="h-8 w-auto"
-                                style={range === 'hybrid' ? { filter: 'brightness(0) saturate(0) opacity(0.83)' } : undefined}
+                                style={range === 'hybrid' ? { width: 'auto', filter: 'brightness(0) saturate(0) opacity(0.83)' } : { width: 'auto' }}
                             />
                         </Link>
                         

@@ -91,10 +91,10 @@ export default function TrustBar({ firms, range }: TrustBarProps) {
                             <div className="font-serif font-bold text-[var(--ink)]" style={{ fontSize: 'clamp(1.25rem, 0.9rem + 1.2vw, 2rem)' }}>
                                 {stat.value}
                             </div>
-                            <div className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[var(--ink)] mt-0.5">
+                            <div className="!text-[10px] font-semibold uppercase tracking-[0.15em] text-[var(--ink)] mt-0.5 !leading-snug">
                                 {stat.label}
                             </div>
-                            <div className="text-[10px] text-[#999]">{stat.sublabel}</div>
+                            <div className="!text-[10px] text-[#999] !leading-snug">{stat.sublabel}</div>
                         </div>
                     ))}
                 </div>
@@ -111,28 +111,28 @@ export default function TrustBar({ firms, range }: TrustBarProps) {
                             Why Smart Homeowners{' '}
                             <span className="italic text-[var(--terracotta)]">Choose {headline}</span>
                         </h2>
-                        <p className="text-xs text-[#999] mb-5">10-year cost for 100 sqft wall</p>
+                        <p className="!text-xs text-[#999] mb-5 !leading-normal">10-year cost for 100 sqft wall</p>
 
                         <div className="space-y-2">
                             {comparison.map((row) => (
                                 <div
                                     key={row.material}
-                                    className={`rounded-lg px-4 py-3 flex items-center justify-between border ${row.winner
+                                    className={`rounded-lg px-3 sm:px-4 py-3 flex items-center justify-between gap-2 sm:gap-3 border ${row.winner
                                         ? 'border-[var(--terracotta)] bg-[var(--terracotta)]/5'
                                         : 'border-[var(--line)] bg-white'
                                     }`}
                                 >
-                                    <div className="flex items-center gap-2">
-                                        <span className="text-sm font-medium text-[var(--ink)]">{row.material}</span>
+                                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0">
+                                        <span className="!text-xs sm:!text-sm font-medium text-[var(--ink)] !leading-snug">{row.material}</span>
                                         {row.tag && (
-                                            <span className="text-[8px] font-bold uppercase tracking-wider bg-[var(--terracotta)] text-white px-1.5 py-0.5 rounded-full">
+                                            <span className="!text-[8px] sm:!text-[9px] !leading-none font-bold uppercase tracking-wider bg-[var(--terracotta)] !text-white px-2 py-1 rounded-full whitespace-nowrap shrink-0">
                                                 {row.tag}
                                             </span>
                                         )}
                                     </div>
-                                    <div className="text-right">
-                                        <div className="text-[10px] text-[#999]">{row.initial}/sqft → {row.maintenance}</div>
-                                        <div className={`text-sm font-bold ${row.winner ? 'text-[var(--terracotta)]' : 'text-[var(--ink)]'}`}>
+                                    <div className="text-right shrink-0">
+                                        <div className="!text-[9px] sm:!text-[10px] text-[#999] !leading-tight whitespace-nowrap">{row.initial}/sqft → {row.maintenance}</div>
+                                        <div className={`!text-xs sm:!text-sm font-bold !leading-snug ${row.winner ? 'text-[var(--terracotta)]' : 'text-[var(--ink)]'}`}>
                                             {row.tenYear}
                                         </div>
                                     </div>
@@ -149,7 +149,7 @@ export default function TrustBar({ firms, range }: TrustBarProps) {
                         >
                             Common <span className="italic text-[var(--terracotta)]">Questions</span>
                         </h2>
-                        <p className="text-xs text-[#999] mb-5">Quick answers for homeowners</p>
+                        <p className="!text-xs text-[#999] mb-5 !leading-normal">Quick answers for homeowners</p>
 
                         <div className="space-y-2">
                             {faqs.map((faq, i) => (
@@ -158,7 +158,7 @@ export default function TrustBar({ firms, range }: TrustBarProps) {
                                         onClick={() => setOpenFaq(openFaq === i ? null : i)}
                                         className="w-full text-left px-4 py-3 flex items-center justify-between gap-3"
                                     >
-                                        <span className="text-sm font-medium text-[var(--ink)] leading-snug">{faq.q}</span>
+                                        <span className="!text-xs sm:!text-sm font-medium text-[var(--ink)] !leading-snug">{faq.q}</span>
                                         <ChevronDown
                                             size={16}
                                             className={`flex-shrink-0 text-[#999] transition-transform duration-200 ${openFaq === i ? 'rotate-180' : ''}`}
@@ -188,9 +188,9 @@ export default function TrustBar({ firms, range }: TrustBarProps) {
                 {/* ── Architect Firms — compact single line ────────── */}
                 <div className="mt-10 pt-6 border-t border-[var(--line)]">
                     <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 md:gap-x-12">
-                        <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#bbb]">Specified by</span>
+                        <span className="!text-[9px] font-bold uppercase tracking-[0.2em] text-[#bbb] !leading-none">Specified by</span>
                         {displayFirms.map((firm, idx) => (
-                            <span key={`${firm.name}-${idx}`} className="text-sm font-serif italic text-[#bbb] tracking-tight">
+                            <span key={`${firm.name}-${idx}`} className="!text-xs sm:!text-sm font-serif italic text-[#bbb] tracking-tight !leading-snug">
                                 {firm.name}
                             </span>
                         ))}

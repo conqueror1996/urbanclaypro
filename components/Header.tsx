@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname, useSearchParams } from 'next/navigation';
@@ -10,7 +10,7 @@ import { useMaterialRange } from '@/context/MaterialRangeContext';
 import MegaMenu from './header/MegaMenu';
 import MobileMenu from './header/MobileMenu';
 
-// --- NAVIGATION CONFIGURATION ---
+const emptySubscribe = () => () => {};
 
 
 type NavLink = {
@@ -46,7 +46,7 @@ export default function Header({ hideAnnouncement = false, range: propRange }: {
     const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
     const { box, setBoxOpen } = useSampleBox();
     const { range: contextRange, setRange } = useMaterialRange();
-    const [isMounted, setIsMounted] = useState(false);
+    const isMounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
     
     // Server prop or context (initialized server-side) ensures 100% SSR fidelity
     const range = propRange || contextRange || 'clay';
@@ -69,7 +69,6 @@ export default function Header({ hideAnnouncement = false, range: propRange }: {
     };
 
     useEffect(() => {
-        setIsMounted(true);
         const handleScroll = () => setIsScrolled(window.scrollY > 20);
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
