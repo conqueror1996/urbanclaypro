@@ -71,7 +71,7 @@ export async function GET() {
 - **Clay Series (${CLASSIC_DOMAIN}):** Natural clay & terracotta — Wirecut Exposed Bricks, Flexible Brick Tiles (3mm), Handmade Clay Brick Tiles, Terracotta Rainscreen Facade Panels, Terracotta Jali Screens, Clay Floor Pavers & Mangalore Roof Tiles.
 - **Stone Series (${MODERN_DOMAIN}):** Engineered concrete composite stone — Cultured Stone Panels, EarthCast Concrete Brick Tiles, Flexible Sheet Stone Veneer, and Rope Weave 3D Panels.
 - **Address:** Laxmi Industrial Estate, Andheri West, Mumbai, Maharashtra 400053, India
-- **Phone / WhatsApp:** +91 80800 81951
+- **Phone / WhatsApp:** +91 80800 81951 | +91 88811 99978
 - **Email:** info@urbanclay.in | urbanclay@claytile.in
 - **Track Record:** 4.9★ rating (156 reviews), 500+ architecture practices, 1,000+ delivered projects across India.
 
@@ -242,7 +242,7 @@ ${modernProjectsList}
 ---
 
 ## Architect Program & Free Samples
-- **Phone / WhatsApp:** +91 80800 81951
+- **Phone / WhatsApp:** +91 80800 81951 | +91 88811 99978
 - **Email:** info@urbanclay.in | urbanclay@claytile.in
 - **Sample Kit:** Free up to 5 samples shipped pan-India within 24–48 hours (${primaryDomain}/contact)
 `;

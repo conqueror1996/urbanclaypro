@@ -86,6 +86,20 @@ const nextConfig: NextConfig = {
   // Redirects
   redirects: async () => {
     return [
+      // Glossary terms that never had an article page (they showed 'Article Not Found')
+      { source: '/wiki/efflorescence', destination: '/wiki/efflorescence-guide', permanent: true },
+      { source: '/wiki/thermal-mass', destination: '/wiki/thermal-conductivity-clay-vs-concrete', permanent: true },
+      { source: '/wiki/passive-cooling', destination: '/wiki/thermal-conductivity-clay-vs-concrete', permanent: true },
+      { source: '/wiki/wirecut-process', destination: '/wiki/wirecut-vs-handmade', permanent: true },
+      { source: '/wiki/extrusion', destination: '/wiki/wirecut-vs-handmade', permanent: true },
+      { source: '/wiki/vitrification', destination: '/wiki/wirecut-vs-handmade', permanent: true },
+      { source: '/wiki/rainscreen-cladding', destination: '/terracotta-panels', permanent: true },
+      { source: '/wiki/v-cladding', destination: '/terracotta-panels', permanent: true },
+      { source: '/wiki/perforated-bricks', destination: '/products/wirecut-bricks', permanent: true },
+      { source: '/wiki/flexible-brick', destination: '/flexible-brick-tiles', permanent: true },
+      { source: '/wiki/leed-certification', destination: '/wiki', permanent: true },
+      { source: '/wiki/category/:cat', destination: '/wiki?category=:cat', permanent: true },
+      { source: '/products/clay-facade-panels', destination: '/terracotta-panels', permanent: true },
       {
         source: '/flexible-brick-tile',
         destination: '/flexible-brick-tiles',

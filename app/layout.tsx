@@ -72,7 +72,7 @@ export async function generateMetadata(): Promise<Metadata> {
       metadataBase: new URL(MODERN_DOMAIN),
       title: {
         default: "UrbanClay® Stone Series | Engineered Stone Cladding, Cultured Stone & Concrete Panels India",
-        template: "%s | UrbanClay Stone Series"
+        template: "%s"
       },
       description:
         "India's premier supplier of engineered concrete stone cladding — Cultured Stone Panels, EarthCast Concrete Brick Tiles, Flexible Stone Sheets & Rope Weave 3D Panels. 60% lighter than natural stone, UV-stable pigments, pan-India architect supply from ₹85/sqft.",
@@ -158,7 +158,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(baseUrl),
     title: {
       default: "UrbanClay® | Flexible Brick Tiles, Terracotta Panels, Exposed Bricks & Handmade Brick Tiles",
-      template: "%s | UrbanClay India"
+      template: "%s"
     },
     description:
       "India's premier supplier of high-precision clay facades. Delivering flexible brick tiles, large format terracotta panels, exposed wirecut bricks, terracotta jali, and bespoke handmade bricks across Maharashtra, Karnataka, Tamil Nadu, Kerala, Gujarat, Delhi NCR & pan-India.",

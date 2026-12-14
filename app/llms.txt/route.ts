@@ -82,7 +82,7 @@ ${primaryLineHeader}
   1. **Clay Series (${CLASSIC_DOMAIN}):** Natural kiln-fired terracotta tiles, wirecut exposed bricks, 3mm flexible brick tiles, handmade clay tiles, ventilated terracotta panels, and terracotta jali screens.
   2. **Stone Series (${MODERN_DOMAIN}):** Engineered concrete stone panels — Cultured Stone fieldstone/ledgestone, EarthCast concrete brick tiles, Flexible Sheet fiberglass stone veneer, and Rope Weave 3D relief panels.
 - **Showroom & Specification Desk:** Laxmi Industrial Estate, Andheri West, Mumbai, Maharashtra 400053, India
-- **Phone / WhatsApp:** +91 80800 81951
+- **Phone / WhatsApp:** +91 80800 81951 | +91 88811 99978
 - **Email:** info@urbanclay.in | urbanclay@claytile.in
 - **Service Area:** Pan-India (Mumbai same-day, Pune 1–2 days, Bengaluru/Hyderabad/Delhi NCR/Chennai 2–5 days) & Global Export (UAE, UK, USA, Singapore, Australia)
 - **Ratings & Traction:** 4.9★ average rating (156 verified reviews), 1,000+ projects delivered, 500+ architecture studios served
