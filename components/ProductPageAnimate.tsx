@@ -276,7 +276,7 @@ export default function ProductPageAnimate({ product, relatedProducts, variantNa
                                 />
                                 <div className="h-8 w-px bg-[var(--line)] mx-2" />
                                 <a
-                                    href={`https://wa.me/919930495393?text=Hi, I am interested in ${product.title}${selectedVariant ? ` (${selectedVariant.name})` : ''}. Could you please send more details?`}
+                                    href={`https://wa.me/918080081951?text=Hi, I am interested in ${product.title}${selectedVariant ? ` (${selectedVariant.name})` : ''}. Could you please send more details?`}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-[#25D366] hover:opacity-80 transition-opacity"
@@ -780,7 +780,7 @@ export default function ProductPageAnimate({ product, relatedProducts, variantNa
                     <div className="flex w-full md:w-auto gap-2 items-center h-11 md:h-14">
                         {/* Quick WhatsApp Support / Brand Icon */}
                         <a
-                            href={`https://wa.me/919930495393?text=Hi, I am looking at ${product.title}. Can you help me with a technical query?`}
+                            href={`https://wa.me/918080081951?text=Hi, I am looking at ${product.title}. Can you help me with a technical query?`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="w-11 md:w-14 h-full flex items-center justify-center bg-[var(--line)]/50 hover:bg-[var(--line)] border border-[var(--line)] rounded-xl text-[#25D366] active:scale-95 transition-all shadow-sm shrink-0"
