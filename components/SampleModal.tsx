@@ -131,7 +131,7 @@ export default function SampleModal({ isOpen, onClose, initialRequirements, init
             if (response.success) {
                 const waMessage = `Hi Urban Clay, I would like to request a free expert consultation.\n\nName: ${formData.name} (${formData.firm})\nReq: ${finalRequirements.substring(0, 500)}`;
                 // Replace with actual number if different
-                const waUrl = `https://wa.me/919790932822?text=${encodeURIComponent(waMessage)}`;
+                const waUrl = `https://wa.me/918080081951?text=${encodeURIComponent(waMessage)}`;
 
                 // Open WhatsApp in background/new tab
                 window.open(waUrl, '_blank');

@@ -8,6 +8,7 @@ import { LeadSchema, LeadInput } from '@/lib/validations/lead'
 import { rankManufacturers, type GeoPoint } from '@/lib/geo-utils'
 import { sendBulkProcurementInquiries } from '@/lib/procurement-agent'
 import { discoverSuppliers } from '@/lib/indiamart-discovery'
+import { sendToSalesApp } from '@/lib/sales-app'
 
 export async function submitLead(rawFormData: any) {
     try {
@@ -101,6 +102,14 @@ export async function submitLead(rawFormData: any) {
         const result = await writeClient.create(doc)
 
         console.log('🚀 New Lead Saved:', result._id);
+
+        // 3b. UrbanClay Sales app: "call now" alert + AI call plan on the salesperson's phone.
+        // Awaited (max 5 s) so it is not cut off when the serverless function ends; it never throws.
+        await sendToSalesApp(
+            formData,
+            rawFormData.source || (formData.isSampleRequest ? 'Sample request' : 'Quote form'),
+            headersList.get('referer') || undefined,
+        )
 
         // 4. Email Automation — Admin Alert & User Confirmation (non-blocking)
         sendLeadAlertEmail({ ...doc, _id: result._id }).catch(err => console.error('Admin Alert Failed', err));
