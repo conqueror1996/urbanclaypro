@@ -62,7 +62,7 @@ Could you please confirm:
 
 This is for an ongoing project. We expect repeat orders of similar volumes.
 
-Please reply to this email or WhatsApp us at +91-99304-95393.
+Please reply to this email or WhatsApp us at +91-88811-99978.
 
 Regards,
 Procurement Team
@@ -102,7 +102,7 @@ urbanclay.in | claytile.in`;
                 </ol>
                 
                 <p style="margin: 0 0 16px; line-height: 1.6;">This is for an ongoing project. We expect <strong>repeat orders</strong> of similar volumes.</p>
-                <p style="margin: 0 0 24px; line-height: 1.6;">Please reply to this email or WhatsApp: <strong>+91-99304-95393</strong></p>
+                <p style="margin: 0 0 24px; line-height: 1.6;">Please reply to this email or WhatsApp: <strong>+91-88811-99978</strong></p>
             </div>
             
             <div style="padding: 20px 0; border-top: 1px solid #e9e2da;">
@@ -131,7 +131,7 @@ function composeFollowUpEmail(
                 <p style="margin: 0 0 16px; line-height: 1.6;">Dear <strong>${manufacturerName}</strong> Team,</p>
                 <p style="margin: 0 0 16px; line-height: 1.6;">Following up on our inquiry for <strong>${productName}</strong> (${quantity}).</p>
                 <p style="margin: 0 0 16px; line-height: 1.6;">Could you please share availability and your best rate? We're finalizing our supplier for this order.</p>
-                <p style="margin: 0 0 24px; line-height: 1.6;">A quick reply would be appreciated. You can also WhatsApp us at <strong>+91-99304-95393</strong>.</p>
+                <p style="margin: 0 0 24px; line-height: 1.6;">A quick reply would be appreciated. You can also WhatsApp us at <strong>+91-88811-99978</strong>.</p>
                 <p style="margin: 0; font-weight: 700; color: #b45a3c;">UrbanClay Procurement</p>
             </div>
         </div>

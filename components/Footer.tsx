@@ -125,6 +125,7 @@ export default function Footer({ range: propRange }: { range?: 'clay' | 'hybrid'
                             <li className="pt-6 border-t border-[var(--line)] mt-6 space-y-3">
                                 <p className="text-[9px] uppercase tracking-widest text-[var(--foreground)]/50 font-black">Sales & Logistics</p>
                                 <a href="tel:+918080081951" className="block text-[var(--foreground)] text-sm hover:text-[var(--terracotta)] transition-colors font-medium">+91 80800 81951</a>
+                                <a href="tel:+918881199978" className="block text-[var(--foreground)] text-sm hover:text-[var(--terracotta)] transition-colors font-medium">+91 88811 99978</a>
                                 <a
                                     href={range === 'hybrid' ? 'mailto:info@urbanclay.in' : 'mailto:urbanclay@claytile.in'}
                                     className="block text-[var(--foreground)] text-xs hover:text-[var(--terracotta)] transition-colors font-light"
