@@ -81,7 +81,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
             '@id': `${baseUrl}/#localbusiness`,
             name: isHybrid ? 'UrbanClay Stone Series' : 'UrbanClay Experience Center',
             image: isHybrid ? `${MODERN_DOMAIN}/og-image-modern.png` : `${CLASSIC_DOMAIN}/og-image.png`,
-            telephone: '+91-8080081951',
+            telephone: ['+91-8080081951', '+91-8881199978'],
             email: contactEmail,
             url: baseUrl,
             address: {
@@ -178,6 +178,9 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                                             <p className="text-[#9C8C74] text-[10px] font-bold uppercase tracking-[0.2em] mb-2">Phone / WhatsApp</p>
                                             <a href="tel:+918080081951" className="text-lg md:text-xl text-[var(--ink)] font-serif hover:text-[var(--terracotta)] transition-colors block">
                                                 +91 80800 81951
+                                            </a>
+                                            <a href="tel:+918881199978" className="text-lg md:text-xl text-[var(--ink)] font-serif hover:text-[var(--terracotta)] transition-colors block mt-1">
+                                                +91 88811 99978
                                             </a>
                                         </div>
                                     </div>
