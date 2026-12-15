@@ -140,30 +140,11 @@ export default async function CityPage({ params, searchParams }: PageProps) {
         'url': `https://claytile.in/${data.slug}`,
         'telephone': '+918080081951',
         'priceRange': '₹₹',
-        'address': {
-            '@type': 'PostalAddress',
-            'streetAddress': `UrbanClay Service Region: ${data.name}`,
-            'addressLocality': data.name,
-            'addressRegion': data.region,
-            'addressCountry': 'IN'
-        },
-        'geo': {
-            '@type': 'GeoCoordinates',
-            'latitude': '20.5937', 
-            'longitude': '78.9629'
-        },
         'openingHoursSpecification': {
             '@type': 'OpeningHoursSpecification',
             'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
             'opens': '09:00',
             'closes': '19:00'
-        },
-        'aggregateRating': {
-            '@type': 'AggregateRating',
-            'ratingValue': '4.9',
-            'reviewCount': '156',
-            'bestRating': '5',
-            'worstRating': '1'
         },
         'areaServed': areas.map((area: string) => ({
             '@type': 'Place',

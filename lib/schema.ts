@@ -59,14 +59,20 @@ export function generateHybridGlobalSchema() {
                 'https://twitter.com/urbanclay_in',
                 'https://claytile.in'
             ],
-            contactPoint: {
+            contactPoint: [{
                 '@type': 'ContactPoint',
                 telephone: '+91-8080081951',
                 contactType: 'sales',
                 email: 'info@urbanclay.in',
                 areaServed: 'IN',
                 availableLanguage: ['en', 'hi', 'mr', 'kn', 'ta', 'gu']
-            },
+            }, {
+                '@type': 'ContactPoint',
+                telephone: '+91-8881199978',
+                contactType: 'customer service',
+                areaServed: 'IN',
+                availableLanguage: ['en', 'hi']
+            }],
             address: {
                 '@type': 'PostalAddress',
                 streetAddress: 'Laxmi Industrial Estate, Andheri West',
@@ -253,12 +259,6 @@ export function generateHybridProductSchema(product: Product, canonicalUrl: stri
             }],
             seller: { '@id': 'https://urbanclay.in/#organization' }
         },
-        aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: '4.9',
-            bestRating: '5',
-            reviewCount: '156'
-        },
         additionalProperty: [
             { '@type': 'PropertyValue', name: 'Weight', value: product.specs?.weight || '45–55 kg/m² (60% lighter than natural stone)' },
             { '@type': 'PropertyValue', name: 'Thickness', value: product.specs?.thickness || '20–35mm calibrated' },
@@ -292,25 +292,6 @@ export function generateGlobalSchema() {
 }
 
 export function generateOrganizationSchema() {
-    const regionalOffices = Object.values(CITIES).map(city => ({
-        '@type': 'LocalBusiness',
-        'name': `UrbanClay ${city.name}`,
-        'image': 'https://claytile.in/urbanclay-logo.png',
-        'telephone': '+91-8080081951',
-        'url': `https://claytile.in/${city.slug}`,
-        'address': {
-            '@type': 'PostalAddress',
-            'addressLocality': city.name,
-            'addressRegion': city.region,
-            'addressCountry': 'IN'
-        },
-        'geo': {
-            '@type': 'GeoCoordinates',
-            'latitude': city.coordinates.lat,
-            'longitude': city.coordinates.lng
-        },
-        'areaServed': city.areasServed.map(a => ({ '@type': 'Place', 'name': a }))
-    }));
 
     return [
         {
@@ -344,7 +325,6 @@ export function generateOrganizationSchema() {
                 areaServed: 'IN',
                 availableLanguage: ['en', 'hi', 'mr', 'kn', 'ta', 'gu']
             },
-            subOrganization: regionalOffices.slice(0, 5),
             address: {
                 '@type': 'PostalAddress',
                 streetAddress: 'Laxmi Industrial Estate, Andheri West',
@@ -381,7 +361,7 @@ export function generateOrganizationSchema() {
             '@id': 'https://claytile.in/#localbusiness',
             name: 'UrbanClay Terracotta & Clay Systems India',
             image: 'https://claytile.in/urbanclay-logo.png',
-            telephone: '+91-8080081951',
+            telephone: ['+91-8080081951', '+91-8881199978'],
             email: 'urbanclay@claytile.in',
             url: 'https://claytile.in',
             address: {
@@ -418,7 +398,6 @@ export function generateOrganizationSchema() {
                 }
             ]
         },
-        ...regionalOffices.slice(5)
     ];
 }
 
@@ -493,12 +472,6 @@ export function generateProductSchema(product: Product, canonicalUrl: string) {
                 seller: { '@id': 'https://claytile.in/#organization' }
             }],
             seller: { '@id': 'https://claytile.in/#organization' }
-        },
-        aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: '4.9',
-            bestRating: '5',
-            reviewCount: '156'
         },
         additionalProperty: [
             {
