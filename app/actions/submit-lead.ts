@@ -99,17 +99,26 @@ export async function submitLead(rawFormData: any) {
             ...(geoLocation ? { geoLocation, locationSource } : {}),
         }
 
-        const result = await writeClient.create(doc)
-
-        console.log('🚀 New Lead Saved:', result._id);
-
-        // 3b. UrbanClay Sales app: "call now" alert + AI call plan on the salesperson's phone.
-        // Awaited (max 5 s) so it is not cut off when the serverless function ends; it never throws.
+        // 3b. UrbanClay Sales app FIRST: "call now" alert + AI call plan on the salesperson's phone.
+        // Sent before the CMS save so a CMS problem can never lose the enquiry. Max 5 s; never throws.
         await sendToSalesApp(
             formData,
             rawFormData.source || (formData.isSampleRequest ? 'Sample request' : 'Quote form'),
             headersList.get('referer') || undefined,
         )
+
+        let result: { _id: string }
+        try {
+            result = await writeClient.create(doc)
+            console.log('🚀 New Lead Saved:', result._id);
+        } catch (saveError) {
+            // CMS save failed: the lead already reached the Sales app; still email the admin and
+            // tell the visitor it worked, so nobody is shown an error for our own problem.
+            console.error('Lead CMS save failed (lead kept via Sales app + email):', saveError)
+            await sendLeadAlertEmail({ ...doc, _id: 'not-saved', notes: `[CMS SAVE FAILED]\n${doc.notes || ''}` })
+                .catch(err => console.error('Admin Alert Failed', err));
+            return { success: true, id: undefined, isSerious, savedToCms: false }
+        }
 
         // 4. Email Automation — Admin Alert & User Confirmation (non-blocking)
         sendLeadAlertEmail({ ...doc, _id: result._id }).catch(err => console.error('Admin Alert Failed', err));
@@ -124,9 +133,11 @@ export async function submitLead(rawFormData: any) {
             name: formData.name || formData.firmName?.split(' ')[0] || 'Unknown',
         }).catch(err => console.error('Zoho Sync Failed:', err));
 
-        // 6. 🧠 Smart Manufacturer Matching & Auto-Procurement (non-blocking)
-        // Only triggers for serious leads or bulk quantities to avoid spamming manufacturers
-        if ((isSerious || quantityNum > 200) && formData.product && formData.city) {
+        // 6. Smart Manufacturer Matching & Auto-Procurement: OFF by default.
+        // It scraped IndiaMART and emailed other suppliers with the client's project details.
+        // Turn back on only deliberately, by setting AUTO_PROCUREMENT=on in Vercel.
+        const autoProcurement = process.env.AUTO_PROCUREMENT === 'on'
+        if (autoProcurement && (isSerious || quantityNum > 200) && formData.product && formData.city) {
             matchAndContactManufacturers(
                 result._id,
                 formData.product,
