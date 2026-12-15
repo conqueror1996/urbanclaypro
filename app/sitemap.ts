@@ -201,7 +201,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             client.fetch(`*[_type == "cityPage"]{ "slug": slug.current, "_updatedAt": _updatedAt }`),
             client.fetch(`*[_type == "wikiArticle" && defined(slug.current)]{ "slug": slug.current }`),
         ]);
-        cityRoutes = (cities || []).map((city: any) => ({
+        const REDIRECTED_CITY_SLUGS = new Set(['bangalore']);
+        cityRoutes = (cities || []).filter((city: any) => city.slug && !REDIRECTED_CITY_SLUGS.has(city.slug)).map((city: any) => ({
             url: `${CLASSIC_DOMAIN}/${city.slug}`,
             lastModified: city._updatedAt || now,
             changeFrequency: 'monthly' as const,

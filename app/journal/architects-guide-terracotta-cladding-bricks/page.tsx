@@ -9,6 +9,7 @@ import { SEO_KEYWORDS } from '@/lib/constants';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+    alternates: { canonical: 'https://claytile.in/journal/architects-guide-terracotta-cladding-bricks' },
     title: "The Architect's Guide to Terracotta Cladding & Wirecut Bricks | UrbanClay",
     description: "A comprehensive handbook for architects on specifying architectural clay products. Detailed comparisons of cladding systems, wirecut vs handmade bricks, and passive cooling with jaalis.",
     keywords: [
@@ -150,7 +151,7 @@ export default function PillarPage() {
                     <section id="facade-systems" className="mb-20">
                         <div className="flex items-end justify-between border-b border-gray-200 pb-4 mb-8">
                             <h2 className="font-serif text-4xl text-[#2A1E16] m-0">2. Dry Cladding vs Wet Cladding</h2>
-                            <Link href="/products/clay-facade-panels" className="text-[var(--terracotta)] text-sm font-bold uppercase tracking-widest hover:underline hidden md:block">
+                            <Link href="/terracotta-panels" className="text-[var(--terracotta)] text-sm font-bold uppercase tracking-widest hover:underline hidden md:block">
                                 Browse Facade Panels →
                             </Link>
                         </div>
@@ -173,7 +174,7 @@ export default function PillarPage() {
                                     <h3 className="font-serif text-2xl mb-2">Ventilated Facades (Dry)</h3>
                                     <p className="text-sm text-gray-500 mb-4">Best for: Commercial High-rises & Institutional</p>
                                     <p className="text-gray-600 mb-6">Uses an aluminum substructure. Creates an air gap that actively cools the building (Chimney effect).</p>
-                                    <Link href="/products/clay-facade-panels" className="text-[var(--terracotta)] font-bold text-sm uppercase tracking-wide">Explore Systems</Link>
+                                    <Link href="/terracotta-panels" className="text-[var(--terracotta)] font-bold text-sm uppercase tracking-wide">Explore Systems</Link>
                                 </div>
                             </div>
 

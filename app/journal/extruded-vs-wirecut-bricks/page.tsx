@@ -8,6 +8,7 @@ import { SEO_KEYWORDS } from '@/lib/constants';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+    alternates: { canonical: 'https://claytile.in/journal/extruded-vs-wirecut-bricks' },
     title: "Extruded vs Wirecut vs Handmade Bricks | The Architect's Specification Guide",
     description: "Understand the technical difference between extruded (wirecut) bricks and handmade bricks. Compare compressive strength, water absorption, and cost for Indian projects.",
     keywords: [

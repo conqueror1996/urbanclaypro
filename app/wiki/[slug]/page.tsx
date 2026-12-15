@@ -38,6 +38,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
     return {
         title: `${article.title} | UrbanClay Technical`,
+        alternates: { canonical: `https://claytile.in/wiki/${slug}` },
         description: article.summary,
         openGraph: {
             title: article.title,

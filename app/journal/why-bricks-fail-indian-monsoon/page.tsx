@@ -9,6 +9,7 @@ import { SEO_KEYWORDS } from '@/lib/constants';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+    alternates: { canonical: 'https://claytile.in/journal/why-bricks-fail-indian-monsoon' },
     title: "Why Bricks Fail in Indian Monsoon | The UrbanClay Technical Report",
     description: "An investigative report on why standard wirecut and handmade bricks suffer from efflorescence and algae during Indian monsoons, and how to prevent facade failure.",
     keywords: [
