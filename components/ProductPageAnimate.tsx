@@ -755,7 +755,7 @@ export default function ProductPageAnimate({ product, relatedProducts, variantNa
             <QuoteModal isOpen={isQuoteModalOpen} onClose={() => setIsQuoteModalOpen(false)} productName={product.title} variantName={selectedVariant?.name} />
 
             {/* --- UNIFIED STICKY DOCK (Mobile & Desktop) --- */}
-            <div className="fixed bottom-0 left-0 right-0 z-50 bg-[var(--background)]/90 backdrop-blur-xl border-t border-[var(--line)] shadow-[0_-10px_40px_rgba(0,0,0,0.1)] pb-[env(safe-area-inset-bottom)]">
+            <div className="fixed bottom-[calc(60px+env(safe-area-inset-bottom))] md:bottom-0 left-0 right-0 z-50 bg-[var(--background)]/90 backdrop-blur-xl border-t border-[var(--line)] shadow-[0_-10px_40px_rgba(0,0,0,0.1)] md:pb-[env(safe-area-inset-bottom)]">
                 <div className="max-w-[1800px] mx-auto w-full px-4 md:px-8 py-2 md:py-4 flex flex-col md:flex-row items-center justify-between gap-2 md:gap-4">
 
                     {/* Price Display - Responsive */}

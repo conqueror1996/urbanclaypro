@@ -32,9 +32,9 @@ export default function MobileActionBar() {
     }, [lastScrollY]);
 
     // Don't show on dashboard, studio, or pay pages
-    // Product pages have their own price + quote bar, so don't stack a second bar on top of it
+    // On product pages the bar stays visible all the time; the product's price/quote bar sits just above it
     const isProductDetail = !!pathname?.startsWith('/products/') && pathname.split('/').filter(Boolean).length >= 3;
-    if (pathname?.startsWith('/dashboard') || pathname?.startsWith('/studio') || pathname?.startsWith('/pay') || isProductDetail) {
+    if (pathname?.startsWith('/dashboard') || pathname?.startsWith('/studio') || pathname?.startsWith('/pay')) {
         return null;
     }
 
@@ -52,7 +52,7 @@ export default function MobileActionBar() {
             {/* The sticky bar — mobile only */}
             <div
                 className={`fixed bottom-0 left-0 right-0 z-[9998] md:hidden transition-transform duration-300 ${
-                    isVisible ? 'translate-y-0' : 'translate-y-full'
+                    isVisible || isProductDetail ? 'translate-y-0' : 'translate-y-full'
                 }`}
             >
                 {/* Glass backdrop */}
@@ -61,7 +61,7 @@ export default function MobileActionBar() {
                         {/* Call */}
                         <a
                             href="tel:+918080081951"
-                            className="flex flex-col items-center justify-center py-3 gap-1 active:bg-gray-100 transition-colors"
+                            className="flex flex-col items-center justify-center h-[60px] gap-1 active:bg-gray-100 transition-colors"
                         >
                             <Phone className="w-5 h-5 text-gray-700" />
                             <span className="text-[10px] font-bold uppercase tracking-wider text-gray-600">Call Now</span>
@@ -72,7 +72,7 @@ export default function MobileActionBar() {
                             href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex flex-col items-center justify-center py-3 gap-1 bg-[#25D366] active:bg-[#20bd5a] transition-colors"
+                            className="flex flex-col items-center justify-center h-[60px] gap-1 bg-[#25D366] active:bg-[#20bd5a] transition-colors"
                         >
                             <MessageCircle className="w-5 h-5 text-white" />
                             <span className="text-[10px] font-bold uppercase tracking-wider text-white">WhatsApp</span>
@@ -81,7 +81,7 @@ export default function MobileActionBar() {
                         {/* Get Sample */}
                         <button
                             onClick={() => setBoxOpen(true)}
-                            className="relative flex flex-col items-center justify-center py-3 gap-1 active:bg-gray-100 transition-colors"
+                            className="relative flex flex-col items-center justify-center h-[60px] gap-1 active:bg-gray-100 transition-colors"
                         >
                             <Package className="w-5 h-5 text-gray-700" />
                             <span className="text-[10px] font-bold uppercase tracking-wider text-gray-600">Samples</span>
