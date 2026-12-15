@@ -3,7 +3,6 @@ import { getProducts, getProjects } from '@/lib/products';
 import { getJournalPosts } from '@/lib/journal';
 import { client } from '@/sanity/lib/client';
 import { CATEGORY_METADATA } from '@/lib/seo-metadata';
-import { KNOWLEDGE_BASE } from '@/lib/knowledge-base';
 import { HYBRID_COLLECTIONS } from '@/lib/hybrid-catalog';
 import {
     CLASSIC_DOMAIN,
@@ -194,7 +193,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }));
 
     // Wiki knowledge routes (KNOWLEDGE_BASE + Sanity wikiArticle)
-    const wikiSlugs = new Set<string>(Object.keys(KNOWLEDGE_BASE));
+    // Only real Sanity articles: glossary-only terms redirect elsewhere (see next.config.ts)
+    const wikiSlugs = new Set<string>();
     let cityRoutes: MetadataRoute.Sitemap = [];
     try {
         const [cities, wikiDocs] = await Promise.all([
