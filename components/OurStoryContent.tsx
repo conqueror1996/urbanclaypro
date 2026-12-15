@@ -25,7 +25,7 @@ export default function OurStoryContent({ data, range = 'clay' }: OurStoryConten
     const imageParallax = useTransform(scrollYProgress, [0.1, 0.4], ["5%", "-5%"]);
 
     // Defaults
-    const estYear = data?.hero.estYear || 'Est. 2006';
+    const estYear = data?.hero.estYear || 'Est. 2022';
     const heroHeading = data?.hero.heading || 'From One Kiln to Pan-India';
     const heroSubheading = data?.hero.subheading || 'Started in a Mumbai workshop in 2006. Now manufacturing clay facade systems for 700+ projects across India.';
 
@@ -175,13 +175,9 @@ export default function OurStoryContent({ data, range = 'clay' }: OurStoryConten
 }
 
 const DEFAULT_TIMELINE = [
-    { year: '2006', title: 'Founded in Mumbai', description: 'Started with a single kiln and 3 workers. First product: wirecut clay bricks for local builders.' },
-    { year: '2010', title: 'First Architect Project', description: 'Delivered 12,000 sqft of exposed brick for a residential project in Bangalore.' },
-    { year: '2015', title: 'R&D Facility Launched', description: 'Built a dedicated lab for testing weather resistance, compressive strength, and new clay formulations.' },
-    { year: '2018', title: 'Pan-India Supply Chain', description: 'Established delivery to 100+ cities. Became a go-to supplier for architects across India.' },
-    { year: '2021', title: 'Sustainability Commitment', description: 'Set Carbon Neutrality target by 2030. Planted 10,000+ trees near our manufacturing facility.' },
-    { year: '2024', title: 'Export Operations', description: 'Started supplying terracotta facade panels to projects in the Middle East and Southeast Asia.' },
-];
+    { year: '2022', title: 'Founded in Mumbai', description: 'UrbanClay starts supplying clay wall cladding — brick tiles, exposed brick and terracotta — to architects and homeowners.' },
+    { year: 'Today', title: 'Clay & Stone, Pan-India', description: 'Clay Series and Stone Series cladding delivered to projects across India from our Mumbai base.' },
+]
 
 function HorizontalTimeline({ events }: { events?: { year: string, title: string, description: string }[] }) {
     const timelineEvents = events && events.length > 0 ? events : DEFAULT_TIMELINE;

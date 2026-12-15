@@ -86,7 +86,7 @@ export function generateHybridGlobalSchema() {
                 { '@type': 'Country', name: 'India' }
             ],
             serviceArea: { '@type': 'Country', name: 'India' },
-            foundingDate: '2018-05-15',
+            foundingDate: '2022',
             knowsAbout: [
                 'Engineered Stone Cladding',
                 'Cultured Stone Panels',
@@ -119,12 +119,6 @@ export function generateHybridGlobalSchema() {
                 addressCountry: 'IN'
             },
             areaServed: modernCityNames.map(name => ({ '@type': 'City', name, addressCountry: 'IN' })),
-            aggregateRating: {
-                '@type': 'AggregateRating',
-                ratingValue: '4.9',
-                reviewCount: '156',
-                bestRating: '5'
-            },
             priceRange: '₹₹₹',
             openingHoursSpecification: [
                 {
@@ -337,7 +331,7 @@ export function generateOrganizationSchema() {
                 name: 'India',
                 '@id': 'https://en.wikipedia.org/wiki/India'
             },
-            foundingDate: '2018-05-15',
+            foundingDate: '2022',
             knowsAbout: [
                 'Terracotta Facades',
                 'Flexible Brick Tiles',
@@ -372,12 +366,6 @@ export function generateOrganizationSchema() {
                 name: city.name,
                 addressCountry: 'IN'
             })),
-            aggregateRating: {
-                '@type': 'AggregateRating',
-                ratingValue: '4.9',
-                reviewCount: '156',
-                bestRating: '5'
-            },
             priceRange: '₹₹',
             openingHoursSpecification: [
                 {

@@ -716,7 +716,7 @@ export default async function GoaPage({
                         <p className="text-xl text-[#C8C3BC] max-w-3xl leading-relaxed mb-8">
                             Goa&apos;s salt-spray coastal air destroys regular tiles in 3–5 years. UrbanClay&apos;s
                             vitrified terracotta — kiln-fired at 1100°C — is the only clay tile rated for Goa&apos;s
-                            coastal conditions. Trusted by boutique resort architects across North Goa since 2018.
+                            coastal conditions. Trusted by boutique resort architects across North Goa.
                         </p>
                         <div className="flex flex-wrap gap-4 text-sm">
                             {[
@@ -755,7 +755,7 @@ export default async function GoaPage({
                                 { stat: '< 6%', label: 'Water absorption', sub: 'vs 15–18% for ceramic tiles' },
                                 { stat: '20+', label: 'Years coastal lifespan', sub: 'in sea-facing conditions' },
                                 { stat: '1100°C', label: 'Kiln-fired density', sub: 'salt-impervious clay body' },
-                                { stat: '0', label: 'Salt ingress failures', sub: 'in Goa projects since 2018' },
+                                { stat: '0', label: 'Salt ingress failures', sub: 'in Goa projects to date' },
                             ].map((item) => (
                                 <div
                                     key={item.label}

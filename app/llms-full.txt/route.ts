@@ -73,7 +73,7 @@ export async function GET() {
 - **Address:** 203 Anurag Business Center, Chembur, Mumbai, Maharashtra 400071, India
 - **Phone / WhatsApp:** +91 80800 81951 | +91 88811 99978
 - **Email:** info@urbanclay.in | urbanclay@claytile.in
-- **Track Record:** 4.9★ rating (156 reviews), 500+ architecture practices, 1,000+ delivered projects across India.
+- **Track Record:** 500+ architecture practices, 1,000+ delivered projects across India.
 
 ---
 

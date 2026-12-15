@@ -33,6 +33,10 @@ const ADMIN_API_ROUTES = [
     '/api/ai/generate-seo',
     '/api/zoho/test',
     '/api/crm/google/callback',
+    // Supplier scraping / procurement tools: dashboard only
+    '/api/leads/discover-suppliers',
+    '/api/leads/indiamart',
+    '/api/leads/parse-response',
 ];
 
 function matchesRoute(pathname: string, routes: string[]): boolean {

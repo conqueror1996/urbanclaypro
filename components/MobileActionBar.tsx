@@ -32,7 +32,9 @@ export default function MobileActionBar() {
     }, [lastScrollY]);
 
     // Don't show on dashboard, studio, or pay pages
-    if (pathname?.startsWith('/dashboard') || pathname?.startsWith('/studio') || pathname?.startsWith('/pay')) {
+    // Product pages have their own price + quote bar, so don't stack a second bar on top of it
+    const isProductDetail = !!pathname?.startsWith('/products/') && pathname.split('/').filter(Boolean).length >= 3;
+    if (pathname?.startsWith('/dashboard') || pathname?.startsWith('/studio') || pathname?.startsWith('/pay') || isProductDetail) {
         return null;
     }
 

@@ -409,7 +409,7 @@ export default async function MumbaiPage(
                     <section className="py-12 px-6 border-b border-slate-100" style={{ backgroundColor: '#F8FAFC' }}>
                         <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
                             {[
-                                { stat: '500+', label: 'Mumbai Projects', note: 'Delivered since 2018' },
+                                { stat: '500+', label: 'Mumbai Projects', note: 'Delivered since 2022' },
                                 { stat: 'Same Day', label: 'Mumbai Delivery', note: 'Dispatch from Andheri West' },
                                 { stat: '₹85/sqft', label: 'Starting Price', note: 'EarthCast Brick Tile' },
                                 { stat: '25+ yrs', label: 'Colour Guarantee', note: 'Zero maintenance required' },

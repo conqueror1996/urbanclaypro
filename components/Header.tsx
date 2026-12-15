@@ -104,7 +104,7 @@ export default function Header({ hideAnnouncement = false, range: propRange }: {
         >
             {/* ANNOUNCEMENT BANNER - Structural stability for Hydration */}
             {!hideAnnouncement && (
-                <div className="w-full h-auto overflow-hidden">
+                <div className="w-full h-auto overflow-hidden hidden md:block">
                     <AnimatePresence>
                         {isMounted && (
                             <motion.div
@@ -118,7 +118,7 @@ export default function Header({ hideAnnouncement = false, range: propRange }: {
                                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 md:py-2.5 flex items-center justify-center relative z-10">
                                         <span className="text-[var(--foreground)] text-[9px] sm:text-[10px] md:text-xs font-medium tracking-[0.1em] sm:tracking-[0.15em] md:tracking-[0.2em] text-center flex items-center justify-center gap-1 sm:gap-1.5 uppercase px-2">
                                             <span className="animate-pulse origin-bottom group-hover:animate-bounce">🚀</span>
-                                            <span className="opacity-90 font-bold ml-1 text-[var(--terracotta)] transition-colors hidden sm:inline">NOW TESTING:</span>
+                                            <span className="opacity-90 font-bold ml-1 text-[var(--terracotta)] transition-colors hidden sm:inline">NEW:</span>
                                             <span className="font-semibold tracking-[0.2em] ml-1">{range === 'hybrid' ? 'Concrete Stone Panels' : 'Flexible Brick Tiles'}</span>
                                             <span className="opacity-70 hidden md:inline ml-1 font-normal">{range === 'hybrid' ? '– Engineered Modern Cladding' : '– Ultra Thin 3mm Clay System'}</span>
                                             <span className="ml-1 transform -translate-x-2 opacity-0 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 hidden sm:inline">→</span>
@@ -209,7 +209,7 @@ export default function Header({ hideAnnouncement = false, range: propRange }: {
                             <button
                                 onClick={() => setRange('clay')}
                                 className={`
-                                    flex-1 px-4 py-1.5 text-[9px] uppercase tracking-[0.15em] font-black rounded-full transition-colors duration-500 relative z-10 whitespace-nowrap
+                                    flex-1 px-4 py-1.5 text-[11px] uppercase tracking-[0.15em] font-black rounded-full transition-colors duration-500 relative z-10 whitespace-nowrap
                                     ${range === 'clay' ? 'text-white' : 'text-slate-400 hover:text-slate-900'}
                                 `}
                             >
@@ -218,7 +218,7 @@ export default function Header({ hideAnnouncement = false, range: propRange }: {
                             <button
                                 onClick={() => setRange('hybrid')}
                                 className={`
-                                    flex-1 px-4 py-1.5 text-[9px] uppercase tracking-[0.15em] font-black rounded-full transition-colors duration-500 relative z-10 whitespace-nowrap
+                                    flex-1 px-4 py-1.5 text-[11px] uppercase tracking-[0.15em] font-black rounded-full transition-colors duration-500 relative z-10 whitespace-nowrap
                                     ${range === 'hybrid' ? 'text-white' : 'text-slate-400 hover:text-slate-900'}
                                 `}
                             >
@@ -236,7 +236,7 @@ export default function Header({ hideAnnouncement = false, range: propRange }: {
                         <button
                             onClick={() => setBoxOpen(true)}
                             className={`
-                                px-6 py-2.5 text-[10px] font-black uppercase tracking-[0.2em] rounded-full transition-all duration-500 
+                                px-6 py-2.5 text-[11px] font-black uppercase tracking-[0.2em] rounded-full transition-all duration-500 
                                 shadow-lg transform hover:-translate-y-0.5 relative overflow-hidden group whitespace-nowrap
                                 ${range === 'hybrid' 
                                     ? 'text-white hover:opacity-90 shadow-lg' 

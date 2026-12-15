@@ -781,7 +781,7 @@ export default async function HyderabadPage({
                         {[
                             { val: '2–3 Days', label: 'Hyderabad Delivery' },
                             { val: '20+', label: 'Areas Served' },
-                            { val: 'Since 2018', label: 'Manufacturing' },
+                            { val: 'Since 2022', label: 'Supplying' },
                             { val: '500+', label: 'Projects Done' },
                         ].map((s, i) => (
                             <div key={i} className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm text-center">

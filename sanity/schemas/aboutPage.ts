@@ -18,7 +18,7 @@ export default defineType({
             title: 'Hero Section',
             type: 'object',
             fields: [
-                { name: 'estYear', title: 'Established Year', type: 'string', initialValue: 'Est. 2006' },
+                { name: 'estYear', title: 'Established Year', type: 'string', initialValue: 'Est. 2022' },
                 { name: 'heading', title: 'Heading', type: 'string', initialValue: 'A Legacy of Transformation' },
                 { name: 'subheading', title: 'Subheading', type: 'text', rows: 3 },
             ]
