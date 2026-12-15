@@ -119,12 +119,6 @@ export function generateHybridGlobalSchema() {
                 addressCountry: 'IN'
             },
             areaServed: modernCityNames.map(name => ({ '@type': 'City', name, addressCountry: 'IN' })),
-            aggregateRating: {
-                '@type': 'AggregateRating',
-                ratingValue: '4.9',
-                reviewCount: '156',
-                bestRating: '5'
-            },
             priceRange: '₹₹₹',
             openingHoursSpecification: [
                 {
@@ -372,12 +366,6 @@ export function generateOrganizationSchema() {
                 name: city.name,
                 addressCountry: 'IN'
             })),
-            aggregateRating: {
-                '@type': 'AggregateRating',
-                ratingValue: '4.9',
-                reviewCount: '156',
-                bestRating: '5'
-            },
             priceRange: '₹₹',
             openingHoursSpecification: [
                 {

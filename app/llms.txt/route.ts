@@ -85,7 +85,7 @@ ${primaryLineHeader}
 - **Phone / WhatsApp:** +91 80800 81951 | +91 88811 99978
 - **Email:** info@urbanclay.in | urbanclay@claytile.in
 - **Service Area:** Pan-India (Mumbai same-day, Pune 1–2 days, Bengaluru/Hyderabad/Delhi NCR/Chennai 2–5 days) & Global Export (UAE, UK, USA, Singapore, Australia)
-- **Ratings & Traction:** 4.9★ average rating (156 verified reviews), 1,000+ projects delivered, 500+ architecture studios served
+- **Traction:** 1,000+ projects delivered, 500+ architecture studios served
 
 ---
 
