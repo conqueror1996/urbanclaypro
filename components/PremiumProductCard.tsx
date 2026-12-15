@@ -156,7 +156,7 @@ export default function PremiumProductCard({ product, variant, index }: PremiumP
                             </h4>
                             {product.priceRange && product.priceRange !== 'On Request' ? (
                                 <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full shrink-0 mt-1 whitespace-nowrap">
-                                    ₹{product.priceRange.split('/')[0].replace(/[₹\s]/g, '').replace('-', '–')}/sqft
+                                    ₹{product.priceRange.split('/')[0].replace(/₹|rs\.?|inr|\s/gi, '').replace('-', '–')}/sqft
                                 </span>
                             ) : (
                                 <span className="text-[9px] font-bold text-[var(--terracotta)] bg-[var(--terracotta)]/5 px-2 py-0.5 rounded-full flex items-center gap-1 shrink-0 mt-1">

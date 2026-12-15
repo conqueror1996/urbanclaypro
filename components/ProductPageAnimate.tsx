@@ -764,7 +764,7 @@ export default function ProductPageAnimate({ product, relatedProducts, variantNa
                             <span className="text-lg md:text-2xl font-serif text-[var(--foreground)]">
                                 {(() => {
                                     const raw = product.priceRange?.split('/')[0] || 'Inquire';
-                                    const cleaned = raw.replace(/[₹\s]/g, '').trim();
+                                    const cleaned = raw.replace(/₹|rs\.?|inr|\s/gi, '').trim();
                                     if (cleaned && /^\d+/.test(cleaned)) {
                                         return `₹${cleaned.replace('-', ' - ')}`;
                                     }
