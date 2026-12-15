@@ -337,12 +337,6 @@ export default async function Home({ searchParams }: Props) {
                     worstRating: '1'
                 },
 
-                // Geo Coordinates (Mumbai HQ)
-                geo: {
-                    '@type': 'GeoCoordinates',
-                    latitude: '19.1130',
-                    longitude: '72.8279'
-                },
 
                 // Detailed Contact Point
                 contactPoint: {
@@ -370,10 +364,10 @@ export default async function Home({ searchParams }: Props) {
         email: 'info@urbanclay.in',
         address: {
             '@type': 'PostalAddress',
-            streetAddress: 'Laxmi Industrial Estate, Andheri West',
+            streetAddress: '203 Anurag Business Center, Chembur',
             addressLocality: 'Mumbai',
             addressRegion: 'Maharashtra',
-            postalCode: '400053',
+            postalCode: '400071',
             addressCountry: 'IN',
         },
         areaServed: { '@type': 'Country', name: 'India' },

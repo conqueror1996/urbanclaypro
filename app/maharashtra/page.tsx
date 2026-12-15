@@ -116,16 +116,11 @@ export default async function MaharashtraPage({
         priceRange: '₹₹',
         address: {
             '@type': 'PostalAddress',
-            streetAddress: 'Laxmi Industrial Estate, Andheri West',
+            streetAddress: '203 Anurag Business Center, Chembur',
             addressLocality: 'Mumbai',
             addressRegion: 'Maharashtra',
-            postalCode: '400053',
+            postalCode: '400071',
             addressCountry: 'IN'
-        },
-        geo: {
-            '@type': 'GeoCoordinates',
-            latitude: '19.1130',
-            longitude: '72.8279'
         },
         openingHoursSpecification: [{
             '@type': 'OpeningHoursSpecification',
