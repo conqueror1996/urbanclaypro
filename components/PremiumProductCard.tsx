@@ -156,11 +156,11 @@ export default function PremiumProductCard({ product, variant, index }: PremiumP
                             </h4>
                             {product.priceRange && product.priceRange !== 'On Request' ? (
                                 <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full shrink-0 mt-1 whitespace-nowrap">
-                                    {product.priceRange.split('/')[0]}/sqft
+                                    ₹{product.priceRange.split('/')[0].replace(/₹|rs\.?|inr|\s/gi, '').replace('-', '–')}/sqft
                                 </span>
                             ) : (
                                 <span className="text-[9px] font-bold text-[var(--terracotta)] bg-[var(--terracotta)]/5 px-2 py-0.5 rounded-full flex items-center gap-1 shrink-0 mt-1">
-                                    <span className="text-[7px]">★</span> 4.9
+                                    Price on request
                                 </span>
                             )}
                         </div>
@@ -169,7 +169,6 @@ export default function PremiumProductCard({ product, variant, index }: PremiumP
                         <p className="text-[9px] text-[var(--foreground)]/60 font-bold uppercase tracking-[0.2em] truncate">
                             {product.title}
                         </p>
-                        <span className="text-[8px] text-[var(--foreground)]/30 font-light">(156 REVIEWS)</span>
                     </div>
                 </div>
             </Link>

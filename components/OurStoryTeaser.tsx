@@ -69,11 +69,11 @@ export default function OurStoryTeaser({ data }: OurStoryTeaserProps) {
                     >
                         <motion.span variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }} className="text-[var(--terracotta)] font-medium tracking-widest uppercase text-xs mb-4 block">About UrbanClay</motion.span>
                         <motion.h2 variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }} className="mb-8 leading-tight">
-                            18 Years of <br />
+                            Since 2022, <br />
                             <span className="italic text-[var(--terracotta)]">Building with Clay</span>
                         </motion.h2>
                         <motion.p variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }} className="text-lg text-[#5d554f] mb-8 leading-relaxed">
-                            Started in Mumbai in 2006 with one kiln. Today we manufacture terracotta tiles, exposed brick, and facade panels for 700+ projects across India — from luxury villas to commercial high-rises.
+                            Started in Mumbai in 2022. Today we supply terracotta tiles, exposed brick, and facade panels to projects across India — from luxury villas to commercial high-rises.
                         </motion.p>
 
                         <motion.div variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }} className="grid grid-cols-3 gap-8 mb-10 border-t border-[var(--line)] pt-8">

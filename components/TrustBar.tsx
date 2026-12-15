@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Star, Truck, Shield, MapPin, ChevronDown } from 'lucide-react';
 
 const TRUST_STATS = [
-    { icon: Star, value: '4.9★', label: 'Google Rating', sublabel: '156 reviews' },
+    { icon: Star, value: '₹40+', label: 'Per Sq Ft', sublabel: 'Factory-direct pricing' },
     { icon: Shield, value: '1,000+', label: 'Homes Delivered', sublabel: 'Pan-India' },
     { icon: MapPin, value: '15+', label: 'Cities Covered', sublabel: 'Direct delivery' },
     { icon: Truck, value: '48hr', label: 'Sample Delivery', sublabel: 'Free, anywhere' },

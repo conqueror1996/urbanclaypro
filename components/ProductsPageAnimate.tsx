@@ -196,7 +196,7 @@ export default function ProductsPageAnimate({ products, initialCategory, initial
 
             <main className="max-w-[1800px] mx-auto min-h-screen pt-40 md:pt-44 pb-20 px-0 md:px-6">
                 <div className="px-6 md:px-0 mb-8">
-                    <Breadcrumbs items={[{ name: isHybrid ? 'Modern Stone Catalog' : 'Archive', href: isHybrid ? '/products?range=hybrid' : '/products' }]} />
+                    <Breadcrumbs items={[{ name: isHybrid ? 'Modern Stone Catalog' : 'Products', href: isHybrid ? '/products?range=hybrid' : '/products' }]} />
                 </div>
 
                 {/* --- CATALOG HEADER --- */}

@@ -462,7 +462,7 @@ export default async function BengaluruPage({
                     <section className="py-10 px-4 border-b border-gray-100" style={{ backgroundColor: '#F8FAFC' }}>
                         <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
                             {[
-                                { stat: '300+', label: 'Bengaluru Projects', note: 'Delivered since 2019' },
+                                { stat: '300+', label: 'Bengaluru Projects', note: 'Delivered since 2022' },
                                 { stat: '2–3 Days', label: 'City Delivery', note: 'All Bengaluru areas' },
                                 { stat: '₹85/sqft', label: 'Starting Price', note: 'EarthCast Brick Tile' },
                                 { stat: '50+', label: 'Years Lifespan', note: 'Zero maintenance' },

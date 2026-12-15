@@ -366,7 +366,7 @@ export default function SignatureCollection({ products, range: propRange }: Sign
                                     href={range === 'hybrid' ? `/products/${activeCategory.id}?range=hybrid` : `/${activeCategory.id}`}
                                     className="btn-link-dotted text-[10px] md:text-xs font-extrabold uppercase tracking-[0.2em]"
                                 >
-                                    Explore {activeCategory.label} {range === 'hybrid' ? 'Collection' : 'Pillar'}
+                                    Explore {activeCategory.label} {range === 'hybrid' ? 'Collection' : 'Range'}
                                     <span>→</span>
                                 </Link>
                             </div>

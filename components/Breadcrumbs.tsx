@@ -21,7 +21,7 @@ export default function Breadcrumbs({ items, range }: BreadcrumbsProps) {
         
         if (range) {
             return [
-                { name: 'Archive', href: '/products' },
+                { name: 'Products', href: '/products' },
                 { name: range, href: `/products?search=${encodeURIComponent(range)}` }
             ];
         }

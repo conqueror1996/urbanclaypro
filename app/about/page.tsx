@@ -75,12 +75,6 @@ const classicOrgSchema = {
         'https://www.linkedin.com/company/urbanclay',
         'https://www.facebook.com/urbanclay.in',
     ],
-    aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: '4.9',
-        reviewCount: '156',
-        bestRating: '5',
-    },
 };
 
 const hybridOrgSchema = {
@@ -152,7 +146,6 @@ const productDefinitions = [
 const FACTS = [
     { number: '1,000+', label: 'Projects completed across India' },
     { number: '500+', label: 'Architects who have specified UrbanClay' },
-    { number: '4.9★', label: 'Average customer rating (156 reviews)' },
     { number: '50+', label: 'Years guaranteed lifespan for clay products' },
     { number: '25+', label: 'Years guaranteed lifespan for engineered stone' },
     { number: 'Pan-India', label: 'Supply — Mumbai to Delhi to Chennai' },

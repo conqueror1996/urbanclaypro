@@ -218,7 +218,7 @@ export default async function TerracottaTilesIndia({
                             <div>
                                 <h2 className="text-3xl md:text-4xl font-serif mb-6">Why Architects Choose UrbanClay</h2>
                                 <p className="text-gray-300 mb-8 text-lg">
-                                    With over 17 years of expertise in the clay industry, we understand the nuances of material science and architectural requirements.
+                                    As clay facade specialists, we understand the nuances of material science and architectural requirements.
                                 </p>
                                 <ul className="space-y-6">
                                     <li className="flex items-start gap-4">

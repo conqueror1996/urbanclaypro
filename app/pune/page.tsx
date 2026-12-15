@@ -384,7 +384,7 @@ export default async function PunePage(
                     <section className="py-10 px-4 border-b border-gray-100" style={{ backgroundColor: '#F8FAFC' }}>
                         <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
                             {[
-                                { stat: '350+', label: 'Pune Projects', note: 'Delivered since 2019' },
+                                { stat: '350+', label: 'Pune Projects', note: 'Delivered since 2022' },
                                 { stat: '1–2 Days', label: 'Pune Delivery', note: 'Dispatch from Maharashtra hub' },
                                 { stat: '₹85/sqft', label: 'Starting Price', note: 'EarthCast Brick Tile' },
                                 { stat: '50+', label: 'Years Lifespan', note: 'Zero maintenance' },

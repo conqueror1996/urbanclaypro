@@ -205,7 +205,7 @@ export default function ProductPageAnimate({ product, relatedProducts, variantNa
                 <div className="flex-1 grid lg:grid-cols-12 gap-4 lg:gap-24 items-center">
 
                     {/* LEFT: Typography & Context --- added min-w-0 to prevent grid overflow */}
-                    <div className="lg:col-span-5 relative z-10 flex flex-col justify-center order-1 lg:order-1 min-w-0">
+                    <div className="lg:col-span-5 relative z-10 flex flex-col justify-center order-2 lg:order-1 min-w-0">
                         <div className="mb-8 hidden lg:block">
                             <Breadcrumbs range={product.range} />
                         </div>
@@ -240,7 +240,7 @@ export default function ProductPageAnimate({ product, relatedProducts, variantNa
                             <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-[10px] lg:text-xs font-mono text-[var(--foreground)]/70 uppercase tracking-[0.15em] mb-4 lg:mb-8">
                                 <span className="flex items-center gap-2">
                                     <span className="w-1.5 h-1.5 rounded-full bg-[var(--line)]"></span>
-                                    Est. 2024
+                                    Est. 2022
                                 </span>
                                 <span className="flex items-center gap-2">
                                     <span className="w-1.5 h-1.5 rounded-full bg-[var(--line)]"></span>
@@ -293,7 +293,7 @@ export default function ProductPageAnimate({ product, relatedProducts, variantNa
                     </div>
 
                     {/* RIGHT: Product Container + Chips (Visual Block) --- added min-w-0 */}
-                    <div className="lg:col-span-7 w-full flex flex-col gap-6 lg:gap-10 items-center justify-center order-2 lg:order-2 min-w-0">
+                    <div className="lg:col-span-7 w-full flex flex-col gap-6 lg:gap-10 items-center justify-center order-1 lg:order-2 min-w-0">
 
                         <div className="relative w-full aspect-[4/3] rounded-[2rem] lg:rounded-[3rem] overflow-hidden bg-[var(--background)] border border-[var(--line)] shadow-2xl group">
 
@@ -764,7 +764,7 @@ export default function ProductPageAnimate({ product, relatedProducts, variantNa
                             <span className="text-lg md:text-2xl font-serif text-[var(--foreground)]">
                                 {(() => {
                                     const raw = product.priceRange?.split('/')[0] || 'Inquire';
-                                    const cleaned = raw.replace(/[₹\s]/g, '').trim();
+                                    const cleaned = raw.replace(/₹|rs\.?|inr|\s/gi, '').trim();
                                     if (cleaned && /^\d+/.test(cleaned)) {
                                         return `₹${cleaned.replace('-', ' - ')}`;
                                     }

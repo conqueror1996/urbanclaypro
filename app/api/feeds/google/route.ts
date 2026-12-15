@@ -27,7 +27,8 @@ export async function GET() {
         <description>India's leading manufacturer of high-precision clay facades and architectural bricks.</description>
         ${products.map((p: any) => {
             const enhanced = enhanceProduct(p);
-            const price = p.priceRange ? p.priceRange.replace(/[^0-9]/g, '') : '100'; // Fallback
+            // Lowest price in the range ("₹175rs - 290rs" -> 175). Old code glued the digits together (175290).
+            const price = (p.priceRange && (p.priceRange.match(/\d+/) || [])[0]) || '100'; // Fallback
             return `
         <item>
             <g:id>${p.slug}</g:id>

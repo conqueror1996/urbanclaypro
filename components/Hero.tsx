@@ -28,7 +28,7 @@ export default function Hero({ data, injectedKeyword, range: propRange }: HeroPr
 
     const content = {
         clay: {
-            badge: "Clay Wall Cladding — Since 2006",
+            badge: "Clay Wall Cladding — Since 2022",
             title: (
                 <>
                     <span className="text-[var(--terracotta)] italic transition-colors duration-700">Clay</span> Facade <br className="hidden md:block" />

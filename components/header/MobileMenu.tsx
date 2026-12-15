@@ -180,7 +180,7 @@ export default function MobileMenu({
 
                     <nav className="flex flex-col gap-2">
                         <div className="py-2">
-                            <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 mb-6 flex items-center gap-2">
+                            <h4 className="text-[11px] font-bold uppercase tracking-[0.2em] text-gray-400 mb-6 flex items-center gap-2">
                                 <span className="w-4 h-px bg-gray-200" />
                                 Products
                             </h4>
@@ -200,7 +200,7 @@ export default function MobileMenu({
                                             <span className={`text-[13px] font-bold uppercase tracking-wider transition-colors leading-none mb-1.5 ${isActive ? (range === 'clay' ? 'text-[var(--terracotta)]' : 'text-[#4A6B82]') : 'text-[var(--ink)]'}`}>
                                                 {cat.title}
                                             </span>
-                                            <span className="text-[9px] uppercase tracking-[0.1em] text-gray-400 font-medium leading-none">{cat.subtitle}</span>
+                                            <span className="text-[11px] uppercase tracking-[0.1em] text-gray-500 font-medium leading-none">{cat.subtitle}</span>
                                         </Link>
                                     );
                                 })}
