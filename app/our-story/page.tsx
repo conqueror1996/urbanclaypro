@@ -36,7 +36,7 @@ export async function generateMetadata({
 
     return {
         title: 'Our Story & Heritage | UrbanClay',
-        description: 'Discover our journey since 2006 supplying architectural terracotta, kiln-fired exposed bricks, flexible brick tiles, and sustainable clay facades across India.',
+        description: 'Discover our journey since 2022 supplying architectural terracotta, kiln-fired exposed bricks, flexible brick tiles, and sustainable clay facades across India.',
         keywords: [
             'urbanclay history',
             'terracotta heritage',
@@ -46,7 +46,7 @@ export async function generateMetadata({
         ],
         openGraph: {
             title: 'The UrbanClay Story',
-            description: 'A journey of earth, fire, and architectural innovation since 2006.',
+            description: 'A journey of earth, fire, and architectural innovation since 2022.',
             url: canonical,
             siteName: 'UrbanClay',
             locale: 'en_IN',
@@ -78,7 +78,7 @@ export default async function OurStory({
             '@type': 'Organization',
             '@id': `${baseUrl}/#organization`,
             name: isHybrid ? 'UrbanClay Stone Series' : 'UrbanClay',
-            foundingDate: '2018-05-15',
+            foundingDate: '2022',
             description: isHybrid
                 ? 'UrbanClay Stone Series supplies precision-cast cultured stone, EarthCast brick tiles, flexible stone sheets, and Rope Weave 3D panels pan-India.'
                 : 'UrbanClay supplies sustainable, high-precision terracotta cladding, flexible brick tiles, exposed wirecut bricks, and jaali systems pan-India.',

@@ -214,7 +214,7 @@ export default async function MaharashtraPage({
                         {[
                             { val: '36 Districts', label: 'Maharashtra Coverage' },
                             { val: 'Mumbai HQ', label: 'Manufacturer Direct' },
-                            { val: 'Since 2018', label: 'Maharashtra Trusted' },
+                            { val: 'Since 2022', label: 'Maharashtra Trusted' },
                             { val: '500+ Projects', label: 'Across Maharashtra' }
                         ].map((s, i) => (
                             <div key={i} className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm text-center">
@@ -307,7 +307,7 @@ export default async function MaharashtraPage({
                             <h2 className="text-4xl md:text-5xl font-serif mb-4 leading-tight">
                                 Maharashtra&apos;s <i className="text-[var(--terracotta)]">Home-Grown</i> Terracotta Brand
                             </h2>
-                            <p className="text-[#B8B3AD] max-w-2xl mx-auto font-light">Mumbai-based since 2018. Maharashtra is our home market.</p>
+                            <p className="text-[#B8B3AD] max-w-2xl mx-auto font-light">Mumbai-based since 2022. Maharashtra is our home market.</p>
                         </div>
                         <div className="grid md:grid-cols-3 gap-8">
                             {[

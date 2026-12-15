@@ -86,7 +86,7 @@ export function generateHybridGlobalSchema() {
                 { '@type': 'Country', name: 'India' }
             ],
             serviceArea: { '@type': 'Country', name: 'India' },
-            foundingDate: '2018-05-15',
+            foundingDate: '2022',
             knowsAbout: [
                 'Engineered Stone Cladding',
                 'Cultured Stone Panels',
@@ -331,7 +331,7 @@ export function generateOrganizationSchema() {
                 name: 'India',
                 '@id': 'https://en.wikipedia.org/wiki/India'
             },
-            foundingDate: '2018-05-15',
+            foundingDate: '2022',
             knowsAbout: [
                 'Terracotta Facades',
                 'Flexible Brick Tiles',
