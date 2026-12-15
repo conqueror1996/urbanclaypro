@@ -47,10 +47,10 @@ const classicOrgSchema = {
     foundingLocation: { '@type': 'City', name: 'Mumbai', containedInPlace: { '@type': 'State', name: 'Maharashtra', containedInPlace: { '@type': 'Country', name: 'India' } } },
     address: {
         '@type': 'PostalAddress',
-        streetAddress: 'Laxmi Industrial Estate, Andheri West',
+        streetAddress: '203 Anurag Business Center, Chembur',
         addressLocality: 'Mumbai',
         addressRegion: 'Maharashtra',
-        postalCode: '400053',
+        postalCode: '400071',
         addressCountry: 'IN',
     },
     contactPoint: {
@@ -94,10 +94,10 @@ const hybridOrgSchema = {
     description: 'UrbanClay Stone Series is India\'s leading manufacturer of engineered concrete stone cladding panels — cultured stone, EarthCast brick tiles, flexible stone sheets and Rope Weave panels — for contemporary architecture. Factory-based in Mumbai; ships pan-India. Products are factory-cast cement composites that replicate natural stone at a fraction of the cost and weight.',
     address: {
         '@type': 'PostalAddress',
-        streetAddress: 'Laxmi Industrial Estate, Andheri West',
+        streetAddress: '203 Anurag Business Center, Chembur',
         addressLocality: 'Mumbai',
         addressRegion: 'Maharashtra',
-        postalCode: '400053',
+        postalCode: '400071',
         addressCountry: 'IN',
     },
     telephone: '+91-8080081951',

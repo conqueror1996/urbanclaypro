@@ -134,10 +134,10 @@ const classicLocalBusinessSchema = {
     email: 'info@urbanclay.in',
     address: {
         '@type': 'PostalAddress',
-        streetAddress: 'Laxmi Industrial Estate, Andheri West',
+        streetAddress: '203 Anurag Business Center, Chembur',
         addressLocality: 'Mumbai',
         addressRegion: 'Maharashtra',
-        postalCode: '400053',
+        postalCode: '400071',
         addressCountry: 'IN',
     },
     areaServed: [
@@ -200,10 +200,10 @@ const modernLocalBusinessSchema = {
     email: 'info@urbanclay.in',
     address: {
         '@type': 'PostalAddress',
-        streetAddress: 'Laxmi Industrial Estate, Andheri West',
+        streetAddress: '203 Anurag Business Center, Chembur',
         addressLocality: 'Mumbai',
         addressRegion: 'Maharashtra',
-        postalCode: '400053',
+        postalCode: '400071',
         addressCountry: 'IN',
     },
     areaServed: [

@@ -69,10 +69,10 @@ export function generateHybridGlobalSchema() {
             },
             address: {
                 '@type': 'PostalAddress',
-                streetAddress: 'Laxmi Industrial Estate, Andheri West',
+                streetAddress: '203 Anurag Business Center, Chembur',
                 addressLocality: 'Mumbai',
                 addressRegion: 'Maharashtra',
-                postalCode: '400053',
+                postalCode: '400071',
                 addressCountry: 'IN'
             },
             areaServed: [
@@ -106,16 +106,11 @@ export function generateHybridGlobalSchema() {
             url: 'https://urbanclay.in',
             address: {
                 '@type': 'PostalAddress',
-                streetAddress: 'Laxmi Industrial Estate, Andheri West',
+                streetAddress: '203 Anurag Business Center, Chembur',
                 addressLocality: 'Mumbai',
                 addressRegion: 'Maharashtra',
-                postalCode: '400053',
+                postalCode: '400071',
                 addressCountry: 'IN'
-            },
-            geo: {
-                '@type': 'GeoCoordinates',
-                latitude: '19.1130',
-                longitude: '72.8279'
             },
             areaServed: modernCityNames.map(name => ({ '@type': 'City', name, addressCountry: 'IN' })),
             aggregateRating: {
@@ -347,10 +342,10 @@ export function generateOrganizationSchema() {
             subOrganization: regionalOffices.slice(0, 5),
             address: {
                 '@type': 'PostalAddress',
-                streetAddress: 'Laxmi Industrial Estate, Andheri West',
+                streetAddress: '203 Anurag Business Center, Chembur',
                 addressLocality: 'Mumbai',
                 addressRegion: 'Maharashtra',
-                postalCode: '400053',
+                postalCode: '400071',
                 addressCountry: 'IN'
             },
             serviceArea: {
@@ -386,10 +381,10 @@ export function generateOrganizationSchema() {
             url: 'https://claytile.in',
             address: {
                 '@type': 'PostalAddress',
-                streetAddress: 'Laxmi Industrial Estate, Andheri West',
+                streetAddress: '203 Anurag Business Center, Chembur',
                 addressLocality: 'Mumbai',
                 addressRegion: 'Maharashtra',
-                postalCode: '400053',
+                postalCode: '400071',
                 addressCountry: 'IN'
             },
             areaServed: Object.values(CITIES).map(city => ({
@@ -397,11 +392,6 @@ export function generateOrganizationSchema() {
                 name: city.name,
                 addressCountry: 'IN'
             })),
-            geo: {
-                '@type': 'GeoCoordinates',
-                latitude: '19.1130',
-                longitude: '72.8279'
-            },
             aggregateRating: {
                 '@type': 'AggregateRating',
                 ratingValue: '4.9',

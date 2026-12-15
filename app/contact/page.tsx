@@ -86,16 +86,11 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
             url: baseUrl,
             address: {
                 '@type': 'PostalAddress',
-                streetAddress: 'Laxmi Industrial Estate, Andheri West',
+                streetAddress: '203 Anurag Business Center, Chembur',
                 addressLocality: 'Mumbai',
                 addressRegion: 'Maharashtra',
-                postalCode: '400053',
+                postalCode: '400071',
                 addressCountry: 'IN'
-            },
-            geo: {
-                '@type': 'GeoCoordinates',
-                latitude: '19.1130',
-                longitude: '72.8279'
             },
             openingHoursSpecification: [
                 {
@@ -163,8 +158,8 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                                             <p className="text-[#9C8C74] text-[10px] font-bold uppercase tracking-[0.2em] mb-2">Experience Center</p>
                                             <p className="text-[var(--ink)]/80 text-sm md:text-base leading-relaxed">
                                                 UrbanClay Studio<br />
-                                                Laxmi Industrial Estate, Andheri West<br />
-                                                Mumbai, Maharashtra 400053<br />
+                                                203 Anurag Business Center, Chembur<br />
+                                                Mumbai, Maharashtra 400071<br />
                                                 India
                                             </p>
                                         </div>
@@ -221,7 +216,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
 
                         <div className="lg:col-span-3 relative min-h-[400px] lg:min-h-full w-full bg-[#EBE5E0]">
                             <iframe
-                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3769.877026779347!2d72.8279453752066!3d19.11299998209935!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c9e5ce3a6773%3A0x4e61626b1424269e!2sLaxmi%20Industrial%20Estate!5e0!3m2!1sen!2sin!4v1703062363784!5m2!1sen!2sin"
+                                src="https://www.google.com/maps?q=203+Anurag+Business+Center,+Chembur,+Mumbai,+Maharashtra+400071&output=embed"
                                 width="100%"
                                 height="100%"
                                 style={{ border: 0, filter: 'grayscale(100%) contrast(1.1) opacity(0.9)' }}

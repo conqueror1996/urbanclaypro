@@ -70,7 +70,7 @@ export async function GET() {
 - **Brand Name:** UrbanClay® (UrbanClay India)
 - **Clay Series (${CLASSIC_DOMAIN}):** Natural clay & terracotta — Wirecut Exposed Bricks, Flexible Brick Tiles (3mm), Handmade Clay Brick Tiles, Terracotta Rainscreen Facade Panels, Terracotta Jali Screens, Clay Floor Pavers & Mangalore Roof Tiles.
 - **Stone Series (${MODERN_DOMAIN}):** Engineered concrete composite stone — Cultured Stone Panels, EarthCast Concrete Brick Tiles, Flexible Sheet Stone Veneer, and Rope Weave 3D Panels.
-- **Address:** Laxmi Industrial Estate, Andheri West, Mumbai, Maharashtra 400053, India
+- **Address:** 203 Anurag Business Center, Chembur, Mumbai, Maharashtra 400071, India
 - **Phone / WhatsApp:** +91 80800 81951
 - **Email:** info@urbanclay.in | urbanclay@claytile.in
 - **Track Record:** 4.9★ rating (156 reviews), 500+ architecture practices, 1,000+ delivered projects across India.
