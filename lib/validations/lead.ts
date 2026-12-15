@@ -1,8 +1,10 @@
 import { z } from 'zod';
 
 export const LeadSchema = z.object({
-    name: z.string().min(2, "Name must be at least 2 characters"),
-    email: z.string().email("Invalid email address").optional().or(z.literal("")),
+    // Name is optional on quick forms (exit popup); never lose a lead over a missing name
+    name: z.string().optional().transform(v => (v && v.trim().length > 0 ? v.trim() : 'Website visitor')),
+    // A mistyped email must not throw away a lead that has a phone number
+    email: z.string().trim().optional().or(z.literal("")),
     phone: z.string().optional().or(z.literal("")),
     contact: z.string().optional(), // Fallback for various forms
     firmName: z.string().optional().or(z.literal("")),
