@@ -9,6 +9,7 @@ import QuoteForm from '@/components/QuoteForm';
 import ScrollReveal from '@/components/ScrollReveal';
 
 export const metadata: Metadata = {
+    alternates: { canonical: 'https://claytile.in/export' },
     title: 'Terracotta Tiles Exporter India | Global Shipping | UrbanClay®',
     description: 'Leading exporter of terracotta wall tiles, clay facades, and wirecut bricks from India. Serving USA, UK, UAE, and Australia with international shipping standards.',
     keywords: [
@@ -58,8 +59,8 @@ export default async function ExportPage({
                             <a href="#inquiry" className="bg-white text-[#2A1E16] px-8 py-4 rounded-xl font-bold uppercase tracking-widest hover:bg-gray-100 transition-all">
                                 Get Export Quote
                             </a>
-                            <a href="/catalogue/export-catalogue.pdf" className="border border-white/30 text-white px-8 py-4 rounded-xl font-bold uppercase tracking-widest hover:bg-white/5 transition-all">
-                                Download Catalog
+                            <a href="https://wa.me/918080081951?text=Hi%20UrbanClay%2C%20please%20share%20your%20export%20catalogue." target="_blank" rel="noopener noreferrer" className="border border-white/30 text-white px-8 py-4 rounded-xl font-bold uppercase tracking-widest hover:bg-white/5 transition-all">
+                                Get Catalog on WhatsApp
                             </a>
                         </div>
                     </div>

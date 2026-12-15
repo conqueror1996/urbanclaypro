@@ -8,6 +8,7 @@ import Footer from '@/components/Footer';
 import { client } from '@/sanity/lib/client';
 
 export const metadata: Metadata = {
+    alternates: { canonical: 'https://claytile.in/wiki' },
     title: 'Technical Knowledge Base | UrbanClay',
     description: 'The complete encyclopedia of terracotta, clay tiles, and architectural ceramics. Installation guides, technical specifications, and maintenance manuals.',
 };

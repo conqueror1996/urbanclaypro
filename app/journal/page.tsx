@@ -9,6 +9,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
+    alternates: { canonical: 'https://claytile.in/journal' },
     title: 'The Clay Journal | Architectural Insights by UrbanClay',
     description: 'Expert guides on sustainable architecture, exposed brick construction, facade design trends, and passive cooling techniques for Indian homes.',
     keywords: ['architecture blog india', 'exposed brick guide', 'sustainable construction blog', 'facade design trends'],

@@ -100,6 +100,8 @@ const nextConfig: NextConfig = {
       { source: '/wiki/leed-certification', destination: '/wiki', permanent: true },
       { source: '/wiki/category/:cat', destination: '/wiki?category=:cat', permanent: true },
       { source: '/products/clay-facade-panels', destination: '/terracotta-panels', permanent: true },
+      // Same city twice (Sanity /bangalore + coded /bengaluru): keep one page so they don't compete
+      { source: '/bangalore', destination: '/bengaluru', permanent: true },
       {
         source: '/flexible-brick-tile',
         destination: '/flexible-brick-tiles',

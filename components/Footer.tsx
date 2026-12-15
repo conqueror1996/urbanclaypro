@@ -75,15 +75,15 @@ export default function Footer({ range: propRange }: { range?: 'clay' | 'hybrid'
                             <ul className="space-y-3 text-[13px] md:text-sm text-[var(--foreground)]/70">
                                 <li className="flex items-center gap-2">
                                     <FooterLink href="/flexible-brick-tiles">Flexible Brick Tiles</FooterLink>
-                                    <Link href="/wiki/vitrification" className="text-[9px] text-[var(--terracotta)]/50 border border-[var(--terracotta)]/30 px-1 rounded hover:bg-[var(--terracotta)]/10 transition-colors">WIKI</Link>
+                                    <Link href="/wiki/wirecut-vs-handmade" className="text-[9px] text-[var(--terracotta)]/50 border border-[var(--terracotta)]/30 px-1 rounded hover:bg-[var(--terracotta)]/10 transition-colors">WIKI</Link>
                                 </li>
                                 <li className="flex items-center gap-2">
                                     <FooterLink href="/terracotta-panels">Facade Systems</FooterLink>
-                                    <Link href="/wiki/rainscreen-cladding" className="text-[9px] text-[var(--terracotta)]/50 border border-[var(--terracotta)]/30 px-1 rounded hover:bg-[var(--terracotta)]/10 transition-colors">WIKI</Link>
+                                    <Link href="/terracotta-panels" className="text-[9px] text-[var(--terracotta)]/50 border border-[var(--terracotta)]/30 px-1 rounded hover:bg-[var(--terracotta)]/10 transition-colors">WIKI</Link>
                                 </li>
                                 <li className="flex items-center gap-2">
                                     <FooterLink href="/exposed-brick">Wirecut Bricks</FooterLink>
-                                    <Link href="/wiki/wirecut-process" className="text-[9px] text-[var(--terracotta)]/50 border border-[var(--terracotta)]/30 px-1 rounded hover:bg-[var(--terracotta)]/10 transition-colors">WIKI</Link>
+                                    <Link href="/wiki/wirecut-vs-handmade" className="text-[9px] text-[var(--terracotta)]/50 border border-[var(--terracotta)]/30 px-1 rounded hover:bg-[var(--terracotta)]/10 transition-colors">WIKI</Link>
                                 </li>
                                 <li><FooterLink href="/terracotta-jali">Terracotta Jaali</FooterLink></li>
                                 <li><FooterLink href="/products">View All Catalog</FooterLink></li>
@@ -107,8 +107,8 @@ export default function Footer({ range: propRange }: { range?: 'clay' | 'hybrid'
                                 <>
                                     <li><FooterLink href="/guide">Selection Guide</FooterLink></li>
                                     <li><FooterLink href="/comparison">Technical Comparison</FooterLink></li>
-                                    <li><FooterLink href="/wiki/thermal-mass">Thermal Mass Guide</FooterLink></li>
-                                    <li><FooterLink href="/wiki/efflorescence">Maintenance Guide</FooterLink></li>
+                                    <li><FooterLink href="/wiki/thermal-conductivity-clay-vs-concrete">Thermal Mass Guide</FooterLink></li>
+                                    <li><FooterLink href="/wiki/efflorescence-guide">Maintenance Guide</FooterLink></li>
                                     <li><FooterLink href="/wiki">Technical Wiki</FooterLink></li>
                                 </>
                             )}

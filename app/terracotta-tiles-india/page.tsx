@@ -181,7 +181,7 @@ export default async function TerracottaTilesIndia({
                                     <p className="text-[#5d554f] mb-6 text-sm leading-relaxed">
                                         Engineered for modern high-rises. Our <strong>terracotta facade panels</strong> provide excellent thermal insulation, acoustic performance, and a sleek, contemporary aesthetic.
                                     </p>
-                                    <Link href="/products/clay-facade-panels" className="text-[var(--terracotta)] font-medium hover:underline flex items-center gap-2">
+                                    <Link href="/terracotta-panels" className="text-[var(--terracotta)] font-medium hover:underline flex items-center gap-2">
                                         View Specifications <span>→</span>
                                     </Link>
                                 </div>
@@ -315,7 +315,7 @@ export default async function TerracottaTilesIndia({
                              */}
                             <Link href="/mumbai" className="p-3 bg-white rounded-lg shadow-sm hover:text-[var(--terracotta)] hover:shadow-md transition-all text-center">Mumbai</Link>
                             <Link href="/delhi" className="p-3 bg-white rounded-lg shadow-sm hover:text-[var(--terracotta)] hover:shadow-md transition-all text-center">Delhi NCR</Link>
-                            <Link href="/bangalore" className="p-3 bg-white rounded-lg shadow-sm hover:text-[var(--terracotta)] hover:shadow-md transition-all text-center">Bangalore</Link>
+                            <Link href="/bengaluru" className="p-3 bg-white rounded-lg shadow-sm hover:text-[var(--terracotta)] hover:shadow-md transition-all text-center">Bangalore</Link>
                             <Link href="/pune" className="p-3 bg-white rounded-lg shadow-sm hover:text-[var(--terracotta)] hover:shadow-md transition-all text-center">Pune</Link>
                             <Link href="/hyderabad" className="p-3 bg-white rounded-lg shadow-sm hover:text-[var(--terracotta)] hover:shadow-md transition-all text-center">Hyderabad</Link>
                             <Link href="/chennai" className="p-3 bg-white rounded-lg shadow-sm hover:text-[var(--terracotta)] hover:shadow-md transition-all text-center">Chennai</Link>

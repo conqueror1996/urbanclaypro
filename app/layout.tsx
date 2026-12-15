@@ -91,11 +91,6 @@ export async function generateMetadata(): Promise<Metadata> {
       creator: "UrbanClay Stone Series",
       publisher: "UrbanClay India",
       manifest: '/manifest.json',
-      alternates: {
-        languages: {
-          'en-IN': '/',
-        },
-      },
       formatDetection: {
         email: false,
         address: false,
@@ -168,12 +163,6 @@ export async function generateMetadata(): Promise<Metadata> {
     creator: "UrbanClay",
     publisher: "UrbanClay",
     manifest: '/manifest.json',
-    alternates: {
-      languages: {
-        'en-IN': '/',
-        'hi-IN': '/',
-      },
-    },
     formatDetection: {
       email: false,
       address: false,
