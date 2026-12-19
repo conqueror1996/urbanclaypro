@@ -159,7 +159,7 @@ export default function WikiHubClient({ initialArticles, categories }: WikiHubCl
                                 <span>{grouped[cat].length} Articles</span>
                                 <Link
                                     href={`/wiki?category=${cat}`}
-                                    className="font-bold text-[var(--terracotta)] uppercase tracking-wider hover:opacity-80"
+                                    className="font-bold text-[var(--terracotta)] uppercase tracking-wider hover:opacity-80 !min-h-0 inline-flex items-center"
                                 >
                                     View All →
                                 </Link>

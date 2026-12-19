@@ -72,18 +72,18 @@ export default function Footer({ range: propRange }: { range?: 'clay' | 'hybrid'
                                 <li><FooterLink href="/products?range=hybrid">View All Catalog</FooterLink></li>
                             </ul>
                         ) : (
-                            <ul className="space-y-3 text-[13px] md:text-sm text-[var(--foreground)]/70">
+                            <ul className="space-y-2.5 md:space-y-3 text-[13px] md:text-sm text-[var(--foreground)]/70">
                                 <li className="flex items-center gap-2">
                                     <FooterLink href="/flexible-brick-tiles">Flexible Brick Tiles</FooterLink>
-                                    <Link href="/wiki/wirecut-vs-handmade" className="text-[9px] text-[var(--terracotta)]/50 border border-[var(--terracotta)]/30 px-1 rounded hover:bg-[var(--terracotta)]/10 transition-colors">WIKI</Link>
+                                    <Link href="/wiki/wirecut-vs-handmade" className={WIKI_BADGE_CLASS}>WIKI</Link>
                                 </li>
                                 <li className="flex items-center gap-2">
                                     <FooterLink href="/terracotta-panels">Facade Systems</FooterLink>
-                                    <Link href="/terracotta-panels" className="text-[9px] text-[var(--terracotta)]/50 border border-[var(--terracotta)]/30 px-1 rounded hover:bg-[var(--terracotta)]/10 transition-colors">WIKI</Link>
+                                    <Link href="/terracotta-panels" className={WIKI_BADGE_CLASS}>WIKI</Link>
                                 </li>
                                 <li className="flex items-center gap-2">
                                     <FooterLink href="/exposed-brick">Wirecut Bricks</FooterLink>
-                                    <Link href="/wiki/wirecut-vs-handmade" className="text-[9px] text-[var(--terracotta)]/50 border border-[var(--terracotta)]/30 px-1 rounded hover:bg-[var(--terracotta)]/10 transition-colors">WIKI</Link>
+                                    <Link href="/wiki/wirecut-vs-handmade" className={WIKI_BADGE_CLASS}>WIKI</Link>
                                 </li>
                                 <li><FooterLink href="/terracotta-jali">Terracotta Jaali</FooterLink></li>
                                 <li><FooterLink href="/products">View All Catalog</FooterLink></li>
@@ -267,6 +267,9 @@ function FooterSection({ title, children }: { title: string, children: React.Rea
     );
 }
 
+const WIKI_BADGE_CLASS =
+    '!min-h-0 inline-flex items-center !text-[9px] !leading-none font-bold text-[var(--terracotta)]/75 border border-[var(--terracotta)]/35 px-1.5 py-0.5 rounded hover:bg-[var(--terracotta)]/10 transition-colors shrink-0';
+
 function FooterLink({ href, children, onClick }: { href: string; children: React.ReactNode; onClick?: (e: React.MouseEvent) => void }) {
     const { range } = useMaterialRange();
     const rangeAwareHref = range === 'hybrid' && !href.startsWith('http') && !href.includes('range=')
@@ -274,7 +277,7 @@ function FooterLink({ href, children, onClick }: { href: string; children: React
         : href;
         
     return (
-        <Link href={rangeAwareHref} onClick={onClick} className="text-[var(--foreground)]/80 hover:text-[var(--terracotta)] hover:translate-x-1 transition-all duration-300 inline-block font-normal">
+        <Link href={rangeAwareHref} onClick={onClick} className="text-[var(--foreground)]/80 hover:text-[var(--terracotta)] hover:translate-x-1 transition-all duration-300 inline-block !min-h-0 py-0.5 font-normal">
             {children}
         </Link>
     );

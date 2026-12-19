@@ -210,10 +210,10 @@ export default async function WikiArticlePage({ params, searchParams }: PageProp
 
                 {/* Breadcrumbs */}
                 <div className="flex items-center text-xs md:text-sm text-gray-600 mb-8 border-b border-gray-100 pb-4">
-                    <Link href="/wiki" className="hover:text-[var(--terracotta)] font-medium">Wiki</Link>
-                    <span className="mx-2">/</span>
-                    <Link href={`/wiki?category=${article.category}`} className="hover:text-[var(--terracotta)] capitalize">{article.category}</Link>
-                    <span className="mx-2">/</span>
+                    <Link href="/wiki" className="hover:text-[var(--terracotta)] font-medium !min-h-0 inline-flex items-center whitespace-nowrap">Wiki</Link>
+                    <span className="mx-2 shrink-0">/</span>
+                    <Link href={`/wiki?category=${article.category}`} className="hover:text-[var(--terracotta)] capitalize !min-h-0 inline-flex items-center whitespace-nowrap">{article.category}</Link>
+                    <span className="mx-2 shrink-0">/</span>
                     <span className="text-gray-900 truncate max-w-[300px] border-b border-dotted border-gray-300">{article.title}</span>
                 </div>
 
