@@ -41,7 +41,7 @@ export default async function CommercialPage({
 }) {
     const params = await searchParams;
     const resolvedRange = await resolveRequestRange(params.range);
-    if (resolvedRange === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/products?range=hybrid');
+    if (resolvedRange === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/stone-series/products');
     return (
         <div className="bg-white min-h-screen text-[#2A1E16]">
             <JsonLd data={generateEnterpriseClayFacadeGraph('commercial')} />

@@ -25,7 +25,7 @@ const ParallaxProjectCard = ({ project, index, isMixed, isLarge, range }: { proj
 
     return (
         <Link
-            href={`/projects/${project.slug || '#'}${range === 'hybrid' ? '?range=hybrid' : ''}`}
+            href={`${range === 'hybrid' ? '/stone-series' : ''}/projects/${project.slug || '#'}`}
             className={`
                 ${isMixed
                     ? `block h-full ${isLarge ? 'md:col-span-2' : 'md:col-span-1'}`
@@ -125,7 +125,7 @@ export default function Projects({ projects = [], showLink = true, layoutMode = 
 
             {showLink && (
                 <div className="text-center mt-16">
-                    <Link href={`/projects${range === 'hybrid' ? '?range=hybrid' : ''}`} className="btn-link-dotted text-[10px] md:text-xs font-semibold uppercase tracking-[0.2em]">
+                    <Link href={`${range === 'hybrid' ? '/stone-series' : ''}/projects`} className="btn-link-dotted text-[10px] md:text-xs font-semibold uppercase tracking-[0.2em]">
                         View All Projects
                         <span>→</span>
                     </Link>

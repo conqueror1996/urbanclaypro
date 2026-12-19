@@ -161,16 +161,16 @@ const CLASSIC_PILLAR_ROUTES = new Set([
  */
 export function getInspirationHref(productSlug: string | undefined, range: 'clay' | 'hybrid'): string {
     const clean = (productSlug || '').trim().replace(/^\/+/, '');
-    const suffix = range === 'hybrid' ? '?range=hybrid' : '';
+    const stonePrefix = range === 'hybrid' ? '/stone-series' : '';
 
     if (!clean || clean === 'products') {
-        return `/products${suffix}`;
+        return `${stonePrefix}/products`;
     }
     if (clean.startsWith('products/')) {
-        return `/${clean}${suffix}`;
+        return `${stonePrefix}/${clean}`;
     }
     if (range === 'clay' && CLASSIC_PILLAR_ROUTES.has(clean)) {
         return `/${clean}`;
     }
-    return `/products/${clean}${suffix}`;
+    return `${stonePrefix}/products/${clean}`;
 }

@@ -48,28 +48,28 @@ const HYBRID_CATEGORIES = [
     {
         title: 'Cultured Stone Cladding',
         subtitle: '60% Lighter Stone Veneer',
-        href: '/products/cultured-stone?range=hybrid',
+        href: '/stone-series/products/cultured-stone',
         color: 'from-[#8c7b70] to-[#5d554f]',
         image: '/images/products/hybrid/cultured_stone.png'
     },
     {
         title: 'EarthCast Brick Tile',
         subtitle: 'Zero-Efflorescence Concrete',
-        href: '/products/concrete-brick-tile?range=hybrid',
+        href: '/stone-series/products/concrete-brick-tile',
         color: 'from-[#6b7280] to-[#374151]',
         image: '/images/products/hybrid/earthcast.webp'
     },
     {
         title: 'Flexible Sheet Stone',
         subtitle: 'Curved & Column Veneer',
-        href: '/products/flexible-sheet?range=hybrid',
+        href: '/stone-series/products/flexible-sheet',
         color: 'from-[#374151] to-[#111827]',
         image: '/images/products/hybrid/flexible-sheet.webp'
     },
     {
         title: 'Rope Weave Panels',
         subtitle: '3D Relief Architecture',
-        href: '/products/rope-weave?range=hybrid',
+        href: '/stone-series/products/rope-weave',
         color: 'from-[#9ca3af] to-[#4b5563]',
         image: '/images/products/hybrid/rope-knit.webp'
     }
@@ -110,7 +110,7 @@ export default function MegaMenu({ onClose, onMouseEnter, onMouseLeave, currentR
                                 : 'Cultured stone, concrete brick, flexible sheet, and woven cladding — engineered for performance.'}
                         </p>
                         <Link 
-                            href={`/products${activeRange === 'hybrid' ? '?range=hybrid' : ''}`} 
+                            href={`${activeRange === 'hybrid' ? '/stone-series' : ''}/products`} 
                             className="text-xs font-bold uppercase tracking-wider text-[var(--terracotta)] hover:text-[var(--ink)] transition-colors flex items-center gap-2"
                         >
                             View Full Catalog

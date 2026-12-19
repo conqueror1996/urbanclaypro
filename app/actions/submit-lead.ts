@@ -71,12 +71,19 @@ export async function submitLead(rawFormData: any) {
             }
         }
 
+        // Which range the visitor was on (Stone pages live under /stone-series)
+        const isStoneEnquiry =
+            headersList.get('x-uc-range') === 'hybrid' ||
+            (headersList.get('referer') || '').includes('/stone-series');
+        const series = isStoneEnquiry ? 'Stone Series' : 'Clay Series';
+
         // 3. Save to Sanity
         const doc = {
             _type: 'lead' as const,
             name: formData.name,
             role: formData.role,
             product: formData.product,
+            series,
             firmName: formData.firmName,
             city: formData.city,
             country: formData.country,
@@ -103,7 +110,7 @@ export async function submitLead(rawFormData: any) {
         // Sent before the CMS save so a CMS problem can never lose the enquiry. Max 5 s; never throws.
         await sendToSalesApp(
             formData,
-            rawFormData.source || (formData.isSampleRequest ? 'Sample request' : 'Quote form'),
+            `${isStoneEnquiry ? 'Stone Series · ' : ''}${rawFormData.source || (formData.isSampleRequest ? 'Sample request' : 'Quote form')}`,
             headersList.get('referer') || undefined,
         )
 

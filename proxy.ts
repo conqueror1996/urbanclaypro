@@ -1,7 +1,36 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { isValidAdminToken } from '@/lib/auth-constants';
-import { isHybridHost } from '@/lib/range-resolver';
+import { isStonePath, stripStonePrefix, addStonePrefix } from '@/lib/stone-url';
+import { HYBRID_COLLECTIONS, HYBRID_PRODUCTS, HYBRID_PROJECTS } from '@/lib/hybrid-catalog';
+
+// Built-in Stone addresses: opened without /stone-series they get a real 301 at the edge.
+const STONE_CATEGORY_SLUGS = new Set(HYBRID_COLLECTIONS.map(c => c.slug));
+const STONE_PRODUCT_SLUGS = new Set(HYBRID_PRODUCTS.map(p => p.slug));
+const STONE_PROJECT_SLUGS = new Set(HYBRID_PROJECTS.map(p => p.slug));
+
+function isBuiltInStonePath(pathname: string): boolean {
+    const parts = pathname.split('/').filter(Boolean);
+    if (parts[0] === 'products' && parts[1]) {
+        return STONE_CATEGORY_SLUGS.has(parts[1]) || (parts.length === 2 && STONE_PRODUCT_SLUGS.has(parts[1])) || (parts.length === 3 && STONE_PRODUCT_SLUGS.has(parts[2]) && STONE_CATEGORY_SLUGS.has(parts[1]));
+    }
+    if (parts[0] === 'projects' && parts[1]) return STONE_PROJECT_SLUGS.has(parts[1]);
+    return false;
+}
+
+// Old Stone Series domain (owned, not used). Any traffic that reaches us is sent to claytile.in/stone-series.
+const OLD_STONE_HOSTS = ['urbanclay.in', 'www.urbanclay.in'];
+
+// Paths that never take part in Clay/Stone routing.
+function isRangeNeutral(pathname: string): boolean {
+    return (
+        pathname.startsWith('/api/') ||
+        pathname.startsWith('/_next/') ||
+        pathname.startsWith('/dashboard') ||
+        pathname.startsWith('/studio') ||
+        /\.[a-z0-9]+$/i.test(pathname)
+    );
+}
 
 // Aggressive SEO/scraper bots to block from consuming server bandwidth.
 // Verified search engines and AI citation crawlers (Googlebot, Bingbot, GPTBot,
@@ -89,20 +118,51 @@ export function proxy(request: NextRequest) {
         }
     }
 
-    // Resolve active range cleanly from query override or hostname and forward to RSC
-    const rangeParam = searchParams.get('range');
-    const host = request.headers.get('x-forwarded-host') || request.headers.get('host') || '';
-    const resolvedRange =
-        rangeParam === 'hybrid'
-            ? 'hybrid'
-            : rangeParam === 'clay'
-                ? 'clay'
-                : isHybridHost(host)
-                    ? 'hybrid'
-                    : 'clay';
+    const host = (request.headers.get('x-forwarded-host') || request.headers.get('host') || '').toLowerCase().split(':')[0];
+
+    // 1. Old Stone domain -> same page on claytile.in/stone-series (301)
+    if (OLD_STONE_HOSTS.includes(host) && (request.method === 'GET' || request.method === 'HEAD')) {
+        const target = new URL(`https://claytile.in${isRangeNeutral(pathname) ? pathname : addStonePrefix(stripStonePrefix(pathname))}`);
+        searchParams.forEach((v, k) => { if (k !== 'range') target.searchParams.set(k, v); });
+        return NextResponse.redirect(target, 301);
+    }
 
     const requestHeaders = new Headers(request.headers);
-    requestHeaders.set('x-uc-range', resolvedRange);
+
+    if (!isRangeNeutral(pathname) || isStonePath(pathname)) {
+        const rangeParam = searchParams.get('range');
+
+        // 2. Legacy ?range= links -> clean URLs (301). Stone always lives under /stone-series.
+        const isPageLoad = request.method === 'GET' || request.method === 'HEAD';
+        if (isPageLoad && (rangeParam === 'hybrid' || rangeParam === 'clay')) {
+            const url = request.nextUrl.clone();
+            url.searchParams.delete('range');
+            url.pathname = rangeParam === 'hybrid'
+                ? addStonePrefix(pathname)
+                : stripStonePrefix(pathname);
+            return NextResponse.redirect(url, 301);
+        }
+
+        // 2b. Built-in Stone products/categories/projects opened at a Clay address
+        if (isPageLoad && !isStonePath(pathname) && isBuiltInStonePath(pathname)) {
+            const url = request.nextUrl.clone();
+            url.pathname = addStonePrefix(pathname);
+            return NextResponse.redirect(url, 301);
+        }
+
+        // 3. /stone-series/* is served by the same pages in Stone mode
+        if (isStonePath(pathname)) {
+            requestHeaders.set('x-uc-range', 'hybrid');
+            requestHeaders.set('x-uc-path', pathname);
+            const url = request.nextUrl.clone();
+            url.pathname = stripStonePrefix(pathname);
+            return NextResponse.rewrite(url, { request: { headers: requestHeaders } });
+        }
+    }
+
+    // 4. Everything else is Clay Series
+    requestHeaders.set('x-uc-range', 'clay');
+    requestHeaders.set('x-uc-path', pathname);
 
     return NextResponse.next({
         request: {

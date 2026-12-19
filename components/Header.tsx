@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useSyncExternalStore } from 'react';
+import { stoneHref, stripStonePrefix } from '@/lib/stone-url';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname, useSearchParams } from 'next/navigation';
@@ -114,7 +115,7 @@ export default function Header({ hideAnnouncement = false, range: propRange }: {
                                 transition={{ type: "spring", stiffness: 100, damping: 20, delay: 0.1 }}
                                 className="w-full"
                             >
-                                <Link href={range === 'hybrid' ? '/products?range=hybrid' : '/flexible-brick-tiles'} className="group relative w-full block bg-[var(--background)] hover:bg-[#F0F0F0] transition-colors duration-500 z-50 overflow-hidden mb-2 shadow-sm border-b border-[#E5E7EB]">
+                                <Link href={range === 'hybrid' ? '/stone-series/products' : '/flexible-brick-tiles'} className="group relative w-full block bg-[var(--background)] hover:bg-[#F0F0F0] transition-colors duration-500 z-50 overflow-hidden mb-2 shadow-sm border-b border-[#E5E7EB]">
                                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 md:py-2.5 flex items-center justify-center relative z-10">
                                         <span className="text-[var(--foreground)] text-[9px] sm:text-[10px] md:text-xs font-medium tracking-[0.1em] sm:tracking-[0.15em] md:tracking-[0.2em] text-center flex items-center justify-center gap-1 sm:gap-1.5 uppercase px-2">
                                             <span className="animate-pulse origin-bottom group-hover:animate-bounce">🚀</span>
@@ -135,7 +136,7 @@ export default function Header({ hideAnnouncement = false, range: propRange }: {
             )}
 
             <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 lg:gap-8 relative pt-1 md:pt-2">
-                <Link href={range === 'hybrid' ? '/?range=hybrid' : '/'} className="flex items-center group relative z-50 shrink-0">
+                <Link href={range === 'hybrid' ? '/stone-series' : '/'} className="flex items-center group relative z-50 shrink-0">
                     <Image
                         src={range === 'hybrid' ? "/urbanclay-hybrid-logo.png" : "/urbanclay-logo.png"}
                         alt={range === 'hybrid' ? "UrbanClay Stone Series Logo" : "UrbanClay Clay Series Logo"}
@@ -155,11 +156,9 @@ export default function Header({ hideAnnouncement = false, range: propRange }: {
                 <nav className="hidden md:flex flex-1 justify-center items-center gap-5 lg:gap-8 h-full relative z-50">
                     {navLinks.map((link) => {
                         const isSpecial = link.isSpecial;
-                        const isActive = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href));
+                        const isActive = stripStonePrefix(pathname || '/') === link.href || (link.href !== '/' && stripStonePrefix(pathname || '/').startsWith(link.href));
                         
-                        const rangeAwareHref = range === 'hybrid'
-                            ? `${link.href}${link.href.includes('?') ? '&' : '?'}range=hybrid`
-                            : link.href;
+                        const rangeAwareHref = range === 'hybrid' ? stoneHref(link.href) : link.href;
 
                         return (
                             <div

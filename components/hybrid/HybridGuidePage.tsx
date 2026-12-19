@@ -15,7 +15,7 @@ const PRODUCTS = [
         image: '/images/products/hybrid/cultured_stone.png',
         bestFor: ['Natural stone aesthetic at fraction of cost', 'Feature walls & accent facades', 'Residential & boutique commercial', 'Large format panels needed'],
         specs: { thickness: '25–35mm', weight: '45–55 kg/m²', finish: 'Natural Stone Texture', system: 'Mortar Bed' },
-        link: '/products/cultured-stone?range=hybrid',
+        link: '/stone-series/products/cultured-stone',
     },
     {
         id: 'earthcast',
@@ -25,7 +25,7 @@ const PRODUCTS = [
         image: '/images/products/hybrid/earthcast.webp',
         bestFor: ['Industrial / loft aesthetic', 'Interior feature walls', 'Commercial & F&B spaces', 'Uniform, grid-like pattern required'],
         specs: { thickness: '20–28mm', weight: '38–48 kg/m²', finish: 'Smooth / Sandblast', system: 'Adhesive / Mortar' },
-        link: '/products/concrete-brick-tile?range=hybrid',
+        link: '/stone-series/products/concrete-brick-tile',
     },
     {
         id: 'flexible-sheet',
@@ -35,7 +35,7 @@ const PRODUCTS = [
         image: '/images/products/hybrid/flexible-sheet.webp',
         bestFor: ['Curved walls & columns', 'Soffit and ceiling cladding', 'Fast installation on flat surfaces', 'Lightweight requirement'],
         specs: { thickness: '8–12mm', weight: '12–18 kg/m²', finish: 'Stone / Brick', system: 'Adhesive Bond' },
-        link: '/products/flexible-sheet?range=hybrid',
+        link: '/stone-series/products/flexible-sheet',
     },
     {
         id: 'rope-weave',
@@ -45,7 +45,7 @@ const PRODUCTS = [
         image: '/images/products/hybrid/rope-knit.webp',
         bestFor: ['Luxury interior feature walls', 'Hotel lobbies & reception', 'Statement retail environments', 'High-touch experiential spaces'],
         specs: { thickness: '30–40mm', weight: '50–60 kg/m²', finish: 'Rope Weave Relief', system: 'Mortar Bed' },
-        link: '/products/rope-weave?range=hybrid',
+        link: '/stone-series/products/rope-weave',
     },
 ];
 
@@ -377,7 +377,7 @@ export default function HybridGuidePage() {
                     <h2 className="font-serif text-4xl text-gray-900 mb-4">Ready to Specify?</h2>
                     <p className="text-gray-500 mb-8">Talk to our team about your project — samples, pricing, and technical drawings available.</p>
                     <Link
-                        href="/contact?range=hybrid"
+                        href="/stone-series/contact"
                         className="inline-block px-10 py-4 rounded-full text-white font-bold text-sm shadow-lg transition-all hover:opacity-90"
                         style={{ backgroundColor: '#4A6B82' }}
                     >

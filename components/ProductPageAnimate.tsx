@@ -21,6 +21,8 @@ import SocialShare from '@/components/SocialShare';
 import { generateLuxurySpecs, generateArtisticDescription, generateUniqueNarrative } from '@/lib/catalogue-content';
 import QuoteModal from '@/components/QuoteModal'; // Assuming this exists or used by QuoteUrl logic
 import { priceUnit } from '@/lib/price-unit';
+import { rangeHref } from '@/lib/stone-url';
+import { useMaterialRange } from '@/context/MaterialRangeContext';
 
 type ResourceFileRef = {
     fileUrl?: string;
@@ -42,6 +44,8 @@ interface ProductPageAnimateProps {
 }
 
 const CuratedProductCard = ({ product }: { product: Product }) => {
+    const { range: series } = useMaterialRange();
+    const cardHref = rangeHref(`/products/${product.category?.slug ? `${product.category.slug}/` : ''}${product.slug}`, series);
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
     // Combine main image and variants, filtering duplicates and nulls
@@ -63,7 +67,7 @@ const CuratedProductCard = ({ product }: { product: Product }) => {
     const activeImage = images[currentImageIndex];
 
     return (
-        <Link href={`/products/${product.slug}`} className="group block h-full bg-[var(--background)] rounded-3xl p-6 border border-[var(--line)] hover:border-[var(--terracotta)]/30 transition-all shadow-sm hover:shadow-xl">
+        <Link href={cardHref} className="group block h-full bg-[var(--background)] rounded-3xl p-6 border border-[var(--line)] hover:border-[var(--terracotta)]/30 transition-all shadow-sm hover:shadow-xl">
             <div className="aspect-[3/4] bg-[var(--sand)] rounded-xl overflow-hidden relative mb-4">
                 <AnimatePresence mode='wait'>
                     {activeImage && (

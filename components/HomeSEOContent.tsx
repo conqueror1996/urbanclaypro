@@ -8,7 +8,7 @@ interface HomeSEOContentProps {
 
 export default function HomeSEOContent({ range = 'clay' }: HomeSEOContentProps) {
     const isModern = range === 'hybrid';
-    const suffix = isModern ? '?range=hybrid' : '';
+    const stonePrefix = isModern ? '/stone-series' : '';
     const faqs = isModern ? HYBRID_HOMEPAGE_FAQS : CLASSIC_HOMEPAGE_FAQS;
 
     const cities = isModern
@@ -38,10 +38,10 @@ export default function HomeSEOContent({ range = 'clay' }: HomeSEOContentProps) 
                     <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                         {(isModern
                             ? [
-                                { title: 'Cultured Stone', spec: '₹110–₹160/sqft • 25–35mm • 45–55 kg/m²', href: `/products/cultured-stone${suffix}` },
-                                { title: 'EarthCast Brick Tile', spec: '₹85–₹130/sqft • 20–28mm • ≥20 MPa', href: `/products/concrete-brick-tile${suffix}` },
-                                { title: 'Flexible Sheet Stone', spec: '₹95–₹140/sqft • 8–12mm • Curves 50cm', href: `/products/flexible-sheet${suffix}` },
-                                { title: 'Rope Weave 3D Panels', spec: '₹140–₹180/sqft • 30–40mm • Feature Walls', href: `/products/rope-weave${suffix}` },
+                                { title: 'Cultured Stone', spec: '₹110–₹160/sqft • 25–35mm • 45–55 kg/m²', href: `${stonePrefix}/products/cultured-stone` },
+                                { title: 'EarthCast Brick Tile', spec: '₹85–₹130/sqft • 20–28mm • ≥20 MPa', href: `${stonePrefix}/products/concrete-brick-tile` },
+                                { title: 'Flexible Sheet Stone', spec: '₹95–₹140/sqft • 8–12mm • Curves 50cm', href: `${stonePrefix}/products/flexible-sheet` },
+                                { title: 'Rope Weave 3D Panels', spec: '₹140–₹180/sqft • 30–40mm • Feature Walls', href: `${stonePrefix}/products/rope-weave` },
                             ]
                             : [
                                 { title: 'Flexible Brick Tiles', spec: '₹85–₹150/sqft • 3mm • 6–8 kg/m²', href: '/flexible-brick-tiles' },
@@ -78,7 +78,7 @@ export default function HomeSEOContent({ range = 'clay' }: HomeSEOContentProps) 
                             </h2>
                         </div>
                         <Link
-                            href={`/comparison${suffix}`}
+                            href={`${stonePrefix}/comparison`}
                             className="text-xs font-bold uppercase tracking-widest text-[var(--terracotta)] hover:underline"
                         >
                             Full Comparison Matrix →
@@ -168,7 +168,7 @@ export default function HomeSEOContent({ range = 'clay' }: HomeSEOContentProps) 
                                 return (
                                     <Link
                                         key={city}
-                                        href={`/${slug}${suffix}`}
+                                        href={`${stonePrefix}/${slug}`}
                                         className="px-3 py-1 rounded-full text-xs border border-[var(--line)] bg-white hover:border-[var(--terracotta)] hover:text-[var(--terracotta)] transition-colors"
                                     >
                                         {city}
@@ -179,13 +179,13 @@ export default function HomeSEOContent({ range = 'clay' }: HomeSEOContentProps) 
                     </div>
                     <div className="shrink-0 flex gap-3">
                         <Link
-                            href={`/guide${suffix}`}
+                            href={`${stonePrefix}/guide`}
                             className="px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider border border-[var(--line)] bg-white hover:border-[var(--terracotta)] transition-colors"
                         >
                             Selection Guide
                         </Link>
                         <Link
-                            href={`/architects${suffix}`}
+                            href={`${stonePrefix}/architects`}
                             className="px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[var(--terracotta)] text-white hover:opacity-90 transition-opacity"
                         >
                             For Architects →

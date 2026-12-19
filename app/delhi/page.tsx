@@ -53,19 +53,19 @@ export async function generateMetadata(
             openGraph: {
                 title: 'Stone Cladding Delhi NCR | For Architects & Developers | UrbanClay',
                 description: "Delhi NCR's premium stone cladding for architects & developers. Gurgaon villas, Noida IT campuses, Delhi commercial. From ₹85/sqft.",
-                url: 'https://urbanclay.in/delhi',
+                url: 'https://claytile.in/stone-series/delhi',
                 siteName: 'UrbanClay Stone Series',
                 locale: 'en_IN',
                 type: 'website',
-                images: [{ url: 'https://urbanclay.in/og-image-modern.png', width: 1200, height: 630, alt: 'UrbanClay Stone Series — Stone Cladding Delhi NCR' }]
+                images: [{ url: 'https://claytile.in/og-image-modern.png', width: 1200, height: 630, alt: 'UrbanClay Stone Series — Stone Cladding Delhi NCR' }]
             },
             twitter: {
                 card: 'summary_large_image',
                 title: 'Stone Cladding Delhi NCR | For Architects & Developers | UrbanClay',
                 description: "Delhi NCR's premium stone cladding for architects & developers. From ₹85/sqft.",
-                images: ['https://urbanclay.in/og-image-modern.png']
+                images: ['https://claytile.in/og-image-modern.png']
             },
-            alternates: { canonical: 'https://urbanclay.in/delhi' }
+            alternates: { canonical: 'https://claytile.in/stone-series/delhi' }
         };
     }
 
@@ -133,7 +133,7 @@ const classicLocalBusinessSchema = {
     ],
     hasMap: 'https://maps.google.com/?q=Delhi+NCR+India',
     openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '18:00' },
-    sameAs: ['https://urbanclay.in', 'https://claytile.in'],
+    sameAs: ['https://claytile.in/stone-series', 'https://claytile.in'],
     priceRange: '₹₹',
 };
 
@@ -177,10 +177,10 @@ const classicBreadcrumbSchema = {
 const modernLocalBusinessSchema = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
-    '@id': 'https://urbanclay.in/delhi#business',
+    '@id': 'https://claytile.in/stone-series/delhi#business',
     name: 'UrbanClay Stone Series — Engineered Stone Cladding Delhi NCR',
     description: 'Cultured stone cladding, EarthCast brick tiles, flexible stone panels and engineered stone facade systems for Delhi NCR architects, builders and developers.',
-    url: 'https://urbanclay.in/delhi',
+    url: 'https://claytile.in/stone-series/delhi',
     telephone: '+91-8080081951',
     email: 'info@urbanclay.in',
     address: {
@@ -200,7 +200,7 @@ const modernLocalBusinessSchema = {
     ],
     hasMap: 'https://maps.google.com/?q=Delhi+NCR+India',
     openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '18:00' },
-    sameAs: ['https://urbanclay.in', 'https://claytile.in'],
+    sameAs: ['https://claytile.in/stone-series', 'https://claytile.in'],
     priceRange: '₹₹₹',
 };
 
@@ -220,7 +220,7 @@ const modernServiceSchema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: 'Engineered Stone Cladding Supply — Delhi NCR',
-    provider: { '@id': 'https://urbanclay.in/delhi#business' },
+    provider: { '@id': 'https://claytile.in/stone-series/delhi#business' },
     areaServed: { '@type': 'City', name: 'Delhi NCR', containedInPlace: { '@type': 'Country', name: 'India' } },
     serviceType: 'Engineered Stone & Cultured Stone Cladding Supply',
     description: 'Supply of cultured stone cladding, EarthCast brick tiles, flexible stone sheets and rope weave panels for architects, builders and developers across Delhi NCR.',
@@ -234,8 +234,8 @@ const modernBreadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'UrbanClay Stone Series', item: 'https://urbanclay.in' },
-        { '@type': 'ListItem', position: 2, name: 'Delhi NCR', item: 'https://urbanclay.in/delhi' },
+        { '@type': 'ListItem', position: 1, name: 'UrbanClay Stone Series', item: 'https://claytile.in/stone-series' },
+        { '@type': 'ListItem', position: 2, name: 'Delhi NCR', item: 'https://claytile.in/stone-series/delhi' },
     ],
 };
 
@@ -259,12 +259,12 @@ const CLASSIC_DELHI_AREAS = [
 ];
 
 const MODERN_PRODUCTS = [
-    { name: 'Cultured Stone', href: '/products?range=hybrid', desc: 'Irregular fieldstone panels for Lutyens bungalows, boundary walls, and Gurgaon villa gates.', from: '₹110' },
-    { name: 'EarthCast Brick Tile', href: '/products?range=hybrid', desc: 'Engineered brick-look cladding for Cyber City campuses, Noida IT towers and commercial facades.', from: '₹85' },
-    { name: 'Flexible Stone Sheet', href: '/products?range=hybrid', desc: 'Ultra-thin mesh-backed panels for curved facades, columns and Delhi high-rise lift lobbies.', from: '₹95' },
-    { name: 'Rope Weave Cladding', href: '/products?range=hybrid', desc: 'Textured 3D cladding for Vasant Vihar luxury villas and boutique hospitality feature walls.', from: '₹140' },
-    { name: 'Stack Stone', href: '/products?range=hybrid', desc: 'Horizontal ledgestone for ultra-modern GK and Greater Kailash premium residences.', from: '₹100' },
-    { name: 'Ledge Stone', href: '/products?range=hybrid', desc: 'Garden walls, terrace features and Noida Expressway corporate lobby accents.', from: '₹95' },
+    { name: 'Cultured Stone', href: '/stone-series/products', desc: 'Irregular fieldstone panels for Lutyens bungalows, boundary walls, and Gurgaon villa gates.', from: '₹110' },
+    { name: 'EarthCast Brick Tile', href: '/stone-series/products', desc: 'Engineered brick-look cladding for Cyber City campuses, Noida IT towers and commercial facades.', from: '₹85' },
+    { name: 'Flexible Stone Sheet', href: '/stone-series/products', desc: 'Ultra-thin mesh-backed panels for curved facades, columns and Delhi high-rise lift lobbies.', from: '₹95' },
+    { name: 'Rope Weave Cladding', href: '/stone-series/products', desc: 'Textured 3D cladding for Vasant Vihar luxury villas and boutique hospitality feature walls.', from: '₹140' },
+    { name: 'Stack Stone', href: '/stone-series/products', desc: 'Horizontal ledgestone for ultra-modern GK and Greater Kailash premium residences.', from: '₹100' },
+    { name: 'Ledge Stone', href: '/stone-series/products', desc: 'Garden walls, terrace features and Noida Expressway corporate lobby accents.', from: '₹95' },
 ];
 
 const DELHI_AREAS = [
@@ -320,7 +320,7 @@ export default async function DelhiPage(
                             <div className="max-w-4xl">
                                 {/* Breadcrumb */}
                                 <nav className="flex items-center gap-2 text-xs mb-10 font-medium" style={{ color: '#6B8FA3' }}>
-                                    <Link href="/?range=hybrid" className="hover:text-white transition-colors">UrbanClay Stone Series</Link>
+                                    <Link href="/stone-series" className="hover:text-white transition-colors">UrbanClay Stone Series</Link>
                                     <span className="opacity-40">›</span>
                                     <span style={{ color: '#94A3B8' }}>Delhi NCR</span>
                                 </nav>
@@ -353,14 +353,14 @@ export default async function DelhiPage(
                                 {/* CTAs */}
                                 <div className="flex flex-wrap gap-4 mb-16">
                                     <Link
-                                        href="/contact?range=hybrid"
+                                        href="/stone-series/contact"
                                         className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-sm text-white transition-all hover:scale-[1.02] hover:shadow-xl"
                                         style={{ backgroundColor: '#4A6B82', boxShadow: '0 8px 32px rgba(74,107,130,0.35)' }}
                                     >
                                         Request Free Sample <span>→</span>
                                     </Link>
                                     <Link
-                                        href="/products?range=hybrid"
+                                        href="/stone-series/products"
                                         className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-sm transition-all hover:bg-white/10"
                                         style={{ border: '1px solid rgba(255,255,255,0.15)', color: '#E2E8F0' }}
                                     >
@@ -500,14 +500,14 @@ export default async function DelhiPage(
                             </p>
                             <div className="flex flex-wrap gap-4 justify-center">
                                 <Link
-                                    href="/contact?range=hybrid"
+                                    href="/stone-series/contact"
                                     className="inline-block px-10 py-4 rounded-xl text-white font-bold text-sm shadow-lg transition-all hover:opacity-90"
                                     style={{ backgroundColor: '#4A6B82' }}
                                 >
                                     Request Free Samples →
                                 </Link>
                                 <Link
-                                    href="/guide?range=hybrid"
+                                    href="/stone-series/guide"
                                     className="inline-block px-10 py-4 rounded-xl border border-white/20 text-[#F5F0EB] font-bold text-sm hover:bg-white/10 transition-all"
                                 >
                                     Read Buyer&apos;s Guide

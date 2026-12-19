@@ -62,7 +62,7 @@ const SYSTEMS: Record<string, RecommendedSystem> = {
         name: "Flexible Brick Tile System",
         description: "Ultra-lightweight, bendable clay tiles perfect for retrofits and curved surfaces.",
         specs: ["Weight: 4-5 kg/sqm", "Thickness: 2-3 mm", "Installation: Dry/Wet adhesive"],
-        link: "/products/flexible-brick-tiles",
+        link: "/flexible-brick-tiles",
         image: "/images/flexible-brick-showcase.png"
     },
     jali: {

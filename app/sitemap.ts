@@ -23,83 +23,90 @@ function deduplicateEntries(entries: MetadataRoute.Sitemap): MetadataRoute.Sitem
     return result;
 }
 
+// Stone Series pages, all on claytile.in under /stone-series
+async function stoneSeriesEntries(now: string): Promise<MetadataRoute.Sitemap> {
+    const [modernProducts, modernProjects] = await Promise.all([
+        getProducts('hybrid'),
+        getProjects('hybrid'),
+    ]);
+
+    const modernCoreRoutes: MetadataRoute.Sitemap = [
+        { route: '', priority: 1.0, freq: 'weekly' as const },
+        { route: '/products', priority: 0.95, freq: 'weekly' as const },
+        { route: '/guide', priority: 0.9, freq: 'weekly' as const },
+        { route: '/architects', priority: 0.9, freq: 'weekly' as const },
+        { route: '/comparison', priority: 0.9, freq: 'weekly' as const },
+        { route: '/projects', priority: 0.85, freq: 'weekly' as const },
+        { route: '/contact', priority: 0.85, freq: 'monthly' as const },
+        { route: '/about', priority: 0.8, freq: 'monthly' as const },
+        { route: '/our-story', priority: 0.75, freq: 'monthly' as const },
+    ].map(({ route, priority, freq }) => ({
+        url: `${MODERN_DOMAIN}${route}`,
+        lastModified: now,
+        changeFrequency: freq,
+        priority,
+    }));
+
+    const modernCategoryRoutes: MetadataRoute.Sitemap = HYBRID_COLLECTIONS.map((col) => ({
+        url: `${MODERN_DOMAIN}/products/${col.slug}`,
+        lastModified: now,
+        changeFrequency: 'weekly' as const,
+        priority: 0.88,
+    }));
+
+    const modernProductRoutes: MetadataRoute.Sitemap = modernProducts.map((p) => ({
+        url: `${MODERN_DOMAIN}/products/${p.category?.slug || 'cultured-stone'}/${p.slug}`,
+        lastModified: now,
+        changeFrequency: 'monthly' as const,
+        priority: 0.85,
+    }));
+
+    const modernProjectRoutes: MetadataRoute.Sitemap = modernProjects.map((p) => ({
+        url: `${MODERN_DOMAIN}/projects/${p.slug}`,
+        lastModified: now,
+        changeFrequency: 'monthly' as const,
+        priority: 0.7,
+    }));
+
+    const modernCityRoutes: MetadataRoute.Sitemap = [
+        'mumbai',
+        'delhi',
+        'bengaluru',
+        'hyderabad',
+        'chennai',
+        'pune',
+        'ahmedabad',
+        'kolkata',
+        'goa',
+        'nagpur',
+        'nashik',
+        'aurangabad',
+    ].map((city) => ({
+        url: `${MODERN_DOMAIN}/${city}`,
+        lastModified: now,
+        changeFrequency: 'weekly' as const,
+        priority: 0.9,
+    }));
+
+    return [
+        ...modernCoreRoutes,
+        ...modernCategoryRoutes,
+        ...modernCityRoutes,
+        ...modernProductRoutes,
+        ...modernProjectRoutes,
+    ];
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const host = await getRequestHost();
     const isModern = isHybridHost(host);
     const now = new Date().toISOString();
 
-    // ── MODERN LOOK (urbanclay.in) ─────────────────────────────────────────────
+    // ── STONE SERIES (claytile.in/stone-series) ──────────────────────────────
+    const stoneEntries = await stoneSeriesEntries(now);
+
     if (isModern) {
-        const [modernProducts, modernProjects] = await Promise.all([
-            getProducts('hybrid'),
-            getProjects('hybrid'),
-        ]);
-
-        const modernCoreRoutes: MetadataRoute.Sitemap = [
-            { route: '', priority: 1.0, freq: 'weekly' as const },
-            { route: '/products', priority: 0.95, freq: 'weekly' as const },
-            { route: '/guide', priority: 0.9, freq: 'weekly' as const },
-            { route: '/architects', priority: 0.9, freq: 'weekly' as const },
-            { route: '/comparison', priority: 0.9, freq: 'weekly' as const },
-            { route: '/projects', priority: 0.85, freq: 'weekly' as const },
-            { route: '/contact', priority: 0.85, freq: 'monthly' as const },
-            { route: '/about', priority: 0.8, freq: 'monthly' as const },
-            { route: '/our-story', priority: 0.75, freq: 'monthly' as const },
-        ].map(({ route, priority, freq }) => ({
-            url: `${MODERN_DOMAIN}${route}`,
-            lastModified: now,
-            changeFrequency: freq,
-            priority,
-        }));
-
-        const modernCategoryRoutes: MetadataRoute.Sitemap = HYBRID_COLLECTIONS.map((col) => ({
-            url: `${MODERN_DOMAIN}/products/${col.slug}`,
-            lastModified: now,
-            changeFrequency: 'weekly' as const,
-            priority: 0.88,
-        }));
-
-        const modernProductRoutes: MetadataRoute.Sitemap = modernProducts.map((p) => ({
-            url: `${MODERN_DOMAIN}/products/${p.category?.slug || 'cultured-stone'}/${p.slug}`,
-            lastModified: now,
-            changeFrequency: 'monthly' as const,
-            priority: 0.85,
-        }));
-
-        const modernProjectRoutes: MetadataRoute.Sitemap = modernProjects.map((p) => ({
-            url: `${MODERN_DOMAIN}/projects/${p.slug}`,
-            lastModified: now,
-            changeFrequency: 'monthly' as const,
-            priority: 0.7,
-        }));
-
-        const modernCityRoutes: MetadataRoute.Sitemap = [
-            'mumbai',
-            'delhi',
-            'bengaluru',
-            'hyderabad',
-            'chennai',
-            'pune',
-            'ahmedabad',
-            'kolkata',
-            'goa',
-            'nagpur',
-            'nashik',
-            'aurangabad',
-        ].map((city) => ({
-            url: `${MODERN_DOMAIN}/${city}`,
-            lastModified: now,
-            changeFrequency: 'weekly' as const,
-            priority: 0.9,
-        }));
-
-        return deduplicateEntries([
-            ...modernCoreRoutes,
-            ...modernCategoryRoutes,
-            ...modernCityRoutes,
-            ...modernProductRoutes,
-            ...modernProjectRoutes,
-        ]);
+        return deduplicateEntries(stoneEntries);
     }
 
     // ── CLASSIC LOOK (claytile.in) ─────────────────────────────────────────────
@@ -238,5 +245,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ...journalRoutes,
         ...wikiRoutes,
         ...cityRoutes,
+        ...stoneEntries,
     ]);
 }

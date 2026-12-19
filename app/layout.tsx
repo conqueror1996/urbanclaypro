@@ -257,8 +257,9 @@ export default async function RootLayout({
                 try {
                   const urlParams = new URLSearchParams(window.location.search);
                   const paramRange = urlParams.get('range');
-                  const isUrbanHost = window.location.hostname.toLowerCase().indexOf('urbanclay.in') !== -1;
-                  const resolved = paramRange === 'hybrid' ? 'hybrid' : (paramRange === 'clay' ? 'clay' : (isUrbanHost ? 'hybrid' : 'clay'));
+                  const p0 = window.location.pathname;
+                  const isStonePath = p0 === '/stone-series' || p0.indexOf('/stone-series/') === 0;
+                  const resolved = paramRange === 'hybrid' ? 'hybrid' : (paramRange === 'clay' ? 'clay' : (isStonePath ? 'hybrid' : 'clay'));
                   document.documentElement.setAttribute('data-range', resolved);
                   const path = window.location.pathname;
                   if (path.startsWith('/dashboard') || path.startsWith('/studio')) {

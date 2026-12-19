@@ -21,6 +21,13 @@ export default defineType({
       type: 'string',
     }),
     defineField({
+      name: 'series',
+      title: 'Series',
+      type: 'string',
+      description: 'Which range the enquiry came from',
+      options: { list: ['Clay Series', 'Stone Series'] },
+    }),
+    defineField({
       name: 'firmName',
       title: 'Firm Name',
       type: 'string',

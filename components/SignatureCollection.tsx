@@ -363,7 +363,7 @@ export default function SignatureCollection({ products, range: propRange }: Sign
                             {/* View All - Bottom centered */}
                             <div className="mt-16 md:mt-24 text-center">
                                 <Link
-                                    href={range === 'hybrid' ? `/products/${activeCategory.id}?range=hybrid` : `/${activeCategory.id}`}
+                                    href={range === 'hybrid' ? `/stone-series/products/${activeCategory.id}` : `/${activeCategory.id}`}
                                     className="btn-link-dotted text-[10px] md:text-xs font-extrabold uppercase tracking-[0.2em]"
                                 >
                                     Explore {activeCategory.label} {range === 'hybrid' ? 'Collection' : 'Range'}
@@ -391,7 +391,7 @@ function ProductCard({ product, index, range }: { product: DisplayProduct, index
             className="group relative w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.5rem)]"
         >
             <Link
-                href={`/products/${categorySlug || 'products'}/${slug}${variantName ? `?variant=${encodeURIComponent(variantName)}${range === 'hybrid' ? '&range=hybrid' : ''}` : `${range === 'hybrid' ? '?range=hybrid' : ''}`}`}
+                href={`${range === 'hybrid' ? '/stone-series' : ''}/products/${categorySlug || 'products'}/${slug}${variantName ? `?variant=${encodeURIComponent(variantName)}` : ''}`}
                 className="block h-full bg-transparent rounded-3xl p-0 transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] border-none hover:-translate-y-2"
             >
                 {/* Image Card - Increased Radius & Smaller Aspect */}

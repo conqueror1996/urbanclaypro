@@ -18,7 +18,7 @@ export type { Product, Project };
 
 
 // GROQ Queries
-const productsQuery = groq`*[_type == "product"] {
+const productsQuery = groq`*[_type == "product" && ($range == "hybrid" || coalesce(range, "") != "hybrid")] {
   _id,
   title,
   sku,
@@ -55,7 +55,7 @@ const productsQuery = groq`*[_type == "product"] {
   }
 }`;
 
-const productBySlugQuery = groq`*[_type == "product" && slug.current == $slug][0] {
+const productBySlugQuery = groq`*[_type == "product" && slug.current == $slug && ($range == "hybrid" || coalesce(range, "") != "hybrid")][0] {
   ...,
   "slug": slug.current,
   priceTier,
@@ -87,7 +87,7 @@ export async function getProducts(range: 'clay' | 'hybrid' = 'clay'): Promise<Pr
     try {
         const client = getSanityClient(range).withConfig({ useCdn: true }); // Use CDN for faster reads
         console.log(`Fetching ${range} products from Sanity...`);
-        const products = await client.fetch(productsQuery, {}, { 
+        const products = await client.fetch(productsQuery, { range }, { 
             next: { revalidate: 300 } // Cache for 5 minutes
         });
 
@@ -214,6 +214,14 @@ export async function getCollectionBySlug(collectionSlug: string, range: 'clay' 
 
         const client = getSanityClient(range); // Use the requested range
         const collection = await client.fetch(query, { slug: collectionSlug }, { next: { revalidate: 60 } });
+        if (collection && range === 'hybrid') {
+            // Stone DB may hold only a bare category; keep the built-in copy for any empty field.
+            const builtIn = findHybridCollection(collectionSlug);
+            if (builtIn) {
+                const filled = Object.fromEntries(Object.entries(collection).filter(([, v]) => v !== null && v !== undefined && v !== ''));
+                return { ...builtIn, ...filled };
+            }
+        }
         if (collection) return collection;
         if (range === 'hybrid') {
             return findHybridCollection(collectionSlug);

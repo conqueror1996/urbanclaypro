@@ -77,19 +77,19 @@ const modernMetadata: Metadata = {
     openGraph: {
         title: 'Cultured Stone Cladding Kolkata | UrbanClay Stone Series',
         description: "Kolkata's #1 cultured stone & engineered stone cladding supplier for New Town, Salt Lake & Alipore. From ₹85/sqft. 3–5 day delivery.",
-        url: 'https://urbanclay.in/kolkata',
+        url: 'https://claytile.in/stone-series/kolkata',
         siteName: 'UrbanClay Stone Series',
         locale: 'en_IN',
         type: 'website',
-        images: [{ url: 'https://urbanclay.in/og-image-modern.png', width: 1200, height: 630, alt: 'UrbanClay Stone Series — Stone Cladding Kolkata' }],
+        images: [{ url: 'https://claytile.in/og-image-modern.png', width: 1200, height: 630, alt: 'UrbanClay Stone Series — Stone Cladding Kolkata' }],
     },
     twitter: {
         card: 'summary_large_image',
         title: 'Cultured Stone Cladding Kolkata | UrbanClay',
         description: "Kolkata's cultured stone & engineered stone cladding supplier. From ₹85/sqft. 3–5 day delivery.",
-        images: ['https://urbanclay.in/og-image-modern.png'],
+        images: ['https://claytile.in/og-image-modern.png'],
     },
-    alternates: { canonical: 'https://urbanclay.in/kolkata' },
+    alternates: { canonical: 'https://claytile.in/stone-series/kolkata' },
 };
 
 export async function generateMetadata({
@@ -118,7 +118,7 @@ const classicLocalBusiness = {
     ],
     hasMap: 'https://maps.google.com/?q=Kolkata,West+Bengal',
     openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '18:00' },
-    sameAs: ['https://urbanclay.in', 'https://claytile.in'],
+    sameAs: ['https://claytile.in/stone-series', 'https://claytile.in'],
     priceRange: '₹₹',
 };
 
@@ -163,10 +163,10 @@ const classicBreadcrumb = {
 const modernLocalBusiness = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
-    '@id': 'https://urbanclay.in/kolkata#business',
+    '@id': 'https://claytile.in/stone-series/kolkata#business',
     name: 'UrbanClay Stone Series — Engineered Stone Cladding Kolkata',
     description: 'Cultured stone cladding, EarthCast brick tiles, flexible stone panels and engineered stone facade systems for Kolkata architects, builders, and IT campus developers in New Town Rajarhat and Salt Lake Sector V.',
-    url: 'https://urbanclay.in/kolkata',
+    url: 'https://claytile.in/stone-series/kolkata',
     telephone: '+91-8080081951',
     email: 'info@urbanclay.in',
     areaServed: [
@@ -176,7 +176,7 @@ const modernLocalBusiness = {
     ],
     hasMap: 'https://maps.google.com/?q=Kolkata,West+Bengal',
     openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '18:00' },
-    sameAs: ['https://urbanclay.in', 'https://claytile.in'],
+    sameAs: ['https://claytile.in/stone-series', 'https://claytile.in'],
     priceRange: '₹₹₹',
 };
 
@@ -196,7 +196,7 @@ const modernService = {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: 'Engineered Stone Cladding Supply — Kolkata',
-    provider: { '@id': 'https://urbanclay.in/kolkata#business' },
+    provider: { '@id': 'https://claytile.in/stone-series/kolkata#business' },
     areaServed: { '@type': 'City', name: 'Kolkata' },
     serviceType: 'Engineered Stone & Cultured Stone Cladding Supply',
     description: 'Supply of cultured stone panels, EarthCast brick tiles, flexible stone sheets, and rope weave cladding for residential, IT campus, luxury apartment, and hospitality projects across Kolkata and West Bengal.',
@@ -210,8 +210,8 @@ const modernBreadcrumb = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'UrbanClay Stone Series', item: 'https://urbanclay.in' },
-        { '@type': 'ListItem', position: 2, name: 'Kolkata', item: 'https://urbanclay.in/kolkata' },
+        { '@type': 'ListItem', position: 1, name: 'UrbanClay Stone Series', item: 'https://claytile.in/stone-series' },
+        { '@type': 'ListItem', position: 2, name: 'Kolkata', item: 'https://claytile.in/stone-series/kolkata' },
     ],
 };
 
@@ -233,12 +233,12 @@ const CLASSIC_PRODUCTS = [
 ];
 
 const MODERN_PRODUCTS = [
-    { name: 'Cultured Stone', href: '/products?range=hybrid', desc: 'Irregular fieldstone panels in warm beige, grey & amber — ideal for Alipore luxury villa boundary walls and hotel lobbies.', from: '₹110' },
-    { name: 'EarthCast Brick Tile', href: '/products?range=hybrid', desc: 'Engineered brick-look cladding for New Town Rajarhat IT campuses and commercial exteriors.', from: '₹85' },
-    { name: 'Flexible Sheet Stone', href: '/products?range=hybrid', desc: 'Mesh-backed ultra-thin panels for curved facades, lift lobbies, and high-rise podiums in Salt Lake Sector V.', from: '₹95' },
-    { name: 'Rope Weave Cladding', href: '/products?range=hybrid', desc: 'Textured 3D cladding for luxury residential feature walls and boutique hospitality projects in Kolkata.', from: '₹140' },
-    { name: 'Linear Stack Stone', href: '/products?range=hybrid', desc: 'Horizontal ledgestone panels for contemporary offices and corporate campuses in Action Area, New Town.', from: '₹130' },
-    { name: 'Engineered Cobblestone', href: '/products?range=hybrid', desc: 'Paving-style stone panels for driveway entrances and outdoor amenity areas in premium Kolkata residences.', from: '₹110' },
+    { name: 'Cultured Stone', href: '/stone-series/products', desc: 'Irregular fieldstone panels in warm beige, grey & amber — ideal for Alipore luxury villa boundary walls and hotel lobbies.', from: '₹110' },
+    { name: 'EarthCast Brick Tile', href: '/stone-series/products', desc: 'Engineered brick-look cladding for New Town Rajarhat IT campuses and commercial exteriors.', from: '₹85' },
+    { name: 'Flexible Sheet Stone', href: '/stone-series/products', desc: 'Mesh-backed ultra-thin panels for curved facades, lift lobbies, and high-rise podiums in Salt Lake Sector V.', from: '₹95' },
+    { name: 'Rope Weave Cladding', href: '/stone-series/products', desc: 'Textured 3D cladding for luxury residential feature walls and boutique hospitality projects in Kolkata.', from: '₹140' },
+    { name: 'Linear Stack Stone', href: '/stone-series/products', desc: 'Horizontal ledgestone panels for contemporary offices and corporate campuses in Action Area, New Town.', from: '₹130' },
+    { name: 'Engineered Cobblestone', href: '/stone-series/products', desc: 'Paving-style stone panels for driveway entrances and outdoor amenity areas in premium Kolkata residences.', from: '₹110' },
 ];
 
 const CLASSIC_USE_CASES = [
@@ -296,7 +296,7 @@ export default async function KolkataPage({
                             <div className="max-w-4xl">
                                 {/* Breadcrumb */}
                                 <nav className="flex items-center gap-2 text-xs mb-10 font-medium" style={{ color: '#6B8FA3' }}>
-                                    <Link href="/?range=hybrid" className="hover:text-white transition-colors">UrbanClay Stone Series</Link>
+                                    <Link href="/stone-series" className="hover:text-white transition-colors">UrbanClay Stone Series</Link>
                                     <span className="opacity-40">›</span>
                                     <span style={{ color: '#94A3B8' }}>Kolkata</span>
                                 </nav>
@@ -329,14 +329,14 @@ export default async function KolkataPage({
                                 {/* CTAs */}
                                 <div className="flex flex-wrap gap-4 mb-16">
                                     <Link
-                                        href="/contact?range=hybrid"
+                                        href="/stone-series/contact"
                                         className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-sm text-white transition-all hover:scale-[1.02] hover:shadow-xl"
                                         style={{ backgroundColor: '#4A6B82', boxShadow: '0 8px 32px rgba(74,107,130,0.35)' }}
                                     >
                                         Request Free Sample <span>→</span>
                                     </Link>
                                     <Link
-                                        href="/products?range=hybrid"
+                                        href="/stone-series/products"
                                         className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-sm transition-all hover:bg-white/10"
                                         style={{ border: '1px solid rgba(255,255,255,0.15)', color: '#E2E8F0' }}
                                     >
@@ -498,11 +498,11 @@ export default async function KolkataPage({
                             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-[#F5F0EB]">Start Your Kolkata Project</h2>
                             <p className="text-[#C8C3BC] text-lg mb-8">Call or WhatsApp. Response within 1 hour. Samples dispatched same day — delivered to Kolkata in 3–4 days.</p>
                             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                                <Link href="/contact?range=hybrid"
+                                <Link href="/stone-series/contact"
                                     className="bg-blue-500 hover:bg-blue-400 text-white font-bold px-8 py-4 rounded-xl transition-colors shadow-lg">
                                     Get a Free Quote
                                 </Link>
-                                <Link href="/products?range=hybrid"
+                                <Link href="/stone-series/products"
                                     className="border-2 border-white/30 text-[#F5F0EB] font-bold px-8 py-4 rounded-xl hover:bg-white/10 transition-colors">
                                     View All Products
                                 </Link>

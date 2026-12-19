@@ -4,7 +4,7 @@ import { Product } from './types';
 import { getCollectionBySlug, getProducts } from './products';
 import { CATEGORY_SEO } from './seo-overrides';
 
-// ─── MODERN LOOK (urbanclay.in) HYBRID CATEGORY METADATA ─────────────────────
+// ─── STONE SERIES (claytile.in/stone-series) CATEGORY METADATA ───────────────
 
 export const HYBRID_CATEGORY_METADATA: Record<string, {
     displayTitle: string;
@@ -18,39 +18,44 @@ export const HYBRID_CATEGORY_METADATA: Record<string, {
         metaTitle: 'Cultured Stone Panels India | Engineered Stone Cladding | UrbanClay Stone Series',
         metaDescription: 'Premium Cultured Stone cladding panels — the look of natural quarried stone at 60% less weight. Perfect for villa facades, compound walls, feature walls. Pan-India delivery.',
         keywords: ['cultured stone india', 'engineered stone panels', 'faux stone cladding', 'artificial stone facade', 'stone cladding for house', 'modern stone veneer india', 'stone wall cladding price'],
-        canonicalBase: 'https://urbanclay.in'
+        canonicalBase: 'https://claytile.in/stone-series'
     },
     'concrete-brick-tile': {
         displayTitle: 'EarthCast Concrete Brick Tile',
         metaTitle: 'EarthCast Engineered Brick Tiles | Concrete Brick Cladding | UrbanClay Modern',
         metaDescription: 'EarthCast engineered concrete brick tiles — precise dimensions, uniform colour, low maintenance. Achieve modern exposed brick look without the irregularities of natural clay.',
         keywords: ['concrete brick tiles india', 'engineered brick cladding', 'modern exposed brick', 'concrete brick veneer', 'earthcast brick tiles', 'uniform brick wall tiles', 'concrete wall cladding india'],
-        canonicalBase: 'https://urbanclay.in'
+        canonicalBase: 'https://claytile.in/stone-series'
     },
     'flexible-sheet': {
         displayTitle: 'Flexible Sheet Stone',
         metaTitle: 'Flexible Stone Sheets | Thin Stone Veneer India | Curves & Arches | UrbanClay',
         metaDescription: 'Ultra-thin real stone veneer on flexible fiberglass mesh. Bend around curves, columns, arches and irregular surfaces. Lightest stone cladding available in India.',
         keywords: ['flexible stone veneer india', 'thin stone sheets', 'stone veneer for curves', 'curved wall stone cladding', 'fiberglass stone sheet', 'column stone cladding', 'arch stone veneer india'],
-        canonicalBase: 'https://urbanclay.in'
+        canonicalBase: 'https://claytile.in/stone-series'
     },
     'rope-weave': {
         displayTitle: 'Rope Weave Stone',
         metaTitle: 'Rope Weave Stone Panels | Textured Facade Cladding India | UrbanClay Modern',
         metaDescription: 'Distinctive rope weave textured engineered stone panels. Create woven-pattern feature walls and facades that make an architectural statement. Unique in India.',
         keywords: ['rope weave stone panels', 'textured stone facade india', 'woven pattern wall cladding', 'feature wall stone panels', 'unique facade cladding india', 'textured concrete panels', 'rope texture wall tiles'],
-        canonicalBase: 'https://urbanclay.in'
+        canonicalBase: 'https://claytile.in/stone-series'
     },
 };
 
 export const resolveHybridCategoryKey = (slug: string): string | undefined => {
+    // Exact names only, so Clay slugs (flexible-brick-tile, brick-tiles…) never get Stone metadata.
     if (HYBRID_CATEGORY_METADATA[slug]) return slug;
-    const normalize = slug.toLowerCase();
-    if (normalize.includes('cultured')) return 'cultured-stone';
-    if (normalize.includes('earthcast') || normalize.includes('concrete-brick') || normalize.includes('brick-tile')) return 'concrete-brick-tile';
-    if (normalize.includes('flexible') || normalize.includes('sheet')) return 'flexible-sheet';
-    if (normalize.includes('rope') || normalize.includes('weave')) return 'rope-weave';
-    return undefined;
+    const aliases: Record<string, string> = {
+        'cultured-stone-panels': 'cultured-stone',
+        'earthcast': 'concrete-brick-tile',
+        'earthcast-brick-tile': 'concrete-brick-tile',
+        'earthcast-concrete-brick-tile': 'concrete-brick-tile',
+        'flexible-stone-sheet': 'flexible-sheet',
+        'flexible-sheet-stone-veneer': 'flexible-sheet',
+        'rope-weave-stone-panels': 'rope-weave',
+    };
+    return aliases[slug.toLowerCase()];
 };
 
 // ─── CLASSIC LOOK (claytile.in) CATEGORY METADATA ────────────────────────────

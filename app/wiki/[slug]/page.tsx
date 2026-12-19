@@ -150,7 +150,7 @@ import JsonLd from '@/components/JsonLd';
 export default async function WikiArticlePage({ params, searchParams }: PageProps) {
     const [{ slug }, sp] = await Promise.all([params, searchParams]);
     const resolvedRange = await resolveRequestRange(sp.range);
-    if (resolvedRange === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/products?range=hybrid');
+    if (resolvedRange === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/stone-series/products');
 
     // Fetch full article with relations
     const article = await client.fetch(`

@@ -4,7 +4,8 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
 import React from 'react';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
+import { addStonePrefix } from '@/lib/stone-url';
 import Link from 'next/link';
 import Image from 'next/image';
 import { getProduct, getRelatedProducts, getCollectionBySlug, getProducts } from '@/lib/products';
@@ -358,6 +359,13 @@ export default async function SmartProductRouter({ params, searchParams }: PageP
     let selectedRange = await resolveRequestRange(rawRange);
     const pathSlug = Array.isArray(slug) ? slug[slug.length - 1] : slug;
 
+    // Clay and Stone never share a URL: an item of the other series is sent to its own address.
+    const sendToOtherSeries = (other: 'clay' | 'hybrid'): never => {
+        const clean = `/products/${(Array.isArray(slug) ? slug : [slug]).join('/')}`;
+        const qs = typeof variant === 'string' ? `?variant=${encodeURIComponent(variant)}` : '';
+        return permanentRedirect(`${other === 'hybrid' ? addStonePrefix(clean) : clean}${qs}`);
+    };
+
     // A. CHECK FOR PRODUCT (Priority)
     let product = await getProduct(pathSlug, selectedRange);
 
@@ -365,8 +373,7 @@ export default async function SmartProductRouter({ params, searchParams }: PageP
         const alternateRange = selectedRange === 'clay' ? 'hybrid' : 'clay';
         const potentialAlt = await getProduct(pathSlug, alternateRange);
         if (potentialAlt) {
-            product = potentialAlt;
-            selectedRange = alternateRange;
+            sendToOtherSeries(alternateRange);
         }
     }
 
@@ -382,7 +389,7 @@ export default async function SmartProductRouter({ params, searchParams }: PageP
                 ? HYBRID_PRODUCTS.filter((p) => p.slug !== product!.slug).slice(0, 3)
                 : relatedProducts;
         const journalPosts = isHybrid ? [] : (await getJournalPosts()).slice(0, 3);
-        const quoteUrl = `/?product=${encodeURIComponent(product.title)}${typeof variant === 'string' ? `&variant=${encodeURIComponent(variant)}` : ''}${isHybrid ? '&range=hybrid' : ''}#quote`;
+        const quoteUrl = `${isHybrid ? '/stone-series' : '/'}?product=${encodeURIComponent(product.title)}${typeof variant === 'string' ? `&variant=${encodeURIComponent(variant)}` : ''}#quote`;
 
         const variantName = typeof variant === 'string' ? variant : undefined;
         const selectedVariant = variantName ? product.variants?.find((v: any) => v.name === variantName) : null;
@@ -463,8 +470,7 @@ export default async function SmartProductRouter({ params, searchParams }: PageP
         const alternateRange = selectedRange === 'clay' ? 'hybrid' : 'clay';
         const potentialAlt = await getCollectionBySlug(pathSlug, alternateRange);
         if (potentialAlt) {
-            dynamicCollection = potentialAlt;
-            selectedRange = alternateRange;
+            sendToOtherSeries(alternateRange);
         }
     }
 
@@ -472,6 +478,11 @@ export default async function SmartProductRouter({ params, searchParams }: PageP
     const hybridColFallback = selectedRange === 'hybrid' ? findHybridCollection(pathSlug) : undefined;
     const categoryKey = resolveCategoryKey(pathSlug);
     const categoryData = categoryKey ? CATEGORY_METADATA[categoryKey] : null;
+
+    // A Clay category asked for under /stone-series belongs on the Clay side.
+    if (selectedRange === 'hybrid' && !dynamicCollection && !hybridColFallback && categoryData) {
+        sendToOtherSeries('clay');
+    }
 
     const collection =
         dynamicCollection ||
@@ -600,7 +611,7 @@ export default async function SmartProductRouter({ params, searchParams }: PageP
                                         </h2>
                                         <div className="h-px bg-[var(--line)] flex-1" />
                                         <Link
-                                            href={`/products/${prod.category?.slug || pathSlug}/${prod.slug}${isHybrid ? '?range=hybrid' : ''}`}
+                                            href={`${isHybrid ? '/stone-series' : ''}/products/${prod.category?.slug || pathSlug}/${prod.slug}`}
                                             className="text-xs uppercase tracking-widest text-[var(--terracotta)] hover:text-[var(--foreground)] transition-colors"
                                         >
                                             View Specs →
@@ -623,7 +634,7 @@ export default async function SmartProductRouter({ params, searchParams }: PageP
                             <div className="py-20 text-center text-[var(--foreground)]/50">
                                 <p>No products listed in this category yet.</p>
                                 <Link
-                                    href={`/products${isHybrid ? '?range=hybrid' : ''}`}
+                                    href={`${isHybrid ? '/stone-series' : ''}/products`}
                                     className="text-[var(--terracotta)] underline mt-4 inline-block"
                                 >
                                     View Full Catalog

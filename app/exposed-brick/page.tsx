@@ -46,7 +46,7 @@ export default async function ExposedBrickPillar({
 
     // This is a Classic Look (clay) only page — redirect Modern Look users
     if ((await resolveRequestRange(params.range)) === 'hybrid') {
-        redirect(isHybridHost(await getRequestHost()) ? '/products' : '/products?range=hybrid');
+        redirect(isHybridHost(await getRequestHost()) ? '/products' : '/stone-series/products');
     }
 
     const [products, heroImage, specifierToolkitImage, projects] = await Promise.all([

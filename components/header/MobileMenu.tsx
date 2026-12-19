@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { createPortal } from 'react-dom';
+import { stoneHref, stripStonePrefix } from '@/lib/stone-url';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
@@ -49,35 +50,28 @@ const HYBRID_CATEGORIES = [
     {
         title: 'Cultured Stone Cladding',
         subtitle: 'Eco-Engineered Stone',
-        href: '/products/cultured-stone?range=hybrid',
+        href: '/stone-series/products/cultured-stone',
         color: 'from-[#8c7b70] to-[#5d554f]',
         image: '/images/products/hybrid/cultured_stone.png'
     },
     {
-        title: 'Flexible Brick Tile',
-        subtitle: 'Ultra-Thin Hybrid',
-        href: '/products/flexible-brick-tiles?range=hybrid',
-        color: 'from-[#b45a3c] to-[#96472d]',
-        image: '/images/megamenu/menu_flexible_brick_1775251589486.webp'
-    },
-    {
         title: 'Concrete Brick Tile',
         subtitle: 'Industrial Tectonic',
-        href: '/products/concrete-brick-tile?range=hybrid',
+        href: '/stone-series/products/concrete-brick-tile',
         color: 'from-[#6b7280] to-[#374151]',
         image: '/images/products/hybrid/earthcast.webp'
     },
     {
         title: 'Flexible Sheet',
         subtitle: 'Rollable Surface',
-        href: '/products/flexible-sheet?range=hybrid',
+        href: '/stone-series/products/flexible-sheet',
         color: 'from-[#374151] to-[#111827]',
         image: '/images/products/hybrid/flexible-sheet.webp'
     },
     {
         title: 'RopeWeave Cladding',
         subtitle: 'Woven Architecture',
-        href: '/products/rope-weave?range=hybrid',
+        href: '/stone-series/products/rope-weave',
         color: 'from-[#9ca3af] to-[#4b5563]',
         image: '/images/products/hybrid/rope-knit.webp'
     }
@@ -134,7 +128,7 @@ export default function MobileMenu({
                 <div className="p-5 sm:p-6 pb-24 flex flex-col gap-6 min-h-full">
                     {/* Header in Menu */}
                     <div className="flex items-center justify-between gap-2 mb-2">
-                        <Link href={range === 'hybrid' ? '/?range=hybrid' : '/'} onClick={onClose} className="shrink-0">
+                        <Link href={range === 'hybrid' ? '/stone-series' : '/'} onClick={onClose} className="shrink-0">
                             <Image
                                 src={range === 'hybrid' ? "/urbanclay-hybrid-logo.png" : "/urbanclay-logo.png"}
                                 alt="UrbanClay"
@@ -186,10 +180,8 @@ export default function MobileMenu({
                             </h4>
                             <div className="pl-2 flex flex-col gap-1 border-l border-gray-100">
                                 {categories.map((cat, idx) => {
-                                    const isActive = pathname === cat.href;
-                                    const rangeAwareHref = range === 'hybrid'
-                                        ? `${cat.href}${cat.href.includes('?') ? '&' : '?'}range=hybrid`
-                                        : cat.href;
+                                    const isActive = stripStonePrefix(pathname || '/') === cat.href;
+                                    const rangeAwareHref = range === 'hybrid' ? stoneHref(cat.href) : cat.href;
                                     return (
                                         <Link
                                             key={idx}
@@ -205,7 +197,7 @@ export default function MobileMenu({
                                     );
                                 })}
                                 <Link
-                                    href={range === 'hybrid' ? '/products?range=hybrid' : '/products'}
+                                    href={range === 'hybrid' ? '/stone-series/products' : '/products'}
                                     onClick={onClose}
                                     className="mt-4 py-4 text-[11px] font-black uppercase tracking-[0.2em] text-[var(--terracotta)] flex items-center gap-2 group border-t border-gray-50"
                                 >
@@ -218,10 +210,8 @@ export default function MobileMenu({
                         <div className="h-px bg-gray-100 my-2" />
 
                         {navLinks.filter(l => l.label !== 'Products').map((link) => {
-                            const isActive = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href));
-                            const rangeAwareHref = range === 'hybrid'
-                                ? `${link.href}${link.href.includes('?') ? '&' : '?'}range=hybrid`
-                                : link.href;
+                            const isActive = stripStonePrefix(pathname || '/') === link.href || (link.href !== '/' && stripStonePrefix(pathname || '/').startsWith(link.href));
+                            const rangeAwareHref = range === 'hybrid' ? stoneHref(link.href) : link.href;
                             return (
                                 <Link
                                     key={link.href}

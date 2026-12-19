@@ -98,7 +98,7 @@ import { KNOWLEDGE_BASE } from '@/lib/knowledge-base';
 export default async function CityPage({ params, searchParams }: PageProps) {
     const [{ city }, sp] = await Promise.all([params, searchParams]);
     const resolvedRange = await resolveRequestRange(sp.range);
-    if (resolvedRange === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/products?range=hybrid');
+    if (resolvedRange === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/stone-series/products');
 
     const query = `*[_type == "cityPage" && slug.current == $city][0]{
         name,

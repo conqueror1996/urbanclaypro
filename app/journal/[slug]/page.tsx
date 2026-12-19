@@ -128,7 +128,7 @@ const ptComponents = {
 export default async function BlogPostPage({ params, searchParams }: PageProps) {
     const [{ slug }, sp] = await Promise.all([params, searchParams]);
     const resolvedRange = await resolveRequestRange(sp.range);
-    if (resolvedRange === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/products?range=hybrid');
+    if (resolvedRange === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/stone-series/products');
     const post = await getJournalPost(slug);
     const suggestedPosts = await getSuggestedPosts(slug);
 
