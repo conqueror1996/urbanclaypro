@@ -128,8 +128,6 @@ export default async function TerracottaJaliPillar({
 
     return (
         <>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
         <PillarPageTemplate
             title="India’s Most Engineered Terracotta Screen System"
             subtitle="Designed for architects who refuse site failures."

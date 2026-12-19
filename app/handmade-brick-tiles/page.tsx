@@ -134,8 +134,6 @@ export default async function HandmadeBrickTilesPillar({
 
     return (
         <>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
         <PillarPageTemplate
             title="Handmade Brick Tiles & Cladding"
             subtitle="Artisan-Fired. Each Piece Unique. Heritage to Luxury."

@@ -143,8 +143,6 @@ export default async function TerracottaPanelsPillar({
 
     return (
         <>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(enterprisePanelSchema) }} />
         <PillarPageTemplate
             title="India’s Most Engineered Terracotta Facade System"
