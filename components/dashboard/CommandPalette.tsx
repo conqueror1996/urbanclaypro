@@ -54,26 +54,27 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
     }, [isOpen]);
 
     const COMMANDS: CommandItem[] = [
-        // Navigation
-        { id: 'nav-home', label: 'Go to Dashboard', icon: LayoutDashboard, href: '/dashboard', group: 'Navigation', keywords: ['home', 'index'] },
-        { id: 'nav-crm', label: 'CRM Engine', icon: Target, href: '/dashboard/crm', group: 'Navigation', keywords: ['crm', 'customers', 'sales'] },
-        { id: 'nav-leads', label: 'Sales Leads', icon: Users, href: '/dashboard/leads', group: 'Navigation', keywords: ['leads', 'inbox'] },
-        { id: 'nav-orders', label: 'Orders & Payments', icon: Receipt, href: '/dashboard/orders', group: 'Navigation', keywords: ['orders', 'billing'] },
-        { id: 'nav-stocks', label: 'Inventory Management', icon: Package, href: '/dashboard/stocks', group: 'Navigation', keywords: ['stock', 'inventory'] },
-        { id: 'nav-products', label: 'Clay Series Catalog', icon: ShoppingBag, href: '/dashboard/products', group: 'Navigation', keywords: ['products', 'classic', 'clay', 'terracotta', 'brick'] },
-        { id: 'nav-modern-products', label: 'Stone Series Catalog', icon: Layers, href: '/dashboard/modern-products', group: 'Navigation', keywords: ['modern', 'hybrid', 'concrete', 'stone', 'engineered'] },
-        { id: 'nav-design-ideas', label: 'Design Ideas Gallery', icon: FileText, href: '/dashboard/design-ideas', group: 'Navigation', keywords: ['design', 'ideas', 'space', 'inspiration', 'gallery', 'photos'] },
+        // Website Catalog
+        { id: 'nav-home', label: 'Home (Dashboard)', icon: LayoutDashboard, href: '/dashboard', group: 'Website Catalog', keywords: ['home', 'overview', 'index'] },
+        { id: 'nav-products', label: 'Clay Series Catalog', icon: ShoppingBag, href: '/dashboard/products', group: 'Website Catalog', keywords: ['products', 'classic', 'clay', 'terracotta', 'brick', 'variant'] },
+        { id: 'nav-modern-products', label: 'Stone Series Catalog', icon: Layers, href: '/dashboard/modern-products', group: 'Website Catalog', keywords: ['modern', 'hybrid', 'concrete', 'stone', 'engineered', 'variant'] },
+        { id: 'nav-projects', label: 'Clay Projects (Site Photos)', icon: FileText, href: '/dashboard/projects', group: 'Website Catalog', keywords: ['projects', 'clay', 'buildings', 'site'] },
+        { id: 'nav-modern-projects', label: 'Stone Projects (Site Photos)', icon: FileText, href: '/dashboard/modern-projects', group: 'Website Catalog', keywords: ['stone', 'modern', 'projects', 'site'] },
+        { id: 'nav-design-ideas', label: 'Design Ideas Gallery', icon: FileText, href: '/dashboard/design-ideas', group: 'Website Catalog', keywords: ['design', 'ideas', 'space', 'inspiration', 'gallery', 'photos'] },
 
-        // Actions
-        { id: 'act-payment', label: 'Create Payment Link', icon: DollarSign, href: '/dashboard/orders/create', group: 'Quick Actions', keywords: ['new', 'payment', 'link', 'generate'] },
-        { id: 'act-modern-product', label: 'Add Stone Series Product', icon: Plus, href: '/dashboard/modern-products?action=create', group: 'Quick Actions', keywords: ['new', 'modern', 'hybrid', 'concrete', 'stone', 'product', 'create'] },
-        { id: 'act-product', label: 'Add Clay Series Product', icon: Plus, href: '/dashboard/products', group: 'Quick Actions', keywords: ['new', 'product', 'create', 'classic', 'clay', 'terracotta'] },
-        { id: 'act-campaign', label: 'Start New Campaign', icon: PenTool, href: '/dashboard/campaigns/new', group: 'Quick Actions', keywords: ['marketing', 'email', 'new'] },
+        // Customers & Quick Actions
+        { id: 'nav-leads', label: 'Customer Enquiries (Leads)', icon: Users, href: '/dashboard/leads', group: 'Customers & Billing', keywords: ['leads', 'enquiries', 'quotes', 'inbox'] },
+        { id: 'nav-orders', label: 'Invoices & Payment Links', icon: Receipt, href: '/dashboard/orders', group: 'Customers & Billing', keywords: ['orders', 'billing', 'payment', 'invoice'] },
+        { id: 'act-payment', label: 'Create Payment Link / Invoice', icon: DollarSign, href: '/dashboard/orders/create', group: 'Customers & Billing', keywords: ['new', 'payment', 'link', 'generate', 'gst'] },
+        { id: 'act-product', label: 'Add Clay Series Product', icon: Plus, href: '/dashboard/products', group: 'Customers & Billing', keywords: ['new', 'product', 'create', 'classic', 'clay', 'terracotta'] },
+        { id: 'act-modern-product', label: 'Add Stone Series Product', icon: Plus, href: '/dashboard/modern-products?action=create', group: 'Customers & Billing', keywords: ['new', 'modern', 'hybrid', 'concrete', 'stone', 'product', 'create'] },
 
-        // Tools
-        { id: 'tool-seo', label: 'SEO Suite', icon: Globe, href: '/dashboard/seo', group: 'Tools', keywords: ['seo', 'meta', 'search'] },
-        { id: 'tool-journal', label: 'Journal Manager', icon: BookOpen, href: '/dashboard/journal', group: 'Tools', keywords: ['journal', 'blog', 'content'] },
-
+        // More Tools
+        { id: 'nav-crm', label: 'CRM Deals Pipeline', icon: Target, href: '/dashboard/crm', group: 'More Tools', keywords: ['crm', 'customers', 'deals'] },
+        { id: 'nav-stocks', label: 'Stock Levels (Inventory)', icon: Package, href: '/dashboard/stocks', group: 'More Tools', keywords: ['stock', 'inventory', 'warehouse'] },
+        { id: 'tool-journal', label: 'Journal / Blog Manager', icon: BookOpen, href: '/dashboard/journal', group: 'More Tools', keywords: ['journal', 'blog', 'articles', 'content'] },
+        { id: 'tool-seo', label: 'SEO Titles & Keywords', icon: Globe, href: '/dashboard/seo', group: 'More Tools', keywords: ['seo', 'meta', 'search'] },
+        { id: 'act-campaign', label: 'Email Campaigns', icon: PenTool, href: '/dashboard/campaigns', group: 'More Tools', keywords: ['marketing', 'email', 'campaign'] },
     ];
 
     const filteredCommands = COMMANDS.filter(item =>
