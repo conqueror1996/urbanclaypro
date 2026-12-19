@@ -2,7 +2,6 @@ import { MetadataRoute } from 'next';
 import { getProducts, getProjects } from '@/lib/products';
 import { getJournalPosts } from '@/lib/journal';
 import { client } from '@/sanity/lib/client';
-import { CATEGORY_METADATA } from '@/lib/seo-metadata';
 import { HYBRID_COLLECTIONS } from '@/lib/hybrid-catalog';
 import {
     CLASSIC_DOMAIN,
@@ -158,18 +157,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             : 0.78,
     }));
 
-    const classicCategoryRoutes: MetadataRoute.Sitemap = Object.keys(CATEGORY_METADATA).map((slug) => ({
-        url: `${CLASSIC_DOMAIN}/products/${slug}`,
-        lastModified: now,
-        changeFrequency: 'weekly' as const,
-        priority: 0.85,
-    }));
-
     const [classicProducts, classicProjects, journals] = await Promise.all([
         getProducts('clay'),
         getProjects('clay'),
         getJournalPosts(),
     ]);
+
+    // Only categories that actually contain products. The old hard-coded list sent Google to empty
+    // "No products listed" pages and left out the real collections (terracotta-panels, terracotta-jaalis...).
+    const realCategorySlugs = Array.from(new Set(classicProducts.map((p) => p.category?.slug).filter((s): s is string => !!s)));
+    const classicCategoryRoutes: MetadataRoute.Sitemap = realCategorySlugs.map((slug) => ({
+        url: `${CLASSIC_DOMAIN}/products/${slug}`,
+        lastModified: now,
+        changeFrequency: 'weekly' as const,
+        priority: ['terracotta-panels', 'brick-wall-tiles', 'exposed-bricks', 'terracotta-jaalis', 'flexible-brick-tile'].includes(slug) ? 0.9 : 0.85,
+    }));
 
     const classicProductRoutes: MetadataRoute.Sitemap = classicProducts.map((product) => ({
         url: `${CLASSIC_DOMAIN}/products/${product.category?.slug || 'collection'}/${product.slug}`,

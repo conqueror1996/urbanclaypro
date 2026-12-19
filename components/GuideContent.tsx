@@ -29,7 +29,7 @@ export default function GuideContent({ data, productImages = {} }: GuideContentP
             description: 'Compressed under high pressure. Extremely dense, consistent, and durable.',
             features: ['High density', 'Extreme durability', 'Smooth matte finish'],
             bestFor: 'Heavy Traffic Flooring',
-            link: '/products/floor-tiles'
+            link: '/products/premium-floor-tiles'
         },
         {
             title: 'Handmade',

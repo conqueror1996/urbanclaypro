@@ -2,6 +2,7 @@
 import { Metadata } from 'next';
 import { Product } from './types';
 import { getCollectionBySlug, getProducts } from './products';
+import { CATEGORY_SEO } from './seo-overrides';
 
 // ─── MODERN LOOK (urbanclay.in) HYBRID CATEGORY METADATA ─────────────────────
 
@@ -156,7 +157,21 @@ export const truncate = (text: string | undefined, length: number): string => {
 
 const DEFAULT_OG_IMAGE = 'https://claytile.in/api/og?title=UrbanClay&subtitle=Premium%20Terracotta%20Products';
 
+/** Category metadata with the hand-written search title/description (lib/seo-overrides.ts) applied on top. */
 export async function getCategoryMetadata(categorySlug: string): Promise<Metadata | null> {
+    const base = await getCategoryMetadataBase(categorySlug);
+    const o = CATEGORY_SEO[categorySlug];
+    if (!base || !o) return base;
+    return {
+        ...base,
+        title: o.title,
+        description: o.description,
+        openGraph: { ...(base.openGraph || {}), title: o.title, description: o.description },
+        twitter: { ...(base.twitter || {}), title: o.title, description: o.description },
+    };
+}
+
+async function getCategoryMetadataBase(categorySlug: string): Promise<Metadata | null> {
     // 1. Try Dynamic Collection from CMS
     const dynamicCollection = await getCollectionBySlug(categorySlug);
     if (dynamicCollection) {

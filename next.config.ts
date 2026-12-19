@@ -105,6 +105,14 @@ const nextConfig: NextConfig = {
       { source: '/products/clay-facade-panels', destination: '/terracotta-panels', permanent: true },
       // Same city twice (Sanity /bangalore + coded /bengaluru): keep one page so they don't compete
       { source: '/bangalore', destination: '/bengaluru', permanent: true },
+      // Empty category pages ("No products listed") -> the real collection or pillar page
+      { source: '/products/facades', destination: '/terracotta-panels', permanent: true },
+      { source: '/products/terracotta-louvers', destination: '/terracotta-panels', permanent: true },
+      { source: '/products/wirecut-bricks', destination: '/products/exposed-bricks', permanent: true },
+      { source: '/products/roof-tiles', destination: '/products/mangalore-roof-tiles', permanent: true },
+      { source: '/products/floor-tiles', destination: '/products/premium-floor-tiles', permanent: true },
+      { source: '/products/handmade-bricks', destination: '/handmade-brick-tiles', permanent: true },
+      { source: '/products/breeze-blocks', destination: '/products/terracotta-jaalis', permanent: true },
       {
         source: '/flexible-brick-tile',
         destination: '/flexible-brick-tiles',
