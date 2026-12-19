@@ -25,7 +25,7 @@ export default function Footer({ range: propRange }: { range?: 'clay' | 'hybrid'
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-16">
                     {/* Column 1: Brand & Contact */}
                     <div className="space-y-8">
-                        <Link href="/" className="block" aria-label="UrbanClay Home">
+                        <Link href={range === 'hybrid' ? '/stone-series' : '/'} className="block" aria-label="UrbanClay Home">
                             <Image
                                 src={range === 'hybrid' ? "/urbanclay-hybrid-logo.png" : "/urbanclay-logo.png"}
                                 alt="UrbanClay"

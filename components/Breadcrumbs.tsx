@@ -3,6 +3,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { ChevronRight, Home } from 'lucide-react';
+import { rangeHref } from '@/lib/stone-url';
+import { useMaterialRange } from '@/context/MaterialRangeContext';
 
 interface BreadcrumbItem {
     name: string;
@@ -15,6 +17,8 @@ interface BreadcrumbsProps {
 }
 
 export default function Breadcrumbs({ items, range }: BreadcrumbsProps) {
+    const { range: series } = useMaterialRange();
+    const fix = (href: string) => rangeHref(href, series);
     // Legacy support: If range is provided but items are not, build a default path
     const breadcrumbItems = React.useMemo(() => {
         if (items && items.length > 0) return items;
@@ -34,7 +38,7 @@ export default function Breadcrumbs({ items, range }: BreadcrumbsProps) {
             <nav className="flex mb-8 overflow-x-auto no-scrollbar whitespace-nowrap" aria-label="Breadcrumb">
                 <ol className="flex items-center space-x-2 text-[10px] md:text-xs font-bold uppercase tracking-widest text-[var(--foreground)]/40">
                     <li className="flex items-center">
-                        <Link href="/" className="hover:text-[var(--terracotta)] transition-colors flex items-center gap-1">
+                        <Link href={fix('/')} className="hover:text-[var(--terracotta)] transition-colors flex items-center gap-1">
                             <Home className="w-3 h-3" />
                             <span>Home</span>
                         </Link>
@@ -48,7 +52,7 @@ export default function Breadcrumbs({ items, range }: BreadcrumbsProps) {
         <nav className="flex mb-8 overflow-x-auto no-scrollbar whitespace-nowrap" aria-label="Breadcrumb">
             <ol className="flex items-center space-x-2 text-[10px] md:text-xs font-bold uppercase tracking-widest text-[var(--foreground)]/40 h-5">
                 <li className="flex items-center h-full">
-                    <Link href="/" className="hover:text-[var(--terracotta)] transition-colors flex items-center gap-1 h-full leading-none">
+                    <Link href={fix('/')} className="hover:text-[var(--terracotta)] transition-colors flex items-center gap-1 h-full leading-none">
                         <Home className="w-3 h-3 translate-y-[-0.5px]" />
                         <span className="leading-none">Home</span>
                     </Link>
@@ -62,7 +66,7 @@ export default function Breadcrumbs({ items, range }: BreadcrumbsProps) {
                                 {item.name}
                             </span>
                         ) : (
-                            <Link href={item.href} className="hover:text-[var(--terracotta)] transition-colors leading-none inline-flex items-center h-full">
+                            <Link href={fix(item.href)} className="hover:text-[var(--terracotta)] transition-colors leading-none inline-flex items-center h-full">
                                 {item.name}
                             </Link>
                         )}
