@@ -5,6 +5,7 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { priceUnit } from '@/lib/price-unit';
 
 interface Variant {
     name: string;
@@ -89,7 +90,7 @@ export default function CollectionVariants({ variants, title }: CollectionVarian
                                     </h3>
                                     {variant.priceRange && (
                                         <p className="text-xs text-gray-600 font-medium mt-1">
-                                            ₹{variant.priceRange.split('/')[0].replace(/₹|rs\.?|inr|\s/gi, '').replace('-', '–')} / sq.ft
+                                            ₹{variant.priceRange.split('/')[0].replace(/₹|rs\.?|inr|\s/gi, '').replace('-', '–')} / {priceUnit(variant.priceRange)}
                                         </p>
                                     )}
                                 </div>
