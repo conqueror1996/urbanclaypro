@@ -10,6 +10,7 @@ import Image from 'next/image';
 import { getProduct, getRelatedProducts, getCollectionBySlug, getProducts } from '@/lib/products';
 import { getJournalPosts } from '@/lib/journal';
 import { generateProductSchema, generateHybridProductSchema, generateBreadcrumbSchema } from '@/lib/schema';
+import { productSeo } from '@/lib/seo-overrides';
 import { resolveRequestRange, getCanonicalUrl, getRangeBaseUrl, MODERN_DOMAIN, CLASSIC_DOMAIN } from '@/lib/range-resolver';
 import { findHybridCollection, HYBRID_PRODUCTS } from '@/lib/hybrid-catalog';
 import ProductPageAnimate from '@/components/ProductPageAnimate';
@@ -101,6 +102,13 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
             160
         );
 
+        // Hand-written search title/description win over CMS fields (several CMS descriptions were copied from other products)
+        const seoOverride = !isHybrid ? productSeo(product.category?.slug, product.slug) : undefined;
+        if (seoOverride) {
+            metaTitle = seoOverride.title;
+            metaDescription = seoOverride.description;
+        }
+
         const defaultOg = isHybrid ? DEFAULT_OG_IMAGE_HYBRID : DEFAULT_OG_IMAGE_CLAY;
         const productImages = [
             product.seo?.openGraphImage,
@@ -134,7 +142,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
                 : `The ${selectedVariant.name} variant of ${product.title} features authentic kiln-fired clay grain and near-zero efflorescence.`;
 
             metaDescription = truncate(
-                selectedVariant.seo?.metaDescription || `${variantContext} ${product.description || ''}`,
+                selectedVariant.seo?.metaDescription || `${variantContext} ${seoOverride?.description || product.description || ''}`,
                 160
             );
 
@@ -405,7 +413,11 @@ export default async function SmartProductRouter({ params, searchParams }: PageP
 
         const jsonLd = isHybrid
             ? generateHybridProductSchema(product, canonicalUrl)
-            : generateProductSchema(product, canonicalUrl);
+            : generateProductSchema(
+                // Google reads this description too: use the correct one when the CMS text belongs to another product
+                { ...product, description: productSeo(product.category?.slug, product.slug)?.description || product.description },
+                canonicalUrl
+            );
 
         if (selectedVariant) {
             jsonLd.name = `${selectedVariant.name} - ${product.title}`;
