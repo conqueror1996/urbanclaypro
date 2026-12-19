@@ -75,12 +75,9 @@ export default function PillarPageTemplate({
                     'itemListElement': products.slice(0, 12).map((p, i) => ({
                         '@type': 'ListItem',
                         'position': i + 1,
-                        'item': {
-                            '@type': 'Product',
-                            'name': p.title,
-                            'url': `https://claytile.in/products/${p.category?.slug || 'collection'}/${p.slug}`,
-                            'image': p.imageUrl || (p.variants?.[0]?.imageUrl)
-                        }
+                        // Plain links: a nested Product without price shows as an error in Search Console
+                        'name': p.title,
+                        'url': `https://claytile.in/products/${p.category?.slug || 'collection'}/${p.slug}`
                     }))
                 }
             },
@@ -114,42 +111,7 @@ export default function PillarPageTemplate({
                     }
                 ]
             },
-            {
-                '@type': 'HowTo',
-                'name': `How to install ${title} Systems`,
-                'description': `Engineering guide for the correct installation of UrbanClay ${title} systems for zero-failure performance.`,
-                'step': [
-                    {
-                        '@type': 'HowToStep',
-                        'name': 'Surface Preparation',
-                        'text': 'Ensure the substrate (Concrete/Brick) is clean, dry, and structurally sound.'
-                    },
-                    {
-                        '@type': 'HowToStep',
-                        'name': 'Layout & Marking',
-                        'text': 'Mark benchmarks for horizontal and vertical alignment based on architectural drawings.'
-                    },
-                    {
-                        '@type': 'HowToStep',
-                        'name': 'System Fixing',
-                        'text': 'Fix brackets or apply high-performance adhesive as per specific system technical sheets.'
-                    },
-                    {
-                        '@type': 'HowToStep',
-                        'name': 'Anti-Efflorescence Treatment',
-                        'text': 'Apply clear breathable sealer to ensure long-term aesthetic integrity.'
-                    }
-                ],
-                'totalTime': 'PT24H',
-                'tool': [
-                    { '@type': 'HowToTool', 'name': 'Laser Level' },
-                    { '@type': 'HowToTool', 'name': 'Notched Trowel' }
-                ],
-                'supply': [
-                    { '@type': 'HowToSupply', 'name': 'Low-Alkali Grout' },
-                    { '@type': 'HowToSupply', 'name': 'Premium Polymer Adhesive' }
-                ]
-            }
+
         ]
     };
 

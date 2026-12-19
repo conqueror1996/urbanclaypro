@@ -118,8 +118,6 @@ export default async function FlexibleBrickTilesPillar({
 
     return (
         <>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
         <PillarPageTemplate
             title="Flexible Brick Tiles"
             subtitle="3mm Thin. Wraps Curves. 90% Lighter."

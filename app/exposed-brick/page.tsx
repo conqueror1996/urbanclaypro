@@ -119,8 +119,6 @@ export default async function ExposedBrickPillar({
 
     return (
         <>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
         <PillarPageTemplate
             title="Exposed Brick"
             subtitle="Wirecut Precision. Zero Efflorescence. Structural Grade."
