@@ -2,6 +2,7 @@
 
 import React, { use, useState, useEffect } from 'react';
 import { client } from '@/sanity/lib/client';
+import { optimizeImageFile } from '@/lib/image-optimizer';
 import { motion } from 'framer-motion';
 
 export default function FeedbackPage({ params }: { params: Promise<{ siteId: string }> }) {
@@ -36,7 +37,8 @@ export default function FeedbackPage({ params }: { params: Promise<{ siteId: str
         try {
             const uploadedAssets = [];
             for (let i = 0; i < files.length; i++) {
-                const asset = await client.assets.upload('image', files[i]);
+                const optimizedFile = await optimizeImageFile(files[i]);
+                const asset = await client.assets.upload('image', optimizedFile);
                 uploadedAssets.push({
                     _key: Math.random().toString(36).substr(2, 9),
                     _type: 'image',

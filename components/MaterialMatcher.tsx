@@ -4,6 +4,7 @@ import React, { useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Upload, X, ShieldCheck, Sparkles, Wand2, ArrowRight, RefreshCw } from 'lucide-react';
 import { analyzeProductImage } from '@/app/actions/analyze-product-image';
+import { optimizeImageFile } from '@/lib/image-optimizer';
 import { toast } from 'sonner';
 
 interface AnalysisResult {
@@ -58,10 +59,14 @@ export default function MaterialMatcher() {
     const runAnalysis = async () => {
         if (!file) return;
         setIsAnalyzing(true);
-        const formData = new FormData();
-        formData.append('file', file);
-
         try {
+            const optimizedFile = await optimizeImageFile(file, {
+                maxDimension: 1200,
+                maxSizeBytes: 650 * 1024,
+            });
+            const formData = new FormData();
+            formData.append('file', optimizedFile);
+
             const data = await analyzeProductImage(formData);
             setResult(data);
             toast.success('Analysis complete!');

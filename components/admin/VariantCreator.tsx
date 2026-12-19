@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { analyzeProductImage } from '@/app/actions/analyze-product-image';
+import { optimizeImageFile, formatByteSize } from '@/lib/image-optimizer';
 import Image from 'next/image';
 
 
@@ -15,7 +16,13 @@ export default function VariantCreator({ onClose, onSave }: VariantCreatorProps)
     const [step, setStep] = useState<'upload' | 'analyzing' | 'review'>('upload');
     const [files, setFiles] = useState<File[]>([]);
     const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-    const [analysis, setAnalysis] = useState<any>(null);
+    const [sizeStats, setSizeStats] = useState<{ originalBytes: number; optimizedBytes: number } | null>(null);
+    const [analysis, setAnalysis] = useState<{
+        suggestedName?: string;
+        tags?: string[];
+        dominantColor?: string;
+        confidence?: number;
+    } | null>(null);
     const [name, setName] = useState('');
     const [family, setFamily] = useState('');
     const [isSaving, setIsSaving] = useState(false);
@@ -23,28 +30,41 @@ export default function VariantCreator({ onClose, onSave }: VariantCreatorProps)
     const [isDragging, setIsDragging] = useState(false);
     const fileInputRef = useRef<HTMLInputElement>(null);
 
+    useEffect(() => {
+        return () => {
+            if (previewUrl) URL.revokeObjectURL(previewUrl);
+        };
+    }, [previewUrl]);
+
     const processFiles = async (selectedFiles: File[]) => {
-        if (selectedFiles.length > 0) {
-            setFiles(selectedFiles);
+        if (selectedFiles.length === 0) return;
 
-            // Use first image for preview/analysis
-            const mainFile = selectedFiles[0];
-            setPreviewUrl(URL.createObjectURL(mainFile));
-            setStep('analyzing');
+        // Show immediate preview while compressing to WebP
+        setPreviewUrl(URL.createObjectURL(selectedFiles[0]));
+        setStep('analyzing');
 
-            // Trigger AI on main image
-            try {
-                const formData = new FormData();
-                formData.append('file', mainFile);
+        const originalBytes = selectedFiles.reduce((sum, f) => sum + f.size, 0);
+        const optimizedFiles = await Promise.all(selectedFiles.map((file) => optimizeImageFile(file)));
+        const optimizedBytes = optimizedFiles.reduce((sum, f) => sum + f.size, 0);
 
-                const result = await analyzeProductImage(formData);
-                setAnalysis(result);
-                setName(result.suggestedName);
-                setStep('review');
-            } catch (err) {
-                console.error(err);
-                setStep('review'); // Fallback
-            }
+        setFiles(optimizedFiles);
+        setSizeStats({ originalBytes, optimizedBytes });
+        if (optimizedFiles[0] !== selectedFiles[0]) {
+            setPreviewUrl(URL.createObjectURL(optimizedFiles[0]));
+        }
+
+        // Trigger AI on already-compressed main WebP image (< 1 MB Server Action limit)
+        try {
+            const formData = new FormData();
+            formData.append('file', optimizedFiles[0]);
+
+            const result = await analyzeProductImage(formData);
+            setAnalysis(result);
+            setName(result.suggestedName);
+            setStep('review');
+        } catch (err) {
+            console.error(err);
+            setStep('review'); // Fallback
         }
     };
 
@@ -54,7 +74,7 @@ export default function VariantCreator({ onClose, onSave }: VariantCreatorProps)
         try {
             await onSave({ name, family, files });
             onClose();
-        } catch (e) {
+        } catch {
             alert('Failed to save');
             setIsSaving(false);
         }
@@ -199,6 +219,13 @@ export default function VariantCreator({ onClose, onSave }: VariantCreatorProps)
                                             <span className="text-[10px] font-medium text-gray-600 bg-gray-50 px-2 py-1 rounded-full border border-gray-100">
                                                 {Math.round((analysis?.confidence || 0) * 100)}% Match
                                             </span>
+                                            {sizeStats && (
+                                                <span className="text-[10px] font-medium text-emerald-700 bg-emerald-50 px-2 py-1 rounded-full border border-emerald-100">
+                                                    {sizeStats.optimizedBytes < sizeStats.originalBytes
+                                                        ? `Saved ${Math.round((1 - sizeStats.optimizedBytes / sizeStats.originalBytes) * 100)}% · ${formatByteSize(sizeStats.optimizedBytes)} WebP`
+                                                        : `${formatByteSize(sizeStats.optimizedBytes)} WebP`}
+                                                </span>
+                                            )}
                                         </div>
 
                                         <div className="p-4 bg-[#FAF8F6] rounded-xl border border-[#EBE5E0]">

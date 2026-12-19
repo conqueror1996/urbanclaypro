@@ -1,3 +1,5 @@
+import { optimizeFormDataImages } from './image-optimizer';
+
 /**
  * Ensures the authentication cookie is set before making API calls
  * This prevents "Unauthorized" errors when the cookie gets cleared
@@ -40,9 +42,16 @@ export async function authenticatedFetch(url: string, options: RequestInit = {})
         }
     }
 
+    // Optimize raster image uploads before sending to cut Sanity storage & stay under body caps
+    const preparedBody =
+        options.body instanceof FormData && url.startsWith('/api/upload')
+            ? await optimizeFormDataImages(options.body)
+            : options.body;
+
     // Make the request
     const response = await fetch(url, {
         ...options,
+        body: preparedBody,
         headers,
         credentials: 'include', // Ensure cookies are sent
     });
@@ -53,6 +62,7 @@ export async function authenticatedFetch(url: string, options: RequestInit = {})
         ensureAuthCookie();
         return fetch(url, {
             ...options,
+            body: preparedBody,
             headers,
             credentials: 'include',
         });

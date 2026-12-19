@@ -32,6 +32,9 @@ const nextConfig: NextConfig = {
     ],
     // CSS optimizations
     optimizeCss: true,
+    serverActions: {
+      bodySizeLimit: '4mb',
+    },
   },
 
   // Image optimization

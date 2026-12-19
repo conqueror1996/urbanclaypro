@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { serverFetch } from '@/app/actions/dashboard-data';
 import { deleteJournalEntry, createJournalEntry, uploadImage, generateAIImage } from './actions';
 import Link from 'next/link';
+import { optimizeImageFile } from '@/lib/image-optimizer';
 
 interface JournalEntry {
     _id: string;
@@ -120,8 +121,9 @@ export default function JournalManagerPage() {
         setIsUploading(true);
         setError(null);
         try {
+            const optimizedFile = await optimizeImageFile(file);
             const formData = new FormData();
-            formData.append('file', file);
+            formData.append('file', optimizedFile);
 
             const res = await uploadImage(formData);
             if (res.success) {
