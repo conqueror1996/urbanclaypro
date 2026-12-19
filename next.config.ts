@@ -64,15 +64,23 @@ const nextConfig: NextConfig = {
       { key: 'Referrer-Policy', value: 'origin-when-cross-origin' },
     ];
 
-    return [
+    const baseHeaders = [
       {
         source: '/:path*',
         headers: securityHeaders,
       },
+    ];
+
+    if (process.env.NODE_ENV !== 'production') {
+      return baseHeaders;
+    }
+
+    return [
+      ...baseHeaders,
       {
-        // Static assets — immutable 1 year cache
+        // Static assets — immutable 1 year cache (production only; dev chunks are unhashed)
         source: '/:all*(svg|jpg|png|webp|avif|gif|ico|woff2|woff)',
-        locale: false,
+        locale: false as const,
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
       {
