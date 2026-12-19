@@ -9,7 +9,7 @@ import Image from 'next/image';
 
 interface VariantCreatorProps {
     onClose: () => void;
-    onSave: (data: { name: string; family?: string; files: File[] }) => Promise<void>;
+    onSave: (data: { name: string; family?: string; size?: string; files: File[] }) => Promise<void>;
 }
 
 export default function VariantCreator({ onClose, onSave }: VariantCreatorProps) {
@@ -25,6 +25,7 @@ export default function VariantCreator({ onClose, onSave }: VariantCreatorProps)
     } | null>(null);
     const [name, setName] = useState('');
     const [family, setFamily] = useState('');
+    const [customSize, setCustomSize] = useState('');
     const [isSaving, setIsSaving] = useState(false);
     const [saveError, setSaveError] = useState<string | null>(null);
 
@@ -89,7 +90,12 @@ export default function VariantCreator({ onClose, onSave }: VariantCreatorProps)
         setSaveError(null);
         setIsSaving(true);
         try {
-            await onSave({ name, family, files });
+            await onSave({
+                name,
+                family,
+                size: customSize.trim() || undefined,
+                files,
+            });
             onClose();
         } catch (err) {
             console.error('Variant save error:', err);
@@ -281,6 +287,16 @@ export default function VariantCreator({ onClose, onSave }: VariantCreatorProps)
                                             onChange={e => setFamily(e.target.value)}
                                             className="w-full p-4 bg-gray-50 border border-gray-200 rounded-xl outline-none focus:border-[var(--terracotta)] focus:ring-4 focus:ring-[var(--terracotta)]/10 font-medium text-[#1a1512] transition-all placeholder:text-gray-300"
                                             placeholder="e.g. Red Series"
+                                        />
+                                    </div>
+
+                                    <div className="space-y-1">
+                                        <label className="text-xs font-bold text-gray-600 uppercase tracking-wider ml-1">Custom Size (Optional — leave blank for range size)</label>
+                                        <input
+                                            value={customSize}
+                                            onChange={e => setCustomSize(e.target.value)}
+                                            className="w-full p-4 bg-gray-50 border border-gray-200 rounded-xl outline-none focus:border-[var(--terracotta)] focus:ring-4 focus:ring-[var(--terracotta)]/10 font-medium text-[#1a1512] transition-all placeholder:text-gray-300"
+                                            placeholder="e.g. 200 x 200 x 60 mm"
                                         />
                                     </div>
 

@@ -219,13 +219,32 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ success: true });
         }
 
+        const sanitizeVariantSpecs = (
+            existing: Record<string, string> | undefined,
+            incoming: Record<string, string | undefined> | undefined
+        ) => {
+            const merged: Record<string, string> = { ...(existing || {}) };
+            if (incoming) {
+                for (const key of ['dimensions', 'thickness', 'weight', 'innerCurve']) {
+                    if (key in incoming) {
+                        const val = typeof incoming[key] === 'string' ? incoming[key]!.trim() : '';
+                        if (val) merged[key] = val;
+                        else delete merged[key];
+                    }
+                }
+            }
+            return Object.keys(merged).length > 0 ? merged : undefined;
+        };
+
         if (action === 'add_variant') {
-            const { productId, name, family, imageAssetId, galleryAssetIds } = data;
+            const { productId, name, family, imageAssetId, galleryAssetIds, variantSpecs } = data;
+            const cleanedSpecs = sanitizeVariantSpecs(undefined, variantSpecs);
 
             const newVariant = {
                 _key: crypto.randomUUID(),
                 name,
                 family: family || undefined,
+                ...(cleanedSpecs ? { variantSpecs: cleanedSpecs } : {}),
                 image: imageAssetId ? {
                     _type: 'image',
                     asset: { _type: 'reference', _ref: imageAssetId }
@@ -243,31 +262,35 @@ export async function POST(req: NextRequest) {
                 .append('variants', [newVariant])
                 .commit();
 
-            try { revalidatePath('/dashboard/products'); } catch (e) {}
+            try {
+                revalidatePath('/dashboard/products');
+                revalidatePath('/dashboard/modern-products');
+                revalidatePath('/products');
+            } catch (e) {}
             return NextResponse.json({ success: true });
         }
 
         if (action === 'update_variant') {
             const { productId, variantKey, data: variantData } = data;
+            const { name, family, badge, imageAssetId, galleryAssetIds, variantSpecs } = variantData;
 
+            // Preserve existing metadata (slug, color, seo, image alt, innerCurve)
+            const existing = await client.fetch(
+                `*[_id == $productId][0].variants[_key == $variantKey][0]`,
+                { productId, variantKey }
+            ) || {};
 
-            // Construct new variant object (partial update not easy with array, so we replace)
-            // But to replace, we need to know what to keep.
-            // Actually, for now, we just update name and images.
-            // Badge is now included in variantData.
+            const mergedSpecs = sanitizeVariantSpecs(existing.variantSpecs, variantSpecs);
 
-            const { name, family, badge, imageAssetId, galleryAssetIds } = variantData;
-
-            // We can use a deep patch if we want, but replacing the item is easier if we have all data.
-            // We'll construct the object similar to add_variant, but keeping the key.
-
-            const variantUpdate = {
+            const variantUpdate: Record<string, unknown> = {
+                ...existing,
                 _key: variantKey,
-                _type: 'object', // Explicitly set type if needed, usually inferred
+                _type: existing._type || 'object',
                 name,
                 family: family || undefined,
                 badge: badge || undefined,
                 image: imageAssetId ? {
+                    ...(existing.image || {}),
                     _type: 'image',
                     asset: { _type: 'reference', _ref: imageAssetId }
                 } : undefined,
@@ -278,13 +301,21 @@ export async function POST(req: NextRequest) {
                 })) : []
             };
 
-            // Using insert replace
+            if (mergedSpecs) {
+                variantUpdate.variantSpecs = mergedSpecs;
+            } else {
+                delete variantUpdate.variantSpecs;
+            }
+
             await client.patch(productId)
                 .insert('replace', `variants[_key=="${variantKey}"]`, [variantUpdate])
                 .commit();
 
-            try { revalidatePath('/dashboard/products'); } catch (e) {}
-            try { revalidatePath('/products'); } catch (e) {}
+            try {
+                revalidatePath('/dashboard/products');
+                revalidatePath('/dashboard/modern-products');
+                revalidatePath('/products');
+            } catch (e) {}
             return NextResponse.json({ success: true });
         }
 

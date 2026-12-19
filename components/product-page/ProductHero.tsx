@@ -130,7 +130,7 @@ export default function ProductHero({ product, quoteUrl, otherVariants, selected
                     <div className="grid grid-cols-2 gap-y-4 border-t border-b border-[#EBE5E0] py-6">
                         <div className="pr-4 border-r border-[#EBE5E0]">
                             <span className="block text-[10px] font-bold text-gray-600 uppercase tracking-widest mb-1">Dimensions</span>
-                            <span className="font-serif text-lg text-[#2A1E16] block">{product.specs?.size || 'Custom sizes'}</span>
+                            <span className="font-serif text-lg text-[#2A1E16] block">{activeVariant?.variantSpecs?.dimensions || product.specs?.size || 'Custom sizes'}</span>
                         </div>
                         <div className="pl-4">
                             <span className="block text-[10px] font-bold text-gray-600 uppercase tracking-widest mb-1">Finish</span>

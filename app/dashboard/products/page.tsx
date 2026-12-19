@@ -522,7 +522,15 @@ function ProductEditor({ product, existingProducts, onRefresh, currentRange }: {
         }
     };
 
-    const handleUpdateVariant = async (data: { variantKey: string, name: string; family?: string; badge?: string; imageAssetId: string; galleryAssetIds: string[] }) => {
+    const handleUpdateVariant = async (data: {
+        variantKey: string;
+        name: string;
+        family?: string;
+        badge?: string;
+        imageAssetId: string;
+        galleryAssetIds: string[];
+        variantSpecs?: { dimensions?: string; thickness?: string; weight?: string };
+    }) => {
         try {
             const res = await authenticatedFetch('/api/products/manage', {
                 method: 'POST',
@@ -537,7 +545,8 @@ function ProductEditor({ product, existingProducts, onRefresh, currentRange }: {
                             family: data.family,
                             badge: data.badge,
                             imageAssetId: data.imageAssetId,
-                            galleryAssetIds: data.galleryAssetIds
+                            galleryAssetIds: data.galleryAssetIds,
+                            variantSpecs: data.variantSpecs,
                         }
                     }
                 })
@@ -581,7 +590,7 @@ function ProductEditor({ product, existingProducts, onRefresh, currentRange }: {
         }
     };
 
-    const handleVariantSave = async ({ name, family, files }: { name: string, family?: string, files: File[] }) => {
+    const handleVariantSave = async ({ name, family, size, files }: { name: string; family?: string; size?: string; files: File[] }) => {
         if (!files.length) return;
 
         // 1. Upload All Assets in Parallel
@@ -611,7 +620,8 @@ function ProductEditor({ product, existingProducts, onRefresh, currentRange }: {
                     name,
                     family,
                     imageAssetId: mainAssetId,
-                    galleryAssetIds
+                    galleryAssetIds,
+                    ...(size ? { variantSpecs: { dimensions: size } } : {}),
                 },
                 range: currentRange
             })
@@ -745,6 +755,7 @@ function ProductEditor({ product, existingProducts, onRefresh, currentRange }: {
                                 {editingVariant && (
                                     <VariantEditor
                                         variant={editingVariant}
+                                        rangeSpecs={form.specs}
                                         onClose={() => setEditingVariant(null)}
                                         onSave={handleUpdateVariant}
                                         onDelete={handleDeleteVariant}
@@ -785,6 +796,11 @@ function ProductEditor({ product, existingProducts, onRefresh, currentRange }: {
                                                 </div>
                                             </div>
                                             <p className="font-bold text-xs text-center truncate">{variant.name}</p>
+                                            {variant.variantSpecs?.dimensions && (
+                                                <p className="text-[10px] text-[var(--terracotta)] font-medium text-center truncate mt-0.5" title={variant.variantSpecs.dimensions}>
+                                                    {variant.variantSpecs.dimensions}
+                                                </p>
+                                            )}
                                         </div>
                                     ))}
                                     <button

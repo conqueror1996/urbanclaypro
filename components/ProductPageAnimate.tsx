@@ -671,7 +671,7 @@ export default function ProductPageAnimate({ product, relatedProducts, variantNa
                                     },
                                     {
                                         question: `What is the thickness and size of ${product.title}?`,
-                                        answer: `This collection features a standard thickness of ${product.specs?.thickness || 'approx. 15-25mm'}, calibrated for fast installation and minimal structural load.`
+                                        answer: `This ${selectedVariant?.name || 'collection'} features a standard thickness of ${selectedVariant?.variantSpecs?.thickness || product.specs?.thickness || 'approx. 15-25mm'}${(selectedVariant?.variantSpecs?.dimensions || product.specs?.size) ? ` and dimensions of ${selectedVariant?.variantSpecs?.dimensions || product.specs?.size}` : ''}, calibrated for fast installation and minimal structural load.`
                                     },
                                     {
                                         question: "How can I order a sample?",
@@ -697,6 +697,9 @@ export default function ProductPageAnimate({ product, relatedProducts, variantNa
                                     <table className="w-full text-left text-sm">
                                         <tbody className="divide-y divide-[var(--line)]">
                                             {[
+                                                ...((selectedVariant?.variantSpecs?.dimensions || product.specs?.size)
+                                                    ? [["Dimensions", selectedVariant?.variantSpecs?.dimensions || product.specs?.size]]
+                                                    : []),
                                                 ["Material", product.range === 'hybrid' ? "Engineered Composite" : "Natural Terracotta Clay"],
                                                 [product.range === 'hybrid' ? "Curing Temp" : "Firing Temp", product.range === 'hybrid' ? "Ambient / Forced" : "> 1000°C"],
                                                 ["Water Absorption", product.range === 'hybrid' ? "< 1%" : "< 12%"],

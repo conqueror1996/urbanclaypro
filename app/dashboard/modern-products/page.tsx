@@ -198,7 +198,7 @@ export default function ModernProductsDashboardPage() {
     };
 
     // Handler: Save Variant
-    const handleVariantSave = async ({ name, family, files }: { name: string; family?: string; files: File[] }) => {
+    const handleVariantSave = async ({ name, family, size, files }: { name: string; family?: string; size?: string; files: File[] }) => {
         if (!variantCreatorProduct || files.length === 0) return;
 
         try {
@@ -229,7 +229,8 @@ export default function ModernProductsDashboardPage() {
                         name,
                         family,
                         imageAssetId: mainAssetId,
-                        galleryAssetIds
+                        galleryAssetIds,
+                        ...(size ? { variantSpecs: { dimensions: size } } : {}),
                     }
                 })
             });
@@ -729,6 +730,7 @@ export default function ModernProductsDashboardPage() {
                 {editingVariantInfo && (
                     <VariantEditor
                         variant={editingVariantInfo.variant}
+                        rangeSpecs={editingVariantInfo.product.specs}
                         range="hybrid"
                         onClose={() => setEditingVariantInfo(null)}
                         onSave={async data => {
@@ -746,7 +748,8 @@ export default function ModernProductsDashboardPage() {
                                                 family: data.family,
                                                 badge: data.badge,
                                                 imageAssetId: data.imageAssetId,
-                                                galleryAssetIds: data.galleryAssetIds
+                                                galleryAssetIds: data.galleryAssetIds,
+                                                variantSpecs: data.variantSpecs,
                                             }
                                         }
                                     })

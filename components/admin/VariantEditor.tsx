@@ -5,6 +5,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import { authenticatedFetch } from '@/lib/auth-utils';
 
+interface VariantSpecs {
+    dimensions?: string;
+    thickness?: string;
+    weight?: string;
+    innerCurve?: string;
+}
+
 interface VariantEditorProps {
     variant: {
         _key: string;
@@ -14,16 +21,34 @@ interface VariantEditorProps {
         imageRef?: string;
         gallery?: string[];
         galleryRefs?: string[];
+        badge?: string;
+        variantSpecs?: VariantSpecs;
+    };
+    rangeSpecs?: {
+        size?: string;
+        thickness?: string;
+        weight?: string;
     };
     onClose: () => void;
-    onSave: (data: { variantKey: string, name: string; family?: string; badge?: string; imageAssetId: string; galleryAssetIds: string[] }) => Promise<void>;
+    onSave: (data: {
+        variantKey: string;
+        name: string;
+        family?: string;
+        badge?: string;
+        imageAssetId: string;
+        galleryAssetIds: string[];
+        variantSpecs?: VariantSpecs;
+    }) => Promise<void>;
     onDelete: (variantKey: string) => Promise<void>;
     range?: 'clay' | 'hybrid';
 }
 
-export default function VariantEditor({ variant, onClose, onSave, onDelete, range = 'clay' }: VariantEditorProps) {
+export default function VariantEditor({ variant, rangeSpecs, onClose, onSave, onDelete, range = 'clay' }: VariantEditorProps) {
     const [name, setName] = useState(variant.name);
     const [family, setFamily] = useState(variant.family || '');
+    const [dimensions, setDimensions] = useState(variant.variantSpecs?.dimensions || '');
+    const [thickness, setThickness] = useState(variant.variantSpecs?.thickness || '');
+    const [weight, setWeight] = useState(variant.variantSpecs?.weight || '');
     // State for main image
     const [mainImagePreview, setMainImagePreview] = useState(variant.imageUrl);
     const [mainImageAssetId, setMainImageAssetId] = useState(variant.imageRef);
@@ -38,7 +63,7 @@ export default function VariantEditor({ variant, onClose, onSave, onDelete, rang
     }));
 
     const [galleryItems, setGalleryItems] = useState<{ url: string; assetId: string }[]>(initialGallery);
-    const [badge, setBadge] = useState((variant as any).badge || '');
+    const [badge, setBadge] = useState(variant.badge || '');
     const [isSaving, setIsSaving] = useState(false);
     const [isUploading, setIsUploading] = useState(false);
     const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
@@ -156,7 +181,12 @@ export default function VariantEditor({ variant, onClose, onSave, onDelete, rang
                 family: family || undefined,
                 badge: badge || undefined,
                 imageAssetId: mainImageAssetId,
-                galleryAssetIds: galleryItems.map(g => g.assetId).filter(Boolean)
+                galleryAssetIds: galleryItems.map(g => g.assetId).filter(Boolean),
+                variantSpecs: {
+                    dimensions: dimensions.trim(),
+                    thickness: thickness.trim(),
+                    weight: weight.trim(),
+                },
             });
             onClose();
         } catch (e) {
@@ -206,8 +236,8 @@ export default function VariantEditor({ variant, onClose, onSave, onDelete, rang
                 </div>
 
                 <div className="flex-1 overflow-y-auto p-8 space-y-8">
-                    {/* Name & Family Inputs */}
-                    <div className="grid grid-cols-2 gap-6">
+                    {/* Name, Family & Badge Inputs */}
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <div>
                             <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Variant Name</label>
                             <input
@@ -226,21 +256,55 @@ export default function VariantEditor({ variant, onClose, onSave, onDelete, rang
                                 placeholder="e.g. Red Series"
                             />
                         </div>
+                        <div>
+                            <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Badge</label>
+                            <select
+                                value={badge}
+                                onChange={e => setBadge(e.target.value)}
+                                className="w-full p-4 bg-gray-50 border border-gray-200 rounded-xl outline-none focus:border-[var(--terracotta)] text-lg font-medium appearance-none"
+                            >
+                                <option value="">None</option>
+                                <option value="New">New</option>
+                                <option value="Premium">Premium</option>
+                                <option value="Hot">Hot</option>
+                                <option value="Best Seller">Best Seller</option>
+                            </select>
+                        </div>
+                    </div>
 
-                        <div className="grid grid-cols-2 gap-6 mt-6">
+                    {/* Variant-Specific Size / Specs Override */}
+                    <div className="p-5 bg-[#FAF8F6] rounded-2xl border border-[#EBE5E0] space-y-4">
+                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                            <span className="text-xs font-bold text-[#2A1E16] uppercase tracking-wider">Custom Size & Specs (Only This Variant)</span>
+                            <span className="text-[11px] text-gray-500">Leave blank to share range default</span>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                             <div>
-                                <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Badge</label>
-                                <select
-                                    value={badge}
-                                    onChange={e => setBadge(e.target.value)}
-                                    className="w-full p-4 bg-gray-50 border border-gray-200 rounded-xl outline-none focus:border-[var(--terracotta)] text-lg font-medium appearance-none"
-                                >
-                                    <option value="">None</option>
-                                    <option value="New">New</option>
-                                    <option value="Premium">Premium</option>
-                                    <option value="Hot">Hot</option>
-                                    <option value="Best Seller">Best Seller</option>
-                                </select>
+                                <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1.5">Size / Dimensions</label>
+                                <input
+                                    value={dimensions}
+                                    onChange={e => setDimensions(e.target.value)}
+                                    className="w-full p-3 bg-white border border-gray-200 rounded-xl outline-none focus:border-[var(--terracotta)] text-sm font-medium text-[#1a1512]"
+                                    placeholder={rangeSpecs?.size ? `Default: ${rangeSpecs.size}` : 'e.g. 200 x 200 x 60 mm'}
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1.5">Thickness (Optional)</label>
+                                <input
+                                    value={thickness}
+                                    onChange={e => setThickness(e.target.value)}
+                                    className="w-full p-3 bg-white border border-gray-200 rounded-xl outline-none focus:border-[var(--terracotta)] text-sm font-medium text-[#1a1512]"
+                                    placeholder={rangeSpecs?.thickness ? `Default: ${rangeSpecs.thickness}` : 'e.g. 15 mm'}
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1.5">Weight (Optional)</label>
+                                <input
+                                    value={weight}
+                                    onChange={e => setWeight(e.target.value)}
+                                    className="w-full p-3 bg-white border border-gray-200 rounded-xl outline-none focus:border-[var(--terracotta)] text-sm font-medium text-[#1a1512]"
+                                    placeholder={rangeSpecs?.weight ? `Default: ${rangeSpecs.weight}` : 'e.g. 1.2 kg'}
+                                />
                             </div>
                         </div>
                     </div>
@@ -389,7 +453,7 @@ export default function VariantEditor({ variant, onClose, onSave, onDelete, rang
                                 </div>
                                 <h3 className="text-xl font-bold text-gray-900 mb-2">Delete Variant?</h3>
                                 <p className="text-gray-600 mb-6">
-                                    Are you sure you want to delete <strong>"{variant.name}"</strong>? This action cannot be undone.
+                                    Are you sure you want to delete <strong>&ldquo;{variant.name}&rdquo;</strong>? This action cannot be undone.
                                 </p>
                                 <div className="flex gap-3">
                                     <button
