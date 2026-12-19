@@ -20,6 +20,7 @@ import SocialShare from '@/components/SocialShare';
 // });
 import { generateLuxurySpecs, generateArtisticDescription, generateUniqueNarrative } from '@/lib/catalogue-content';
 import QuoteModal from '@/components/QuoteModal'; // Assuming this exists or used by QuoteUrl logic
+import { priceUnit } from '@/lib/price-unit';
 
 type ResourceFileRef = {
     fileUrl?: string;
@@ -774,7 +775,7 @@ export default function ProductPageAnimate({ product, relatedProducts, variantNa
                                     return raw;
                                 })()}
                             </span>
-                            {product.priceRange && <span className="text-[9px] md:text-xs text-[var(--foreground)]/70 font-light lowercase">/ sq.ft</span>}
+                            {product.priceRange && <span className="text-[9px] md:text-xs text-[var(--foreground)]/70 font-light lowercase">/ {priceUnit(product.priceRange)}</span>}
                         </div>
                         <span className="text-[7px] md:text-[9px] text-[var(--foreground)]/70 font-bold tracking-widest uppercase md:mt-0.5">*Quantity based pricing</span>
                     </div>
