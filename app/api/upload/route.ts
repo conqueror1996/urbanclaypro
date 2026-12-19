@@ -42,12 +42,25 @@ export async function POST(req: NextRequest) {
             }
         });
 
-    } catch (error: any) {
-        console.error("Upload API Route Exception:", error);
+    } catch (error: unknown) {
+        const errObj = error as {
+            message?: string;
+            statusCode?: number;
+            response?: { body?: { error?: { reason?: string; description?: string }; message?: string } };
+        };
+        const sanityReason =
+            errObj?.response?.body?.error?.reason ||
+            errObj?.response?.body?.error?.description ||
+            errObj?.response?.body?.message;
+        const message = sanityReason || errObj?.message || 'Upload Failed';
+        const status = errObj?.statusCode && errObj.statusCode >= 400 && errObj.statusCode < 600
+            ? errObj.statusCode
+            : 500;
+
+        console.error('Upload API Route Exception:', message, error);
         return NextResponse.json({
             error: 'Upload Failed',
-            message: error.message,
-            stack: error.stack
-        }, { status: 500 });
+            message,
+        }, { status });
     }
 }
