@@ -228,7 +228,7 @@ export default function CheckoutModal({ isOpen, onClose, sampleType }: CheckoutM
     return (
         <AnimatePresence>
             {isOpen && (
-                <div className="fixed inset-0 z-[9999] flex items-center justify-center px-4">
+                <div className="fixed inset-0 z-[9999] flex items-center justify-center px-3 py-3 sm:px-4">
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
@@ -241,44 +241,43 @@ export default function CheckoutModal({ isOpen, onClose, sampleType }: CheckoutM
                         initial={{ opacity: 0, scale: 0.95, y: 20 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                        className="relative bg-white rounded-2xl p-8 max-w-md w-full shadow-2xl max-h-[90vh] overflow-y-auto"
+                        className="relative bg-white rounded-2xl p-4 sm:p-8 max-w-md w-full shadow-2xl max-h-[85vh] sm:max-h-[90vh] overflow-y-auto scrollbar-hide"
                     >
                         <button
                             onClick={onClose}
-                            className="absolute top-4 right-4 text-gray-600 hover:text-gray-600 transition-colors"
+                            aria-label="Close checkout modal"
+                            className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 !min-h-0 w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 transition-colors"
                         >
-                            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                             </svg>
                         </button>
 
                         {(step === 'details' || step === 'payment') && (
                             <>
-                                <div className="text-center mb-6">
-                                    {isTestMode && <span className="bg-yellow-100 text-yellow-800 text-[10px] font-bold px-2 py-0.5 rounded border border-yellow-200 mb-2 inline-block">TEST MODE</span>}
-                                    <h3 className="text-2xl font-serif font-bold text-[#2A1E16] mt-2">{currentPricing.label}</h3>
-                                    <div className="mt-2 inline-flex items-baseline gap-1">
-                                        <span className="text-4xl font-bold text-[#2A1E16]">₹{currentPricing.price}</span>
-                                        <span className="text-gray-500 text-sm">inc. taxes</span>
+                                <div className="text-center mb-4 sm:mb-6 pr-6 sm:pr-0">
+                                    {isTestMode && <span className="bg-yellow-100 text-yellow-800 !text-[10px] font-bold px-2 py-0.5 rounded border border-yellow-200 mb-1.5 inline-block">TEST MODE</span>}
+                                    <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#2A1E16] mt-1">{currentPricing.label}</h3>
+                                    <div className="mt-1 inline-flex items-baseline gap-1">
+                                        <span className="text-2xl sm:text-4xl font-bold text-[#2A1E16]">₹{currentPricing.price}</span>
+                                        <span className="text-gray-500 !text-xs sm:!text-sm">inc. taxes</span>
                                     </div>
                                 </div>
 
-                                <form className="space-y-4">
-                                    <div className="grid grid-cols-2 gap-4">
-                                        <div className="col-span-2">
-                                            <input
-                                                type="text"
-                                                name="name"
-                                                placeholder="Full Name *"
-                                                value={formData.name}
-                                                onChange={handleChange}
-                                                className={`w-full px-4 py-3 rounded-lg border ${errors.name ? 'border-red-300 bg-red-50' : 'border-gray-200'} focus:border-[var(--terracotta)] outline-none text-sm`}
-                                            />
-                                            {errors.name && <span className="text-red-500 text-xs mt-1">{errors.name}</span>}
-                                        </div>
+                                <form className="space-y-3 sm:space-y-4">
+                                    <div>
+                                        <input
+                                            type="text"
+                                            name="name"
+                                            placeholder="Full Name *"
+                                            value={formData.name}
+                                            onChange={handleChange}
+                                            className={`w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg border ${errors.name ? 'border-red-300 bg-red-50' : 'border-gray-200'} focus:border-[var(--terracotta)] outline-none text-sm`}
+                                        />
+                                        {errors.name && <span className="text-red-500 text-xs mt-1">{errors.name}</span>}
                                     </div>
 
-                                    <div className="grid grid-cols-2 gap-4">
+                                    <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
                                         <div>
                                             <input
                                                 type="tel"
@@ -286,7 +285,7 @@ export default function CheckoutModal({ isOpen, onClose, sampleType }: CheckoutM
                                                 placeholder="Phone *"
                                                 value={formData.phone}
                                                 onChange={handleChange}
-                                                className={`w-full px-4 py-3 rounded-lg border ${errors.phone ? 'border-red-300' : 'border-gray-200'} focus:border-[var(--terracotta)] outline-none text-sm`}
+                                                className={`w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg border ${errors.phone ? 'border-red-300' : 'border-gray-200'} focus:border-[var(--terracotta)] outline-none text-sm`}
                                             />
                                             {errors.phone && <span className="text-red-500 text-xs mt-1">{errors.phone}</span>}
                                         </div>
@@ -295,7 +294,7 @@ export default function CheckoutModal({ isOpen, onClose, sampleType }: CheckoutM
                                                 name="role"
                                                 value={formData.role}
                                                 onChange={handleChange}
-                                                className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-[var(--terracotta)] outline-none text-sm bg-white"
+                                                className="w-full px-2.5 sm:px-4 py-2.5 sm:py-3 rounded-lg border border-gray-200 focus:border-[var(--terracotta)] outline-none text-xs sm:text-sm bg-white"
                                             >
                                                 <option value="Home Owner">Home Owner</option>
                                                 <option value="Architect">Architect</option>
@@ -312,7 +311,7 @@ export default function CheckoutModal({ isOpen, onClose, sampleType }: CheckoutM
                                             placeholder="Email Address *"
                                             value={formData.email}
                                             onChange={handleChange}
-                                            className={`w-full px-4 py-3 rounded-lg border ${errors.email ? 'border-red-300' : 'border-gray-200'} focus:border-[var(--terracotta)] outline-none text-sm`}
+                                            className={`w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg border ${errors.email ? 'border-red-300' : 'border-gray-200'} focus:border-[var(--terracotta)] outline-none text-sm`}
                                         />
                                         {errors.email && <span className="text-red-500 text-xs mt-1">{errors.email}</span>}
                                     </div>
@@ -324,12 +323,12 @@ export default function CheckoutModal({ isOpen, onClose, sampleType }: CheckoutM
                                             value={formData.address}
                                             onChange={handleChange}
                                             rows={2}
-                                            className={`w-full px-4 py-3 rounded-lg border ${errors.address ? 'border-red-300' : 'border-gray-200'} focus:border-[var(--terracotta)] outline-none text-sm resize-none`}
+                                            className={`w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg border ${errors.address ? 'border-red-300' : 'border-gray-200'} focus:border-[var(--terracotta)] outline-none text-sm resize-none`}
                                         />
                                         {errors.address && <span className="text-red-500 text-xs mt-1">{errors.address}</span>}
                                     </div>
 
-                                    <div className="grid grid-cols-2 gap-4">
+                                    <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
                                         <div>
                                             <input
                                                 type="text"
@@ -337,7 +336,7 @@ export default function CheckoutModal({ isOpen, onClose, sampleType }: CheckoutM
                                                 placeholder="City *"
                                                 value={formData.city}
                                                 onChange={handleChange}
-                                                className={`w-full px-4 py-3 rounded-lg border ${errors.city ? 'border-red-300' : 'border-gray-200'} focus:border-[var(--terracotta)] outline-none text-sm`}
+                                                className={`w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg border ${errors.city ? 'border-red-300' : 'border-gray-200'} focus:border-[var(--terracotta)] outline-none text-sm`}
                                             />
                                         </div>
                                         <div>
@@ -348,22 +347,22 @@ export default function CheckoutModal({ isOpen, onClose, sampleType }: CheckoutM
                                                 value={formData.pincode}
                                                 onChange={handleChange}
                                                 maxLength={6}
-                                                className={`w-full px-4 py-3 rounded-lg border ${errors.pincode ? 'border-red-300' : 'border-gray-200'} focus:border-[var(--terracotta)] outline-none text-sm`}
+                                                className={`w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg border ${errors.pincode ? 'border-red-300' : 'border-gray-200'} focus:border-[var(--terracotta)] outline-none text-sm`}
                                             />
                                         </div>
                                     </div>
 
-                                    <div className="pt-2">
+                                    <div className="pt-1 sm:pt-2">
                                         <button
                                             type="button"
                                             disabled={loading}
                                             onClick={handleProceedToPayment}
-                                            className="w-full py-4 bg-[var(--terracotta)] text-white rounded-lg font-bold uppercase tracking-wider text-sm hover:bg-[#a85638] transition-all shadow-lg disabled:opacity-70 disabled:cursor-not-allowed flex justify-center items-center gap-2"
+                                            className="w-full py-3 sm:py-4 bg-[var(--terracotta)] text-white rounded-lg font-bold uppercase tracking-wider text-xs sm:text-sm hover:bg-[#a85638] transition-all shadow-lg disabled:opacity-70 disabled:cursor-not-allowed flex justify-center items-center gap-2"
                                         >
                                             {loading ? 'Initializing Secure Payment...' : 'Proceed to Pay'}
                                             {!loading && <span className="text-lg">→</span>}
                                         </button>
-                                        <p className="text-[10px] text-center text-gray-600 mt-3 flex items-center justify-center gap-1">
+                                        <p className="!text-[10px] text-center text-gray-600 mt-2 flex items-center justify-center gap-1">
                                             <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
                                             Secured by Razorpay
                                         </p>
@@ -376,7 +375,7 @@ export default function CheckoutModal({ isOpen, onClose, sampleType }: CheckoutM
                                             window.dispatchEvent(event);
                                             onClose();
                                         }}
-                                        className="w-full py-2 text-xs font-bold uppercase tracking-widest text-gray-600 hover:text-[var(--terracotta)] transition-colors"
+                                        className="w-full !min-h-0 py-1.5 !text-[11px] sm:!text-xs font-bold uppercase tracking-widest text-gray-600 hover:text-[var(--terracotta)] transition-colors"
                                     >
                                         I just need free guidance
                                     </button>
