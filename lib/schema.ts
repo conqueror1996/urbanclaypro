@@ -386,19 +386,14 @@ export function generateProductSchema(product: Product, canonicalUrl: string) {
         ...(product.variants?.map(v => v.imageUrl) || [])
     ].filter(Boolean);
 
-    let fallbackLow = 45;
-    let fallbackHigh = 220;
+    // Only real prices from the product's price range. No invented fallback prices: Google treats
+    // structured-data prices that don't match the page as misleading.
+    const nums = (product.priceRange || '').match(/\d+/g)?.map(Number).filter(n => n > 0 && n < 100000) || [];
+    const hasPrice = nums.length > 0;
+    const lowPrice = hasPrice ? Math.min(...nums) : 0;
+    const highPrice = hasPrice ? Math.max(...nums) : 0;
 
-    if (product.priceRange === '$$') { fallbackLow = 85; fallbackHigh = 450; }
-    if (product.priceRange === '$$$') { fallbackLow = 350; fallbackHigh = 800; }
-
-    const categoryTitle = product.category?.title?.toLowerCase() || '';
-    if (categoryTitle.includes('panel')) { fallbackLow = 350; fallbackHigh = 800; }
-    if (categoryTitle.includes('jali')) { fallbackLow = 180; fallbackHigh = 450; }
-
-    const { lowPrice, highPrice } = parsePriceBounds(product.priceRange, fallbackLow, fallbackHigh);
-
-    const variantOffers = product.variants?.map((v: any) => ({
+    const variantOffers = hasPrice ? (product.variants?.map((v: any) => ({
         '@type': 'Offer',
         name: `${v.name} - ${product.title}`,
         priceCurrency: 'INR',
@@ -410,7 +405,16 @@ export function generateProductSchema(product: Product, canonicalUrl: string) {
         itemCondition: 'https://schema.org/NewCondition',
         url: `${canonicalUrl}?variant=${encodeURIComponent(v.name)}`,
         seller: { '@id': 'https://claytile.in/#organization' }
-    })) || [];
+    })) || []) : [];
+
+    const specs: any = product.specs || {};
+    const additionalProperty = [
+        specs.waterAbsorption && { '@type': 'PropertyValue', name: 'Water Absorption', value: specs.waterAbsorption },
+        specs.compressiveStrength && { '@type': 'PropertyValue', name: 'Compressive Strength', value: specs.compressiveStrength },
+        specs.size && { '@type': 'PropertyValue', name: 'Size', value: specs.size },
+        specs.coverage && { '@type': 'PropertyValue', name: 'Coverage', value: specs.coverage },
+        { '@type': 'PropertyValue', name: 'Material', value: 'Kiln-fired natural clay' },
+    ].filter(Boolean);
 
     return {
         '@context': 'https://schema.org',
@@ -430,49 +434,30 @@ export function generateProductSchema(product: Product, canonicalUrl: string) {
             '@type': 'Organization',
             '@id': 'https://claytile.in/#organization'
         },
-        offers: {
-            '@type': 'AggregateOffer',
-            url: canonicalUrl,
-            priceCurrency: 'INR',
-            lowPrice: lowPrice,
-            highPrice: highPrice,
-            priceValidUntil: '2027-12-31',
-            offerCount: Math.max(product.variants?.length || 1, 1),
-            availability: 'https://schema.org/InStock',
-            offers: variantOffers.length > 0 ? variantOffers : [{
-                '@type': 'Offer',
-                priceCurrency: 'INR',
-                price: lowPrice,
-                priceValidUntil: '2027-12-31',
-                availability: 'https://schema.org/InStock',
-                itemCondition: 'https://schema.org/NewCondition',
+        ...(hasPrice ? {
+            offers: {
+                '@type': 'AggregateOffer',
                 url: canonicalUrl,
+                priceCurrency: 'INR',
+                lowPrice,
+                highPrice,
+                priceValidUntil: '2027-12-31',
+                offerCount: Math.max(product.variants?.length || 1, 1),
+                availability: 'https://schema.org/InStock',
+                offers: variantOffers.length > 0 ? variantOffers : [{
+                    '@type': 'Offer',
+                    priceCurrency: 'INR',
+                    price: lowPrice,
+                    priceValidUntil: '2027-12-31',
+                    availability: 'https://schema.org/InStock',
+                    itemCondition: 'https://schema.org/NewCondition',
+                    url: canonicalUrl,
+                    seller: { '@id': 'https://claytile.in/#organization' }
+                }],
                 seller: { '@id': 'https://claytile.in/#organization' }
-            }],
-            seller: { '@id': 'https://claytile.in/#organization' }
-        },
-        additionalProperty: [
-            {
-                '@type': 'PropertyValue',
-                name: 'Water Absorption',
-                value: product.specs?.waterAbsorption || '< 8%'
             },
-            {
-                '@type': 'PropertyValue',
-                name: 'Compressive Strength',
-                value: product.specs?.compressiveStrength || '15–25 N/mm²'
-            },
-            {
-                '@type': 'PropertyValue',
-                name: 'Fire Rating',
-                value: 'Class A1 Non-Combustible'
-            },
-            {
-                '@type': 'PropertyValue',
-                name: 'Sustainability',
-                value: '100% Recyclable Natural Clay'
-            }
-        ]
+        } : {}),
+        additionalProperty,
     };
 }
 

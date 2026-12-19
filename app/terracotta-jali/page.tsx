@@ -5,7 +5,7 @@ import { getProducts, getPillarHeroImage, getPillarToolkitImage, getProjectsByCa
 import PillarPageTemplate from '@/components/PillarPageTemplate';
 
 export const metadata: Metadata = {
-    title: "Terracotta Jali Screen Blocks & Architectural Clay Breeze Blocks India | UrbanClay",
+    title: "Terracotta Jali Screens & Ventilated Walls India | UrbanClay",
     description: "Premium architectural terracotta jali blocks for natural ventilation, privacy screens, and facade sun breakers. Handcrafted clay breezeway blocks for sustainable passive cooling.",
     keywords: [
         'terracotta jali blocks india',

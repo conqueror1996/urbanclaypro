@@ -5,7 +5,7 @@ import { getProducts, getPillarHeroImage, getPillarToolkitImage, getProjectsByCa
 import PillarPageTemplate from '@/components/PillarPageTemplate';
 
 export const metadata: Metadata = {
-    title: "Wirecut Exposed Red Brick Masonry | Architectural Facing Bricks India | UrbanClay",
+    title: "Exposed Brick Wall Facades in India – Wirecut Bricks | UrbanClay",
     description: "Premium high-strength wirecut clay bricks engineered for structural and aesthetic excellence. High-fired facing bricks with near-zero efflorescence for both interior and exterior architectural masonry.",
     keywords: [
         'wirecut exposed red brick masonry',

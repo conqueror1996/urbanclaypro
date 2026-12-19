@@ -10,7 +10,7 @@ import Image from 'next/image';
 import { getProduct, getRelatedProducts, getCollectionBySlug, getProducts } from '@/lib/products';
 import { getJournalPosts } from '@/lib/journal';
 import { generateProductSchema, generateHybridProductSchema, generateBreadcrumbSchema } from '@/lib/schema';
-import { productSeo } from '@/lib/seo-overrides';
+import { productSeo, CATEGORY_SEO } from '@/lib/seo-overrides';
 import { resolveRequestRange, getCanonicalUrl, getRangeBaseUrl, MODERN_DOMAIN, CLASSIC_DOMAIN } from '@/lib/range-resolver';
 import { findHybridCollection, HYBRID_PRODUCTS } from '@/lib/hybrid-catalog';
 import ProductPageAnimate from '@/components/ProductPageAnimate';
@@ -126,11 +126,9 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
         const variantName = typeof variant === 'string' ? variant : undefined;
         const selectedVariant = variantName ? product.variants?.find((v: any) => v.name === variantName) : null;
 
-        let canonicalUrl = getCanonicalUrl(
-            `/products/${categorySlug}/${product.slug}`,
-            effectiveRange,
-            selectedVariant ? { variant: selectedVariant.name } : undefined
-        );
+        // Colour variants (?variant=...) are the same page with a different photo: point Google at the
+        // main product page so all ranking signals collect on one URL instead of being split.
+        let canonicalUrl = getCanonicalUrl(`/products/${categorySlug}/${product.slug}`, effectiveRange);
 
         if (selectedVariant) {
             metaTitle =
@@ -271,10 +269,12 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
             new Set([...(dynamicCollection.seo?.keywords || []), ...baseKeywords, ...productTitles])
         );
 
+        const catSeo = !isHybrid ? CATEGORY_SEO[pathSlug] : undefined;   // hand-written search title/description win
         const metaTitle =
+            catSeo?.title ||
             dynamicCollection.seo?.metaTitle ||
             `${dynamicCollection.title} Collection | ${isHybrid ? 'UrbanClay Stone Series' : 'UrbanClay India'}`;
-        const metaDescription = truncate(
+        const metaDescription = catSeo?.description || truncate(
             dynamicCollection.seo?.metaDescription ||
                 dynamicCollection.description ||
                 `Explore our ${dynamicCollection.title} collection for contemporary architecture in India.`,
@@ -415,14 +415,17 @@ export default async function SmartProductRouter({ params, searchParams }: PageP
             ? generateHybridProductSchema(product, canonicalUrl)
             : generateProductSchema(
                 // Google reads this description too: use the correct one when the CMS text belongs to another product
-                { ...product, description: productSeo(product.category?.slug, product.slug)?.description || product.description },
+                (() => {
+                    const o = productSeo(product.category?.slug, product.slug);
+                    return o ? { ...product, description: o.description, seo: { ...(product.seo || {}), metaDescription: o.description } } : product;
+                })(),
                 canonicalUrl
             );
 
         if (selectedVariant) {
             jsonLd.name = `${selectedVariant.name} - ${product.title}`;
             jsonLd.image = [selectedVariant.imageUrl || product.imageUrl].filter(Boolean) as string[];
-            jsonLd.description = `${selectedVariant.name} ${product.title}. ${product.description || ''}`;
+            jsonLd.description = `${selectedVariant.name} ${product.title}. ${productSeo(product.category?.slug, product.slug)?.description || product.description || ''}`;
         }
 
         const breadcrumbJsonLd = generateBreadcrumbSchema(

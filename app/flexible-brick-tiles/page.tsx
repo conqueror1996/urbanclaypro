@@ -5,7 +5,7 @@ import { getProducts, getPillarHeroImage, getPillarToolkitImage, getProjectsByCa
 import PillarPageTemplate from '@/components/PillarPageTemplate';
 
 export const metadata: Metadata = {
-    title: "Flexible Brick Tiles | Ultra-Lightweight 3mm Wall Cladding India | UrbanClay",
+    title: "Flexible Brick Tiles India – Lightweight Wall Cladding | UrbanClay",
     description: "Advanced flexible cladding systems offering 3mm ultra-lightweight solutions. Engineered to wrap columns and curved facades with zero structural load and maximum durability. India's most innovative brick veneer.",
     keywords: [
         'flexible brick tiles price india',

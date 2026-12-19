@@ -15,7 +15,7 @@ import {
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-    title: "Terracotta Tiles Vizag | Clay & Exposed Brick Visakhapatnam | UrbanClay",
+    title: "Terracotta Facade & Brick Tiles in Vizag | UrbanClay",
     description: "Visakhapatnam's #1 terracotta & clay tile supplier. ASTM B117 500hr salt-spray rated tiles for coastal Bay of Bengal conditions. Exposed brick, flexible clay tiles, terracotta jali from ₹45/sqft. 2–3 day delivery to Vizag.",
     keywords: [
         'terracotta tiles visakhapatnam',

@@ -27,6 +27,8 @@ const AI_CRAWLER_ALLOW_PATHS = [
 ];
 
 const DISALLOW_PATHS = ['/dashboard/', '/api/', '/studio/', '/pay/', '/claims/', '/feedback/', '/zoho-setup/'];
+// Public API paths search engines must reach: product feed (Google Merchant) and social share images
+const PUBLIC_API_ALLOW = ['/', '/api/feeds/', '/api/og'];
 
 export default async function robots(): Promise<MetadataRoute.Robots> {
     const host = await getRequestHost();
@@ -38,12 +40,12 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
             // ── Standard Search Engines ──────────────────────────────────
             {
                 userAgent: '*',
-                allow: '/',
+                allow: PUBLIC_API_ALLOW,
                 disallow: DISALLOW_PATHS,
             },
-            { userAgent: 'Googlebot', allow: '/', disallow: DISALLOW_PATHS },
+            { userAgent: 'Googlebot', allow: PUBLIC_API_ALLOW, disallow: DISALLOW_PATHS },
             { userAgent: 'Googlebot-Image', allow: '/' },
-            { userAgent: 'Bingbot', allow: '/', disallow: DISALLOW_PATHS },
+            { userAgent: 'Bingbot', allow: PUBLIC_API_ALLOW, disallow: DISALLOW_PATHS },
             // ── AI Search & Generative Engines (GEO) ─────────────────────
             { userAgent: 'GPTBot', allow: AI_CRAWLER_ALLOW_PATHS, disallow: DISALLOW_PATHS },
             { userAgent: 'OAI-SearchBot', allow: AI_CRAWLER_ALLOW_PATHS, disallow: DISALLOW_PATHS },

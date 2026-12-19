@@ -288,7 +288,7 @@ export async function generateMetadata(
     }
 
     return {
-        title: 'Terracotta Tiles Ahmedabad | Clay Facade & Exposed Brick | UrbanClay',
+        title: 'Terracotta Facade & Brick Tiles in Ahmedabad | UrbanClay',
         description: "Ahmedabad's #1 terracotta & clay tile supplier. Heat-resistant exposed bricks, flexible clay tiles, terracotta jali for 46°C Gujarat summers. Pols heritage restoration. From ₹45/sqft. 1–2 day delivery.",
         keywords: [
             'terracotta tiles ahmedabad',

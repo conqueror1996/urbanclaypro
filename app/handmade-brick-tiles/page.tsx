@@ -5,7 +5,7 @@ import { getProducts, getPillarHeroImage, getPillarToolkitImage, getProjectsByCa
 import PillarPageTemplate from '@/components/PillarPageTemplate';
 
 export const metadata: Metadata = {
-    title: "Handmade Brick Tiles & Cladding | Bespoke Artisanal Masonry India | UrbanClay",
+    title: "Handmade Brick Tiles & Cladding India | UrbanClay",
     description: "Architectural grade handmade brick tiles and cladding for heritage restoration and bespoke luxury projects. Precision-fired natural Indian clay for artisanal textures & industrial durability.",
     keywords: [
         'handmade brick tiles india',

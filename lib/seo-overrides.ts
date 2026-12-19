@@ -10,7 +10,7 @@ export type SeoOverride = { title: string; description: string };
 export const PRODUCT_SEO: Record<string, SeoOverride> = {
     // ── Facade / wall cladding ─────────────────────────────────────────────
     'terracotta-panels/facade-panel': {
-        title: 'Terracotta Facade Panels – Ventilated Rainscreen Cladding | UrbanClay',
+        title: 'Terracotta Facade Panel 300x600 mm – Rainscreen Tile | UrbanClay',
         description: 'Terracotta facade panels (300 x 600 x 18 mm) for ventilated rainscreen cladding on offices, homes and institutions. Dry-fixed on aluminium sub-frame. Get a quote.',
     },
     'brick-wall-tiles/precision-press-smooth-series': {
@@ -78,7 +78,7 @@ export const PRODUCT_SEO: Record<string, SeoOverride> = {
 
 export const CATEGORY_SEO: Record<string, SeoOverride> = {
     'terracotta-panels': {
-        title: 'Terracotta Facade Panels & Ventilated Cladding India | UrbanClay',
+        title: 'Terracotta Panels Collection – Ventilated Facade Cladding | UrbanClay',
         description: 'Terracotta rainscreen facade panels for commercial and residential buildings, dry-fixed on an aluminium sub-frame. Natural, non-combustible clay. Get a quote.',
     },
     'brick-wall-tiles': {
@@ -86,7 +86,7 @@ export const CATEGORY_SEO: Record<string, SeoOverride> = {
         description: 'Real clay brick cladding tiles for facades, elevations and feature walls: wirecut, handmade, smooth and textured. From ₹110/sq ft. Free samples, pan-India delivery.',
     },
     'exposed-bricks': {
-        title: 'Exposed Bricks & Wirecut Facing Bricks India | UrbanClay',
+        title: 'Wirecut Exposed Bricks & Facing Bricks Collection | UrbanClay',
         description: 'Wirecut exposed bricks for unplastered facades, compound walls and brick jaali. From ₹22 per brick, low water absorption. Pan-India delivery from Mumbai.',
     },
     'terracotta-jaalis': {
@@ -125,3 +125,10 @@ export function productSeo(categorySlug: string | undefined, slug: string): SeoO
     const hit = Object.entries(PRODUCT_SEO).find(([k]) => k.endsWith(`/${slug}`));
     return hit?.[1];
 }
+
+/** Journal articles that duplicate another (thinner, older copy -> fuller article). Used as canonical. */
+export const JOURNAL_DUPLICATE_OF: Record<string, string> = {
+    'brick-tiles-vs-natural-stone': 'brick-tiles-vs-natural-stone-comparison',
+    'guide-exposed-brick-masonry': 'ultimate-guide-exposed-brick-masonry',
+    'breeze-blocks-modern-homes-jaali': 'breeze-block-revival-modern-homes',
+};

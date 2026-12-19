@@ -46,7 +46,7 @@ export async function generateMetadata({
     }
 
     return {
-        title: 'Clay Cladding vs Exterior Paint vs Conventional Brick | Cost & Tech Comparison | UrbanClay',
+        title: 'Clay Cladding vs Paint vs Brick: Cost Comparison | UrbanClay',
         description: 'Compare UrbanClay kiln-fired terracotta cladding (1150°C+, <6% absorption, zero efflorescence) against local bricks, exterior paint & natural stone over 10 years in India.',
         keywords: [
             'clay brick cladding vs exterior paint cost',

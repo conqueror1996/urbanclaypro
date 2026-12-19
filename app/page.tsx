@@ -121,12 +121,12 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     }
 
     return {
-        title: "UrbanClay® | India's #1 Terracotta Facade & Flexible Brick Cladding Systems",
+        title: "UrbanClay | Terracotta Facade Panels & Brick Cladding Tiles India",
         description: "India's premier supplier of high-precision clay facade panels. Specializing in flexible brick tiles, brick claddings, terracotta wall tile, and wirecut perforated bricks for architectural mastery. Engineered for zero-failure performance pan-India.",
         keywords: [...SEO_KEYWORDS, ...getRegionalEnterpriseKeywords('national')],
         other: getRegionalGeoMeta('national'),
         openGraph: {
-            title: "UrbanClay® | India's #1 Terracotta Facade & Flexible Brick Cladding Systems",
+            title: "UrbanClay | Terracotta Facade Panels & Brick Cladding Tiles India",
             description: "Built for the elements. Our engineered terracotta systems ensure thermal comfort and structural longevity across India.",
             url: CLASSIC_DOMAIN,
             siteName: 'UrbanClay',

@@ -194,7 +194,7 @@ export async function generateMetadata(
         };
     }
     return {
-        title: "Terracotta Tiles Aurangabad | Clay Facade & Exposed Brick | UrbanClay",
+        title: "Terracotta Facade & Brick Tiles in Aurangabad | UrbanClay",
         description: "Aurangabad's #1 terracotta & clay tile supplier. Exposed wirecut bricks, flexible brick tiles, terracotta jali, facade panels from ₹45/sqft. Trusted by 150+ Aurangabad architects. 2-day delivery across Marathwada.",
         keywords: [
             'terracotta tiles aurangabad',
@@ -219,7 +219,7 @@ export async function generateMetadata(
         ],
         other: getRegionalGeoMeta('aurangabad'),
         openGraph: {
-            title: "Terracotta Tiles Aurangabad | #1 Clay Supplier Marathwada | UrbanClay",
+            title: "Terracotta Tiles Aurangabad | Clay Supplier Marathwada | UrbanClay",
             description: "Aurangabad's #1 terracotta supplier. Clay tiles, exposed bricks, facade panels from ₹45/sqft. 150+ architects trust us. 2-day delivery across Marathwada.",
             url: 'https://claytile.in/aurangabad',
             siteName: 'UrbanClay',

@@ -10,7 +10,7 @@ export const revalidate = 86400;
 
 // ─── CLASSIC metadata (default) ──────────────────────────────────────────────
 const classicMetadata: Metadata = {
-    title: 'Terracotta Tiles Kolkata | Heritage Clay Brick & Exposed Brick | UrbanClay',
+    title: 'Terracotta Facade & Brick Tiles in Kolkata | UrbanClay',
     description: "Kolkata's #1 terracotta & clay tile supplier. Vitrified clay tiles, flexible brick tiles, heritage restoration cladding, terracotta jali from ₹45/sqft. Humidity-resistant for Bengal's 90%+ monsoon climate. Same-day dispatch.",
     keywords: [
         'terracotta tiles kolkata',

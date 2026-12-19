@@ -15,7 +15,7 @@ import {
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-    title: "Terracotta Tiles Maharashtra | #1 Clay Supplier Mumbai Pune Nagpur | UrbanClay",
+    title: "Terracotta Tiles & Brick Cladding Maharashtra | UrbanClay",
     description: "Maharashtra's #1 terracotta supplier — Mumbai HQ. Clay tiles from ₹45/sqft. Flexible brick tiles, wirecut bricks, terracotta jali, facade panels. Delivery across all 36 districts in 1-3 days.",
     keywords: [
         'terracotta tiles maharashtra',

@@ -10,7 +10,7 @@ export const revalidate = 86400;
 
 // ─── CLASSIC METADATA ────────────────────────────────────────────────────────
 const classicMetadata: Metadata = {
-    title: 'Terracotta Tiles Goa | Clay Brick Tiles & Coastal Cladding | UrbanClay',
+    title: 'Terracotta Facade & Brick Tiles in Goa | UrbanClay',
     description:
         "Goa's #1 terracotta & clay tile supplier. Salt-air resistant wirecut bricks, flexible brick tiles, terracotta jali & facade panels from ₹45/sqft. Perfect for Goa's coastal resorts, boutique hotels & luxury villas. Delivery 2–3 days.",
     keywords: [

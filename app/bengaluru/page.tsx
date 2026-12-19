@@ -89,7 +89,7 @@ export async function generateMetadata({
 
     // Classic Look metadata
     return {
-        title: 'Terracotta Tiles Bangalore | Clay Facade & Brick Tiles | UrbanClay',
+        title: 'Terracotta Facade & Brick Tiles in Bangalore | UrbanClay',
         description:
             'Premium terracotta tiles in Bangalore from ₹45/sqft. LEED-compliant clay tiles, exposed bricks, flexible brick tiles, terracotta jali. Delivery to Koramangala, Whitefield, Indiranagar in 2-3 days.',
         keywords: [
