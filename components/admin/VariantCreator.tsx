@@ -26,6 +26,7 @@ export default function VariantCreator({ onClose, onSave }: VariantCreatorProps)
     const [name, setName] = useState('');
     const [family, setFamily] = useState('');
     const [isSaving, setIsSaving] = useState(false);
+    const [saveError, setSaveError] = useState<string | null>(null);
 
     const [isDragging, setIsDragging] = useState(false);
     const fileInputRef = useRef<HTMLInputElement>(null);
@@ -68,14 +69,31 @@ export default function VariantCreator({ onClose, onSave }: VariantCreatorProps)
         }
     };
 
+    const extractReadableError = (err: unknown): string => {
+        const raw = err instanceof Error ? err.message : 'Failed to save variant';
+        const jsonMatch = raw.match(/\{[\s\S]*\}$/);
+        if (jsonMatch) {
+            try {
+                const parsed = JSON.parse(jsonMatch[0]) as { message?: string; error?: string };
+                if (parsed.message) return parsed.message;
+                if (parsed.error) return parsed.error;
+            } catch {
+                // Fall back to raw message below
+            }
+        }
+        return raw;
+    };
+
     const handleConfirm = async () => {
         if (files.length === 0 || !name) return;
+        setSaveError(null);
         setIsSaving(true);
         try {
             await onSave({ name, family, files });
             onClose();
-        } catch {
-            alert('Failed to save');
+        } catch (err) {
+            console.error('Variant save error:', err);
+            setSaveError(extractReadableError(err));
             setIsSaving(false);
         }
     };
@@ -272,6 +290,11 @@ export default function VariantCreator({ onClose, onSave }: VariantCreatorProps)
                                                 +{files.length - 1}
                                             </span>
                                             Additional gallery images selected.
+                                        </div>
+                                    )}
+                                    {saveError && (
+                                        <div className="p-3 bg-red-50 text-red-700 rounded-xl text-xs font-medium border border-red-200 break-words">
+                                            {saveError}
                                         </div>
                                     )}
                                 </div>
