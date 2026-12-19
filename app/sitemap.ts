@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { getProducts, getProjects } from '@/lib/products';
 import { getJournalPosts } from '@/lib/journal';
+import { JOURNAL_DUPLICATE_OF } from '@/lib/seo-overrides';
 import { client } from '@/sanity/lib/client';
 import { HYBRID_COLLECTIONS } from '@/lib/hybrid-catalog';
 import {
@@ -173,11 +174,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: ['terracotta-panels', 'brick-wall-tiles', 'exposed-bricks', 'terracotta-jaalis', 'flexible-brick-tile'].includes(slug) ? 0.9 : 0.85,
     }));
 
+    // Product images in the sitemap so they show in Google Images searches ("terracotta facade panel" etc.)
+    const productImages = (p: any): string[] => Array.from(new Set(
+        [p.imageUrl, ...(p.images || []), ...((p.variants || []).map((v: any) => v.imageUrl))]
+            .filter((u: any): u is string => typeof u === 'string' && u.startsWith('http'))
+    )).slice(0, 10) as string[];
     const classicProductRoutes: MetadataRoute.Sitemap = classicProducts.map((product) => ({
         url: `${CLASSIC_DOMAIN}/products/${product.category?.slug || 'collection'}/${product.slug}`,
         lastModified: now,
         changeFrequency: 'monthly' as const,
-        priority: 0.8,
+        priority: ['terracotta-panels', 'brick-wall-tiles', 'flexible-brick-tile', 'terracotta-jaalis', 'exposed-bricks'].includes(product.category?.slug || '') ? 0.85 : 0.8,
+        images: productImages(product),
     }));
 
     const classicProjectRoutes: MetadataRoute.Sitemap = classicProjects.map((project) => ({
@@ -187,7 +194,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.65,
     }));
 
-    const journalRoutes: MetadataRoute.Sitemap = journals.map((post) => ({
+    // Duplicate articles are left out (their canonical points to the fuller article)
+    const journalRoutes: MetadataRoute.Sitemap = journals.filter((post) => !JOURNAL_DUPLICATE_OF[post.slug]).map((post) => ({
         url: `${CLASSIC_DOMAIN}/journal/${post.slug}`,
         lastModified: post.publishedAt || now,
         changeFrequency: 'monthly' as const,

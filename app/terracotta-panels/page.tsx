@@ -11,7 +11,7 @@ import {
 } from '@/lib/enterprise-clay-seo';
 
 export const metadata: Metadata = {
-    title: "Large Format Terracotta Rainscreen Facade Panels India | UrbanClay",
+    title: "Terracotta Facade Panels India – Rainscreen System | UrbanClay",
     description: "High-performance large format terracotta panels and ventilated facade systems. Engineered for zero-failure thermal insulation and A1 fire-rated weather resistance in Indian climates.",
     keywords: [
         'large format terracotta rainscreen cladding india',

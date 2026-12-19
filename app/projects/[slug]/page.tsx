@@ -16,6 +16,9 @@ interface PageProps {
     searchParams: Promise<{ range?: string }>;
 }
 
+// Common spellings typed in the CMS, corrected in the Google title only
+const fixPlaceTypos = (t: string) => t.replace(/Hydrebad/gi, 'Hyderabad').replace(/Banglore/gi, 'Bangalore').replace(/Manglore/gi, 'Mangalore');
+
 export async function generateMetadata({ params, searchParams }: PageProps): Promise<Metadata> {
     const [{ slug }, sp] = await Promise.all([params, searchParams]);
     let range = await resolveRequestRange(sp.range);
@@ -46,7 +49,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
         : (isHybrid ? `${MODERN_DOMAIN}/og-image-modern.png` : `${baseUrl}/api/og?type=project&slug=${slug}`);
 
     return {
-        title: `${project.title} | ${isHybrid ? 'Stone Series' : 'Architectural'} ${project.type || 'Facade'} in ${project.location || 'India'} | UrbanClay`,
+        title: fixPlaceTypos(`${project.title} | ${project.location || 'India'} | UrbanClay Projects`),
         description: project.description?.slice(0, 160) || `Explore ${project.title} in ${project.location}. ${isHybrid ? 'Engineered concrete stone' : 'Architectural terracotta materials'} by UrbanClay.`,
         keywords: keywords,
         openGraph: {

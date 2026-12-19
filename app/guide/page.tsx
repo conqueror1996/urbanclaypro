@@ -57,7 +57,7 @@ export async function generateMetadata({ searchParams }: GuidePageProps): Promis
 
     const canonical = getCanonicalUrl('/guide', 'clay');
     return {
-        title: 'Terracotta & Clay Cladding Selection Guide | 5 Systems Compared | UrbanClay',
+        title: 'Clay Cladding Selection Guide: 5 Systems Compared | UrbanClay',
         description: 'Expert architectural guide on choosing between Exposed Wirecut Brick, 3mm Flexible Brick Tiles, Handmade Bricks, Terracotta Facade Panels & Terracotta Jali in India.',
         keywords: [
             'terracotta selection guide',

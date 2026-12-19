@@ -10,7 +10,7 @@ import LeadCapture from '@/components/LeadCapture';
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-    title: "Terracotta Tiles Jaipur | Clay Jali, Haveli Cladding & Exposed Brick | UrbanClay",
+    title: "Terracotta Facade, Jali & Brick Tiles in Jaipur | UrbanClay",
     description: "Jaipur's #1 terracotta & clay tile supplier. Heritage-sensitive exposed brick, terracotta jali for Rajasthan passive cooling, flexible clay tiles, facade panels from ₹45/sqft. Perfect for Jaipur's 47°C summers & UNESCO heritage architecture. Delivery across Rajasthan.",
     keywords: [
         'terracotta tiles jaipur',

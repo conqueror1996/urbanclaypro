@@ -15,7 +15,7 @@ import {
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-    title: "Terracotta Tiles Coimbatore | Clay Brick & Exposed Brick Cladding | UrbanClay",
+    title: "Terracotta Facade & Brick Tiles in Coimbatore | UrbanClay",
     description: "Coimbatore's #1 terracotta & clay tile supplier. Wirecut exposed bricks, flexible brick tiles, terracotta jali & facade panels from ₹45/sqft. Perfect for Coimbatore's moderate climate. 2–3 day delivery across Tamil Nadu.",
     keywords: [
         'terracotta tiles coimbatore',

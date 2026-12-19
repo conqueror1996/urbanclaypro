@@ -126,11 +126,9 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
         const variantName = typeof variant === 'string' ? variant : undefined;
         const selectedVariant = variantName ? product.variants?.find((v: any) => v.name === variantName) : null;
 
-        let canonicalUrl = getCanonicalUrl(
-            `/products/${categorySlug}/${product.slug}`,
-            effectiveRange,
-            selectedVariant ? { variant: selectedVariant.name } : undefined
-        );
+        // Colour variants (?variant=...) are the same page with a different photo: point Google at the
+        // main product page so all ranking signals collect on one URL instead of being split.
+        let canonicalUrl = getCanonicalUrl(`/products/${categorySlug}/${product.slug}`, effectiveRange);
 
         if (selectedVariant) {
             metaTitle =

@@ -53,7 +53,7 @@ export async function generateMetadata({ searchParams }: ArchitectsPageProps): P
 
     const canonical = getCanonicalUrl('/architects', 'clay');
     return {
-        title: 'For Architects | Terracotta BIM, CAD & Rainscreen Specs | UrbanClay',
+        title: 'For Architects: Terracotta BIM, CAD & Specs | UrbanClay',
         description: 'The architectural resource studio for terracotta facade systems, rainscreen shop drawings, BIM objects, wind-load calculations & free physical sample boxes pan-India.',
         keywords: [
             'architects resources',

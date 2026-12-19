@@ -85,7 +85,7 @@ export async function generateMetadata({
 
     // Classic Look metadata
     return {
-        title: 'Terracotta Tiles Chennai | Clay Facade & Weathering Tiles | UrbanClay',
+        title: 'Terracotta Facade & Brick Tiles in Chennai | UrbanClay',
         description:
             'Premium terracotta tiles in Chennai from ₹45/sqft. Salt-resistant clay tiles, weathering roof tiles, flexible brick tiles. Delivery to Adyar, Anna Nagar, OMR, ECR in 2-3 days.',
         keywords: [

@@ -10,7 +10,7 @@ import FAQSchema from '@/components/FAQSchema';
 import JsonLd from '@/components/JsonLd';
 
 export const metadata: Metadata = {
-    title: 'Terracotta Tiles India | Premium Clay Facade & Brick Cladding Manufacturer | UrbanClay',
+    title: 'Terracotta Tiles Manufacturer India | Clay Facades | UrbanClay',
     description: "India's premier manufacturer of high-precision clay facades. Delivering flexible brick tiles, large format terracotta panels, and bespoke handmade bricks across all Indian states.",
     keywords: [
         'terracotta tiles india',

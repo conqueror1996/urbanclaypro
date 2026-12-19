@@ -12,6 +12,7 @@ import { PortableText } from '@portabletext/react';
 import { urlForImage } from '@/sanity/lib/image';
 import RelatedArticles from '@/components/RelatedArticles';
 import JsonLd from '@/components/JsonLd';
+import { JOURNAL_DUPLICATE_OF } from '@/lib/seo-overrides';
 
 interface PageProps {
     params: Promise<{ slug: string }>;
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     if (!post) return { title: 'Article Not Found' };
 
     return {
-        title: `${post.title} | The Clay Journal | UrbanClay`,
+        title: `${post.title} | UrbanClay`,
         description: post.excerpt,
         keywords: [post.category || 'Architecture', 'Terracotta', 'Sustainability', 'Brick Design', 'India Architecture'],
         openGraph: {
@@ -43,7 +44,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
             ]
         },
         alternates: {
-            canonical: `https://claytile.in/journal/${slug}`
+            // Duplicate articles point Google at the fuller version so they don't compete
+            canonical: `https://claytile.in/journal/${JOURNAL_DUPLICATE_OF[slug] || slug}`
         }
     };
 }

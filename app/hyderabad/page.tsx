@@ -87,7 +87,7 @@ export async function generateMetadata({
 
     // Classic Look metadata
     return {
-        title: 'Terracotta Tiles Hyderabad | Clay Facade & Jali Panels | UrbanClay',
+        title: 'Terracotta Facade & Brick Tiles in Hyderabad | UrbanClay',
         description:
             'Premium terracotta tiles in Hyderabad from ₹45/sqft. Wirecut bricks, flexible brick tiles, terracotta jali & facade panels. Delivery to Banjara Hills, Hitech City, Gachibowli in 2-3 days.',
         keywords: [

@@ -15,7 +15,7 @@ import {
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-    title: 'Terracotta Tiles Kochi | Clay Brick Tiles Kerala | Coastal Heritage Cladding | UrbanClay',
+    title: 'Terracotta Facade & Brick Tiles in Kochi, Kerala | UrbanClay',
     description: "Kochi's #1 terracotta & clay tile supplier. ASTM B117 salt-spray rated — built for Kerala's 3,000mm monsoon and coastal air. Flexible brick tiles, terracotta jali, exposed brick from ₹45/sqft. Fort Kochi heritage & InfoPark commercial projects.",
     keywords: [
         'terracotta tiles kochi',
