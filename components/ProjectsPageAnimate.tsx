@@ -23,7 +23,7 @@ interface ProjectsPageAnimateProps {
 }
 
 export default function ProjectsPageAnimate({ projects, AtlasComponent, range = 'clay' }: ProjectsPageAnimateProps) {
-    const rangeQuery = range === 'hybrid' ? '?range=hybrid' : '';
+    const stonePrefix = range === 'hybrid' ? '/stone-series' : '';
     const { scrollY } = useScroll();
     
     // Calibrated for a 'sleek and snappy' feel: responsive yet jitter-free
@@ -56,7 +56,7 @@ export default function ProjectsPageAnimate({ projects, AtlasComponent, range = 
             {/* --- HERO / FEATURED PROJECT --- */}
             {featuredProject && (
                 <section className="relative h-[85vh] flex items-end justify-start overflow-hidden group cursor-pointer text-left">
-                    <Link href={`/projects/${featuredProject.slug}${rangeQuery}`} className="absolute inset-0 z-20" aria-label={`View ${featuredProject.title}`} />
+                    <Link href={`${stonePrefix}/projects/${featuredProject.slug}`} className="absolute inset-0 z-20" aria-label={`View ${featuredProject.title}`} />
 
                     <motion.div
                         style={{ y: heroY, opacity: heroOpacity }}
@@ -149,7 +149,7 @@ export default function ProjectsPageAnimate({ projects, AtlasComponent, range = 
                                 transition={{ duration: 0.4 }}
                                 className="group"
                             >
-                                <Link href={`/projects/${project.slug}${rangeQuery}`} className="block">
+                                <Link href={`${stonePrefix}/projects/${project.slug}`} className="block">
                                     <div className="aspect-[3/4] md:aspect-square relative overflow-hidden rounded-xl bg-black/5 mb-4 group-hover:shadow-2xl transition-all duration-500">
                                         {project.imageUrl ? (
                                             <Image

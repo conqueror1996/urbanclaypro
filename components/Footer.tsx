@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import { stoneHref } from '@/lib/stone-url';
 import Link from 'next/link';
 
 import { useMaterialRange } from '@/context/MaterialRangeContext';
@@ -58,18 +59,18 @@ export default function Footer({ range: propRange }: { range?: 'clay' | 'hybrid'
                         {range === 'hybrid' ? (
                             <ul className="space-y-3 text-[13px] md:text-sm text-[var(--foreground)]/70">
                                 <li>
-                                    <FooterLink href="/products/cultured-stone?range=hybrid">Cultured Stone</FooterLink>
+                                    <FooterLink href="/stone-series/products/cultured-stone">Cultured Stone</FooterLink>
                                 </li>
                                 <li>
-                                    <FooterLink href="/products/concrete-brick-tile?range=hybrid">EarthCast Brick Tile</FooterLink>
+                                    <FooterLink href="/stone-series/products/concrete-brick-tile">EarthCast Brick Tile</FooterLink>
                                 </li>
                                 <li>
-                                    <FooterLink href="/products/flexible-sheet?range=hybrid">Flexible Sheet Stone</FooterLink>
+                                    <FooterLink href="/stone-series/products/flexible-sheet">Flexible Sheet Stone</FooterLink>
                                 </li>
                                 <li>
-                                    <FooterLink href="/products/rope-weave?range=hybrid">Rope Weave Cladding</FooterLink>
+                                    <FooterLink href="/stone-series/products/rope-weave">Rope Weave Cladding</FooterLink>
                                 </li>
-                                <li><FooterLink href="/products?range=hybrid">View All Catalog</FooterLink></li>
+                                <li><FooterLink href="/stone-series/products">View All Catalog</FooterLink></li>
                             </ul>
                         ) : (
                             <ul className="space-y-2.5 md:space-y-3 text-[13px] md:text-sm text-[var(--foreground)]/70">
@@ -94,14 +95,14 @@ export default function Footer({ range: propRange }: { range?: 'clay' | 'hybrid'
                     {/* Column 3: Expertise — Range Aware */}
                     <FooterSection title="Expertise">
                         <ul className="space-y-3 text-[13px] md:text-sm text-[var(--foreground)]/70">
-                            <li><FooterLink href={range === 'hybrid' ? '/architects?range=hybrid' : '/architects'}>For Architects</FooterLink></li>
-                            <li><FooterLink href={range === 'hybrid' ? '/projects?range=hybrid' : '/projects'}>Project Showcase</FooterLink></li>
+                            <li><FooterLink href={range === 'hybrid' ? '/stone-series/architects' : '/architects'}>For Architects</FooterLink></li>
+                            <li><FooterLink href={range === 'hybrid' ? '/stone-series/projects' : '/projects'}>Project Showcase</FooterLink></li>
                             {range === 'hybrid' ? (
                                 <>
-                                    <li><FooterLink href="/guide?range=hybrid">Stone Selection Guide</FooterLink></li>
-                                    <li><FooterLink href="/comparison?range=hybrid">10-Year Cost Comparison</FooterLink></li>
-                                    <li><FooterLink href="/contact?range=hybrid">Technical Support</FooterLink></li>
-                                    <li><FooterLink href="/about?range=hybrid">About Stone Series</FooterLink></li>
+                                    <li><FooterLink href="/stone-series/guide">Stone Selection Guide</FooterLink></li>
+                                    <li><FooterLink href="/stone-series/comparison">10-Year Cost Comparison</FooterLink></li>
+                                    <li><FooterLink href="/stone-series/contact">Technical Support</FooterLink></li>
+                                    <li><FooterLink href="/stone-series/about">About Stone Series</FooterLink></li>
                                 </>
                             ) : (
                                 <>
@@ -201,9 +202,9 @@ export default function Footer({ range: propRange }: { range?: 'clay' | 'hybrid'
                 <div className="mt-12 md:mt-24 pt-8 border-t border-[var(--line)] flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-[var(--foreground)]/80 text-center md:text-left">
                     <p>© {new Date().getFullYear()} UrbanClay. All rights reserved.</p>
                     <div className="flex gap-6">
-                        <Link href={range === 'hybrid' ? '/privacy-policy?range=hybrid' : '/privacy-policy'} className="hover:text-[var(--terracotta)] transition-colors">Privacy Policy</Link>
-                        <Link href={range === 'hybrid' ? '/terms?range=hybrid' : '/terms'} className="hover:text-[var(--terracotta)] transition-colors">Terms of Use</Link>
-                        <Link href={range === 'hybrid' ? '/return-policy?range=hybrid' : '/return-policy'} className="hover:text-[var(--terracotta)] transition-colors">Return Policy</Link>
+                        <Link href={range === 'hybrid' ? '/stone-series/privacy-policy' : '/privacy-policy'} className="hover:text-[var(--terracotta)] transition-colors">Privacy Policy</Link>
+                        <Link href={range === 'hybrid' ? '/stone-series/terms' : '/terms'} className="hover:text-[var(--terracotta)] transition-colors">Terms of Use</Link>
+                        <Link href={range === 'hybrid' ? '/stone-series/return-policy' : '/return-policy'} className="hover:text-[var(--terracotta)] transition-colors">Return Policy</Link>
                     </div>
                 </div>
             </div>
@@ -272,9 +273,7 @@ const WIKI_BADGE_CLASS =
 
 function FooterLink({ href, children, onClick }: { href: string; children: React.ReactNode; onClick?: (e: React.MouseEvent) => void }) {
     const { range } = useMaterialRange();
-    const rangeAwareHref = range === 'hybrid' && !href.startsWith('http') && !href.includes('range=')
-        ? `${href}${href.includes('?') ? '&' : '?'}range=hybrid`
-        : href;
+    const rangeAwareHref = range === 'hybrid' ? stoneHref(href) : href;
         
     return (
         <Link href={rangeAwareHref} onClick={onClick} className="text-[var(--foreground)]/80 hover:text-[var(--terracotta)] hover:translate-x-1 transition-all duration-300 inline-block !min-h-0 py-0.5 font-normal">

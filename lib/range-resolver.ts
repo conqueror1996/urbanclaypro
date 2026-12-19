@@ -3,11 +3,12 @@ import { headers } from 'next/headers';
 export type MaterialRange = 'clay' | 'hybrid';
 
 export const CLASSIC_DOMAIN = 'https://claytile.in';
-export const MODERN_DOMAIN = 'https://urbanclay.in';
+// Stone Series is served from the same domain under /stone-series (see proxy.ts).
+export const MODERN_DOMAIN = 'https://claytile.in/stone-series';
 
 /**
- * Returns true if the incoming hostname maps to Modern Look (urbanclay.in).
- * Safe on localhost/preview domains (defaults to false unless urbanclay.in).
+ * Legacy: true for the old Stone domain. proxy.ts now 301-redirects that host to
+ * claytile.in/stone-series, so pages never render on it.
  */
 export function isHybridHost(host?: string | null): boolean {
     if (!host) return false;
@@ -24,7 +25,7 @@ export function isHybridHost(host?: string | null): boolean {
  * Precedence:
  *   1. Explicit ?range=hybrid -> 'hybrid'
  *   2. Explicit ?range=clay -> 'clay'
- *   3. Request hostname (urbanclay.in -> 'hybrid', claytile.in -> 'clay')
+ *   3. Request hostname (legacy)
  */
 export function resolveRangeFromParams(
     rawRange?: string | string[] | null,
@@ -85,9 +86,8 @@ export function getRangeBaseUrl(range: MaterialRange): string {
 }
 
 /**
- * Builds a clean domain-canonical URL without redundant ?range=hybrid polling,
- * ensuring urbanclay.in consolidates link equity to clean domain URLs and
- * claytile.in consolidates Classic Look URLs independently.
+ * Builds the canonical URL: Clay pages at claytile.in/<path>,
+ * Stone pages at claytile.in/stone-series/<path>.
  */
 export function getCanonicalUrl(
     pathname: string,

@@ -28,7 +28,7 @@ export default async function JournalPage({
 }) {
     const params = await searchParams;
     const resolvedRange = await resolveRequestRange(params.range);
-    if (resolvedRange === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/products?range=hybrid');
+    if (resolvedRange === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/stone-series/products');
     // Fetch all posts, sorted by date (newest first)
     const allPosts = await getJournalPosts();
 

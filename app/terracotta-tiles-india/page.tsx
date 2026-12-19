@@ -60,7 +60,7 @@ export default async function TerracottaTilesIndia({
 }) {
     const params = await searchParams;
     const resolvedRange = await resolveRequestRange(params.range);
-    if (resolvedRange === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/products?range=hybrid');
+    if (resolvedRange === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/stone-series/products');
     const jsonLd = {
         "@context": "https://schema.org",
         "@type": "Organization",

@@ -67,7 +67,7 @@ const localBusinessSchema = {
     ],
     hasMap: 'https://maps.google.com/?q=Jaipur,Rajasthan',
     openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '18:00' },
-    sameAs: ['https://urbanclay.in', 'https://claytile.in'],
+    sameAs: ['https://claytile.in/stone-series', 'https://claytile.in'],
     priceRange: '₹₹',
 };
 
@@ -167,7 +167,7 @@ const USE_CASES = [
 ];
 
 export default async function JaipurPage() {
-    if ((await resolveRequestRange()) === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/products?range=hybrid');
+    if ((await resolveRequestRange()) === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/stone-series/products');
     return (
         <>
             <JsonLd data={localBusinessSchema} />

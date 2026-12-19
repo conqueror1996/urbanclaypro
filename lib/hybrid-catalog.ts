@@ -49,10 +49,10 @@ export const HYBRID_COLLECTIONS: HybridCollectionFallback[] = [
                 'villa exterior stone cladding',
                 'boundary wall stone cladding india',
             ],
-            openGraphImage: 'https://urbanclay.in/images/products/hybrid/cultured_stone.png',
+            openGraphImage: 'https://claytile.in/images/products/hybrid/cultured_stone.png',
             openGraphImages: [
-                'https://urbanclay.in/images/products/hybrid/cultured_stone.png',
-                'https://urbanclay.in/images/hybrid-facade-hero.jpg',
+                'https://claytile.in/images/products/hybrid/cultured_stone.png',
+                'https://claytile.in/images/hybrid-facade-hero.jpg',
             ],
         },
     },
@@ -78,8 +78,8 @@ export const HYBRID_COLLECTIONS: HybridCollectionFallback[] = [
                 'industrial exposed brick concrete',
                 'modern concrete facade tiles india',
             ],
-            openGraphImage: 'https://urbanclay.in/images/products/hybrid/earthcast.webp',
-            openGraphImages: ['https://urbanclay.in/images/products/hybrid/earthcast.webp'],
+            openGraphImage: 'https://claytile.in/images/products/hybrid/earthcast.webp',
+            openGraphImages: ['https://claytile.in/images/products/hybrid/earthcast.webp'],
         },
     },
     {
@@ -104,8 +104,8 @@ export const HYBRID_COLLECTIONS: HybridCollectionFallback[] = [
                 'thin stone cladding sheets india',
                 'lightweight exterior stone sheet',
             ],
-            openGraphImage: 'https://urbanclay.in/images/products/hybrid/flexible-sheet.webp',
-            openGraphImages: ['https://urbanclay.in/images/products/hybrid/flexible-sheet.webp'],
+            openGraphImage: 'https://claytile.in/images/products/hybrid/flexible-sheet.webp',
+            openGraphImages: ['https://claytile.in/images/products/hybrid/flexible-sheet.webp'],
         },
     },
     {
@@ -129,8 +129,8 @@ export const HYBRID_COLLECTIONS: HybridCollectionFallback[] = [
                 'luxury feature wall cladding india',
                 'hotel lobby textured wall panels',
             ],
-            openGraphImage: 'https://urbanclay.in/images/products/hybrid/rope-knit.webp',
-            openGraphImages: ['https://urbanclay.in/images/products/hybrid/rope-knit.webp'],
+            openGraphImage: 'https://claytile.in/images/products/hybrid/rope-knit.webp',
+            openGraphImages: ['https://claytile.in/images/products/hybrid/rope-knit.webp'],
         },
     },
 ];
@@ -454,14 +454,24 @@ export const HYBRID_PROJECTS: Project[] = [
 
 /** Resolve a Modern Look collection by exact slug or alias (used by /products/[slug]) */
 export function findHybridCollection(slug: string): HybridCollectionFallback | undefined {
+    // Exact names only. Loose keyword matching ("flexible", "concrete", "sheet") used to pull
+    // Clay slugs such as flexible-brick-tile or concrete-breeze-block into Stone pages.
     const clean = slug.toLowerCase();
     const direct = HYBRID_COLLECTIONS.find(c => c.slug === clean);
     if (direct) return direct;
-    if (clean.includes('cultured') || clean.includes('engineered-stone')) return HYBRID_COLLECTIONS[0];
-    if (clean.includes('earthcast') || clean.includes('concrete')) return HYBRID_COLLECTIONS[1];
-    if (clean.includes('flexible') || clean.includes('sheet') || clean.includes('modern-cladding')) return HYBRID_COLLECTIONS[2];
-    if (clean.includes('rope') || clean.includes('weave')) return HYBRID_COLLECTIONS[3];
-    return undefined;
+    const aliases: Record<string, number> = {
+        'cultured-stone-panels': 0,
+        'engineered-stone': 0,
+        'earthcast': 1,
+        'earthcast-brick-tile': 1,
+        'earthcast-concrete-brick-tile': 1,
+        'flexible-stone-sheet': 2,
+        'flexible-sheet-stone': 2,
+        'flexible-sheet-stone-veneer': 2,
+        'rope-weave-panels': 3,
+        'rope-weave-stone-panels': 3,
+    };
+    return clean in aliases ? HYBRID_COLLECTIONS[aliases[clean]] : undefined;
 }
 
 /** Resolve a Modern Look product by exact product slug (leaves category slugs to collection router) */

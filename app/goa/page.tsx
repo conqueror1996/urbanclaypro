@@ -89,13 +89,13 @@ const modernMetadata: Metadata = {
         title: 'Cultured Stone Cladding Goa | Luxury Villa Facades | UrbanClay Stone Series',
         description:
             "Premium cultured stone & EarthCast panels for Goa's luxury villas and boutique resorts. From ₹85/sqft. 2–3 day delivery from Mumbai.",
-        url: 'https://urbanclay.in/goa',
+        url: 'https://claytile.in/stone-series/goa',
         siteName: 'UrbanClay Stone Series',
         locale: 'en_IN',
         type: 'website',
         images: [
             {
-                url: 'https://urbanclay.in/og-image-modern.png',
+                url: 'https://claytile.in/og-image-modern.png',
                 width: 1200,
                 height: 630,
                 alt: 'UrbanClay Stone Series — Stone Cladding Goa',
@@ -107,9 +107,9 @@ const modernMetadata: Metadata = {
         title: 'Cultured Stone Cladding Goa | UrbanClay Stone Series',
         description:
             "Premium stone cladding for Goa's luxury villas & boutique resorts. From ₹85/sqft.",
-        images: ['https://urbanclay.in/og-image-modern.png'],
+        images: ['https://claytile.in/og-image-modern.png'],
     },
-    alternates: { canonical: 'https://urbanclay.in/goa' },
+    alternates: { canonical: 'https://claytile.in/stone-series/goa' },
 };
 
 export async function generateMetadata({
@@ -149,7 +149,7 @@ const classicLocalBusiness = {
         opens: '09:00',
         closes: '18:00',
     },
-    sameAs: ['https://urbanclay.in', 'https://claytile.in'],
+    sameAs: ['https://claytile.in/stone-series', 'https://claytile.in'],
     priceRange: '₹₹',
 };
 
@@ -213,11 +213,11 @@ const classicBreadcrumb = {
 const modernLocalBusiness = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
-    '@id': 'https://urbanclay.in/goa#business',
+    '@id': 'https://claytile.in/stone-series/goa#business',
     name: 'UrbanClay Stone Series — Cultured Stone Cladding Goa',
     description:
         'Cultured stone cladding, EarthCast brick tiles, flexible stone panels and rope weave cladding for Goa luxury villa facades, boutique resort exteriors, and high-end residential projects.',
-    url: 'https://urbanclay.in/goa',
+    url: 'https://claytile.in/stone-series/goa',
     telephone: '+91-8080081951',
     email: 'info@urbanclay.in',
     areaServed: [
@@ -236,7 +236,7 @@ const modernLocalBusiness = {
         opens: '09:00',
         closes: '18:00',
     },
-    sameAs: ['https://urbanclay.in', 'https://claytile.in'],
+    sameAs: ['https://claytile.in/stone-series', 'https://claytile.in'],
     priceRange: '₹₹₹',
 };
 
@@ -291,8 +291,8 @@ const modernBreadcrumb = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'UrbanClay Stone Series', item: 'https://urbanclay.in' },
-        { '@type': 'ListItem', position: 2, name: 'Goa', item: 'https://urbanclay.in/goa' },
+        { '@type': 'ListItem', position: 1, name: 'UrbanClay Stone Series', item: 'https://claytile.in/stone-series' },
+        { '@type': 'ListItem', position: 2, name: 'Goa', item: 'https://claytile.in/stone-series/goa' },
     ],
 };
 
@@ -346,37 +346,37 @@ const CLASSIC_PRODUCTS = [
 const MODERN_PRODUCTS = [
     {
         name: 'Cultured Stone',
-        href: '/products?range=hybrid',
+        href: '/stone-series/products',
         desc: 'Irregular fieldstone panels in warm beige, amber & charcoal. The luxury choice for Goa villa boundary walls and boutique resort facades.',
         from: '₹110',
     },
     {
         name: 'EarthCast Brick Tile',
-        href: '/products?range=hybrid',
+        href: '/stone-series/products',
         desc: 'Engineered brick-look cladding for contemporary Goa resort exteriors, feature walls, and pool surrounds.',
         from: '₹85',
     },
     {
         name: 'Flexible Sheet Stone',
-        href: '/products?range=hybrid',
+        href: '/stone-series/products',
         desc: 'Ultra-thin mesh-backed panels for curved resort walls, columns, bar counters, and outdoor entertainment areas.',
         from: '₹95',
     },
     {
         name: 'Rope Weave Cladding',
-        href: '/products?range=hybrid',
+        href: '/stone-series/products',
         desc: 'Textured 3D cladding for luxury villa feature walls and boutique resort hotel entrances across North Goa.',
         from: '₹140',
     },
     {
         name: 'Linear Stack Stone',
-        href: '/products?range=hybrid',
+        href: '/stone-series/products',
         desc: 'Horizontal ledgestone panels for ultra-modern Goa residences and contemporary resort interiors.',
         from: '₹130',
     },
     {
         name: 'Engineered Cobblestone',
-        href: '/products?range=hybrid',
+        href: '/stone-series/products',
         desc: 'Stone-look paving panels for Goa villa driveways, garden pathways, and outdoor dining courtyards.',
         from: '₹110',
     },
@@ -458,7 +458,7 @@ export default async function GoaPage({
                     >
                         <div className="max-w-6xl mx-auto">
                             <nav className="text-sm text-blue-300 mb-6 flex gap-2 items-center flex-wrap">
-                                <Link href="/?range=hybrid" className="hover:text-white transition-colors">
+                                <Link href="/stone-series" className="hover:text-white transition-colors">
                                     UrbanClay Stone Series
                                 </Link>
                                 <span>›</span>
@@ -657,13 +657,13 @@ export default async function GoaPage({
                             </p>
                             <div className="flex flex-col sm:flex-row gap-4 justify-center">
                                 <Link
-                                    href="/contact?range=hybrid"
+                                    href="/stone-series/contact"
                                     className="bg-blue-500 hover:bg-blue-400 text-white font-bold px-8 py-4 rounded-xl transition-colors shadow-lg"
                                 >
                                     Get a Free Quote
                                 </Link>
                                 <Link
-                                    href="/products?range=hybrid"
+                                    href="/stone-series/products"
                                     className="border-2 border-white/30 text-[#F5F0EB] font-bold px-8 py-4 rounded-xl hover:bg-white/10 transition-colors"
                                 >
                                     View All Products

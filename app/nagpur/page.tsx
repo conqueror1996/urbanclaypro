@@ -30,7 +30,7 @@ const classicLocalBusinessSchema = {
     ],
     hasMap: 'https://maps.google.com/?q=Nagpur,Maharashtra',
     openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '18:00' },
-    sameAs: ['https://urbanclay.in', 'https://claytile.in'],
+    sameAs: ['https://claytile.in/stone-series', 'https://claytile.in'],
     priceRange: '₹₹',
 };
 
@@ -75,10 +75,10 @@ const classicBreadcrumbSchema = {
 const modernLocalBusinessSchema = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
-    '@id': 'https://urbanclay.in/nagpur#business',
+    '@id': 'https://claytile.in/stone-series/nagpur#business',
     name: 'UrbanClay Stone Series — Cultured Stone Cladding Nagpur',
     description: 'Cultured stone cladding, EarthCast brick tiles, flexible stone panels and engineered stone facade systems for Nagpur architects, builders and developers. Serving Vidarbha\'s industrial and luxury residential market.',
-    url: 'https://urbanclay.in/nagpur',
+    url: 'https://claytile.in/stone-series/nagpur',
     telephone: '+91-8080081951',
     email: 'info@urbanclay.in',
     areaServed: [
@@ -87,7 +87,7 @@ const modernLocalBusinessSchema = {
     ],
     hasMap: 'https://maps.google.com/?q=Nagpur,Maharashtra',
     openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '18:00' },
-    sameAs: ['https://urbanclay.in', 'https://claytile.in'],
+    sameAs: ['https://claytile.in/stone-series', 'https://claytile.in'],
     priceRange: '₹₹₹',
 };
 
@@ -107,8 +107,8 @@ const modernBreadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'UrbanClay Stone Series', item: 'https://urbanclay.in' },
-        { '@type': 'ListItem', position: 2, name: 'Nagpur', item: 'https://urbanclay.in/nagpur' },
+        { '@type': 'ListItem', position: 1, name: 'UrbanClay Stone Series', item: 'https://claytile.in/stone-series' },
+        { '@type': 'ListItem', position: 2, name: 'Nagpur', item: 'https://claytile.in/stone-series/nagpur' },
     ]
 };
 
@@ -131,12 +131,12 @@ const CLASSIC_PRODUCTS = [
 ];
 
 const MODERN_PRODUCTS = [
-    { name: 'Cultured Stone', href: '/products?range=hybrid', desc: 'Irregular fieldstone panels in warm beige, grey & amber — perfect for Civil Lines villas and compound boundaries.', from: '₹110' },
-    { name: 'EarthCast Brick Tile', href: '/products?range=hybrid', desc: 'Engineered brick-look cladding for Nagpur\'s commercial facades and Wardha Road developments.', from: '₹85' },
-    { name: 'Flexible Sheet Stone', href: '/products?range=hybrid', desc: 'Ultra-thin mesh-backed panels for curved walls, columns and industrial campus exteriors in Butibori.', from: '₹95' },
-    { name: 'Rope Weave Cladding', href: '/products?range=hybrid', desc: 'Textured 3D cladding for luxury villa feature walls and boutique hospitality projects in Nagpur.', from: '₹140' },
-    { name: 'Engineered Cobblestone', href: '/products?range=hybrid', desc: 'Paving-style stone panels for driveway entrances and compound pathways in Civil Lines and Dharampeth.', from: '₹110' },
-    { name: 'Linear Stack Stone', href: '/products?range=hybrid', desc: 'Horizontal ledgestone panels for ultra-modern Nagpur residences and corporate campuses along Wardha Road.', from: '₹130' },
+    { name: 'Cultured Stone', href: '/stone-series/products', desc: 'Irregular fieldstone panels in warm beige, grey & amber — perfect for Civil Lines villas and compound boundaries.', from: '₹110' },
+    { name: 'EarthCast Brick Tile', href: '/stone-series/products', desc: 'Engineered brick-look cladding for Nagpur\'s commercial facades and Wardha Road developments.', from: '₹85' },
+    { name: 'Flexible Sheet Stone', href: '/stone-series/products', desc: 'Ultra-thin mesh-backed panels for curved walls, columns and industrial campus exteriors in Butibori.', from: '₹95' },
+    { name: 'Rope Weave Cladding', href: '/stone-series/products', desc: 'Textured 3D cladding for luxury villa feature walls and boutique hospitality projects in Nagpur.', from: '₹140' },
+    { name: 'Engineered Cobblestone', href: '/stone-series/products', desc: 'Paving-style stone panels for driveway entrances and compound pathways in Civil Lines and Dharampeth.', from: '₹110' },
+    { name: 'Linear Stack Stone', href: '/stone-series/products', desc: 'Horizontal ledgestone panels for ultra-modern Nagpur residences and corporate campuses along Wardha Road.', from: '₹130' },
 ];
 
 const MODERN_USE_CASES = [
@@ -178,19 +178,19 @@ export async function generateMetadata(
             openGraph: {
                 title: 'Cultured Stone Cladding Nagpur | UrbanClay Stone Series',
                 description: "Nagpur's #1 cultured stone & engineered stone cladding supplier. From ₹85/sqft. 2–3 day delivery across Vidarbha.",
-                url: 'https://urbanclay.in/nagpur',
+                url: 'https://claytile.in/stone-series/nagpur',
                 siteName: 'UrbanClay Stone Series',
                 locale: 'en_IN',
                 type: 'website',
-                images: [{ url: 'https://urbanclay.in/og-image-modern.png', width: 1200, height: 630, alt: 'UrbanClay Stone Series — Stone Cladding Nagpur' }]
+                images: [{ url: 'https://claytile.in/og-image-modern.png', width: 1200, height: 630, alt: 'UrbanClay Stone Series — Stone Cladding Nagpur' }]
             },
             twitter: {
                 card: 'summary_large_image',
                 title: 'Cultured Stone Cladding Nagpur | UrbanClay',
                 description: "Nagpur's #1 cultured stone & engineered stone cladding supplier. From ₹85/sqft.",
-                images: ['https://urbanclay.in/og-image-modern.png']
+                images: ['https://claytile.in/og-image-modern.png']
             },
-            alternates: { canonical: 'https://urbanclay.in/nagpur' }
+            alternates: { canonical: 'https://claytile.in/stone-series/nagpur' }
         };
     }
     return {
@@ -260,7 +260,7 @@ export default async function NagpurPage(
                     <section className="py-20 px-4" style={{ backgroundColor: '#1C1F24' }}>
                         <div className="max-w-6xl mx-auto">
                             <nav className="text-sm text-blue-300 mb-6 flex gap-2 items-center flex-wrap">
-                                <Link href="/?range=hybrid" className="hover:text-white transition-colors">UrbanClay Stone Series</Link>
+                                <Link href="/stone-series" className="hover:text-white transition-colors">UrbanClay Stone Series</Link>
                                 <span>›</span>
                                 <span className="text-[#F5F0EB] font-medium">Nagpur</span>
                             </nav>
@@ -397,11 +397,11 @@ export default async function NagpurPage(
                             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-[#F5F0EB]">Start Your Nagpur Project</h2>
                             <p className="text-[#C8C3BC] text-lg mb-8">Call or WhatsApp. Our team responds within 2 hours. Free samples delivered to Nagpur in 2–3 days.</p>
                             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                                <Link href="/contact?range=hybrid"
+                                <Link href="/stone-series/contact"
                                     className="bg-blue-500 hover:bg-blue-400 text-white font-bold px-8 py-4 rounded-xl transition-colors shadow-lg">
                                     Get a Free Quote
                                 </Link>
-                                <Link href="/products?range=hybrid"
+                                <Link href="/stone-series/products"
                                     className="border-2 border-white/30 text-[#F5F0EB] font-bold px-8 py-4 rounded-xl hover:bg-white/10 transition-colors">
                                     View All Products
                                 </Link>

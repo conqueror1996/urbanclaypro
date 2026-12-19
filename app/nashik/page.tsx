@@ -30,7 +30,7 @@ const classicLocalBusinessSchema = {
     ],
     hasMap: 'https://maps.google.com/?q=Nashik,Maharashtra',
     openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '18:00' },
-    sameAs: ['https://urbanclay.in', 'https://claytile.in'],
+    sameAs: ['https://claytile.in/stone-series', 'https://claytile.in'],
     priceRange: '₹₹',
 };
 
@@ -75,10 +75,10 @@ const classicBreadcrumbSchema = {
 const modernLocalBusinessSchema = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
-    '@id': 'https://urbanclay.in/nashik#business',
+    '@id': 'https://claytile.in/stone-series/nashik#business',
     name: 'UrbanClay Stone Series — Cultured Stone Cladding Nashik',
     description: 'Cultured stone cladding, EarthCast brick tiles, flexible stone panels and engineered stone facade systems for Nashik architects, resort developers and builders. Serving the wine capital\'s luxury villa, boutique hotel and industrial estate market.',
-    url: 'https://urbanclay.in/nashik',
+    url: 'https://claytile.in/stone-series/nashik',
     telephone: '+91-8080081951',
     email: 'info@urbanclay.in',
     areaServed: [
@@ -87,7 +87,7 @@ const modernLocalBusinessSchema = {
     ],
     hasMap: 'https://maps.google.com/?q=Nashik,Maharashtra',
     openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '18:00' },
-    sameAs: ['https://urbanclay.in', 'https://claytile.in'],
+    sameAs: ['https://claytile.in/stone-series', 'https://claytile.in'],
     priceRange: '₹₹₹',
 };
 
@@ -107,8 +107,8 @@ const modernBreadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'UrbanClay Stone Series', item: 'https://urbanclay.in' },
-        { '@type': 'ListItem', position: 2, name: 'Nashik', item: 'https://urbanclay.in/nashik' },
+        { '@type': 'ListItem', position: 1, name: 'UrbanClay Stone Series', item: 'https://claytile.in/stone-series' },
+        { '@type': 'ListItem', position: 2, name: 'Nashik', item: 'https://claytile.in/stone-series/nashik' },
     ]
 };
 
@@ -131,12 +131,12 @@ const CLASSIC_PRODUCTS = [
 ];
 
 const MODERN_PRODUCTS = [
-    { name: 'Cultured Stone', href: '/products?range=hybrid', desc: 'Irregular fieldstone panels in warm sandstone and limestone tones — ideal for Gangapur Road villas and wine resort facades.', from: '₹110' },
-    { name: 'EarthCast Brick Tile', href: '/products?range=hybrid', desc: 'Engineered brick-look cladding for Nashik\'s industrial estates in Satpur and Ambad and contemporary residences.', from: '₹85' },
-    { name: 'Flexible Sheet Stone', href: '/products?range=hybrid', desc: 'Ultra-thin mesh-backed panels for curved walls, columns and boutique hotel feature walls in Nashik.', from: '₹95' },
-    { name: 'Rope Weave Cladding', href: '/products?range=hybrid', desc: 'Textured 3D cladding for Trimbak Road luxury villa feature walls and wine country boutique hospitality projects.', from: '₹140' },
-    { name: 'Engineered Cobblestone', href: '/products?range=hybrid', desc: 'Paving-style stone panels for vineyard estate driveways, resort pathways and farmhouse outdoor areas.', from: '₹110' },
-    { name: 'Linear Stack Stone', href: '/products?range=hybrid', desc: 'Horizontal ledgestone for ultra-modern Nashik residences and corporate campuses along College Road.', from: '₹130' },
+    { name: 'Cultured Stone', href: '/stone-series/products', desc: 'Irregular fieldstone panels in warm sandstone and limestone tones — ideal for Gangapur Road villas and wine resort facades.', from: '₹110' },
+    { name: 'EarthCast Brick Tile', href: '/stone-series/products', desc: 'Engineered brick-look cladding for Nashik\'s industrial estates in Satpur and Ambad and contemporary residences.', from: '₹85' },
+    { name: 'Flexible Sheet Stone', href: '/stone-series/products', desc: 'Ultra-thin mesh-backed panels for curved walls, columns and boutique hotel feature walls in Nashik.', from: '₹95' },
+    { name: 'Rope Weave Cladding', href: '/stone-series/products', desc: 'Textured 3D cladding for Trimbak Road luxury villa feature walls and wine country boutique hospitality projects.', from: '₹140' },
+    { name: 'Engineered Cobblestone', href: '/stone-series/products', desc: 'Paving-style stone panels for vineyard estate driveways, resort pathways and farmhouse outdoor areas.', from: '₹110' },
+    { name: 'Linear Stack Stone', href: '/stone-series/products', desc: 'Horizontal ledgestone for ultra-modern Nashik residences and corporate campuses along College Road.', from: '₹130' },
 ];
 
 const MODERN_USE_CASES = [
@@ -178,19 +178,19 @@ export async function generateMetadata(
             openGraph: {
                 title: 'Cultured Stone Cladding Nashik | UrbanClay Stone Series',
                 description: "Nashik's #1 cultured stone & engineered stone cladding supplier. From ₹85/sqft. 1–2 day delivery across North Maharashtra.",
-                url: 'https://urbanclay.in/nashik',
+                url: 'https://claytile.in/stone-series/nashik',
                 siteName: 'UrbanClay Stone Series',
                 locale: 'en_IN',
                 type: 'website',
-                images: [{ url: 'https://urbanclay.in/og-image-modern.png', width: 1200, height: 630, alt: 'UrbanClay Stone Series — Stone Cladding Nashik' }]
+                images: [{ url: 'https://claytile.in/og-image-modern.png', width: 1200, height: 630, alt: 'UrbanClay Stone Series — Stone Cladding Nashik' }]
             },
             twitter: {
                 card: 'summary_large_image',
                 title: 'Cultured Stone Cladding Nashik | UrbanClay',
                 description: "Nashik's #1 cultured stone & engineered stone cladding supplier. From ₹85/sqft.",
-                images: ['https://urbanclay.in/og-image-modern.png']
+                images: ['https://claytile.in/og-image-modern.png']
             },
-            alternates: { canonical: 'https://urbanclay.in/nashik' }
+            alternates: { canonical: 'https://claytile.in/stone-series/nashik' }
         };
     }
     return {
@@ -259,7 +259,7 @@ export default async function NashikPage(
                     <section className="py-20 px-4" style={{ backgroundColor: '#1C1F24' }}>
                         <div className="max-w-6xl mx-auto">
                             <nav className="text-sm text-blue-300 mb-6 flex gap-2 items-center flex-wrap">
-                                <Link href="/?range=hybrid" className="hover:text-white transition-colors">UrbanClay Stone Series</Link>
+                                <Link href="/stone-series" className="hover:text-white transition-colors">UrbanClay Stone Series</Link>
                                 <span>›</span>
                                 <span className="text-[#F5F0EB] font-medium">Nashik</span>
                             </nav>
@@ -396,11 +396,11 @@ export default async function NashikPage(
                             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-[#F5F0EB]">Start Your Nashik Project</h2>
                             <p className="text-[#C8C3BC] text-lg mb-8">Call or WhatsApp. Response within 2 hours. Free samples delivered to Nashik in 1–2 days.</p>
                             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                                <Link href="/contact?range=hybrid"
+                                <Link href="/stone-series/contact"
                                     className="bg-blue-500 hover:bg-blue-400 text-white font-bold px-8 py-4 rounded-xl transition-colors shadow-lg">
                                     Get a Free Quote
                                 </Link>
-                                <Link href="/products?range=hybrid"
+                                <Link href="/stone-series/products"
                                     className="border-2 border-white/30 text-[#F5F0EB] font-bold px-8 py-4 rounded-xl hover:bg-white/10 transition-colors">
                                     View All Products
                                 </Link>

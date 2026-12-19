@@ -37,7 +37,7 @@ export default async function WikiHub({
 }) {
     const params = await searchParams;
     const resolvedRange = await resolveRequestRange(params.range);
-    if (resolvedRange === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/products?range=hybrid');
+    if (resolvedRange === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/stone-series/products');
     const { articles } = await getWikiData();
     const categories = ['installation', 'technical', 'maintenance', 'science', 'history'];
 

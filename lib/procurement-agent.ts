@@ -67,7 +67,7 @@ Please reply to this email or WhatsApp us at +91-88811-99978.
 Regards,
 Procurement Team
 UrbanClay
-urbanclay.in | claytile.in`;
+claytile.in`;
 
     const htmlBody = `
         <div style="font-family: 'Inter', -apple-system, sans-serif; max-width: 600px; margin: 0 auto; color: #2A1E16;">
@@ -107,7 +107,7 @@ urbanclay.in | claytile.in`;
             
             <div style="padding: 20px 0; border-top: 1px solid #e9e2da;">
                 <p style="margin: 0; font-weight: 700; color: #b45a3c;">Procurement Team</p>
-                <p style="margin: 4px 0 0; font-size: 14px; color: #666;">UrbanClay | <a href="https://urbanclay.in" style="color: #2A1E16;">urbanclay.in</a> | <a href="https://claytile.in" style="color: #2A1E16;">claytile.in</a></p>
+                <p style="margin: 4px 0 0; font-size: 14px; color: #666;">UrbanClay | <a href="https://claytile.in" style="color: #2A1E16;">claytile.in</a></p>
             </div>
         </div>
     `;

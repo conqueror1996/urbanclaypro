@@ -1,5 +1,5 @@
 import { createClient } from 'next-sanity'
-import { apiVersion, dataset, projectId } from '../env'
+import { apiVersion, dataset, projectId, hybridProjectId, hybridDataset } from '../env'
 
 export const writeClient = createClient({
     apiVersion,
@@ -17,16 +17,21 @@ export function getSanityWriteClient(range: 'clay' | 'hybrid' = 'clay') {
     
     // We favor explicit env vars if available, otherwise fall back to the default env config
     const targetProjectId = isHybrid 
-        ? (process.env.NEXT_PUBLIC_SANITY_HYBRID_PROJECT_ID || projectId) 
-        : (process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || projectId);
+        ? hybridProjectId
+        : projectId;
         
     const targetDataset = isHybrid 
-        ? (process.env.NEXT_PUBLIC_SANITY_HYBRID_DATASET || 'production') 
+        ? hybridDataset
         : dataset;
 
     const targetToken = isHybrid 
         ? process.env.SANITY_HYBRID_API_TOKEN 
         : process.env.SANITY_API_TOKEN;
+
+    // Hard wall: a Stone write must never land in the Clay project.
+    if (isHybrid && targetProjectId === projectId) {
+        throw new Error('Stone Series write blocked: Stone client resolved to the Clay Sanity project.');
+    }
 
     return createClient({
         apiVersion,

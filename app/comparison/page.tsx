@@ -109,7 +109,7 @@ export default async function ComparisonPage({
     const isHybrid = range === 'hybrid';
     const baseUrl = isHybrid ? MODERN_DOMAIN : CLASSIC_DOMAIN;
     const canonicalUrl = getCanonicalUrl('/comparison', range);
-    const suffix = isHybrid ? '?range=hybrid' : '';
+    const stonePrefix = isHybrid ? '/stone-series' : '';
     const faqs = isHybrid ? MODERN_FAQS : CLASSIC_FAQS;
 
     const tableSchema = {
@@ -223,10 +223,10 @@ export default async function ComparisonPage({
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                     <h2 className="text-3xl font-serif text-[#2A1E16] mb-8">Ready to specify with confidence?</h2>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                        <Link href={`/products${suffix}`} className="px-8 py-4 rounded-full bg-[var(--terracotta)] text-white font-semibold hover:opacity-90 transition-opacity">
+                        <Link href={`${stonePrefix}/products`} className="px-8 py-4 rounded-full bg-[var(--terracotta)] text-white font-semibold hover:opacity-90 transition-opacity">
                             {isHybrid ? 'Explore Modern Stone Collection' : 'Explore Clay Systems'}
                         </Link>
-                        <Link href={`/contact${suffix}`} className="px-8 py-4 rounded-full border border-[var(--ink)]/15 hover:bg-[var(--sand)] transition-colors text-[var(--ink)] font-medium">
+                        <Link href={`${stonePrefix}/contact`} className="px-8 py-4 rounded-full border border-[var(--ink)]/15 hover:bg-[var(--sand)] transition-colors text-[var(--ink)] font-medium">
                             Request Free Sample Box
                         </Link>
                     </div>

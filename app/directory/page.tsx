@@ -13,7 +13,7 @@ export default async function DirectoryPage({
 }) {
     const params = await searchParams;
     const resolvedRange = await resolveRequestRange(params.range);
-    if (resolvedRange === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/products?range=hybrid');
+    if (resolvedRange === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/stone-series/products');
     return (
         <main className="min-h-screen bg-[#1a1512] text-[#F5F0EB] pt-32 pb-20 px-4 sm:px-6 lg:px-8">
             <div className="max-w-7xl mx-auto space-y-16">

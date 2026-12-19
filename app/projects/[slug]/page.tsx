@@ -1,6 +1,7 @@
 import Header from '@/components/Header';
 import React from 'react';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
+import { addStonePrefix } from '@/lib/stone-url';
 import { getProject } from '@/lib/products';
 import { Metadata } from 'next';
 import ProjectDetailView from '@/components/project-page/ProjectDetailView';
@@ -80,8 +81,8 @@ export default async function ProjectDetailPage({ params, searchParams }: PagePr
         const altRange = range === 'clay' ? 'hybrid' : 'clay';
         const alt = await getProject(slug, altRange);
         if (alt) {
-            project = alt;
-            range = altRange;
+            // Clay and Stone projects never share a URL: send to the project's own series.
+            permanentRedirect(altRange === 'hybrid' ? addStonePrefix(`/projects/${slug}`) : `/projects/${slug}`);
         }
     }
 

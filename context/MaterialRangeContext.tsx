@@ -8,7 +8,8 @@ import React, {
     useCallback,
     useRef
 } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useSearchParams, usePathname } from 'next/navigation';
+import { isStonePath, stoneHref, clayHref } from '@/lib/stone-url';
 
 export type MaterialRange = 'clay' | 'hybrid';
 
@@ -26,8 +27,8 @@ const MaterialRangeContext = createContext<MaterialRangeContextType | undefined>
 function getEffectiveClientRange(searchParamValue: string | null, fallback: MaterialRange): MaterialRange {
     if (searchParamValue === 'hybrid') return 'hybrid';
     if (searchParamValue === 'clay') return 'clay';
-    if (typeof window !== 'undefined' && window.location.hostname.toLowerCase().includes('urbanclay.in')) {
-        return 'hybrid';
+    if (typeof window !== 'undefined') {
+        return isStonePath(window.location.pathname) ? 'hybrid' : 'clay';
     }
     return fallback;
 }
@@ -40,12 +41,15 @@ function RangeSearchParamSync({
     onRangeSync: (nextRange: MaterialRange) => void;
 }) {
     const searchParams = useSearchParams();
-    const urlRange = getEffectiveClientRange(searchParams?.get('range') ?? null, initialRange);
+    const pathname = usePathname();
 
+    // Re-evaluated on every navigation, from the real browser URL:
+    // /stone-series/* is Stone, everything else Clay.
     useEffect(() => {
+        const urlRange = getEffectiveClientRange(searchParams?.get('range') ?? null, initialRange);
         document.documentElement.setAttribute('data-range', urlRange);
         onRangeSync(urlRange);
-    }, [urlRange, onRangeSync]);
+    }, [pathname, searchParams, initialRange, onRangeSync]);
 
     return null;
 }
@@ -107,22 +111,15 @@ export function MaterialRangeProvider({
                 sessionStorage.setItem('uc_sweep_out', color);
             } catch { /* ignore storage restrictions */ }
 
-            const isUrbanClayHost = window.location.hostname.toLowerCase().includes('urbanclay.in');
-            if (newRange === 'hybrid') {
-                if (isUrbanClayHost) {
-                    params.delete('range');
-                } else {
-                    params.set('range', 'hybrid');
-                }
-            } else {
-                if (isUrbanClayHost) {
-                    params.set('range', 'clay');
-                } else {
-                    params.delete('range');
-                }
-            }
-            const qs = params.toString();
-            const targetUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+            // Clay lives at /path, Stone at /stone-series/path (same domain).
+            // A product/project/category page of one series has no twin in the other,
+            // so switching from one lands on the other series' listing instead.
+            const cleanPath = window.location.pathname.replace(/^\/stone-series(?=\/|$)/, '') || '/';
+            let switchPath = cleanPath;
+            if (cleanPath.startsWith('/products/')) switchPath = '/products';
+            else if (cleanPath.startsWith('/projects/')) switchPath = '/projects';
+            else if (/^\/(journal|wiki|resources)(\/|$)/.test(cleanPath)) switchPath = '/';
+            const targetUrl = newRange === 'hybrid' ? stoneHref(switchPath) : clayHref(switchPath);
 
             window.location.assign(targetUrl);
         }, 300);

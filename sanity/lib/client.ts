@@ -1,5 +1,5 @@
 import { createClient } from 'next-sanity'
-import { apiVersion, dataset, projectId, useCdn } from '../env'
+import { apiVersion, dataset, projectId, useCdn, hybridProjectId, hybridDataset } from '../env'
 
 // Standard client for default operations (usually Clay/Production)
 export const client = createClient({
@@ -17,11 +17,11 @@ export function getSanityClient(range: 'clay' | 'hybrid' = 'clay') {
     const isHybrid = range === 'hybrid';
     
     const targetProjectId = isHybrid 
-        ? (process.env.NEXT_PUBLIC_SANITY_HYBRID_PROJECT_ID || projectId) 
-        : (process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || projectId);
+        ? hybridProjectId
+        : projectId;
         
     const targetDataset = isHybrid 
-        ? (process.env.NEXT_PUBLIC_SANITY_HYBRID_DATASET || 'production') 
+        ? hybridDataset
         : dataset;
 
     const targetToken = isHybrid 

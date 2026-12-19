@@ -136,7 +136,7 @@ export default function Hero({ data, injectedKeyword, range: propRange }: HeroPr
 
                             <div className="mt-8 md:mt-10 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-4">
                                 <Link 
-                                    href={`/products${activeRange === 'hybrid' ? '?range=hybrid' : ''}`} 
+                                    href={`${activeRange === 'hybrid' ? '/stone-series' : ''}/products`} 
                                     className="contents"
                                 >
                                     <motion.button

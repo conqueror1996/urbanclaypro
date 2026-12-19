@@ -196,7 +196,7 @@ export default function ProductsPageAnimate({ products, initialCategory, initial
 
             <main className="max-w-[1800px] mx-auto min-h-screen pt-40 md:pt-44 pb-20 px-0 md:px-6">
                 <div className="px-6 md:px-0 mb-8">
-                    <Breadcrumbs items={[{ name: isHybrid ? 'Modern Stone Catalog' : 'Products', href: isHybrid ? '/products?range=hybrid' : '/products' }]} />
+                    <Breadcrumbs items={[{ name: isHybrid ? 'Modern Stone Catalog' : 'Products', href: isHybrid ? '/stone-series/products' : '/products' }]} />
                 </div>
 
                 {/* --- CATALOG HEADER --- */}
@@ -479,7 +479,7 @@ export default function ProductsPageAnimate({ products, initialCategory, initial
                                                     </h3>
                                                     <div className="h-px bg-[var(--line)] flex-1 ml-4" />
                                                     <Link
-                                                        href={`/products/${product.category?.slug || 'collection'}/${product.slug}${isHybrid ? '?range=hybrid' : ''}`}
+                                                        href={`${isHybrid ? '/stone-series' : ''}/products/${product.category?.slug || 'collection'}/${product.slug}`}
                                                         className="text-[var(--foreground)]/70 text-[10px] font-bold uppercase tracking-widest hover:text-[var(--terracotta)] transition-colors"
                                                     >
                                                         View Details

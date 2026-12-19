@@ -16,7 +16,7 @@ function parsePriceBounds(
     };
 }
 
-// ─── MODERN LOOK (urbanclay.in) SCHEMAS ──────────────────────────────────────
+// ─── STONE SERIES (claytile.in/stone-series) SCHEMAS ─────────────────────────
 
 export function generateHybridGlobalSchema() {
     const modernCityNames = ['Mumbai', 'Delhi NCR', 'Bengaluru', 'Hyderabad', 'Chennai', 'Pune', 'Ahmedabad', 'Kolkata', 'Goa'];
@@ -25,28 +25,30 @@ export function generateHybridGlobalSchema() {
         {
             '@context': 'https://schema.org',
             '@type': 'WebSite',
-            '@id': 'https://urbanclay.in/#website',
+            '@id': 'https://claytile.in/stone-series/#website',
             name: 'UrbanClay Stone Series',
-            alternateName: ['UrbanClay Engineered Stone', 'urbanclay.in'],
-            url: 'https://urbanclay.in',
-            publisher: { '@id': 'https://urbanclay.in/#organization' },
+            alternateName: ['UrbanClay Engineered Stone', 'UrbanClay Stone Series'],
+            url: 'https://claytile.in/stone-series',
+            publisher: { '@id': 'https://claytile.in/stone-series/#organization' },
             potentialAction: {
                 '@type': 'SearchAction',
-                target: 'https://urbanclay.in/products?search={search_term_string}',
+                target: 'https://claytile.in/stone-series/products?search={search_term_string}',
                 'query-input': 'required name=search_term_string'
             }
         },
         {
             '@context': 'https://schema.org',
             '@type': 'Organization',
-            '@id': 'https://urbanclay.in/#organization',
+            '@id': 'https://claytile.in/stone-series/#organization',
             name: 'UrbanClay Stone Series',
             legalName: 'UrbanClay India Private Limited',
-            url: 'https://urbanclay.in',
+            url: 'https://claytile.in/stone-series',
+            // Stone Series is a product division of UrbanClay (same company, same domain).
+            parentOrganization: { '@id': 'https://claytile.in/#organization' },
             email: 'info@urbanclay.in',
             logo: {
                 '@type': 'ImageObject',
-                url: 'https://urbanclay.in/urbanclay-hybrid-logo.png',
+                url: 'https://claytile.in/urbanclay-hybrid-logo.png',
                 width: 501,
                 height: 353
             },
@@ -56,8 +58,7 @@ export function generateHybridGlobalSchema() {
                 'https://www.facebook.com/urbanclay.in',
                 'https://in.pinterest.com/urbanclay_in',
                 'https://www.youtube.com/@urbanclay',
-                'https://twitter.com/urbanclay_in',
-                'https://claytile.in'
+                'https://twitter.com/urbanclay_in'
             ],
             contactPoint: [{
                 '@type': 'ContactPoint',
@@ -104,12 +105,12 @@ export function generateHybridGlobalSchema() {
         {
             '@context': 'https://schema.org',
             '@type': 'LocalBusiness',
-            '@id': 'https://urbanclay.in/#localbusiness',
+            '@id': 'https://claytile.in/stone-series/#localbusiness',
             name: 'UrbanClay Stone Series — Engineered Stone India',
-            image: 'https://urbanclay.in/og-image-modern.png',
+            image: 'https://claytile.in/og-image-modern.png',
             telephone: '+91-8080081951',
             email: 'info@urbanclay.in',
-            url: 'https://urbanclay.in',
+            url: 'https://claytile.in/stone-series',
             address: {
                 '@type': 'PostalAddress',
                 streetAddress: '203 Anurag Business Center, Chembur',
@@ -136,9 +137,9 @@ export function generateHybridServiceSchema() {
     return {
         '@context': 'https://schema.org',
         '@type': 'Service',
-        '@id': 'https://urbanclay.in/#service-cladding',
+        '@id': 'https://claytile.in/stone-series/#service-cladding',
         serviceType: 'Engineered Stone Cladding Supply & Specification',
-        provider: { '@id': 'https://urbanclay.in/#organization' },
+        provider: { '@id': 'https://claytile.in/stone-series/#organization' },
         areaServed: { '@id': 'https://en.wikipedia.org/wiki/India' },
         description: 'Premium engineered concrete stone panels, cultured stone cladding, and modern facade systems for architects and developers across India.',
         hasOfferCatalog: {
@@ -150,7 +151,7 @@ export function generateHybridServiceSchema() {
                     itemOffered: {
                         '@type': 'Product',
                         name: 'Cultured Stone Panels',
-                        url: 'https://urbanclay.in/products/cultured-stone',
+                        url: 'https://claytile.in/stone-series/products/cultured-stone',
                         description: 'High-fidelity engineered stone panels replicating natural quarried fieldstone. 60% lighter, ₹110–₹160/sqft, pan-India delivery.'
                     }
                 },
@@ -159,7 +160,7 @@ export function generateHybridServiceSchema() {
                     itemOffered: {
                         '@type': 'Product',
                         name: 'EarthCast Concrete Brick Tiles',
-                        url: 'https://urbanclay.in/products/concrete-brick-tile',
+                        url: 'https://claytile.in/stone-series/products/concrete-brick-tile',
                         description: 'Precision-cast concrete brick tiles with uniform monochrome coursing and zero efflorescence. ₹85–₹130/sqft.'
                     }
                 },
@@ -168,7 +169,7 @@ export function generateHybridServiceSchema() {
                     itemOffered: {
                         '@type': 'Product',
                         name: 'Flexible Sheet Stone',
-                        url: 'https://urbanclay.in/products/flexible-sheet',
+                        url: 'https://claytile.in/stone-series/products/flexible-sheet',
                         description: 'Ultra-thin 8–12mm stone veneer on fiberglass mesh for curved walls, columns, arches and ceilings. ₹95–₹140/sqft.'
                     }
                 },
@@ -177,7 +178,7 @@ export function generateHybridServiceSchema() {
                     itemOffered: {
                         '@type': 'Product',
                         name: 'Rope Weave 3D Stone Panels',
-                        url: 'https://urbanclay.in/products/rope-weave',
+                        url: 'https://claytile.in/stone-series/products/rope-weave',
                         description: 'Textured 3D woven-rope pattern engineered stone panels for luxury lobbies and feature walls. ₹140–₹180/sqft.'
                     }
                 }
@@ -206,7 +207,7 @@ export function generateHybridProductSchema(product: Product, canonicalUrl: stri
         color: v.color,
         itemCondition: 'https://schema.org/NewCondition',
         url: `${canonicalUrl}?variant=${encodeURIComponent(v.name)}`,
-        seller: { '@id': 'https://urbanclay.in/#organization' }
+        seller: { '@id': 'https://claytile.in/stone-series/#organization' }
     })) || [];
 
     return {
@@ -215,7 +216,7 @@ export function generateHybridProductSchema(product: Product, canonicalUrl: stri
         '@id': `${canonicalUrl}#product`,
         name: product.title,
         description: product.seo?.metaDescription || product.description,
-        image: images.length > 0 ? images : ['https://urbanclay.in/og-image-modern.png'],
+        image: images.length > 0 ? images : ['https://claytile.in/og-image-modern.png'],
         sku: product.sku || product._id,
         category: product.category?.title || 'Engineered Stone Cladding',
         brand: {
@@ -225,7 +226,7 @@ export function generateHybridProductSchema(product: Product, canonicalUrl: stri
         material: 'Engineered Concrete Composite with Iron Oxide Mineral Pigments',
         manufacturer: {
             '@type': 'Organization',
-            '@id': 'https://urbanclay.in/#organization'
+            '@id': 'https://claytile.in/stone-series/#organization'
         },
         offers: {
             '@type': 'AggregateOffer',
@@ -244,9 +245,9 @@ export function generateHybridProductSchema(product: Product, canonicalUrl: stri
                 availability: 'https://schema.org/InStock',
                 itemCondition: 'https://schema.org/NewCondition',
                 url: canonicalUrl,
-                seller: { '@id': 'https://urbanclay.in/#organization' }
+                seller: { '@id': 'https://claytile.in/stone-series/#organization' }
             }],
-            seller: { '@id': 'https://urbanclay.in/#organization' }
+            seller: { '@id': 'https://claytile.in/stone-series/#organization' }
         },
         additionalProperty: [
             { '@type': 'PropertyValue', name: 'Weight', value: product.specs?.weight || '45–55 kg/m² (60% lighter than natural stone)' },
@@ -304,7 +305,7 @@ export function generateOrganizationSchema() {
                 'https://in.pinterest.com/urbanclay_in',
                 'https://www.youtube.com/@urbanclay',
                 'https://twitter.com/urbanclay_in',
-                'https://urbanclay.in'
+                'https://claytile.in/stone-series'
             ],
             contactPoint: {
                 '@type': 'ContactPoint',
@@ -475,7 +476,7 @@ export function generateBreadcrumbSchema(items: { name: string; item: string }[]
 }
 
 export function generateProjectSchema(project: Project, range: string = 'clay') {
-    const baseUrl = range === 'hybrid' ? 'https://urbanclay.in' : 'https://claytile.in';
+    const baseUrl = range === 'hybrid' ? 'https://claytile.in/stone-series' : 'https://claytile.in';
     return {
         '@context': 'https://schema.org',
         '@type': 'CreativeWork',
@@ -522,7 +523,7 @@ export function generateDefinedTermSetSchema(range: 'clay' | 'hybrid') {
         return {
             '@context': 'https://schema.org',
             '@type': 'DefinedTermSet',
-            '@id': 'https://urbanclay.in/#glossary',
+            '@id': 'https://claytile.in/stone-series/#glossary',
             name: 'Engineered Stone Cladding Specifications & Terms — UrbanClay Stone Series',
             hasDefinedTerm: [
                 {

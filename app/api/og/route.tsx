@@ -68,7 +68,7 @@ export async function GET(request: Request) {
             item = {
                 title: isHybrid ? `Cultured Stone in ${cityData.name}` : `Terracotta in ${cityData.name}`,
                 imageUrl: isHybrid
-                    ? 'https://urbanclay.in/images/hybrid-facade-hero.jpg'
+                    ? 'https://claytile.in/images/hybrid-facade-hero.jpg'
                     : 'https://claytile.in/images/architect-hero-confidence.webp',
                 priceRange: null
             };
@@ -129,7 +129,7 @@ export async function GET(request: Request) {
             }}>
                 {/* 1. Background Image */}
                 <img
-                    src={item.imageUrl || (isHybrid ? 'https://urbanclay.in/og-image-modern.png' : 'https://claytile.in/og-image.png')}
+                    src={item.imageUrl || (isHybrid ? 'https://claytile.in/og-image-modern.png' : 'https://claytile.in/og-image.png')}
                     alt={item.title}
                     style={{
                         position: 'absolute',
@@ -228,7 +228,7 @@ export async function GET(request: Request) {
                             width: '100%'
                         }}>
                             <span style={{ fontSize: 20, fontFamily: 'Inter', color: isHybrid ? '#8FB3CC' : '#ea580c', fontWeight: 600, marginRight: '16px' }}>
-                                {isHybrid ? 'urbanclay.in' : 'claytile.in'}
+                                {isHybrid ? 'claytile.in/stone-series' : 'claytile.in'}
                             </span>
                             <span style={{ fontSize: 20, fontFamily: 'Inter', color: '#a3a3a3' }}>
                                 {categoryTitle} • Architectural India

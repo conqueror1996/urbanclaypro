@@ -70,7 +70,7 @@ const classicOrgSchema = {
     ],
     areaServed: { '@type': 'Country', name: 'India' },
     sameAs: [
-        'https://urbanclay.in',
+        'https://claytile.in/stone-series',
         'https://www.instagram.com/urbanclay.in',
         'https://www.linkedin.com/company/urbanclay',
         'https://www.facebook.com/urbanclay.in',
@@ -80,11 +80,11 @@ const classicOrgSchema = {
 const hybridOrgSchema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    '@id': 'https://urbanclay.in/#organization',
+    '@id': 'https://claytile.in/stone-series/#organization',
     name: 'UrbanClay Stone Series',
-    alternateName: ['UrbanClay', 'Urban Clay Modern', 'UrbanClay Engineered Stone', 'urbanclay.in'],
-    url: 'https://urbanclay.in',
-    logo: 'https://urbanclay.in/urbanclay-hybrid-logo.png',
+    alternateName: ['UrbanClay', 'Urban Clay Modern', 'UrbanClay Engineered Stone'],
+    url: 'https://claytile.in/stone-series',
+    logo: 'https://claytile.in/urbanclay-hybrid-logo.png',
     description: 'UrbanClay Stone Series is India\'s leading manufacturer of engineered concrete stone cladding panels — cultured stone, EarthCast brick tiles, flexible stone sheets and Rope Weave panels — for contemporary architecture. Factory-based in Mumbai; ships pan-India. Products are factory-cast cement composites that replicate natural stone at a fraction of the cost and weight.',
     address: {
         '@type': 'PostalAddress',
@@ -115,21 +115,21 @@ const productDefinitions = [
     {
         '@context': 'https://schema.org',
         '@type': 'DefinedTerm',
-        '@id': 'https://urbanclay.in/#cultured-stone',
+        '@id': 'https://claytile.in/stone-series/#cultured-stone',
         name: 'Cultured Stone',
         alternateName: ['Manufactured Stone', 'Engineered Stone', 'Faux Stone', 'Concrete Stone Cladding'],
         description: 'Cultured stone is factory-cast concrete shaped and pigmented to replicate natural fieldstone, quarrystone, or ledgestone. It is 60% lighter than natural stone, requires no sealing, and installs with standard mortar. UrbanClay\'s cultured stone panels are priced from ₹110/sqft in India.',
-        inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'UrbanClay Product Glossary', url: 'https://urbanclay.in/about' },
-        url: 'https://urbanclay.in/products/cultured-stone?range=hybrid',
+        inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'UrbanClay Product Glossary', url: 'https://claytile.in/stone-series/about' },
+        url: 'https://claytile.in/stone-series/products/cultured-stone',
     },
     {
         '@context': 'https://schema.org',
         '@type': 'DefinedTerm',
-        '@id': 'https://urbanclay.in/#earthcast',
+        '@id': 'https://claytile.in/stone-series/#earthcast',
         name: 'EarthCast Brick Tile',
         description: 'EarthCast is UrbanClay\'s proprietary concrete brick tile. Factory-cast with sharp edges, uniform coursing, and zero efflorescence. Used for industrial-modern feature walls, restaurant interiors, and commercial office lobbies. Priced from ₹85/sqft.',
-        inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'UrbanClay Product Glossary', url: 'https://urbanclay.in/about' },
-        url: 'https://urbanclay.in/products/concrete-brick-tile?range=hybrid',
+        inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'UrbanClay Product Glossary', url: 'https://claytile.in/stone-series/about' },
+        url: 'https://claytile.in/stone-series/products/concrete-brick-tile',
     },
     {
         '@context': 'https://schema.org',
@@ -164,12 +164,12 @@ const PRODUCT_LINES = [
     },
     {
         range: 'Stone Series',
-        domain: 'urbanclay.in',
+        domain: 'claytile.in',
         tagline: 'Stone. Engineered for India.',
         description: 'Engineered concrete stone panels — cultured stone cladding, EarthCast brick tiles, flexible stone sheets, and Rope Weave panels. Contemporary grey-stone aesthetic for modern architecture.',
         priceFrom: '₹85/sqft',
         products: ['Cultured Stone', 'EarthCast Brick Tile', 'Flexible Stone Sheet', 'Rope Weave Panel', 'Stack Stone', 'Ledge Stone'],
-        link: 'https://urbanclay.in/products',
+        link: 'https://claytile.in/stone-series/products',
         color: '#4A6B82',
     },
 ];
@@ -329,14 +329,14 @@ export default async function AboutPage({ searchParams }: { searchParams: Promis
                         </p>
                         <div className="flex flex-wrap gap-4 justify-center">
                             <Link
-                                href={isHybrid ? '/contact?range=hybrid' : '/contact'}
+                                href={isHybrid ? '/stone-series/contact' : '/contact'}
                                 className="inline-block px-10 py-4 rounded-xl text-white font-bold text-sm shadow-lg hover:opacity-90 transition-all"
                                 style={{ backgroundColor: accentColor }}
                             >
                                 Request Samples →
                             </Link>
                             <Link
-                                href={isHybrid ? '/guide?range=hybrid' : '/guide'}
+                                href={isHybrid ? '/stone-series/guide' : '/guide'}
                                 className="inline-block px-10 py-4 rounded-xl border border-white/20 text-[#F5F0EB] font-bold text-sm hover:bg-white/10 transition-all"
                             >
                                 Read the Guide

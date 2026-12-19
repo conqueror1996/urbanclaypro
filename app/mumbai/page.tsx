@@ -58,19 +58,19 @@ export async function generateMetadata(
             openGraph: {
                 title: 'Stone Cladding Mumbai | For Architects & Developers | UrbanClay',
                 description: "Mumbai's #1 stone cladding for architects & developers. Cultured Stone, EarthCast — from ₹85/sqft. Same-day dispatch.",
-                url: 'https://urbanclay.in/mumbai',
+                url: 'https://claytile.in/stone-series/mumbai',
                 siteName: 'UrbanClay Stone Series',
                 locale: 'en_IN',
                 type: 'website',
-                images: [{ url: 'https://urbanclay.in/og-image-modern.png', width: 1200, height: 630, alt: 'UrbanClay Stone Series — Stone Cladding Mumbai' }]
+                images: [{ url: 'https://claytile.in/og-image-modern.png', width: 1200, height: 630, alt: 'UrbanClay Stone Series — Stone Cladding Mumbai' }]
             },
             twitter: {
                 card: 'summary_large_image',
                 title: 'Stone Cladding Mumbai | For Architects & Developers | UrbanClay',
                 description: "Mumbai's #1 stone cladding for architects & developers. From ₹85/sqft. Same-day dispatch.",
-                images: ['https://urbanclay.in/og-image-modern.png']
+                images: ['https://claytile.in/og-image-modern.png']
             },
-            alternates: { canonical: 'https://urbanclay.in/mumbai' }
+            alternates: { canonical: 'https://claytile.in/stone-series/mumbai' }
         };
     }
 
@@ -147,7 +147,7 @@ const classicLocalBusinessSchema = {
     ],
     hasMap: 'https://maps.google.com/?q=Andheri+West,Mumbai,Maharashtra',
     openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '18:00' },
-    sameAs: ['https://urbanclay.in', 'https://claytile.in'],
+    sameAs: ['https://claytile.in/stone-series', 'https://claytile.in'],
     priceRange: '₹₹',
 };
 
@@ -192,10 +192,10 @@ const classicBreadcrumbSchema = {
 const modernLocalBusinessSchema = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
-    '@id': 'https://urbanclay.in/mumbai#business',
+    '@id': 'https://claytile.in/stone-series/mumbai#business',
     name: 'UrbanClay Stone Series — Engineered Stone Cladding Mumbai',
     description: 'Cultured stone cladding, EarthCast brick tiles, flexible stone panels and engineered stone facade systems for Mumbai architects, builders and developers.',
-    url: 'https://urbanclay.in/mumbai',
+    url: 'https://claytile.in/stone-series/mumbai',
     telephone: '+91-8080081951',
     email: 'info@urbanclay.in',
     address: {
@@ -213,7 +213,7 @@ const modernLocalBusinessSchema = {
     ],
     hasMap: 'https://maps.google.com/?q=Andheri+West,Mumbai,Maharashtra',
     openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '18:00' },
-    sameAs: ['https://urbanclay.in', 'https://claytile.in'],
+    sameAs: ['https://claytile.in/stone-series', 'https://claytile.in'],
     priceRange: '₹₹₹',
 };
 
@@ -233,7 +233,7 @@ const modernServiceSchema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: 'Engineered Stone Cladding Supply — Mumbai',
-    provider: { '@id': 'https://urbanclay.in/mumbai#business' },
+    provider: { '@id': 'https://claytile.in/stone-series/mumbai#business' },
     areaServed: { '@type': 'City', name: 'Mumbai' },
     serviceType: 'Engineered Stone & Cultured Stone Cladding Supply',
     description: 'Supply of cultured stone panels, EarthCast brick tiles, flexible stone sheets, and rope weave cladding for residential, commercial, and hospitality projects across Mumbai.',
@@ -247,8 +247,8 @@ const modernBreadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'UrbanClay Stone Series', item: 'https://urbanclay.in' },
-        { '@type': 'ListItem', position: 2, name: 'Mumbai', item: 'https://urbanclay.in/mumbai' },
+        { '@type': 'ListItem', position: 1, name: 'UrbanClay Stone Series', item: 'https://claytile.in/stone-series' },
+        { '@type': 'ListItem', position: 2, name: 'Mumbai', item: 'https://claytile.in/stone-series/mumbai' },
     ]
 };
 
@@ -272,12 +272,12 @@ const CLASSIC_MUMBAI_AREAS = [
 ];
 
 const MODERN_PRODUCTS = [
-    { name: 'Cultured Stone', href: '/products?range=hybrid', desc: 'Irregular fieldstone panels in warm beige, grey & amber. Iconic for bungalow boundaries, villa facades, and hotel lobbies.', from: '₹120' },
-    { name: 'EarthCast Brick Tile', href: '/products?range=hybrid', desc: 'Engineered brick-look cladding for contemporary Mumbai facades, feature walls, and commercial exteriors.', from: '₹85' },
-    { name: 'Flexible Sheet Stone', href: '/products?range=hybrid', desc: 'Ultra-thin mesh-backed panels for curved walls, columns, lift lobbies, and podium facades in Mumbai high-rises.', from: '₹95' },
-    { name: 'Rope Weave Cladding', href: '/products?range=hybrid', desc: 'Textured 3D cladding for luxury villa feature walls and boutique hospitality projects.', from: '₹150' },
-    { name: 'Engineered Cobblestone', href: '/products?range=hybrid', desc: 'Paving-style stone panels for driveway entrances, compound pathways, and outdoor amenity areas.', from: '₹110' },
-    { name: 'Linear Stack Stone', href: '/products?range=hybrid', desc: 'Horizontal ledgestone panels for ultra-modern Mumbai residences and corporate lobbies.', from: '₹130' },
+    { name: 'Cultured Stone', href: '/stone-series/products', desc: 'Irregular fieldstone panels in warm beige, grey & amber. Iconic for bungalow boundaries, villa facades, and hotel lobbies.', from: '₹120' },
+    { name: 'EarthCast Brick Tile', href: '/stone-series/products', desc: 'Engineered brick-look cladding for contemporary Mumbai facades, feature walls, and commercial exteriors.', from: '₹85' },
+    { name: 'Flexible Sheet Stone', href: '/stone-series/products', desc: 'Ultra-thin mesh-backed panels for curved walls, columns, lift lobbies, and podium facades in Mumbai high-rises.', from: '₹95' },
+    { name: 'Rope Weave Cladding', href: '/stone-series/products', desc: 'Textured 3D cladding for luxury villa feature walls and boutique hospitality projects.', from: '₹150' },
+    { name: 'Engineered Cobblestone', href: '/stone-series/products', desc: 'Paving-style stone panels for driveway entrances, compound pathways, and outdoor amenity areas.', from: '₹110' },
+    { name: 'Linear Stack Stone', href: '/stone-series/products', desc: 'Horizontal ledgestone panels for ultra-modern Mumbai residences and corporate lobbies.', from: '₹130' },
 ];
 
 const MUMBAI_AREAS = [
@@ -333,7 +333,7 @@ export default async function MumbaiPage(
                             <div className="max-w-4xl">
                                 {/* Breadcrumb */}
                                 <nav className="flex items-center gap-2 text-xs mb-10 font-medium" style={{ color: '#6B8FA3' }}>
-                                    <Link href="/?range=hybrid" className="hover:text-white transition-colors">UrbanClay Stone Series</Link>
+                                    <Link href="/stone-series" className="hover:text-white transition-colors">UrbanClay Stone Series</Link>
                                     <span className="opacity-40">›</span>
                                     <span style={{ color: '#94A3B8' }}>Mumbai</span>
                                 </nav>
@@ -368,7 +368,7 @@ export default async function MumbaiPage(
                                 {/* CTAs */}
                                 <div className="flex flex-wrap gap-4 mb-16">
                                     <Link
-                                        href="/contact?range=hybrid"
+                                        href="/stone-series/contact"
                                         className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-sm text-white transition-all hover:scale-[1.02] hover:shadow-xl"
                                         style={{ backgroundColor: '#4A6B82', boxShadow: '0 8px 32px rgba(74,107,130,0.35)' }}
                                     >
@@ -376,7 +376,7 @@ export default async function MumbaiPage(
                                         <span>→</span>
                                     </Link>
                                     <Link
-                                        href="/products?range=hybrid"
+                                        href="/stone-series/products"
                                         className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-sm transition-all hover:bg-white/10"
                                         style={{ border: '1px solid rgba(255,255,255,0.15)', color: '#E2E8F0' }}
                                     >
@@ -517,11 +517,11 @@ export default async function MumbaiPage(
                             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-[#F5F0EB]">Start Your Mumbai Project</h2>
                             <p className="text-[#C8C3BC] text-lg mb-8">Call or WhatsApp. Response within 1 hour. Same-day samples anywhere in Mumbai.</p>
                             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                                <Link href="/contact?range=hybrid"
+                                <Link href="/stone-series/contact"
                                     className="bg-blue-500 hover:bg-blue-400 text-white font-bold px-8 py-4 rounded-xl transition-colors shadow-lg">
                                     Get a Free Quote
                                 </Link>
-                                <Link href="/products?range=hybrid"
+                                <Link href="/stone-series/products"
                                     className="border-2 border-white/30 text-[#F5F0EB] font-bold px-8 py-4 rounded-xl hover:bg-white/10 transition-colors">
                                     View All Products
                                 </Link>

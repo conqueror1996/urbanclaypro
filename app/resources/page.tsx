@@ -49,7 +49,7 @@ export default async function ResourcesPage({
 }) {
     const params = await searchParams;
     const resolvedRange = await resolveRequestRange(params.range);
-    if (resolvedRange === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/products?range=hybrid');
+    if (resolvedRange === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/stone-series/products');
     const resources = await getResources();
     const textures = await getTextures();
     const fetchedFaqs = await getFAQs();

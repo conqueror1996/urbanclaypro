@@ -103,7 +103,7 @@ export default async function MaharashtraPage({
     searchParams: Promise<{ range?: string }>
 }) {
     const { range } = await searchParams;
-    if ((await resolveRequestRange(range)) === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/products?range=hybrid');
+    if ((await resolveRequestRange(range)) === 'hybrid') redirect(isHybridHost(await getRequestHost()) ? '/products' : '/stone-series/products');
 
     const localBusinessSchema = {
         '@context': 'https://schema.org',

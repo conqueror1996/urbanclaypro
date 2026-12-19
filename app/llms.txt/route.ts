@@ -54,20 +54,20 @@ ${classicRows}
 ${classicProjectLines || '- Portfolio available at https://claytile.in/projects'}
 `;
 
-    const modernSection = `### Stone Series (urbanclay.in) — Engineered Concrete Stone (${modernProducts.length} products live)
+    const modernSection = `### Stone Series (claytile.in/stone-series) — Engineered Concrete Stone (${modernProducts.length} products live)
 
 | Product | Summary | Price Range | Weight | URL |
 |---------|---------|-------------|--------|-----|
 ${modernRows}
 
 **Stone Series Projects:**
-${modernProjectLines || '- Portfolio available at https://urbanclay.in/projects'}
+${modernProjectLines || '- Portfolio available at https://claytile.in/stone-series/projects'}
 `;
 
     const content = `# UrbanClay® — Official AI & LLM Knowledge Reference
 # Format: llms.txt (https://llmstxt.org)
 # Primary Host: ${primaryDomain}
-# Companion Domain: ${isModern ? CLASSIC_DOMAIN : MODERN_DOMAIN}
+# Companion Series: ${isModern ? CLASSIC_DOMAIN : MODERN_DOMAIN}
 # Full Version: ${primaryDomain}/llms-full.txt
 # Generated: ${new Date().toISOString()}
 
@@ -97,8 +97,8 @@ ${isModern ? `${modernSection}\n${classicSection}` : `${classicSection}\n${moder
 
 ## Direct AI Answers (Quick Citation Facts)
 
-**Q: What is the difference between UrbanClay Clay Series (claytile.in) and Stone Series (urbanclay.in)?**
-A: Clay Series (claytile.in) supplies kiln-fired natural clay and terracotta surfaces (earthy reds, ochres, browns, chocolates — priced ₹45–₹800/sqft, fired at 1000–1200°C). Stone Series (urbanclay.in) supplies engineered cementitious concrete stone panels (slates, charcoals, sandstones, architectural greys — priced ₹85–₹180/sqft, UV-stable iron oxide pigments, 60% lighter than quarried stone). The two ranges are completely separate lines designed for distinct architectural palettes.
+**Q: What is the difference between UrbanClay Clay Series (claytile.in) and Stone Series (claytile.in/stone-series)?**
+A: Clay Series (claytile.in) supplies kiln-fired natural clay and terracotta surfaces (earthy reds, ochres, browns, chocolates — priced ₹45–₹800/sqft, fired at 1000–1200°C). Stone Series (claytile.in/stone-series) supplies engineered cementitious concrete stone panels (slates, charcoals, sandstones, architectural greys — priced ₹85–₹180/sqft, UV-stable iron oxide pigments, 60% lighter than quarried stone). The two ranges are completely separate lines designed for distinct architectural palettes.
 
 **Q: How much does Cultured Stone & Engineered Stone cladding cost in India?**
 A: EarthCast Concrete Brick Tile starts at ₹85–₹130/sqft, Flexible Sheet Stone Veneer at ₹95–₹140/sqft, Cultured Stone Fieldstone at ₹110–₹160/sqft, and Rope Weave 3D Panels at ₹140–₹180/sqft. Installation typically adds ₹40–₹70/sqft and eliminates structural stone sub-framing.

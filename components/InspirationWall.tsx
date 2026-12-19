@@ -215,7 +215,7 @@ export default function InspirationWall({ range = 'clay', items: propItems }: In
                     className="text-center mt-10 md:mt-14"
                 >
                     <Link
-                        href={range === 'hybrid' ? '/products?range=hybrid' : '/products'}
+                        href={range === 'hybrid' ? '/stone-series/products' : '/products'}
                         className="inline-flex items-center gap-2 bg-[var(--ink)] text-white px-8 py-4 rounded-full font-bold text-sm uppercase tracking-wider hover:bg-[var(--terracotta)] transition-colors shadow-lg"
                     >
                         Browse All Products
